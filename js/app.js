@@ -112,7 +112,7 @@ function positionLabels() {
   items.sort((a, b) => a.y - b.y);
   for (const it of items) {
     let y = it.y;
-    for (let guard = 0; guard < 2; guard++) {
+    for (let guard = 0; guard < 3; guard++) {
       const hit = placed.find(q => Math.abs(q.x - it.x) < (q.w + it.w) / 2 - 4 && Math.abs(q.y - y) < (q.h + it.h) / 2);
       if (!hit) break;
       y = hit.y - it.h - 2;

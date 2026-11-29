@@ -838,10 +838,10 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
 
   /* ---------- 휴식 자리 ---------- */
   const REST = [
-    { key: 'sofa0', kind: 'sofa', pos: [-8.2, -5.78], yaw: 0, seatY: 0.52, side: 0 },
-    { key: 'sofa1', kind: 'sofa', pos: [-7.15, -5.78], yaw: 0, seatY: 0.52, side: 1 },
-    { key: 'sofa2', kind: 'sofa', pos: [-6.1, -5.78], yaw: 0, seatY: 0.52, side: 2 },
-    { key: 'arm0', kind: 'sofa', pos: [-5.8, -4.25], yaw: -Math.PI / 2, seatY: 0.4 },
+    { key: 'sofa0', kind: 'sofa', pos: [-8.2, -5.62], yaw: 0, seatY: 0.58, side: 0 },
+    { key: 'sofa1', kind: 'sofa', pos: [-7.15, -5.62], yaw: 0, seatY: 0.58, side: 1 },
+    { key: 'sofa2', kind: 'sofa', pos: [-6.1, -5.62], yaw: 0, seatY: 0.58, side: 2 },
+    { key: 'arm0', kind: 'sofa', pos: [-5.8, -4.25], yaw: -Math.PI / 2, seatY: 0.44 },
     { key: 'cafe0', kind: 'cafe', pos: [-3.3 + Math.cos(0.5) * 1.1, -3.9 + Math.sin(0.5) * 1.1], yaw: Math.atan2(-Math.cos(0.5), -Math.sin(0.5)), seatY: 0.52 },
     { key: 'cafe1', kind: 'cafe', pos: [-3.3 + Math.cos(2.6) * 1.1, -3.9 + Math.sin(2.6) * 1.1], yaw: Math.atan2(-Math.cos(2.6), -Math.sin(2.6)), seatY: 0.52 },
     { key: 'cafe2', kind: 'cafe', pos: [-3.3 + Math.cos(4.4) * 1.1, -3.9 + Math.sin(4.4) * 1.1], yaw: Math.atan2(-Math.cos(4.4), -Math.sin(4.4)), seatY: 0.52 },
