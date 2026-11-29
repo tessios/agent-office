@@ -224,6 +224,8 @@ button{font-family:inherit;color:inherit}
 .pl-head span{font-size:10.5px;color:var(--ink-3)}
 .pl-rail{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;align-items:stretch;gap:0}
 .stage{background:var(--paper-2);border:1px solid var(--line);border-radius:11px;padding:9px 10px;min-height:62px}
+.desk.side::before{content:"";position:absolute;left:-14px;top:12%;bottom:12%;border-left:1px dashed var(--line-2)}
+.desk.side .desk-top::after{content:"";display:none}
 .desk[data-state="handoff"]{box-shadow:inset 0 0 0 1px #EFDCD9}
 .desk[data-state="awaiting"]{box-shadow:inset 0 0 0 1px #F0E4CE}
 .stage .stage-name{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--ink-2)}
@@ -345,8 +347,8 @@ button{font-family:inherit;color:inherit}
 @media (max-width:960px){
   .app{padding:16px 14px 32px}
   .layout{grid-template-columns:1fr}
-  .col-left{position:static;order:2}
-  .col-center{order:1}
+  .col-left{position:static;order:1}
+  .col-center{order:2}
   .col-right{order:3;flex-direction:column}
   .topbar{flex-wrap:wrap;gap:10px}
   .topbar-right{display:contents}
@@ -792,7 +794,7 @@ function renderDesks(){
     return idx>=0 ? String(idx+1).padStart(2,'0')+' '+steps[idx].name : '';
   };
   const desk = (a, link)=>`
-    <button class="desk" data-state="${a.state}" data-id="${a.id}" aria-label="${esc(a.name)} · ${STATE[a.state]?.label||a.state} · ${esc(a.task)}">
+    <button class="desk${a.side?' side':''}" data-state="${a.state}" data-id="${a.id}" aria-label="${esc(a.name)} · ${STATE[a.state]?.label||a.state} · ${esc(a.task)}">
       <div class="desk-top">
         <span class="state-pill"><i></i>${STATE[a.state]?.label||a.state}</span>
         ${stepOf(a.id)?`<span class="step-chip">${stepOf(a.id)}</span>`:''}
@@ -816,11 +818,16 @@ function renderDesks(){
     const items = state.data?.pipeline?.items||[];
     return items.filter(it=>it.stage===steps[i]?.id && it.status!=='done').length;
   };
-  const arrow = (i)=>`<span class="link-arrow ${cnt(i)?'flow':''}" aria-hidden="true">
+  const stageIdx = id => steps.findIndex(s=>s.agent===id);
+  const arrow = (nextStage)=>`<span class="link-arrow ${cnt(nextStage)?'flow':''}" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 12h15M14 7l5 5-5 5"/></svg>
-      ${cnt(i)?`<span class="cnt">${cnt(i)}</span>`:''}
+      ${cnt(nextStage)?`<span class="cnt">${cnt(nextStage)}</span>`:''}
     </span>`;
-  $('#rowNorth').innerHTML = north.map((a,i)=>desk(a, i<north.length-1?arrow(i):'')).join('');
+  $('#rowNorth').innerHTML = north.map((a,i)=>{
+    const nx = north[i+1];
+    const link = (nx && stageIdx(a.id)>=0 && stageIdx(nx.id)===stageIdx(a.id)+1) ? arrow(stageIdx(nx.id)) : '';
+    return desk(a, link);
+  }).join('');
   $('#rowSouth').innerHTML = south.map(a=>desk(a,'')).join('');
   $$('#rowNorth .desk, #rowSouth .desk').forEach(el=>el.addEventListener('click',()=>openSheet(el.dataset.id)));
 }
