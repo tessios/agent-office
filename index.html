@@ -127,17 +127,17 @@ button{font-family:inherit;color:inherit}
 .frame{position:absolute;border:2px solid #E2DACA;background:#FCFAF4;border-radius:2px}
 .frame.f1{width:20px;height:24px;left:calc(50% + 66px);top:12px}
 .frame.f2{width:16px;height:20px;left:calc(50% + 92px);top:20px}
-.lounge{margin-top:14px;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;gap:10px;
-  padding:8px 12px;background:linear-gradient(#FCF8F0,#F8F3E7);position:relative;z-index:1}
+.lounge{margin-top:14px;border:1px solid #E3D9C6;border-radius:12px;display:flex;align-items:center;gap:10px;
+  padding:8px 12px;background:linear-gradient(#F7EFDF,#F2E8D4);position:relative;z-index:1}
 .lounge-label{font-size:9.5px;letter-spacing:.14em;color:#A59D8C;border-right:1px dashed #E0D8C8;padding-right:10px;white-space:nowrap;line-height:1.3}
 .lounge-label span{display:block;font-size:7.5px;letter-spacing:.24em;text-transform:uppercase;color:#C0B8A6;margin-top:1px}
 .lounge-items{display:flex;align-items:flex-end;gap:16px;margin-left:auto}
-.lounge-items svg{display:block;opacity:.92}
+.lounge-items svg{display:block;opacity:1}
 .li-coffee{height:50px}.li-sofa{height:42px}.li-plant{height:48px}.li-inbox{height:36px}
 .wall::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#EBE4D6}
-.win{width:64px;height:34px;border-radius:5px;background:linear-gradient(160deg,#EAF0F4,#F6F8F8);
-  border:1px solid #D5D9D8;box-shadow:inset 0 -6px 0 rgba(255,255,255,.5);position:relative;flex:none}
-.win::before,.win::after{content:"";position:absolute;background:#D5D9D8}
+.win{width:64px;height:34px;border-radius:5px;background:linear-gradient(160deg,#FBF2DA,#FEFBF1 70%);
+  border:1px solid #E3D6BB;box-shadow:inset 0 -6px 0 rgba(255,255,255,.5);position:relative;flex:none}
+.win::before,.win::after{content:"";position:absolute;background:#E3D6BB}
 .win::before{left:50%;top:0;bottom:0;width:1px}.win::after{top:50%;left:0;right:0;height:1px}
 .board{width:104px;height:40px;border-radius:4px;background:#FDFDFB;border:1px solid #DDD8CC;position:relative;flex:none;
   box-shadow:0 1px 0 rgba(0,0,0,.04)}
@@ -152,13 +152,18 @@ button{font-family:inherit;color:inherit}
 .clockw::before{width:1.5px;height:9px;transform:rotate(38deg)}
 .clockw::after{width:1.5px;height:6px;transform:rotate(140deg)}
 .plant{position:absolute;right:14px;bottom:8px;width:34px;height:44px;pointer-events:none}
+.door{position:absolute;right:78px;bottom:0;width:42px;height:56px;border-radius:4px 4px 0 0;
+  background:linear-gradient(#EFE5D2,#E4D8C1);border:1px solid #D8C9AD;border-bottom:0}
+.door::before{content:"";position:absolute;left:5px;top:6px;right:5px;height:24px;border-radius:2px;background:#FBF6EA;border:1px solid #E3D7BF}
+.door::after{content:"";position:absolute;right:5px;bottom:16px;width:3px;height:3px;border-radius:50%;background:#B9A57F}
 .plant .pot{position:absolute;left:9px;bottom:0;width:16px;height:14px;background:#E0D6C4;border-radius:0 0 4px 4px}
 .plant .leaf{position:absolute;width:16px;height:22px;background:#BFCBB8;border-radius:50% 50% 45% 45%;
   left:8px;bottom:12px;transform:rotate(-14deg)}
 .plant .leaf:nth-child(2){left:16px;transform:rotate(16deg);bottom:14px;background:#C9D3C1}
 
 .floor-body{padding:16px 16px 18px;position:relative;
-  background-image:repeating-linear-gradient(180deg,rgba(150,125,85,.075) 0 1px,transparent 1px 34px);}
+  background-image:repeating-linear-gradient(180deg,rgba(158,128,82,.10) 0 1px,transparent 1px 30px),
+    linear-gradient(180deg,#FDFAF2,#F9F3E6);}
 .floor-body::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.7),transparent 60%)}
 
@@ -166,10 +171,10 @@ button{font-family:inherit;color:inherit}
 .row-plain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative;z-index:1}
 .link-arrow{position:absolute;right:-26px;top:57%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;
   align-items:center;gap:2px;color:var(--ink-4);pointer-events:none}
-.link-arrow::before{content:"";position:absolute;left:-3px;right:-3px;top:6px;height:1px;background:repeating-linear-gradient(90deg,var(--line-2) 0 3px,transparent 3px 6px)}
-.link-arrow svg{width:14px;height:14px;background:#FBF8F1;position:relative;z-index:1;color:var(--ink-3)}
-.link-arrow .cnt{font-size:9px;font-weight:700;color:var(--ink-3);background:#FBF8F1;border:1px solid var(--line);
-  border-radius:999px;padding:0 4px;line-height:13px;position:relative;z-index:1}
+.link-arrow::before{content:"";position:absolute;left:-6px;right:-6px;top:9px;height:2px;background:repeating-linear-gradient(90deg,#CFC6B4 0 5px,transparent 5px 10px)}
+.link-arrow svg{width:18px;height:18px;background:#FBF8F1;position:relative;z-index:1;color:var(--ink-3)}
+.link-arrow .cnt{font-size:10px;font-weight:800;color:var(--ink-2);background:#FBF8F1;border:1px solid var(--line-2);
+  border-radius:999px;padding:0 5px;line-height:15px;position:relative;z-index:1}
 .link-arrow.flow svg{color:var(--work)}
 
 .corridor{position:relative;height:46px;margin:12px -16px;display:flex;align-items:center;justify-content:center;
@@ -184,24 +189,32 @@ button{font-family:inherit;color:inherit}
 .desk:hover{background:rgba(255,255,255,.85);border-color:var(--line);box-shadow:0 10px 26px rgba(28,27,25,.08);transform:translateY(-2px)}
 .desk:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .desk:active{transform:translateY(0) scale(.995)}
-.desk-top{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 2px 4px;min-height:20px}
-.state-pill{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:700;letter-spacing:.01em;
-  padding:2px 7px 2px 6px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.desk-top{display:flex;align-items:center;gap:5px;padding:4px 8px;min-height:25px;border-radius:8px;background:var(--paper-2);margin:0 1px 4px}
+.desk[data-state="working"] .desk-top{background:#EDF1F9}
+.desk[data-state="awaiting"] .desk-top{background:#FBF2E2}
+.desk[data-state="idle"] .desk-top{background:#EEF4EE}
+.desk[data-state="handoff"] .desk-top{background:#FBEDEB}
+.desk[data-state="offline"] .desk-top{background:#F2F0EB}
+.state-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:750;letter-spacing:-.01em;
+  padding:0;border-radius:0;background:transparent;border:0;color:var(--ink);white-space:nowrap}
+.elapsed{display:none}
 .state-pill i{width:6px;height:6px;border-radius:50%;background:var(--off)}
 .desk[data-state="working"] .state-pill i{background:var(--work);animation:breathe 1.6s ease-in-out infinite}
 .desk[data-state="awaiting"] .state-pill i{background:var(--await)}
 .desk[data-state="idle"] .state-pill i{background:var(--rest)}
 .desk[data-state="handoff"] .state-pill i{background:var(--handoff)}
 .desk[data-state="offline"] .state-pill i{background:var(--off)}
-.step-chip{font-size:9px;font-weight:700;color:var(--ink-3);letter-spacing:.04em}
+.step-chip{margin-left:auto;font-size:9.5px;font-weight:700;color:var(--ink-3);letter-spacing:.02em;white-space:nowrap;
+  background:#fff;border:1px solid var(--line);border-radius:5px;padding:0 5px;line-height:15px}
 @keyframes breathe{0%,100%{opacity:1}50%{opacity:.35}}
 .scene{width:100%;height:auto;display:block;border-radius:10px}
 .desk[data-state="handoff"] .scene{filter:saturate(.75)}
 .desk[data-state="offline"] .scene{filter:grayscale(.85) opacity(.72)}
+.desk[data-state="idle"] .char{transform:rotate(-2.2deg);transform-origin:50% 96%}
 .plate{display:flex;align-items:baseline;gap:6px;padding:6px 3px 0;min-width:0}
 .plate strong{font-size:13px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
 .plate span{font-size:10px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.task{margin:3px 0 0;padding:0 3px;font-size:11px;line-height:1.4;color:var(--ink-2);
+.task{margin:3px 0 0;padding:0 3px;font-size:11.5px;line-height:1.4;color:var(--ink-2);
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:31px}
 .ctx-row{display:flex;align-items:center;gap:6px;padding:7px 3px 0;font-size:10px;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .bar{flex:1;height:4px;border-radius:2px;background:#EEE9DF;overflow:hidden}
@@ -210,12 +223,12 @@ button{font-family:inherit;color:inherit}
 .desk[data-state="handoff"] .bar i{background:var(--handoff)}
 .desk[data-state="awaiting"] .bar i{background:#D6B27A}
 .desk[data-state="idle"] .bar i{background:#9FBBA5}
-.comp{font-size:9.5px;color:var(--ink-3);border:1px solid var(--line);border-radius:5px;padding:0 4px;line-height:14px;white-space:nowrap}
+.comp{font-size:10px;color:var(--ink-2);border:1px solid var(--line);border-radius:5px;padding:0 4px;line-height:14px;white-space:nowrap}
 .comp.hot{color:#8C2F27;border-color:#EACDC8;background:#FAEEEC;font-weight:700}
 .badge-row{display:flex;align-items:center;gap:4px;padding:6px 3px 0;min-height:20px}
-.badge{font-size:9px;font-weight:600;color:var(--ink-2);background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:1px 5px;white-space:nowrap}
+.badge{font-size:10.5px;font-weight:600;color:var(--ink-2);background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:1px 5px;white-space:nowrap}
 .badge.ghost{background:transparent;color:var(--ink-3)}
-.ago{margin-left:auto;font-size:9px;color:var(--ink-4);white-space:nowrap}
+.ago{margin-left:auto;font-size:10.5px;color:var(--ink-3);white-space:nowrap}
 
 /* pipeline */
 .pipeline{border-top:1px solid var(--line);padding:13px 16px 15px;background:linear-gradient(#FCFAF5,#FFFFFF)}
@@ -411,7 +424,7 @@ button{font-family:inherit;color:inherit}
       </span>
       <div>
         <h1>에이전트 사무실</h1>
-        <p>TESSIOS 3F · 8명이 일하는 중</p>
+        <p>TESSIOS 1F · 8명이 일하는 중</p>
       </div>
     </div>
     <div class="topbar-right">
@@ -460,12 +473,13 @@ button{font-family:inherit;color:inherit}
               <span class="win"></span><span class="win"></span><span class="win"></span>
               <span class="board"><i></i><i></i><i></i><i></i><b></b></span>
               <span class="clockw"></span>
-              <span class="sign">AGENT OFFICE · 3F</span>
+              <span class="door"></span>
+              <span class="sign">AGENT OFFICE · 1F</span>
               <span class="frame f1"></span><span class="frame f2"></span>
             </div>
             <div class="floor-body">
               <div class="row-line" id="rowNorth"></div>
-              <div class="corridor"><span>corridor · 3F</span></div>
+              <div class="corridor"><span>lobby · 1F</span></div>
               <div class="row-plain" id="rowSouth"></div>
               <div class="lounge" aria-label="휴게실">
                 <span class="lounge-label">휴게실<span>lounge</span></span>
@@ -754,8 +768,8 @@ function deskSVG(agent){
     <!-- animal -->
     <g transform="translate(31,2) scale(1.6)">${animalSVG(agent.id, s)}</g>
     <!-- desk 2.5D -->
-    <path d="M10 124h180l10 11H0z" fill="#E4CBA8" stroke="#CBB08A" stroke-linejoin="round"/>
-    <path d="M0 135h200l-6 23H6z" fill="#EBDCC5" stroke="#D6C4A7" stroke-linejoin="round"/>
+    <path d="M10 124h180l10 11H0z" fill="#E4CBA8" stroke="${handoff?'#C2453C':'#CBB08A'}" stroke-width="${handoff?2:1}" stroke-linejoin="round"/>
+    <path d="M0 135h200l-6 23H6z" fill="#EBDCC5" stroke="${handoff?'#DDA9A2':'#D6C4A7'}" stroke-linejoin="round"/>
     <path d="M0 135h200" stroke="#D9C7AB"/>
     <rect x="86" y="142" width="28" height="9" rx="2" fill="#E5D5BC" stroke="#D2C0A3"/>
     <circle cx="100" cy="146.5" r="1.6" fill="#B7A488"/>
@@ -769,7 +783,7 @@ function deskSVG(agent){
     <!-- desk items -->
     ${deskProp(agent.id)}
     ${idle?`<g><path d="M56 117h11v5.5a4 4 0 0 1-4 4h-3a4 4 0 0 1-4-4z" fill="#FDFBF5" stroke="#C9C2B2"/><path d="M67 119h2.6a2.4 2.4 0 0 1 0 4.8H67" fill="none" stroke="#C9C2B2" stroke-width="1.3"/><path class="steam" d="M59 114c0-3 2.6-3 2.6-6M64 114c0-3 2.6-3 2.6-6" stroke="#C9C2B2" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>`:''}
-    ${awaiting?`<g class="flag"><path d="M58 120V70" stroke="#9A917F" stroke-width="2"/><path d="M58 70l16 4.2-16 4.6z" fill="#C07A17"/></g>
+    ${awaiting?`<g class="flag"><path d="M58 122V74" stroke="#9A917F" stroke-width="2"/><path d="M58 74l17 4.4-17 4.8z" fill="#C07A17"/><ellipse cx="58" cy="121" rx="6.4" ry="4.4" fill="${(FUR[agent.id]||FUR.lemon).fur2}"/></g>
       <g class="alert"><rect x="140" y="34" width="46" height="27" rx="11" fill="#FBF8F1" stroke="#E7D9C0"/><path d="M150 61l-1 7 8-7z" fill="#FBF8F1" stroke="#E7D9C0"/><circle cx="163" cy="47.5" r="8" fill="#C07A17"/><path d="M163 43v5.4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="163" cy="51.6" r="1.1" fill="#fff"/></g>`:''}
     ${working?`<g class="key"><path d="M172 104c0-2 2.4-2 2.4-4.4M178 104c0-2 2.4-2 2.4-4.4" stroke="#CFC7B6" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>`:''}
     ${offline?`<rect x="0" y="80" width="200" height="82" rx="6" fill="rgba(247,244,238,.35)"/>`:''}
@@ -1028,7 +1042,7 @@ async function copy(text){
 }
 function tickClock(){
   const now = new Date();
-  $('#clockNow').textContent = now.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+  $('#clockNow').textContent = now.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false});
 }
 
 /* ============ load ============ */

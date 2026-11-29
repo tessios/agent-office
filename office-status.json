@@ -1,8 +1,8 @@
 {
   "meta": {
     "app": "에이전트 사무실",
-    "floor": "TESSIOS 3F",
-    "updated_at": "2026-11-29T21:05:00+09:00",
+    "floor": "TESSIOS 1F",
+    "updated_at": "2026-11-29T21:25:32+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지."
@@ -19,7 +19,7 @@
       "compactions": 1,
       "model": "Claude Opus",
       "account_alias": "업무",
-      "last_active": "2026-11-29T20:58:00+09:00",
+      "last_active": "2026-11-29T21:23:32+09:00",
       "log": [
         "평면도 4×2 복도형 배치 확정",
         "상태 5종 전이 규칙 정리",
@@ -37,7 +37,7 @@
       "compactions": 0,
       "model": "Gemini Pro",
       "account_alias": "업무",
-      "last_active": "2026-11-29T20:52:00+09:00",
+      "last_active": "2026-11-29T21:22:32+09:00",
       "log": [
         "3안 시안 렌더링 완료",
         "대비·가독성 자체 점검 통과",
@@ -55,7 +55,7 @@
       "compactions": 0,
       "model": "Lemon Core",
       "account_alias": "기본",
-      "last_active": "2026-11-29T21:03:00+09:00",
+      "last_active": "2026-11-29T21:24:32+09:00",
       "log": [
         "결재 대기 3건을 우선순위로 정렬",
         "내일 일정 2건 캘린더 반영",
@@ -73,7 +73,7 @@
       "compactions": 0,
       "model": "Family Desk",
       "account_alias": "가족",
-      "last_active": "2026-11-29T19:40:00+09:00",
+      "last_active": "2026-11-29T20:23:32+09:00",
       "log": [
         "주말 일정 2건 조율",
         "장바구니 후보 3건 정리",
@@ -92,7 +92,7 @@
       "compactions": 2,
       "model": "Writer",
       "account_alias": "부계정",
-      "last_active": "2026-11-29T20:49:00+09:00",
+      "last_active": "2026-11-29T21:20:32+09:00",
       "log": [
         "소제목 4개 다듬음",
         "이미지 6장 배치",
@@ -110,7 +110,7 @@
       "compactions": 1,
       "model": "Scout",
       "account_alias": "부계정",
-      "last_active": "2026-11-29T19:55:00+09:00",
+      "last_active": "2026-11-29T21:17:32+09:00",
       "log": [
         "무과금 후보 3건 추림",
         "응모 문구 초안 작성",
@@ -128,7 +128,7 @@
       "compactions": 0,
       "model": "Transcriber",
       "account_alias": "개인",
-      "last_active": "2026-11-29T21:01:00+09:00",
+      "last_active": "2026-11-29T21:25:32+09:00",
       "log": [
         "2건 전사 완료",
         "요약 카드 생성 중",
@@ -146,7 +146,7 @@
       "compactions": 0,
       "model": "Collector",
       "account_alias": "업무",
-      "last_active": "2026-11-29T17:20:00+09:00",
+      "last_active": "2026-11-29T17:25:32+09:00",
       "log": [
         "회의록 12건 분류 완료",
         "지식 노트 295건 동기화",
