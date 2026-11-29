@@ -277,26 +277,43 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
   }
   setDefaultCamera();
 
-  function fitCamera() {
-    const w = Math.max(1, wrap.clientWidth), h = Math.max(1, wrap.clientHeight);
-    const aspect = w / h;
+  // 화면 안에서 방의 무게 중심을 카메라 축에 맞춘다 (아래쪽 빈 공간 제거)
+  let centered = false;
+  function roomBounds() {
     camera.updateMatrixWorld();
     const inv = new THREE.Matrix4().copy(camera.matrixWorld).invert();
-    let mx = 0, my = 0;
     const v = new THREE.Vector3();
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
     for (const x of [ROOM.x0 - 0.2, ROOM.x1 + 0.2])
       for (const y of [0, ROOM.h + 0.5])
         for (const z of [ROOM.z0 - 0.2, ROOM.z1 + 0.2]) {
           v.set(x, y, z).applyMatrix4(inv);
-          mx = Math.max(mx, Math.abs(v.x));
-          my = Math.max(my, Math.abs(v.y));
+          minX = Math.min(minX, v.x); maxX = Math.max(maxX, v.x);
+          minY = Math.min(minY, v.y); maxY = Math.max(maxY, v.y);
         }
+    return { minX, maxX, minY, maxY };
+  }
+  function fitCamera() {
+    const w = Math.max(1, wrap.clientWidth), h = Math.max(1, wrap.clientHeight);
+    const aspect = w / h;
+    if (!centered) {
+      const b = roomBounds();
+      const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+      const up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+      const shift = right.multiplyScalar((b.minX + b.maxX) / 2).add(up.multiplyScalar((b.minY + b.maxY) / 2));
+      camera.position.add(shift); controls.target.add(shift); TARGET.add(shift);
+      centered = true;
+      camera.lookAt(controls.target);
+    }
+    const b = roomBounds();
+    const mx = Math.max(Math.abs(b.minX), Math.abs(b.maxX));
+    const my = Math.max(Math.abs(b.minY), Math.abs(b.maxY));
     const pad = 1.03;
-    let halfH = Math.max(my, mx / aspect) * pad;
-    let halfW = halfH * aspect;
+    const halfH = Math.max(my, mx / aspect) * pad;
+    const halfW = halfH * aspect;
     camera.left = -halfW; camera.right = halfW; camera.top = halfH; camera.bottom = -halfH;
+    camera.zoom = BASE_ZOOM;
     camera.updateProjectionMatrix();
-    camera.zoom = BASE_ZOOM; camera.updateProjectionMatrix();
   }
   fitCamera();
 
