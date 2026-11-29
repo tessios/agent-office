@@ -2,7 +2,7 @@
   "meta": {
     "app": "에이전트 사무실",
     "floor": "TESSIOS 1F",
-    "updated_at": "2026-11-29T21:25:32+09:00",
+    "updated_at": "2026-11-30T07:29:39+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지."
@@ -13,14 +13,15 @@
       "name": "클로드",
       "room": "기획·개발실",
       "role": "기획 · 코딩 · 구조 설계",
-      "state": "working",
-      "task": "사무실 웹앱 레이아웃 기획 확정",
-      "ctx_pct": 68,
-      "compactions": 1,
+      "state": "awaiting",
+      "task": "맥 로그인 대기 · 대기 중 기획 요청 0건",
+      "ctx_pct": 12,
+      "compactions": 0,
       "model": "Claude Opus",
       "account_alias": "업무",
-      "last_active": "2026-11-29T21:23:32+09:00",
+      "last_active": "2026-11-30T07:29:30+09:00",
       "log": [
+        "3D 사무실 마감 후 새 요청 대기",
         "평면도 4×2 복도형 배치 확정",
         "상태 5종 전이 규칙 정리",
         "모바일 리스트 전환안 제안"
@@ -31,14 +32,15 @@
       "name": "제미나이",
       "room": "미디어·검토실",
       "role": "이미지 · 영상 · 교차 검토",
-      "state": "awaiting",
-      "task": "썸네일 3안 중 1안 선택 대기",
-      "ctx_pct": 54,
+      "state": "idle",
+      "task": "글 검토·이미지 처리 대기",
+      "ctx_pct": 28,
       "compactions": 0,
       "model": "Gemini Pro",
       "account_alias": "업무",
-      "last_active": "2026-11-29T21:22:32+09:00",
+      "last_active": "2026-11-30T07:29:30+09:00",
       "log": [
+        "뽑시 2화 카피·이미지 검토 마무리",
         "3안 시안 렌더링 완료",
         "대비·가독성 자체 점검 통과",
         "선택안 확정 후 리사이즈 예정"
@@ -50,13 +52,14 @@
       "room": "총괄실",
       "role": "조율 · 브리핑 · 결재 상신",
       "state": "working",
-      "task": "저녁 브리핑 정리하고 결재 3건 상신 중",
-      "ctx_pct": 46,
+      "task": "아침 브리핑·업무 대시보드·사무실 현황 동기화 중",
+      "ctx_pct": 42,
       "compactions": 0,
       "model": "Lemon Core",
       "account_alias": "기본",
-      "last_active": "2026-11-29T21:24:32+09:00",
+      "last_active": "2026-11-30T07:29:30+09:00",
       "log": [
+        "11/29 완료 6건·신규 액션 6건 반영",
         "결재 대기 3건을 우선순위로 정렬",
         "내일 일정 2건 캘린더 반영",
         "규칙 게시판 6장 최신화"
@@ -68,13 +71,14 @@
       "room": "가족·생활 데스크",
       "role": "가족 일정 · 생활 · 커머스 협업",
       "state": "idle",
-      "task": "주말 가족 일정 확인 완료",
-      "ctx_pct": 22,
+      "task": "가족 일정·생활 확인 대기",
+      "ctx_pct": 18,
       "compactions": 0,
       "model": "Family Desk",
       "account_alias": "가족",
-      "last_active": "2026-11-29T20:23:32+09:00",
+      "last_active": "2026-11-30T07:29:31+09:00",
       "log": [
+        "주말 일정 확인 완료",
         "주말 일정 2건 조율",
         "장바구니 후보 3건 정리",
         "다음 확인은 내일 아침"
@@ -86,14 +90,15 @@
       "name": "블로그 담당",
       "room": "콘텐츠 제작실",
       "role": "원고 · 이미지 배치 · 발행 준비",
-      "state": "handoff",
-      "task": "임시저장 원고 교정 중 · 교대 권장",
-      "ctx_pct": 78,
-      "compactions": 2,
+      "state": "awaiting",
+      "task": "AI 도구 3종 비교 글 발행 승인 대기",
+      "ctx_pct": 58,
+      "compactions": 1,
       "model": "Writer",
       "account_alias": "부계정",
-      "last_active": "2026-11-29T21:20:32+09:00",
+      "last_active": "2026-11-30T07:29:31+09:00",
       "log": [
+        "3채널 4편 발행 완료 · 다음 글 승인 대기",
         "소제목 4개 다듬음",
         "이미지 6장 배치",
         "맥락 78% · 압축 2회 — 새 세션 권장"
@@ -104,14 +109,15 @@
       "name": "체험단 담당",
       "room": "리뷰 데스크",
       "role": "체험단 · 리뷰 · 응모",
-      "state": "awaiting",
-      "task": "체험단 응모 3건 확인 대기",
-      "ctx_pct": 61,
+      "state": "idle",
+      "task": "발표 대기(12/1~4) · 신규 응모 없음",
+      "ctx_pct": 34,
       "compactions": 1,
       "model": "Scout",
       "account_alias": "부계정",
-      "last_active": "2026-11-29T21:17:32+09:00",
+      "last_active": "2026-11-30T07:29:31+09:00",
       "log": [
+        "무신사 53건·레뷰 7건 응모 완료",
         "무과금 후보 3건 추림",
         "응모 문구 초안 작성",
         "대표 확인 후 제출 예정"
@@ -122,14 +128,15 @@
       "name": "Hemory 담당",
       "room": "음성기록실",
       "role": "녹음 · 전사 · 요약",
-      "state": "working",
-      "task": "녹음 4건 전사 큐 처리 중",
-      "ctx_pct": 37,
+      "state": "idle",
+      "task": "전사 파이프라인 정상 · 새 녹음 대기",
+      "ctx_pct": 22,
       "compactions": 0,
       "model": "Transcriber",
       "account_alias": "개인",
-      "last_active": "2026-11-29T21:25:32+09:00",
+      "last_active": "2026-11-30T07:29:31+09:00",
       "log": [
+        "v1.8.4 배포 · 목소리 색인 대기",
         "2건 전사 완료",
         "요약 카드 생성 중",
         "드라이브 업로드 대기"
@@ -140,14 +147,15 @@
       "name": "클로바 담당",
       "room": "지식수집실",
       "role": "회의록 수집 · 세컨 브레인",
-      "state": "offline",
-      "task": "야간 수집 배치 대기",
-      "ctx_pct": 12,
+      "state": "working",
+      "task": "08:15 수집 1회차 준비 (40건)",
+      "ctx_pct": 16,
       "compactions": 0,
       "model": "Collector",
       "account_alias": "업무",
-      "last_active": "2026-11-29T17:25:32+09:00",
+      "last_active": "2026-11-30T07:29:31+09:00",
       "log": [
+        "클로바노트 39건 반영 · 200건 5일 배치",
         "회의록 12건 분류 완료",
         "지식 노트 295건 동기화",
         "다음 배치는 23:00"
@@ -156,49 +164,58 @@
   ],
   "approvals": [
     {
-      "id": "AP-1042",
-      "title": "임시저장 원고 발행 승인",
+      "id": "TD-a4af14",
+      "title": "SKT 11월 VIP PICK — 오늘 23:59 마감",
+      "from": "lemon",
+      "priority": 1,
+      "requested_at": "2026-11-30T07:29:33+09:00",
+      "kind": "선택",
+      "note": "오늘 23:59 소멸 · 후보 6종 중 1건"
+    },
+    {
+      "id": "TD-23b9bc",
+      "title": "CQI Council 선거 투표 — 12/1(화) 02:00 KST 마감",
+      "from": "lemon",
+      "priority": 1,
+      "requested_at": "2026-11-30T07:29:33+09:00",
+      "kind": "선택",
+      "note": "12/1 02:00 KST 마감 · 투표 여부 미확인"
+    },
+    {
+      "id": "TD-761ec3",
+      "title": "핸들러스·어사이드·에고라이트 비교 글 — 발행 승인 대기",
       "from": "blog",
       "priority": 1,
-      "requested_at": "2026-11-29T18:40:00+09:00",
+      "requested_at": "2026-11-30T07:29:33+09:00",
       "kind": "발행",
-      "note": "대표 문구와 링크 3개 확인 필요"
+      "note": "3채널 제목안 준비 완료 · 발행 지시만 남음"
     },
     {
-      "id": "AP-1041",
-      "title": "체험단 응모 3건 확인",
-      "from": "reviews",
-      "priority": 2,
-      "requested_at": "2026-11-29T15:10:00+09:00",
-      "kind": "응모",
-      "note": "무과금 3건 · 오늘 마감 1건"
-    },
-    {
-      "id": "AP-1043",
-      "title": "썸네일 3안 중 1안 선택",
-      "from": "gemini",
-      "priority": 2,
-      "requested_at": "2026-11-29T20:20:00+09:00",
-      "kind": "선택",
-      "note": "모노톤 2안 / 포인트 1안"
-    },
-    {
-      "id": "AP-1039",
-      "title": "주간 업무보고 초안 검토",
+      "id": "TD-f53641",
+      "title": "가족 대시보드 Supabase 일시정지 — 복구 여부 결정",
       "from": "lemon",
       "priority": 1,
-      "requested_at": "2026-11-28T19:00:00+09:00",
-      "kind": "검토",
-      "note": "금요일 제출분 · 수치 2곳 확인"
+      "requested_at": "2026-11-30T07:29:33+09:00",
+      "kind": "확인",
+      "note": "무료 플랜 일시정지 · 90일 안에 복구 결정"
     },
     {
-      "id": "AP-1031",
-      "title": "자격 갱신 서류 제출 확인",
-      "from": "lemon",
-      "priority": 3,
-      "requested_at": "2026-11-26T10:00:00+09:00",
-      "kind": "서류",
-      "note": "제출 기한 임박 · 스캔본 준비됨"
+      "id": "TD-b55a6e",
+      "title": "쿠팡 12/13 만료 리뷰 2건",
+      "from": "reviews",
+      "priority": 2,
+      "requested_at": "2026-11-30T07:29:33+09:00",
+      "kind": "리뷰",
+      "note": "12/13 만료 · 사진 1건 대기"
+    },
+    {
+      "id": "TD-dcc1ba",
+      "title": "연말 정리 2안 발행 — 사진 5컷 대기",
+      "from": "blog",
+      "priority": 2,
+      "requested_at": "2026-11-30T07:29:33+09:00",
+      "kind": "확인",
+      "note": "사진 5컷·배출 수치 대기"
     }
   ],
   "rules": [
@@ -260,32 +277,25 @@
     ],
     "items": [
       {
-        "id": "P-31",
-        "title": "사무실 웹앱 v1",
-        "stage": "review",
-        "status": "moving",
-        "since": "2026-11-29T20:30:00+09:00"
-      },
-      {
-        "id": "P-30",
-        "title": "주말 콘텐츠 초안",
+        "id": "P-34",
+        "title": "뽑시 3화 — 의자 에피소드 기획",
         "stage": "plan",
         "status": "moving",
-        "since": "2026-11-29T19:10:00+09:00"
+        "since": "2026-11-29T23:40:00+09:00"
       },
       {
-        "id": "P-29",
-        "title": "체험단 응모 묶음",
+        "id": "P-35",
+        "title": "세컨 브레인 지식그래프 마감",
+        "stage": "review",
+        "status": "moving",
+        "since": "2026-11-29T21:55:00+09:00"
+      },
+      {
+        "id": "P-32",
+        "title": "AI 도구 3종 비교 글 발행",
         "stage": "approve",
         "status": "blocked",
-        "since": "2026-11-29T15:10:00+09:00"
-      },
-      {
-        "id": "P-28",
-        "title": "썸네일 3안",
-        "stage": "review",
-        "status": "returned",
-        "since": "2026-11-29T20:20:00+09:00"
+        "since": "2026-11-29T20:45:00+09:00"
       }
     ]
   }
