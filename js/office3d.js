@@ -683,10 +683,13 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
     for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) out.push([x, y, z]);
     return out;
   };
+  /* 층을 고르면 조금 더 위에서 내려다봐 바닥 면이 크게 보이게 한다 */
+  const DIR_ALL = VIEW_DIR.clone();
+  const DIR_FLOOR = V3(0.82, 1.5, 0.98).normalize();
   const PRESETS = {
-    'all': { target: V3(0.3, 3.25, -0.3), points: boxPoints(-12.0, 11.8, -0.4, 8.2, -7.8, 7.8) },
-    '1f': { target: V3(0.35, 1.62, -0.35), points: boxPoints(-9.8, 9.8, 0.0, 3.8, -6.8, 6.8) },
-    '2f': { target: V3(0.35, 5.62, -0.35), points: boxPoints(-9.8, 9.8, 3.95, 7.7, -6.8, 6.8) },
+    'all': { target: V3(0.3, 3.25, -0.3), dir: DIR_ALL, points: boxPoints(-12.0, 11.8, -0.4, 8.2, -7.8, 7.8) },
+    '1f': { target: V3(0.35, 1.8, -0.35), dir: DIR_FLOOR, points: boxPoints(-9.8, 9.8, 0.0, 3.8, -6.8, 6.8) },
+    '2f': { target: V3(0.35, 5.75, -0.35), dir: DIR_FLOOR, points: boxPoints(-9.8, 9.8, 3.95, 7.7, -6.8, 6.8) },
   };
   let camAnim = null;
   let currentFloor = 'all';
@@ -708,20 +711,32 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
 
   const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
+  const _dirTmp = new THREE.Vector3();
   function setFloor(key, instant = false) {
     currentFloor = key;
     const p = PRESETS[key] || PRESETS.all;
-    const zoom = zoomForPreset(p);
     const target = p.target.clone();
+    const fromT = controls.target.clone();
+    const fromD = camera.position.clone().sub(controls.target).normalize();
+    const toD = p.dir.clone();
+    // 목적 방향에서 필요한 zoom을 먼저 계산해 두고 되돌린다
+    camera.position.copy(target).addScaledVector(toD, 56);
+    camera.lookAt(target);
+    camera.updateMatrixWorld();
+    const zoom = zoomForPreset(p);
+    camera.position.copy(fromT).addScaledVector(fromD, 56);
+    camera.lookAt(fromT);
+    camera.updateMatrixWorld();
     if (instant) {
       controls.target.copy(target);
       camera.zoom = zoom;
-      camera.position.copy(target).addScaledVector(VIEW_DIR, 56);
+      camera.position.copy(target).addScaledVector(toD, 56);
+      camera.lookAt(target);
       camera.updateProjectionMatrix();
       controls.update();
       camAnim = null;
     } else {
-      camAnim = { t: 0, dur: 0.95, start: performance.now(), fromT: controls.target.clone(), toT: target, fromZ: camera.zoom, toZ: zoom };
+      camAnim = { t: 0, dur: 0.95, start: performance.now(), fromT, toT: target, fromD, toD, fromZ: camera.zoom, toZ: zoom };
     }
     // 1F 보기에서는 2층 부재를 잠시 감춰 1층이 가려지지 않게 한다
     const hide2 = key === '1f';
@@ -737,16 +752,13 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
     const k = ease(Math.min(1, camAnim.t));
     controls.target.lerpVectors(camAnim.fromT, camAnim.toT, k);
     camera.zoom = lerp(camAnim.fromZ, camAnim.toZ, k);
-    camera.position.copy(controls.target).addScaledVector(VIEW_DIR, 56);
+    _dirTmp.lerpVectors(camAnim.fromD, camAnim.toD, k).normalize();
+    camera.position.copy(controls.target).addScaledVector(_dirTmp, 56);
+    camera.lookAt(controls.target);
     camera.updateProjectionMatrix();
     if (camAnim.t >= 1) camAnim = null;
   }
-  function resetView() {
-    // 방향을 기본 시점으로 되돌리고 다시 맞춘다
-    camera.position.copy(controls.target).addScaledVector(VIEW_DIR, 56);
-    controls.update();
-    setFloor(currentFloor, false);
-  }
+  function resetView() { setFloor(currentFloor, false); }
   function zoomBy(f) {
     camera.zoom = clamp(camera.zoom * f, controls.minZoom, controls.maxZoom);
     camera.updateProjectionMatrix();
@@ -787,6 +799,9 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
     renderer.setSize(w, h, false);
     fitCamera();
     const p = PRESETS[currentFloor] || PRESETS.all;
+    camera.position.copy(controls.target).addScaledVector(p.dir, 56);
+    camera.lookAt(controls.target);
+    camera.updateMatrixWorld();
     camera.zoom = zoomForPreset(p);
     camera.updateProjectionMatrix();
   }
