@@ -678,25 +678,40 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
   canvas.addEventListener('webglcontextrestored', () => { running = true; shadowBaked = false; onResize(); }, false);
 
   /* ---------- 카메라 프리셋 (1F · 2F · 전체 건물) ---------- */
+  const boxPoints = (x0, x1, y0, y1, z0, z1) => {
+    const out = [];
+    for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) out.push([x, y, z]);
+    return out;
+  };
   const PRESETS = {
-    'all': { target: V3(0.3, 3.25, -0.3), size: { w: 26.6, h: 12.6 } },
-    '1f': { target: V3(0.35, 1.55, -0.35), size: { w: 20.9, h: 5.2 } },
-    '2f': { target: V3(0.35, 5.55, -0.35), size: { w: 20.9, h: 5.2 } },
+    'all': { target: V3(0.3, 3.25, -0.3), points: boxPoints(-12.0, 11.8, -0.4, 8.2, -7.8, 7.8) },
+    '1f': { target: V3(0.35, 1.62, -0.35), points: boxPoints(-9.8, 9.8, 0.0, 3.8, -6.8, 6.8) },
+    '2f': { target: V3(0.35, 5.62, -0.35), points: boxPoints(-9.8, 9.8, 3.95, 7.7, -6.8, 6.8) },
   };
   let camAnim = null;
   let currentFloor = 'all';
 
-  function zoomFor(size) {
-    const zw = (baseHalfW * 2) / size.w;
-    const zh = (baseHalfH * 2) / size.h;
-    return clamp(Math.min(zw, zh), controls.minZoom, controls.maxZoom);
+  /* 프리셋마다 상자를 실제 화면에 투영해 필요한 zoom을 계산한다 (세로 화면·회전에도 안전) */
+  const _rot = new THREE.Matrix4();
+  const _pv = new THREE.Vector3();
+  function zoomForPreset(p) {
+    camera.updateMatrixWorld();
+    _rot.extractRotation(camera.matrixWorld).invert();
+    let mx = 0.1, my = 0.1;
+    for (const pt of p.points) {
+      _pv.set(pt[0], pt[1], pt[2]).sub(p.target).applyMatrix4(_rot);
+      mx = Math.max(mx, Math.abs(_pv.x));
+      my = Math.max(my, Math.abs(_pv.y));
+    }
+    return clamp(Math.min(baseHalfW / mx, baseHalfH / my) * 0.94, controls.minZoom, controls.maxZoom);
   }
+
   const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
   function setFloor(key, instant = false) {
     currentFloor = key;
     const p = PRESETS[key] || PRESETS.all;
-    const zoom = zoomFor(p.size);
+    const zoom = zoomForPreset(p);
     const target = p.target.clone();
     if (instant) {
       controls.target.copy(target);
@@ -726,7 +741,12 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
     camera.updateProjectionMatrix();
     if (camAnim.t >= 1) camAnim = null;
   }
-  function resetView() { setFloor(currentFloor, false); }
+  function resetView() {
+    // 방향을 기본 시점으로 되돌리고 다시 맞춘다
+    camera.position.copy(controls.target).addScaledVector(VIEW_DIR, 56);
+    controls.update();
+    setFloor(currentFloor, false);
+  }
   function zoomBy(f) {
     camera.zoom = clamp(camera.zoom * f, controls.minZoom, controls.maxZoom);
     camera.updateProjectionMatrix();
@@ -767,7 +787,7 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
     renderer.setSize(w, h, false);
     fitCamera();
     const p = PRESETS[currentFloor] || PRESETS.all;
-    camera.zoom = zoomFor(p.size);
+    camera.zoom = zoomForPreset(p);
     camera.updateProjectionMatrix();
   }
   const ro = new ResizeObserver(() => { onResize(); });
