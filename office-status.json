@@ -3,7 +3,7 @@
     "app": "에이전트 사무실",
     "version": "v3.1",
     "floor": "TESSIOS 반투명 2층 건물",
-    "updated_at": "2026-11-30T21:10:10+09:00",
+    "updated_at": "2026-12-01T07:27:34+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지.",
@@ -37,8 +37,10 @@
       "compactions": 0,
       "model": "Claude Opus",
       "account_alias": "업무",
-      "last_active": "2026-11-30T21:10:10+09:00",
+      "last_active": "2026-12-01T07:27:16+09:00",
       "log": [
+        "업무 대시보드 기록 버그 지적 반영 확인",
+        "다음 기획 요청 대기",
         "업무 종류 묶음·기록 구조 검토 완료",
         "localStorage 체크 유지 로직 지적 반영",
         "웹소설 v4 플롯 develop 마침"
@@ -56,8 +58,10 @@
       "compactions": 0,
       "model": "Gemini Pro",
       "account_alias": "업무",
-      "last_active": "2026-11-30T21:10:10+09:00",
+      "last_active": "2026-12-01T07:27:16+09:00",
       "log": [
+        "모노톤 버튼·구분선 검토 마침",
+        "다음 시안 요청 대기",
         "모노톤 톤 정합성 검토 완료",
         "기록 패널 위계·가독성 의견 반영",
         "모바일 여백·겹침 점검"
@@ -70,17 +74,18 @@
       "room": "총괄실",
       "role": "조율 · 브리핑 · 결재 상신",
       "state": "working",
-      "task": "업무 대시보드 기록·묶음 검증 · 사무실 기록 동기화",
-      "ctx_pct": 57,
-      "compactions": 0,
+      "task": "12/1 아침 브리핑 · 대시보드 3개 갱신 검증",
+      "ctx_pct": 62,
+      "compactions": 1,
       "model": "Lemon Core",
       "account_alias": "기본",
-      "last_active": "2026-11-30T21:10:10+09:00",
+      "last_active": "2026-12-01T07:27:16+09:00",
       "log": [
+        "3대 대시보드 동시 갱신·실서버 확인",
+        "12/1 아침 스캔 결과 정리",
         "11/30 완료 17건·진행 5건·신규 액션 4건을 업무 종류별로 재묶음",
         "대시보드 '업데이트 기록' 추가 · 체크 유지 버그 수정",
-        "결재함 발행 1건 종결 · 신규 3건 상신",
-        "내일 송년회·SKT VIP PICK·CQI 투표 상단 고정"
+        "결재함 발행 1건 종결 · 신규 3건 상신"
       ]
     },
     {
@@ -95,8 +100,9 @@
       "compactions": 0,
       "model": "Family Desk",
       "account_alias": "가족",
-      "last_active": "2026-11-30T09:10:00+09:00",
+      "last_active": "2026-12-01T07:27:16+09:00",
       "log": [
+        "가족 대시보드 복구 결정 대기",
         "주말 일정 확인 완료",
         "장바구니 후보 3건 정리",
         "다음 확인은 내일 아침"
@@ -110,17 +116,18 @@
       "room": "콘텐츠 제작실",
       "role": "원고 · 이미지 배치 · 발행 준비",
       "state": "idle",
-      "task": "오늘 3채널 발행 마침 · 다음 글 대기",
-      "ctx_pct": 44,
+      "task": "오늘 새 글 대기 · 어제 3편 마무리",
+      "ctx_pct": 46,
       "compactions": 1,
       "model": "Writer",
       "account_alias": "부계정",
-      "last_active": "2026-11-30T21:10:10+09:00",
+      "last_active": "2026-12-01T07:27:16+09:00",
       "log": [
+        "어제 3편 × 3채널 발행 마감",
+        "본계정 글 서식 수정 반영",
         "AI 도구 3종 비교 글 3채널 발행",
         "휴머노이드 vs 배관검사 3채널 발행",
-        "뽑시 3화 3채널 발행 · 수정본 재발행",
-        "티스토리 카테고리 정리 3건"
+        "뽑시 3화 3채널 발행 · 수정본 재발행"
       ]
     },
     {
@@ -129,14 +136,16 @@
       "name": "체험단 담당",
       "room": "리뷰 데스크",
       "role": "체험단 · 리뷰 · 응모",
-      "state": "working",
-      "task": "쿠팡 포토리뷰 4건 등록 중",
-      "ctx_pct": 38,
+      "state": "idle",
+      "task": "포토리뷰 4건 마감 · 남은 24건 대기",
+      "ctx_pct": 39,
       "compactions": 1,
       "model": "Scout",
       "account_alias": "부계정",
-      "last_active": "2026-11-30T21:10:10+09:00",
+      "last_active": "2026-12-01T07:27:16+09:00",
       "log": [
+        "포토리뷰 4건 등록 완료",
+        "리뷰 점수 2만 돌파",
         "리뷰노트 무과금 배송형 8건 응모",
         "쿠팡 포토리뷰 4건 사진·코멘트 반영",
         "12/13·12/15 만료 3건 추적"
@@ -154,12 +163,13 @@
       "compactions": 1,
       "model": "Transcriber",
       "account_alias": "개인",
-      "last_active": "2026-11-30T21:10:10+09:00",
+      "last_active": "2026-12-01T07:27:16+09:00",
       "log": [
+        "구간 재생 실기 확인 요청",
+        "REST→MCP 정책 영향 검토 대상",
         "성문 색인 버그·과분할 정리",
         "실시간 파형·구간 재생 수정",
-        "주간 요약 보고서 전달",
-        "화자 표본 3명 보강 대기"
+        "주간 요약 보고서 전달"
       ]
     },
     {
@@ -169,13 +179,14 @@
       "room": "지식수집실",
       "role": "회의록 수집 · 세컨 브레인",
       "state": "idle",
-      "task": "08:15 수집 마침(81/242) · 다음 배치 대기",
+      "task": "08:15 수집 대기",
       "ctx_pct": 22,
       "compactions": 0,
       "model": "Collector",
       "account_alias": "업무",
-      "last_active": "2026-11-30T21:10:10+09:00",
+      "last_active": "2026-12-01T07:27:16+09:00",
       "log": [
+        "분할 수집 81/242 유지",
         "클로바노트 40건 수집",
         "누적 81/242 · 남은 160건",
         "Keep 86건 통합(394건)"
@@ -187,14 +198,16 @@
       "name": "러너 담당",
       "room": "자동화실",
       "role": "맥 러너 · GitHub Actions · SRE(장애 감지·재시작)",
-      "state": "idle",
-      "task": "맥 러너 유휴 · 다음 슬롯 대기",
+      "state": "offline",
+      "task": "mac-commander 연속 실패 · 점검 필요",
       "ctx_pct": 24,
       "compactions": 0,
       "model": "Runner",
       "account_alias": "업무",
-      "last_active": "2026-11-30T21:10:10+09:00",
+      "last_active": "2026-12-01T07:27:16+09:00",
       "log": [
+        "9~12초 만에 연속 실패 알림",
+        "맥 전원·러너 상태 확인 대기",
         "검토용 스크린샷 실행",
         "탭 정리 확인"
       ]
@@ -206,13 +219,15 @@
       "room": "웹앱실",
       "role": "웹앱 · 대시보드 · 정적 배포",
       "state": "working",
-      "task": "대시보드 기록·묶음 화면 반영 중",
-      "ctx_pct": 40,
+      "task": "대시보드 v7 데이터 배포·검증 중",
+      "ctx_pct": 42,
       "compactions": 1,
       "model": "App Builder",
       "account_alias": "업무",
-      "last_active": "2026-11-30T21:10:10+09:00",
+      "last_active": "2026-12-01T07:27:16+09:00",
       "log": [
+        "tasks.json v7 반영",
+        "기록 블록·묶음 확인",
         "사무실 '오늘의 업무' 패널 추가",
         "업무 종류 4묶음 표시",
         "모바일 패널 간격 정리"
@@ -225,13 +240,14 @@
       "room": "데이터실",
       "role": "전사 · 성문 색인 · 제안·비판·중재 토의",
       "state": "idle",
-      "task": "전사 파이프라인 정상 · 다음 배치 대기",
+      "task": "파이프라인 정상 · 다음 배치 대기",
       "ctx_pct": 27,
       "compactions": 0,
       "model": "Pipeline",
       "account_alias": "개인",
-      "last_active": "2026-11-30T21:10:10+09:00",
+      "last_active": "2026-12-01T07:27:16+09:00",
       "log": [
+        "야간 배치 이상 없음",
         "클로바노트 배치 1회차 완료",
         "화자 색인 표본 대기"
       ]
@@ -243,13 +259,15 @@
       "room": "검수실",
       "role": "1차·2차 검증 · 제안·비판·중재 게이트 · 익명화 점검",
       "state": "working",
-      "task": "업무 묶음·기록 화면 검수 중",
-      "ctx_pct": 35,
+      "task": "대시보드 v7 화면 검수 중",
+      "ctx_pct": 36,
       "compactions": 0,
       "model": "Verifier",
       "account_alias": "업무",
-      "last_active": "2026-11-30T21:10:10+09:00",
+      "last_active": "2026-12-01T07:27:16+09:00",
       "log": [
+        "기록 패널 표시 확인",
+        "모바일 여백 확인",
         "기록 패널 위계 점검",
         "묶음 카운트·정렬 확인",
         "빈 상태 문구 점검"
@@ -267,8 +285,9 @@
       "compactions": 1,
       "model": "Platform",
       "account_alias": "업무",
-      "last_active": "2026-11-30T21:10:10+09:00",
+      "last_active": "2026-12-01T07:27:16+09:00",
       "log": [
+        "개정 보류 유지",
         "개정 보류 유지"
       ]
     },
@@ -278,14 +297,16 @@
       "name": "배포 담당",
       "room": "릴리스실",
       "role": "Pages 배포 · 버전·롤백 · 배포 전 권한 감사",
-      "state": "awaiting",
-      "task": "Pages 최종 반영 대기",
-      "ctx_pct": 21,
+      "state": "working",
+      "task": "Pages 반영 확인 중 (3개 저장소)",
+      "ctx_pct": 23,
       "compactions": 0,
       "model": "Shipper",
       "account_alias": "업무",
-      "last_active": "2026-11-30T21:10:10+09:00",
+      "last_active": "2026-12-01T07:27:16+09:00",
       "log": [
+        "업무 대시보드 반영 확인",
+        "사무실·블로그 확인 중",
         "미리보기 배포 확인",
         "최종 배포 대기"
       ]
@@ -293,22 +314,22 @@
   ],
   "approvals": [
     {
-      "id": "TD-a4af14",
-      "title": "SKT 11월 VIP PICK — 오늘 23:59 마감",
+      "id": "TD-166959",
+      "title": "12/1(화) 품질환경섹션 송년회",
       "from": "lemon",
       "priority": 1,
-      "requested_at": "2026-11-30T21:10:10+09:00",
-      "kind": "선택",
-      "note": "오늘 23:59 소멸 · 후보 6종 중 1건"
+      "requested_at": "2026-12-01T07:27:27+09:00",
+      "kind": "업무",
+      "note": "work"
     },
     {
-      "id": "TD-23b9bc",
-      "title": "CQI Council 선거 투표 — 12/1(화) 02:00 KST 마감",
+      "id": "TD-1801b8",
+      "title": "API 570 재인증 접수",
       "from": "lemon",
       "priority": 1,
-      "requested_at": "2026-11-30T21:10:10+09:00",
-      "kind": "선택",
-      "note": "12/1 02:00 KST 마감 · 투표 여부 미확인"
+      "requested_at": "2026-12-01T07:27:27+09:00",
+      "kind": "업무",
+      "note": "work"
     },
     {
       "id": "TD-f53641",
@@ -320,13 +341,76 @@
       "note": "무료 플랜 일시정지 · 90일 안에 복구 결정"
     },
     {
-      "id": "TD-b55a6e",
+      "id": "TD-68b0c9",
+      "title": "맥 원격 러너(mac-commander) 반복 실패 점검",
+      "from": "lemon",
+      "priority": 1,
+      "requested_at": "2026-12-01T07:26:14+09:00",
+      "kind": "업무",
+      "note": "dev"
+    },
+    {
+      "id": "TD-9f9841",
       "title": "쿠팡 만료 임박 리뷰 3건 (12/13·12/15)",
-      "from": "reviews",
+      "from": "lemon",
+      "priority": 1,
+      "requested_at": "2026-12-01T07:27:27+09:00",
+      "kind": "업무",
+      "note": "review"
+    },
+    {
+      "id": "TD-747c8b",
+      "title": "12/7~8 포항LNG발전 품질진단 준비",
+      "from": "lemon",
       "priority": 2,
-      "requested_at": "2026-11-30T21:10:10+09:00",
-      "kind": "리뷰",
-      "note": "12/13 만료 2건 + 12/15 만료 1건 · 티셔츠 텍스트/사진 선택 대기"
+      "requested_at": "2026-12-01T07:26:14+09:00",
+      "kind": "업무",
+      "note": "work"
+    },
+    {
+      "id": "TD-61b328",
+      "title": "12월 SKT VIP PICK 1개 선택 · 12/2 T day",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-01T07:26:14+09:00",
+      "kind": "업무",
+      "note": "life"
+    },
+    {
+      "id": "TD-195ab8",
+      "title": "Google Cloud Workspace API/MCP 정책 대응 — REST→MCP",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-01T07:26:14+09:00",
+      "kind": "업무",
+      "note": "dev"
+    },
+    {
+      "id": "TD-b96009",
+      "title": "본계정 임시저장·링크 작업 3건",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-01T07:27:27+09:00",
+      "kind": "업무",
+      "note": "content"
+    },
+    {
+      "id": "TD-87e827",
+      "title": "스타벅스 골드카드 잔액 환불 — 본인 통화",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-01T07:27:27+09:00",
+      "kind": "업무",
+      "note": "life"
+    },
+    {
+      "id": "TD-c9af16",
+      "title": "아시아나 마일리지 스카이패스 사전 연결",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-01T07:27:27+09:00",
+      "kind": "업무",
+      "note": "life"
     },
     {
       "id": "TD-dcc1ba",
@@ -338,24 +422,6 @@
       "note": "사진 5컷·배출 수치 대기"
     },
     {
-      "id": "TD-3c8d40",
-      "title": "2F 기술담당 6명 명단·동물 확정",
-      "from": "claude",
-      "priority": 3,
-      "requested_at": "2026-11-30T21:10:10+09:00",
-      "kind": "확인",
-      "note": "여우·부엉이·비버·판다·수달·너구리 배치안"
-    },
-    {
-      "id": "TD-c4p01",
-      "title": "통합 오프닝 v3 차트 구간 가사 캡션 제거 여부",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-11-30T21:10:10+09:00",
-      "kind": "선택",
-      "note": "3:29 '♪ 꿈꾸던 어른이 되었나요?' 유지·삭제"
-    },
-    {
       "id": "TD-n0v13",
       "title": "웹소설 1~3화 집필 개시 여부",
       "from": "blog",
@@ -365,13 +431,40 @@
       "note": "바이블 v4·제목 확정 · 채널부터 정할지"
     },
     {
-      "id": "TD-v0c03",
-      "title": "화자 표본 3명 보강 (10초 이상 발화)",
-      "from": "hemory",
+      "id": "TD-4d2096",
+      "title": "웹소설 1~3화 집필 개시 여부",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-01T07:27:27+09:00",
+      "kind": "업무",
+      "note": "content"
+    },
+    {
+      "id": "TD-035f55",
+      "title": "통합 오프닝 v3 차트 구간 가사 캡션 제거 여부",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-01T07:27:27+09:00",
+      "kind": "업무",
+      "note": "work"
+    },
+    {
+      "id": "TD-e88691",
+      "title": "화자 표본 보강 — 자동 매칭 안 되는 3명",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-01T07:27:27+09:00",
+      "kind": "업무",
+      "note": "dev"
+    },
+    {
+      "id": "TD-d32618",
+      "title": "월세 세액공제 증빙 — 12월에 현금영수증 받기",
+      "from": "lemon",
       "priority": 3,
-      "requested_at": "2026-11-30T21:10:10+09:00",
-      "kind": "확인",
-      "note": "표본 부족으로 자동 매칭 안 됨"
+      "requested_at": "2026-12-01T07:27:27+09:00",
+      "kind": "업무",
+      "note": "life"
     }
   ],
   "rules": [
@@ -540,7 +633,7 @@
     ]
   },
   "worklog": {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "label": "오늘 처리한 업무",
     "note": "업무 종류별로 묶은 오늘 기록 · 업무 대시보드 기록과 같은 내용",
     "groups": [
@@ -549,40 +642,10 @@
         "label": "블로그·콘텐츠·웹소설",
         "items": [
           {
-            "title": "AI 도구 3종 비교 글 3채널 발행",
+            "title": "본계정 570 배관검사 글 서식 수정(소제목 14곳)",
             "status": "done",
             "who": "blog",
-            "at": "08:26"
-          },
-          {
-            "title": "휴머노이드 vs 배관검사 — 티스토리 /348·/349 + 네이버",
-            "status": "done",
-            "who": "blog",
-            "at": "20:00"
-          },
-          {
-            "title": "뽑시 3화 3채널 발행 (/350·/351)",
-            "status": "done",
-            "who": "blog",
-            "at": "17:25"
-          },
-          {
-            "title": "웹소설 1부 바이블 v4 · 제목 확정",
-            "status": "done",
-            "who": "claude",
-            "at": "20:21"
-          },
-          {
-            "title": "티스토리 카테고리 정리 3건",
-            "status": "done",
-            "who": "blog",
-            "at": "11:13"
-          },
-          {
-            "title": "네이버 발행 글 서식 다듬기",
-            "status": "progress",
-            "who": "blog",
-            "at": "20:35"
+            "at": "07:26"
           }
         ]
       },
@@ -591,40 +654,22 @@
         "label": "개발·앱",
         "items": [
           {
-            "title": "Hemory v1.8.5~v1.9.2 (색인·과분할·구간 재생)",
-            "status": "done",
-            "who": "hemory",
-            "at": "19:05"
-          },
-          {
-            "title": "에이전트 사무실 v2.1→v3.1 (반투명 2층)",
-            "status": "done",
-            "who": "apps",
-            "at": "15:50"
-          },
-          {
-            "title": "세컨 브레인 Keep 86건 통합(394건)",
-            "status": "done",
-            "who": "cloba",
-            "at": "10:26"
-          },
-          {
-            "title": "업무 대시보드 기록·업무 종류별 묶음",
+            "title": "3대 대시보드 아침 일괄 갱신",
             "status": "progress",
             "who": "apps",
-            "at": "20:55"
+            "at": "07:26"
           },
           {
-            "title": "클로바노트 81/242 · 남은 160건",
-            "status": "progress",
-            "who": "cloba",
-            "at": "08:25"
-          },
-          {
-            "title": "화자 표본 3명 보강",
+            "title": "Google Cloud Workspace API/MCP 정책 대응",
             "status": "action",
             "who": "hemory",
-            "at": "17:08"
+            "at": "07:26"
+          },
+          {
+            "title": "맥 러너 mac-commander 연속 실패 점검",
+            "status": "action",
+            "who": "runner",
+            "at": "07:26"
           }
         ]
       },
@@ -633,22 +678,22 @@
         "label": "회사·강의·자격증",
         "items": [
           {
-            "title": "강의 통합 오프닝 v3 (4분 02초)",
+            "title": "CQI Council 투표 마감 경과 종료",
             "status": "done",
             "who": "lemon",
-            "at": "17:13"
+            "at": "07:26"
           },
           {
-            "title": "차트 구간 가사 캡션 결정",
+            "title": "12/1 품질환경섹션 송년회 — 당일",
             "status": "action",
             "who": "lemon",
-            "at": "17:25"
+            "at": "07:26"
           },
           {
-            "title": "12/1 품질환경섹션 송년회",
+            "title": "12/7~8 포항LNG발전 품질진단 준비",
             "status": "action",
             "who": "lemon",
-            "at": "16:47"
+            "at": "07:26"
           }
         ]
       },
@@ -657,28 +702,16 @@
         "label": "체험단·리뷰·생활",
         "items": [
           {
-            "title": "리뷰노트 8건 응모",
+            "title": "쿠팡 포토리뷰 4건 등록(69건·2만점)",
             "status": "done",
             "who": "reviews",
-            "at": "10:34"
+            "at": "07:26"
           },
           {
-            "title": "쿠팡 포토리뷰 4건 등록",
-            "status": "progress",
-            "who": "reviews",
-            "at": "20:38"
-          },
-          {
-            "title": "SKT 11월 VIP PICK — 오늘 23:59",
+            "title": "12월 SKT VIP PICK 선택 · 12/2 T day",
             "status": "action",
             "who": "lemon",
-            "at": "07:30"
-          },
-          {
-            "title": "CQI Council 투표 — 12/1 02:00",
-            "status": "action",
-            "who": "lemon",
-            "at": "07:30"
+            "at": "07:26"
           }
         ]
       }
