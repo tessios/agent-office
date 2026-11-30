@@ -263,6 +263,30 @@ function renderRules() {
     || `<li class="empty">규칙이 없습니다.</li>`;
 }
 
+/* ---------------------------------------------------------------- worklog */
+function renderWorklog() {
+  const w = state.data?.worklog;
+  const groups = w?.groups || [];
+  const total = groups.reduce((s, g) => s + (g.items || []).length, 0);
+  const cnt = $('#wlCount'); if (cnt) cnt.textContent = total;
+  const sub = $('#wlSub'); if (sub) sub.textContent = w?.date ? `${w.label || '오늘 기록'} · ${w.date.slice(5).replace('-', '/')} · 업무 종류별` : '업무 종류별로 묶은 오늘 기록';
+  const list = $('#wlList');
+  if (!list) return;
+  if (!total) { list.innerHTML = `<div class="empty">오늘 기록이 없습니다.</div>`; return; }
+  const LBL = { done: '완료', progress: '진행', action: '액션' };
+  list.innerHTML = groups.map(g => {
+    const items = g.items || [];
+    if (!items.length) return '';
+    const done = items.filter(i => i.status === 'done').length;
+    return `<div class="wl-grp">
+      <div class="wl-gh"><b>${esc(g.label)}</b><span>${items.length}건 · 완료 ${done}</span></div>
+      <ul>${items.map(i => `<li class="wl-i ${esc(i.status)}" title="${esc(LBL[i.status] || i.status)}">
+        <span class="wl-dot"></span><span class="wl-t">${esc(i.title)}</span><span class="wl-at">${esc(i.at || '')}</span>
+      </li>`).join('')}</ul>
+    </div>`;
+  }).join('');
+}
+
 /* ---------------------------------------------------------------- staff list */
 function staffRow(a) {
   return `<button class="srow" role="listitem" data-state="${a.state}" data-id="${a.id}" data-floor="${floorOf(a)}">
@@ -408,7 +432,7 @@ function updateFloorBadges() {
 
 /* ---------------------------------------------------------------- render all */
 function renderAll() {
-  renderCounts(); buildLabels(); renderApprovals(); renderHub(); renderPipeline(); renderHandoff(); renderRules(); renderStaffList(); renderMeta();
+  renderCounts(); buildLabels(); renderApprovals(); renderWorklog(); renderHub(); renderPipeline(); renderHandoff(); renderRules(); renderStaffList(); renderMeta();
   renderFloorSummary(); updateFloorBadges();
   applyFloor(state.floor, false);
   applyView(state.view);
