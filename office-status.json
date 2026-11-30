@@ -3,7 +3,7 @@
     "app": "에이전트 사무실",
     "version": "v3.1",
     "floor": "TESSIOS 반투명 2층 건물",
-    "updated_at": "2026-11-30T20:50:42+09:00",
+    "updated_at": "2026-11-30T21:10:10+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지.",
@@ -31,15 +31,15 @@
       "name": "클로드",
       "room": "기획·개발실",
       "role": "기획 · 코딩 · 구조 설계",
-      "state": "working",
-      "task": "대시보드 기록 구조·버그 검토 중",
+      "state": "awaiting",
+      "task": "업무 묶음·기록 구조 검토 마침 · 대기",
       "ctx_pct": 19,
       "compactions": 0,
       "model": "Claude Opus",
       "account_alias": "업무",
-      "last_active": "2026-11-30T20:50:42+09:00",
+      "last_active": "2026-11-30T21:10:10+09:00",
       "log": [
-        "업무 종류 묶음·기록 구조 검토",
+        "업무 종류 묶음·기록 구조 검토 완료",
         "localStorage 체크 유지 로직 지적 반영",
         "웹소설 v4 플롯 develop 마침"
       ]
@@ -50,15 +50,15 @@
       "name": "제미나이",
       "room": "미디어·검토실",
       "role": "이미지 · 영상 · 교차 검토",
-      "state": "working",
-      "task": "기록 패널·업무 묶음 디자인 검토 중",
+      "state": "awaiting",
+      "task": "디자인 검토 마침 · 대기",
       "ctx_pct": 33,
       "compactions": 0,
       "model": "Gemini Pro",
       "account_alias": "업무",
-      "last_active": "2026-11-30T20:50:42+09:00",
+      "last_active": "2026-11-30T21:10:10+09:00",
       "log": [
-        "모노톤 톤 정합성 검토",
+        "모노톤 톤 정합성 검토 완료",
         "기록 패널 위계·가독성 의견 반영",
         "모바일 여백·겹침 점검"
       ]
@@ -75,7 +75,7 @@
       "compactions": 0,
       "model": "Lemon Core",
       "account_alias": "기본",
-      "last_active": "2026-11-30T20:50:42+09:00",
+      "last_active": "2026-11-30T21:10:10+09:00",
       "log": [
         "11/30 완료 17건·진행 5건·신규 액션 4건을 업무 종류별로 재묶음",
         "대시보드 '업데이트 기록' 추가 · 체크 유지 버그 수정",
@@ -115,7 +115,7 @@
       "compactions": 1,
       "model": "Writer",
       "account_alias": "부계정",
-      "last_active": "2026-11-30T20:50:42+09:00",
+      "last_active": "2026-11-30T21:10:10+09:00",
       "log": [
         "AI 도구 3종 비교 글 3채널 발행",
         "휴머노이드 vs 배관검사 3채널 발행",
@@ -135,7 +135,7 @@
       "compactions": 1,
       "model": "Scout",
       "account_alias": "부계정",
-      "last_active": "2026-11-30T20:50:42+09:00",
+      "last_active": "2026-11-30T21:10:10+09:00",
       "log": [
         "리뷰노트 무과금 배송형 8건 응모",
         "쿠팡 포토리뷰 4건 사진·코멘트 반영",
@@ -154,7 +154,7 @@
       "compactions": 1,
       "model": "Transcriber",
       "account_alias": "개인",
-      "last_active": "2026-11-30T20:50:42+09:00",
+      "last_active": "2026-11-30T21:10:10+09:00",
       "log": [
         "성문 색인 버그·과분할 정리",
         "실시간 파형·구간 재생 수정",
@@ -174,7 +174,7 @@
       "compactions": 0,
       "model": "Collector",
       "account_alias": "업무",
-      "last_active": "2026-11-30T20:50:42+09:00",
+      "last_active": "2026-11-30T21:10:10+09:00",
       "log": [
         "클로바노트 40건 수집",
         "누적 81/242 · 남은 160건",
@@ -193,7 +193,7 @@
       "compactions": 0,
       "model": "Runner",
       "account_alias": "업무",
-      "last_active": "2026-11-30T20:50:42+09:00",
+      "last_active": "2026-11-30T21:10:10+09:00",
       "log": [
         "검토용 스크린샷 실행",
         "탭 정리 확인"
@@ -211,7 +211,7 @@
       "compactions": 1,
       "model": "App Builder",
       "account_alias": "업무",
-      "last_active": "2026-11-30T20:50:42+09:00",
+      "last_active": "2026-11-30T21:10:10+09:00",
       "log": [
         "사무실 '오늘의 업무' 패널 추가",
         "업무 종류 4묶음 표시",
@@ -230,7 +230,7 @@
       "compactions": 0,
       "model": "Pipeline",
       "account_alias": "개인",
-      "last_active": "2026-11-30T20:50:42+09:00",
+      "last_active": "2026-11-30T21:10:10+09:00",
       "log": [
         "클로바노트 배치 1회차 완료",
         "화자 색인 표본 대기"
@@ -248,7 +248,7 @@
       "compactions": 0,
       "model": "Verifier",
       "account_alias": "업무",
-      "last_active": "2026-11-30T20:50:42+09:00",
+      "last_active": "2026-11-30T21:10:10+09:00",
       "log": [
         "기록 패널 위계 점검",
         "묶음 카운트·정렬 확인",
@@ -267,7 +267,7 @@
       "compactions": 1,
       "model": "Platform",
       "account_alias": "업무",
-      "last_active": "2026-11-30T20:50:42+09:00",
+      "last_active": "2026-11-30T21:10:10+09:00",
       "log": [
         "개정 보류 유지"
       ]
@@ -284,7 +284,7 @@
       "compactions": 0,
       "model": "Shipper",
       "account_alias": "업무",
-      "last_active": "2026-11-30T20:50:42+09:00",
+      "last_active": "2026-11-30T21:10:10+09:00",
       "log": [
         "미리보기 배포 확인",
         "최종 배포 대기"
@@ -297,7 +297,7 @@
       "title": "SKT 11월 VIP PICK — 오늘 23:59 마감",
       "from": "lemon",
       "priority": 1,
-      "requested_at": "2026-11-30T20:50:42+09:00",
+      "requested_at": "2026-11-30T21:10:10+09:00",
       "kind": "선택",
       "note": "오늘 23:59 소멸 · 후보 6종 중 1건"
     },
@@ -306,7 +306,7 @@
       "title": "CQI Council 선거 투표 — 12/1(화) 02:00 KST 마감",
       "from": "lemon",
       "priority": 1,
-      "requested_at": "2026-11-30T20:50:42+09:00",
+      "requested_at": "2026-11-30T21:10:10+09:00",
       "kind": "선택",
       "note": "12/1 02:00 KST 마감 · 투표 여부 미확인"
     },
@@ -315,7 +315,7 @@
       "title": "가족 대시보드 Supabase 일시정지 — 복구 여부 결정",
       "from": "lemon",
       "priority": 1,
-      "requested_at": "2026-11-30T20:50:42+09:00",
+      "requested_at": "2026-11-30T21:10:10+09:00",
       "kind": "확인",
       "note": "무료 플랜 일시정지 · 90일 안에 복구 결정"
     },
@@ -324,7 +324,7 @@
       "title": "쿠팡 만료 임박 리뷰 3건 (12/13·12/15)",
       "from": "reviews",
       "priority": 2,
-      "requested_at": "2026-11-30T20:50:42+09:00",
+      "requested_at": "2026-11-30T21:10:10+09:00",
       "kind": "리뷰",
       "note": "12/13 만료 2건 + 12/15 만료 1건 · 티셔츠 텍스트/사진 선택 대기"
     },
@@ -333,7 +333,7 @@
       "title": "연말 정리 2안 발행 — 사진 5컷 대기",
       "from": "blog",
       "priority": 2,
-      "requested_at": "2026-11-30T20:50:42+09:00",
+      "requested_at": "2026-11-30T21:10:10+09:00",
       "kind": "확인",
       "note": "사진 5컷·배출 수치 대기"
     },
@@ -342,7 +342,7 @@
       "title": "2F 기술담당 6명 명단·동물 확정",
       "from": "claude",
       "priority": 3,
-      "requested_at": "2026-11-30T20:50:42+09:00",
+      "requested_at": "2026-11-30T21:10:10+09:00",
       "kind": "확인",
       "note": "여우·부엉이·비버·판다·수달·너구리 배치안"
     },
@@ -351,7 +351,7 @@
       "title": "통합 오프닝 v3 차트 구간 가사 캡션 제거 여부",
       "from": "lemon",
       "priority": 2,
-      "requested_at": "2026-11-30T20:50:42+09:00",
+      "requested_at": "2026-11-30T21:10:10+09:00",
       "kind": "선택",
       "note": "3:29 '♪ 꿈꾸던 어른이 되었나요?' 유지·삭제"
     },
@@ -360,7 +360,7 @@
       "title": "웹소설 1~3화 집필 개시 여부",
       "from": "blog",
       "priority": 2,
-      "requested_at": "2026-11-30T20:50:42+09:00",
+      "requested_at": "2026-11-30T21:10:10+09:00",
       "kind": "선택",
       "note": "바이블 v4·제목 확정 · 채널부터 정할지"
     },
@@ -369,7 +369,7 @@
       "title": "화자 표본 3명 보강 (10초 이상 발화)",
       "from": "hemory",
       "priority": 3,
-      "requested_at": "2026-11-30T20:50:42+09:00",
+      "requested_at": "2026-11-30T21:10:10+09:00",
       "kind": "확인",
       "note": "표본 부족으로 자동 매칭 안 됨"
     }
@@ -528,7 +528,7 @@
         "title": "업무 대시보드 v6 모바일",
         "stage": "verify",
         "status": "moving",
-        "since": "2026-11-30T20:50:42+09:00"
+        "since": "2026-11-30T21:10:10+09:00"
       },
       {
         "id": "D-12",
