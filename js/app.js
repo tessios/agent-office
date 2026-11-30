@@ -143,8 +143,8 @@ function positionLabels() {
     if (!el) continue;
     const narrow = (window.innerWidth || 1200) <= 720;
     if (state.floor === 'all' && narrow) { el.style.display = 'none'; continue; }
-    // 좁은 화면에서는 확인이 필요한 사람(결재 대기·교대)만 이름표를 띄운다
-    if (narrow && a.state !== 'awaiting' && a.state !== 'handoff' && state.sheetId !== a.id) { el.style.display = 'none'; continue; }
+    // 좁은 화면: 사람이 적은 층은 전부, 많은 층은 움직이는 사람·결재 대기만 이름표를 띄운다
+    if (narrow && agentsOf(floorOf(a)).length > 6 && (a.state === 'idle' || a.state === 'offline') && state.sheetId !== a.id) { el.style.display = 'none'; continue; }
     if (state.floor !== 'all' && floorOf(a) !== state.floor) { el.style.display = 'none'; continue; }
     const p = off.project(a.id);
     if (!p || !p.visible) { el.style.display = 'none'; continue; }
