@@ -265,23 +265,29 @@ function renderRules() {
 
 /* ---------------------------------------------------------------- worklog */
 function renderWorklog() {
-  const w = state.data?.worklog;
-  const groups = w?.groups || [];
-  const total = groups.reduce((s, g) => s + (g.items || []).length, 0);
+  const w = state.data?.worklog || {};
+  const groups = Array.isArray(w.groups) ? w.groups : [];
+  const today = new Date().toLocaleDateString('sv-SE');
+  const date = typeof w.date === 'string' ? w.date : '';
+  const stale = !!(date && date !== today);
+  const total = groups.reduce((s, g) => s + ((g && Array.isArray(g.items)) ? g.items.length : 0), 0);
   const cnt = $('#wlCount'); if (cnt) cnt.textContent = total;
-  const sub = $('#wlSub'); if (sub) sub.textContent = w?.date ? `${w.label || '오늘 기록'} · ${w.date.slice(5).replace('-', '/')} · 업무 종류별` : '업무 종류별로 묶은 오늘 기록';
+  const sub = $('#wlSub');
+  if (sub) sub.textContent = date
+    ? `${stale ? '지난 기록' : (w.label || '오늘 기록')} · ${date.slice(5).replace('-', '/')} · 업무 종류별`
+    : '업무 종류별로 묶은 기록';
   const list = $('#wlList');
   if (!list) return;
-  if (!total) { list.innerHTML = `<div class="empty">오늘 기록이 없습니다.</div>`; return; }
+  if (!total) { list.innerHTML = `<div class="empty">${stale ? '이 날짜 기록이 없습니다.' : '오늘 기록이 없습니다.'}</div>`; return; }
   const LBL = { done: '완료', progress: '진행', action: '액션' };
   list.innerHTML = groups.map(g => {
-    const items = g.items || [];
+    const items = (g && Array.isArray(g.items)) ? g.items.filter(Boolean) : [];
     if (!items.length) return '';
     const done = items.filter(i => i.status === 'done').length;
     return `<div class="wl-grp">
-      <div class="wl-gh"><b>${esc(g.label)}</b><span>${items.length}건 · 완료 ${done}</span></div>
-      <ul>${items.map(i => `<li class="wl-i ${esc(i.status)}" title="${esc(LBL[i.status] || i.status)}">
-        <span class="wl-dot"></span><span class="wl-t">${esc(i.title)}</span><span class="wl-at">${esc(i.at || '')}</span>
+      <div class="wl-gh"><b>${esc(g.label || '기타')}</b><span>${items.length}건 · 완료 ${done}</span></div>
+      <ul>${items.map(i => `<li class="wl-i ${esc(i.status || '')}" title="${esc(i.title || '')} · ${esc(LBL[i.status] || i.status || '')}">
+        <span class="wl-dot"></span><span class="wl-t">${esc(i.title || '')}</span><span class="wl-at">${esc(i.at || '')}</span>
       </li>`).join('')}</ul>
     </div>`;
   }).join('');
@@ -432,8 +438,9 @@ function updateFloorBadges() {
 
 /* ---------------------------------------------------------------- render all */
 function renderAll() {
-  renderCounts(); buildLabels(); renderApprovals(); renderWorklog(); renderHub(); renderPipeline(); renderHandoff(); renderRules(); renderStaffList(); renderMeta();
-  renderFloorSummary(); updateFloorBadges();
+  [renderCounts, buildLabels, renderApprovals, renderWorklog, renderHub, renderPipeline,
+   renderHandoff, renderRules, renderStaffList, renderMeta, renderFloorSummary, updateFloorBadges]
+    .forEach(fn => { try { fn(); } catch (e) { console.error('[render]', fn.name, e); } });
   applyFloor(state.floor, false);
   applyView(state.view);
   if (state.office) state.office.setData(state.data?.agents || []);

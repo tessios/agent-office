@@ -119,6 +119,26 @@ AI 에이전트 14명이 **실제로 걸어 다니는 2층 3D 사무실**입니�
 ```
 
 - `agents[].floor`가 없으면 **1F**로 취급합니다(v2 파일도 그대로 열립니다).
+### `worklog` — 오늘의 업무(업무 종류별 묶음)
+
+```jsonc
+"worklog": {
+  "date": "2026-11-30",
+  "label": "오늘 처리한 업무",
+  "groups": [
+    { "key": "content", "label": "블로그·콘텐츠·웹소설",
+      "items": [{ "title": "뽑시 3화 3채널 발행", "status": "done", "who": "blog", "at": "17:25" }] },
+    { "key": "dev",  "label": "개발·앱", "items": [] },
+    { "key": "work", "label": "회사·강의·자격증", "items": [] },
+    { "key": "life", "label": "체험단·리뷰·생활", "items": [] }
+  ]
+}
+```
+
+- 왼쪽 아래 **오늘의 업무** 패널이 `groups`를 업무 종류별로 그립니다. `status`는 `done`·`progress`·`action`이고 점 색이 그에 맞게 바뀝니다.
+- `date`가 오늘이 아니면 패널 제목이 "지난 기록"으로 바뀝니다.
+- 업무 대시보드(`work-dashboard/tasks.json`)의 `history`와 같은 내용으로 맞춰 주세요.
+
 - `deploy`는 2F→1F 배포·검수 라인입니다. `stage`는 `build` · `verify` · `ship` · `accept`(운영 인수), `status`는 `moving` · `blocked` · `returned`. 항목에 `prev_version`·`rollback_ready`가 있으면 레일에 `↩ v2.1` 배지가 붙습니다.
 - `meta.hub`가 허브 카드 숫자를 채웁니다(없으면 안건 수·`—`).
 - `updated_at`이 `stale_after_min`보다 오래되면 "N시간 전 데이터" 배너가 뜹니다.

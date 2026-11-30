@@ -538,3 +538,4 @@ button{font-family:inherit;color:inherit}
 .wl-t{color:var(--ink);font-weight:600;min-width:0}
 .wl-i.done .wl-t{color:var(--ink-2);font-weight:500}
 .wl-at{margin-left:auto;flex:none;font-size:10px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.wl-grp+.wl-grp{padding-top:9px;border-top:1px dashed var(--line)}

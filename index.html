@@ -98,6 +98,14 @@
 
   <main class="layout">
     <aside class="col-left">
+      <section class="panel" aria-labelledby="wlTitle">
+        <div class="panel-head">
+          <h2 id="wlTitle">오늘의 업무</h2>
+          <span class="pill" id="wlCount">0</span>
+        </div>
+        <p class="panel-sub" id="wlSub">업무 종류별로 묶은 오늘 기록</p>
+        <div class="worklog" id="wlList"></div>
+      </section>
       <section class="panel" aria-labelledby="apTitle">
         <div class="panel-head">
           <h2 id="apTitle">결재 대기함</h2>
@@ -114,14 +122,6 @@
         <p class="panel-foot">확인 표시는 이 브라우저에만 저장됩니다. 실제 처리는 레몬이 맡고, 안건 ID를 복사해 전달하면 바로 반영됩니다.</p>
       </section>
 
-      <section class="panel" aria-labelledby="wlTitle">
-        <div class="panel-head">
-          <h2 id="wlTitle">오늘의 업무</h2>
-          <span class="pill" id="wlCount">0</span>
-        </div>
-        <p class="panel-sub" id="wlSub">업무 종류별로 묶은 오늘 기록</p>
-        <div class="worklog" id="wlList"></div>
-      </section>
     </aside>
 
     <section class="col-center">
