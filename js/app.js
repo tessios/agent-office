@@ -128,7 +128,7 @@ function updateLabels() {
     const txt = `${a.ctx_pct ?? 0}%`;
     if (c.textContent !== txt) c.textContent = txt;
     el.classList.toggle('sel', state.sheetId === a.id);
-    el.classList.toggle('compact', state.floor === 'all');
+    el.classList.toggle('compact', state.floor === 'all' || (window.innerWidth || 1200) <= 720);
   }
 }
 function positionLabels() {
