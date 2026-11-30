@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>에이전트 사무실 v3 · TESSIOS 1F 운영 · 2F 기술</title>
+<title>에이전트 사무실 v3.1 · TESSIOS 반투명 2층 건물</title>
 <meta name="description" content="AI 에이전트가 일하는 2층 3D 사무실 — 1F 운영실(기린·사자·호랑이·코뿔소·얼룩말·코끼리·고양이·토끼)과 2F 기술실(여우·부엉이·비버·판다·수달·너구리)이 이어져 움직입니다. 결재를 기다리며 손을 들고, 소파에서 커피를 마시고, 2F 결과물이 배포 슈트로 1F에 내려옵니다.">
 <meta name="theme-color" content="#F6F3EC">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -34,8 +34,8 @@
         <svg width="26" height="26" viewBox="0 0 40 40"><ellipse cx="20" cy="24" rx="12" ry="10.5" fill="#A8C97A"/><ellipse cx="13" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><ellipse cx="27" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><circle cx="16" cy="23" r="1.8" fill="#241F1A"/><circle cx="24" cy="23" r="1.8" fill="#241F1A"/><path d="M18.5 27.5q1.5 1.4 3 0" stroke="#241F1A" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="11" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/><ellipse cx="29" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/></svg>
       </span>
       <div>
-        <h1>에이전트 사무실 <span class="vtag">v3</span></h1>
-        <p>TESSIOS 2층 건물 · 1F 운영실 · 2F 기술실</p>
+        <h1>에이전트 사무실 <span class="vtag">v3.1</span></h1>
+        <p>TESSIOS 반투명 2층 건물 · 1F 운영실 · 2F 기술실</p>
       </div>
     </div>
     <div class="topbar-right">
@@ -118,12 +118,12 @@
     <section class="col-center">
       <div class="office">
         <div class="office-head">
-          <h2>3D 사무실 <span class="sub" id="floorSub">1F 운영실 · 8명</span></h2>
+          <h2>3D 사무실 <span class="sub" id="floorSub">2층 건물 · 1F+2F 14명</span></h2>
           <div class="head-tools">
             <div class="fseg" role="tablist" aria-label="층 선택">
-              <button role="tab" data-floor="1f" class="on" aria-selected="true" aria-label="1F 운영실">1F<span> 운영실</span></button>
+              <button role="tab" data-floor="1f" aria-selected="false" aria-label="1F 운영실">1F<span> 운영실</span></button>
               <button role="tab" data-floor="2f" aria-selected="false" aria-label="2F 기술실">2F<span> 기술실</span></button>
-              <button role="tab" data-floor="all" aria-selected="false" aria-label="전체 보기">전체<span> 보기</span></button>
+              <button role="tab" data-floor="all" aria-selected="true" aria-label="건물 전체">건물<span> 전체</span></button>
             </div>
             <div class="seg" role="tablist" aria-label="보기 방식">
               <button role="tab" data-view="floor" class="on" aria-selected="true">사무실</button>
@@ -133,24 +133,10 @@
         </div>
 
         <div class="stage-wrap" id="stageWrap">
-          <div class="floor-stack" id="floorStack">
-            <section class="fpanel" data-floor="2f" aria-label="2F 기술실">
-              <div class="fribbon"><b>2F</b> 기술실 <span>웹앱 · ICAPS · 파이프라인 · 자동화 · QA · 배포</span><i id="r2count">6명</i></div>
-              <div class="fstage">
-                <canvas id="officeCanvas2" aria-label="2F 기술실 3D — 캐릭터를 누르면 상세 정보가 열립니다"></canvas>
-                <div class="labels" id="labels2"></div>
-              </div>
-            </section>
-            <div class="fslab" id="fslab" aria-hidden="true"><span>↓ 배포 · 검수 · 승인</span></div>
-            <section class="fpanel" data-floor="1f" aria-label="1F 운영실">
-              <div class="fribbon"><b>1F</b> 운영실 <span>총괄 · 기획 · 검토 · 콘텐츠 · 가족 · 기록</span><i id="r1count">8명</i></div>
-              <div class="fstage">
-                <canvas id="officeCanvas1" aria-label="1F 운영실 3D — 캐릭터를 누르면 상세 정보가 열립니다"></canvas>
-                <div class="labels" id="labels1"></div>
-              </div>
-            </section>
+          <div class="fstage" id="buildingStage">
+            <canvas id="officeCanvas" aria-label="에이전트 사무실 2층 건물 3D — 캐릭터를 누르면 상세 정보가 열립니다"></canvas>
+            <div class="labels" id="labels"></div>
           </div>
-          <div class="floor-summary" id="floorSummary" aria-label="건물 요약"></div>
           <div class="stage-badge" id="stageBadge"><span id="badgeLive">● LIVE</span> <b id="badgeCount">0명</b></div>
 
           <div class="stage-ui">
@@ -165,7 +151,7 @@
           </div>
 
           <div class="stage-load" id="stageLoad">
-            <div><div class="spin-ring"></div><b>2층 사무실을 짓는 중…</b><span>1F 책상 8개 · 2F 책상 6개 · 라운지 · 배포 슈트</span></div>
+            <div><div class="spin-ring"></div><b>반투명 2층 건물을 짓는 중…</b><span>1F 운영실 8명 · 2F 기술실 6명 · 외벽 유리 · 계단 · 배포 슈트</span></div>
           </div>
           <div class="fallback hidden" id="fallback">
             <div class="fb-card">

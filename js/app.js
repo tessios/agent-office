@@ -7,7 +7,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const STORE_KEY = 'agent_office_ack_v1';
 const VIEW_KEY = 'agent_office_view_v1';
-const FLOOR_KEY = 'agent_office_floor_v1';
+const FLOOR_KEY = 'agent_office_floor_v2';
 
 const FLOORS = {
   '1f': { id: '1f', name: '운영실', short: '1F', tag: '1F 운영실' },
@@ -24,8 +24,8 @@ const STATE = {
 const ORDER = { awaiting: 0, handoff: 1, working: 2, idle: 3, offline: 4 };
 
 const state = {
-  data: null, acks: {}, view: 'floor', floor: '1f',
-  sheetId: null, offices: { '1f': null, '2f': null }, labels: new Map(), ready: {},
+  data: null, acks: {}, view: 'floor', floor: 'all',
+  sheetId: null, office: null, labels: new Map(), ready: {},
 };
 
 /* ---------------------------------------------------------------- helpers */
@@ -71,8 +71,9 @@ function renderCounts() {
   const visible = visibleFloors();
   const active = agents.filter(a => a.state !== 'offline' && visible.includes(floorOf(a))).length;
   $('#badgeCount').textContent = `${active}명 근무`;
-  $('#r1count').textContent = `${f1}명`;
-  $('#r2count').textContent = `${f2}명`;
+  const r1 = $('#r1count'), r2 = $('#r2count');
+  if (r1) r1.textContent = `${f1}명`;
+  if (r2) r2.textContent = `${f2}명`;
   $('#floorSub').textContent = floorSubText();
 }
 function visibleFloors() {
@@ -90,26 +91,25 @@ function floorSubText() {
 }
 
 /* ---------------------------------------------------------------- labels */
-function labelRoot(floor) { return $(`#labels${floor === '2f' ? '2' : '1'}`); }
+const labelRootEl = () => $('#labels');
 
 function buildLabels() {
   state.labels.clear();
-  for (const floor of ['1f', '2f']) {
-    const root = labelRoot(floor);
-    if (!root) continue;
-    root.innerHTML = '';
-    for (const a of agentsOf(floor)) {
-      const el = document.createElement('button');
-      el.className = 'olabel';
-      el.dataset.id = a.id;
-      el.dataset.state = a.state;
-      el.type = 'button';
-      const short = String(a.name || '').replace(/\s*담당$/, '');
-      el.innerHTML = `<i></i><span class="nm">${esc(short)}</span><span class="ctx">${a.ctx_pct ?? 0}%</span><span class="bub">${STATE[a.state]?.icon || ''}</span>`;
-      el.addEventListener('click', (e) => { e.stopPropagation(); openSheet(a.id); state.offices[floor]?.select(a.id); });
-      root.appendChild(el);
-      state.labels.set(a.id, el);
-    }
+  const root = labelRootEl();
+  if (!root) return;
+  root.innerHTML = '';
+  for (const a of (state.data?.agents || [])) {
+    const el = document.createElement('button');
+    el.className = 'olabel';
+    el.dataset.id = a.id;
+    el.dataset.floor = floorOf(a);
+    el.dataset.state = a.state;
+    el.type = 'button';
+    const short = String(a.name || '').replace(/\s*담당$/, '');
+    el.innerHTML = `<i></i><span class="fmini">${floorTag(a)}</span><span class="nm">${esc(short)}</span><span class="ctx">${a.ctx_pct ?? 0}%</span><span class="bub">${STATE[a.state]?.icon || ''}</span>`;
+    el.addEventListener('click', (e) => { e.stopPropagation(); openSheet(a.id); state.office?.select(a.id); });
+    root.appendChild(el);
+    state.labels.set(a.id, el);
   }
   updateLabels();
 }
@@ -128,21 +128,21 @@ function updateLabels() {
     const txt = `${a.ctx_pct ?? 0}%`;
     if (c.textContent !== txt) c.textContent = txt;
     el.classList.toggle('sel', state.sheetId === a.id);
+    el.classList.toggle('compact', state.floor === 'all');
   }
 }
 function positionLabels() {
   if (state.view !== 'floor') return;
-  for (const floor of ['1f', '2f']) positionFloorLabels(floor);
-}
-function positionFloorLabels(floor) {
-  const off = state.offices[floor];
-  const root = labelRoot(floor);
-  if (!off || !root || root.style.display === 'none') return;
+  const off = state.office;
+  const root = labelRootEl();
+  if (!off || !root) return;
   const placed = [];
   const items = [];
-  for (const a of agentsOf(floor)) {
+  for (const a of (state.data?.agents || [])) {
     const el = state.labels.get(a.id);
     if (!el) continue;
+    if (state.floor === 'all' && window.innerWidth <= 720) { el.style.display = 'none'; continue; }
+    if (state.floor !== 'all' && floorOf(a) !== state.floor) { el.style.display = 'none'; continue; }
     const p = off.project(a.id);
     if (!p || !p.visible) { el.style.display = 'none'; continue; }
     el.style.display = '';
@@ -153,7 +153,7 @@ function positionFloorLabels(floor) {
   items.sort((a, b) => a.y - b.y);
   for (const it of items) {
     let y = it.y;
-    for (let guard = 0; guard < 3; guard++) {
+    for (let guard = 0; guard < 6; guard++) {
       const hit = placed.find(q => Math.abs(q.x - it.x) < (q.w + it.w) / 2 - 4 && Math.abs(q.y - y) < (q.h + it.h) / 2);
       if (!hit) break;
       y = hit.y - it.h - 2;
@@ -286,7 +286,7 @@ function renderStaffList() {
   $$('#staffList .srow').forEach(el => el.addEventListener('click', () => {
     openSheet(el.dataset.id);
     if (state.view === 'list') return;
-    state.offices[el.dataset.floor]?.select(el.dataset.id);
+    state.office?.select(el.dataset.id);
   }));
 }
 
@@ -409,8 +409,7 @@ function renderAll() {
   renderFloorSummary(); updateFloorBadges();
   applyFloor(state.floor, false);
   applyView(state.view);
-  if (state.offices['1f']) state.offices['1f'].setData(agentsOf('1f'));
-  if (state.offices['2f']) state.offices['2f'].setData(agentsOf('2f'));
+  if (state.office) state.office.setData(state.data?.agents || []);
 }
 
 /* ---------------------------------------------------------------- view */
@@ -423,6 +422,7 @@ function applyView(v) {
     const on = b.dataset.view === v;
     b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
+  state.office?.setPaused(isList);
   if (!isList) requestAnimationFrame(() => { resizeVisible(); positionLabels(); });
 }
 $$('.seg button[data-view]').forEach(b => b.addEventListener('click', () => {
@@ -432,36 +432,16 @@ $$('.seg button[data-view]').forEach(b => b.addEventListener('click', () => {
 
 /* ---------------------------------------------------------------- floor switch */
 function resizeVisible() {
-  for (const f of visibleFloors()) state.offices[f]?.resize();
+  state.office?.resize();
 }
 function applyFloor(f, save = true) {
   state.floor = f;
-  const stack = $('#floorStack');
-  stack.dataset.floor = f;
-  $$('.fpanel').forEach(p => {
-    const id = p.dataset.floor;
-    p.classList.toggle('on', f === 'all' || f === id);
-  });
-  $('#fslab').classList.toggle('hidden', f !== 'all');
   $$('.fseg button[data-floor]').forEach(b => {
     const on = b.dataset.floor === f;
     b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
-  for (const id of ['1f', '2f']) {
-    const off = state.offices[id];
-    const visible = f === 'all' || f === id;
-    const root = labelRoot(id);
-    if (root) root.style.display = visible ? '' : 'none';
-    if (off) {
-      off.setPaused(!visible);
-      if (visible) off.resize();
-    } else if (visible) {
-      // 아직 3D가 없으면 로딩 문구만
-    }
-  }
-  document.querySelectorAll('.office').forEach(el => el.classList.toggle('two-floors', f === 'all'));
+  state.office?.setFloor(f);
   if (state.data) { renderCounts(); renderFloorSummary(); updateFloorBadges(); renderStaffList(); if (state.view === 'floor') requestAnimationFrame(positionLabels); }
-  if (state.offices['2f']) state.offices['2f'].setDeployActive(hasDeploying());
   if (save) {
     try { localStorage.setItem(FLOOR_KEY, f); } catch (e) {}
     try { history.replaceState(null, '', f === 'all' ? '#all' : '#' + f); } catch (e) {}
@@ -469,7 +449,7 @@ function applyFloor(f, save = true) {
 }
 $$('.fseg button[data-floor]').forEach(b => b.addEventListener('click', () => {
   applyFloor(b.dataset.floor);
-  toast(b.dataset.floor === 'all' ? '두 층을 함께 봅니다' : `${FLOORS[b.dataset.floor].tag}으로 전환`);
+  toast(b.dataset.floor === 'all' ? '건물 전체 — 1F·2F를 함께 봅니다' : `${FLOORS[b.dataset.floor].tag}으로 카메라를 옮깁니다`);
 }));
 
 /* ---------------------------------------------------------------- sheet */
@@ -510,7 +490,7 @@ function closeSheet() {
   setTimeout(() => { $('#sheetBg').classList.add('hidden'); $('#sheet').hidden = true; }, 190);
   state.sheetId = null;
   updateLabels();
-  for (const f of ['1f', '2f']) state.offices[f]?.clearSelect();
+  state.office?.clearSelect();
 }
 $('#sheetBg').addEventListener('click', closeSheet);
 $('#sheetClose').addEventListener('click', closeSheet);
@@ -544,24 +524,21 @@ $('#ackToggle').addEventListener('click', () => {
 
 /* ---------------------------------------------------------------- 3D 시작 */
 async function boot3D() {
-  let initOffice, FLOOR_CFG;
+  let initOffice;
   try {
     const mod = await Promise.race([
       import('./office3d.js'),
       new Promise((_, rej) => setTimeout(() => rej(new Error('3D 로딩 시간 초과')), 20000)),
     ]);
     initOffice = mod.initOffice;
-    FLOOR_CFG = mod.FLOOR_CFG;
   } catch (e) {
     showFallback('3D 라이브러리를 불러오지 못했습니다(네트워크 차단·시간 초과). 아래 리스트로 상태를 확인하세요.');
     return;
   }
-  const paneFor = id => document.querySelector(`.fpanel[data-floor="${id}"] .fstage`);
-  const results = await Promise.allSettled(['1f', '2f'].map(async (id) => {
+  try {
     const office = await initOffice({
-      canvas: document.getElementById(id === '2f' ? 'officeCanvas2' : 'officeCanvas1'),
-      wrap: paneFor(id),
-      cfg: FLOOR_CFG[id],
+      canvas: $('#officeCanvas'),
+      wrap: $('#buildingStage'),
       onSelect: (aid) => openSheet(aid),
       onApproveDesk: () => {
         document.querySelector('.col-left')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -569,21 +546,22 @@ async function boot3D() {
         toast('결재 대기함 — 왼쪽 패널에서 확인할 수 있습니다');
       },
     });
-    office.setFrameHandler(() => positionFloorLabels(id));
-    office.setData(agentsOf(id));
-    return { id, office };
-  }));
-  let ok = 0;
-  for (const r of results) {
-    if (r.status === 'fulfilled') { state.offices[r.value.id] = r.value.office; ok++; }
-    else console.error('[office3d]', r.reason);
+    state.office = office;
+    office.setFrameHandler(() => positionLabels());
+    office.setData(state.data?.agents || []);
+    office.setFloor(state.floor, true);
+    office.setDeployActive(hasDeploying());
+    if (state.view === 'list') office.setPaused(true);
+  } catch (e) {
+    console.error('[office3d]', e);
+    showFallback('브라우저가 WebGL을 지원하지 않거나 3D 화면을 만들지 못했습니다. 아래 리스트로 상태를 확인하세요.');
+    return;
   }
-  if (!ok) { showFallback('브라우저가 WebGL을 지원하지 않거나 3D 화면을 만들지 못했습니다. 아래 리스트로 상태를 확인하세요.'); return; }
   $('#stageLoad').classList.add('done');
   setTimeout(() => $('#stageLoad')?.remove(), 600);
   if (state.data) renderAll();
   applyFloor(state.floor, false);
-  setTimeout(() => $('#hint').classList.add('fade'), 7000);
+  setTimeout(() => $('#hint')?.classList.add('fade'), 7000);
 }
 
 function showFallback(msg) {
@@ -594,10 +572,10 @@ function showFallback(msg) {
 }
 
 $('#fallbackList').addEventListener('click', () => applyView('list'));
-$('#zoomIn').addEventListener('click', () => visibleFloors().forEach(f => state.offices[f]?.zoomBy(1.18)));
-$('#zoomOut').addEventListener('click', () => visibleFloors().forEach(f => state.offices[f]?.zoomBy(0.85)));
-$('#resetView').addEventListener('click', () => visibleFloors().forEach(f => state.offices[f]?.resetView()));
-document.querySelectorAll('canvas').forEach(c => c.addEventListener('dblclick', () => visibleFloors().forEach(f => state.offices[f]?.resetView())));
+$('#zoomIn').addEventListener('click', () => state.office?.zoomBy(1.18));
+$('#zoomOut').addEventListener('click', () => state.office?.zoomBy(0.85));
+$('#resetView').addEventListener('click', () => state.office?.resetView());
+$('#officeCanvas')?.addEventListener('dblclick', () => state.office?.resetView());
 new ResizeObserver(() => { resizeVisible(); positionLabels(); }).observe($('#stageWrap'));
 
 /* ---------------------------------------------------------------- load */

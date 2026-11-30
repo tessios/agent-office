@@ -117,12 +117,12 @@ button{font-family:inherit;color:inherit}
 .stage-wrap{position:relative;margin:0 10px 10px;border-radius:13px;overflow:hidden;
   border:1px solid #E3D9C6;background:
    radial-gradient(120% 90% at 50% 0%,#FDF8EC 0%,#F3E8D3 55%,#EADCC2 100%);
-  height:clamp(440px,62vh,650px);touch-action:none;transition:height .25s}
-.office.two-floors .stage-wrap{height:clamp(560px,86vh,920px)}
+  height:clamp(480px,68vh,700px);touch-action:none;transition:height .25s}
+.office.two-floors .stage-wrap{height:clamp(480px,68vh,700px)}
 .floor-stack{position:absolute;inset:0;display:flex;flex-direction:column}
 .fpanel{display:none;flex:1 1 0;min-height:0;position:relative;flex-direction:column}
 .fpanel.on{display:flex}
-.fstage{position:relative;flex:1 1 auto;min-height:0}
+.fstage{position:absolute;inset:0;min-height:0}
 .fstage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .fstage canvas.dragging{cursor:grabbing}
 .fstage canvas.pointing{cursor:pointer}
@@ -154,10 +154,10 @@ button{font-family:inherit;color:inherit}
 .labels{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
 .fpanel .labels{display:block}
 .olabel{position:absolute;left:0;top:0;transform:translate(-50%,-100%);pointer-events:auto;
-  display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 6px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:4px;padding:2px 7px 2px 5px;border-radius:999px;
   background:rgba(255,253,247,.94);border:1px solid rgba(180,168,146,.55);
   box-shadow:0 2px 6px rgba(60,45,25,.12);white-space:nowrap;cursor:pointer;
-  font-size:11px;font-weight:650;color:#3A352C;letter-spacing:-.01em;
+  font-size:10.5px;font-weight:650;color:#3A352C;letter-spacing:-.01em;
   transition:opacity .25s,transform .1s;will-change:transform}
 .olabel:hover{background:#fff;box-shadow:0 4px 12px rgba(60,45,25,.18)}
 .olabel i{width:6px;height:6px;border-radius:50%;background:var(--off);flex:none}
@@ -166,7 +166,10 @@ button{font-family:inherit;color:inherit}
 .olabel[data-state="idle"] i{background:var(--rest)}
 .olabel[data-state="handoff"] i{background:var(--handoff)}
 .olabel .em{font-size:10px;line-height:1}
-.olabel .ctx{font-size:9.5px;font-weight:600;color:#8B8474;font-variant-numeric:tabular-nums}
+.olabel .fmini{font-size:8.5px;font-weight:800;letter-spacing:.02em;color:#8B8474;background:rgba(180,168,146,.16);border-radius:4px;padding:1px 3px;line-height:1}
+.olabel.compact .ctx{display:none}
+.olabel .ctx{font-size:9px;font-weight:600;color:#8B8474;font-variant-numeric:tabular-nums}
+.olabel[data-floor="2f"]{background:rgba(250,252,255,.95);border-color:rgba(150,166,182,.6)}
 .olabel.sel{outline:2px solid #2F62C4;outline-offset:1px}
 .olabel.mini{padding:2px 7px 2px 5px;font-size:10.5px}
 .olabel.mini .ctx{display:none}
@@ -337,12 +340,14 @@ button{font-family:inherit;color:inherit}
   .seg button{padding:4px 9px;font-size:11px}
   .head-tools{width:100%;justify-content:space-between;gap:6px}
   .fseg button{padding:4px 8px;font-size:10.5px}
-  .office.two-floors .stage-wrap{height:min(84vh,780px)}
+  .office.two-floors .stage-wrap{height:clamp(340px,46vh,430px)}
   .fribbon{font-size:9.5px;padding:4px 9px}
   .fribbon span{display:none}
-  .fstage .olabel{font-size:9px}
+  .fstage .olabel{font-size:9px;padding:2px 6px 2px 4px;gap:3px}
+  .olabel .fmini{font-size:7.5px;padding:1px 2px}
+  .olabel .ctx{font-size:8.5px}
   .deploy-head h3{font-size:11px}
-  .stage-wrap{margin:0 8px 8px;height:clamp(330px,52vh,430px);border-radius:11px}
+  .stage-wrap{margin:0 8px 8px;height:clamp(340px,46vh,430px);border-radius:11px}
   .hint{display:none}
   .stage-badge{font-size:9.5px;padding:3px 8px}
   .olabel{font-size:9.5px;padding:2px 6px 2px 5px;gap:3px}
@@ -474,7 +479,7 @@ button{font-family:inherit;color:inherit}
 .fs-rows b{font-weight:750;color:#3A352C}
 .fs-go{font-size:10.5px;font-weight:700;color:#8A7A5E;margin-top:auto}
 @media (max-width:720px){
-  .office.two-floors .stage-wrap{height:clamp(430px,66vh,560px)}
+  .office.two-floors .stage-wrap{height:clamp(340px,46vh,430px)}
   .office.two-floors .fpanel{display:none}
   .office.two-floors .fslab{display:none!important}
   .office.two-floors .floor-summary{display:flex}
