@@ -18,7 +18,8 @@ body{
 button{font-family:inherit;color:inherit}
 .hidden{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.app{max-width:1560px;margin:0 auto;padding:20px 22px 36px}
+.app{max-width:1560px;margin:0 auto;
+  padding:calc(20px + env(safe-area-inset-top,0px)) calc(22px + env(safe-area-inset-right,0px)) calc(36px + env(safe-area-inset-bottom,0px)) calc(22px + env(safe-area-inset-left,0px))}
 
 /* ---------- top bar ---------- */
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:4px 2px 16px}
@@ -240,7 +241,7 @@ button{font-family:inherit;color:inherit}
 .sheet-head .role{font-size:11px;color:var(--ink-2);margin-top:4px}
 .sheet-close{margin-left:auto;border:1px solid var(--line);background:var(--card);width:30px;height:30px;border-radius:9px;
   cursor:pointer;display:grid;place-items:center;flex:none}
-.sheet-body{overflow:auto;padding:0 18px 20px}
+.sheet-body{overflow:auto;padding:0 18px calc(20px + env(safe-area-inset-bottom,0px))}
 .sheet-state{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:11px;background:var(--paper-2);
   border:1px solid var(--line);font-size:12px;font-weight:650}
 .sheet-state .stdot{width:8px;height:8px;border-radius:50%;background:var(--off)}
@@ -259,7 +260,7 @@ button{font-family:inherit;color:inherit}
 .sheet-aps button:hover{border-color:var(--line-2)}
 .sheet-aps span{color:var(--ink-3);font-size:10px}
 
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;z-index:60;background:var(--ink);color:#fff;
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:60;background:var(--ink);color:#fff;
   font-size:12px;padding:10px 16px;border-radius:999px;box-shadow:var(--shadow-lift);transition:opacity .2s,transform .2s;pointer-events:none;max-width:88vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -277,7 +278,7 @@ button{font-family:inherit;color:inherit}
   .rules-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 }
 @media (max-width:960px){
-  .app{padding:14px 14px 30px}
+  .app{padding:calc(14px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(30px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px))}
   .layout{grid-template-columns:1fr;gap:12px}
   .col-left{position:static;order:2}
   .col-center{order:1}
@@ -289,7 +290,7 @@ button{font-family:inherit;color:inherit}
   .clock{display:none}
 }
 @media (max-width:720px){
-  .app{padding:12px 11px 26px}
+  .app{padding:calc(12px + env(safe-area-inset-top,0px)) calc(11px + env(safe-area-inset-right,0px)) calc(26px + env(safe-area-inset-bottom,0px)) calc(11px + env(safe-area-inset-left,0px))}
   .brand-mark{width:38px;height:38px;border-radius:12px}
   .brand h1{font-size:17.5px}
   .brand p{font-size:10.5px}
