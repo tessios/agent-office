@@ -1122,7 +1122,7 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
       B.sph(headR * 0.17, f.dark, [0, bodyY - 0.34, -bodyR * 1.1]);
     } else if (kind === 'rhino') {
       /* 코 위 큰 뿔 — 뒤에서도 머리 위로 뿔 끝이 솟아 보이게 */
-      B.cone(headR * 0.34, headR * 1.7, '#F8F2E2', [0, hy + headR * 0.42, headR * 0.66], [0.42, 0, 0], 10);
+      B.cone(headR * 0.34, headR * 2.15, '#F8F2E2', [0, hy + headR * 0.46, headR * 0.62], [0.34, 0, 0], 10);
       B.cone(headR * 0.17, headR * 0.5, '#E2D8C4', [0, hy + headR * 0.2, headR * 0.36], [0.5, 0, 0], 8);
       for (const s of [-1, 1]) B.cap(headR * 0.13, headR * 0.32, f.dark, [s * headR * 0.6, hy + headR * 0.8, -headR * 0.12], [0.1, 0, s * 0.5], [1, 1, 0.7]);
       B.sph(headR * 0.33, '#CFD3D6', [0, hy - headR * 0.26, headR * 0.66], [0, 0, 0], [1.55, 0.72, 0.72]);
