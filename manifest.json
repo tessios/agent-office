@@ -1,7 +1,7 @@
 {
-  "name": "에이전트 사무실 · TESSIOS 1F",
+  "name": "에이전트 사무실 · TESSIOS 2층",
   "short_name": "에이전트 사무실",
-  "description": "AI 에이전트 8명이 일하는 3D 사무실 — 결재 대기함, 교대 점검, 운영 규칙.",
+  "description": "1F 운영실·2F 기술실에서 AI 에이전트 14명이 일하는 3D 사무실 — 결재 대기함, 배포·검수, 교대 점검.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
