@@ -3,7 +3,7 @@
     "app": "에이전트 사무실",
     "version": "v3",
     "floor": "TESSIOS 2F 건물",
-    "updated_at": "2026-11-30T12:20:03+09:00",
+    "updated_at": "2026-11-30T12:28:54+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지.",
@@ -190,7 +190,7 @@
       "floor": "2f",
       "name": "러너 담당",
       "room": "자동화실",
-      "role": "맥 러너 · GitHub Actions · 텔레그램 핫라인",
+      "role": "맥 러너 · GitHub Actions · SRE(장애 감지·재시작)",
       "state": "idle",
       "task": "맥 러너 정리 · 다음 작업 슬롯 대기",
       "ctx_pct": 37,
@@ -255,7 +255,7 @@
       "floor": "2f",
       "name": "QA 담당",
       "room": "검수실",
-      "role": "1차·2차 검증(본부장 2차검증) · Playwright · 익명화 점검",
+      "role": "1차·2차 검증 · 제안·비판·중재 게이트 · 익명화 점검",
       "state": "idle",
       "task": "v3 검수 완료 · 다음 검수 대기",
       "ctx_pct": 44,
@@ -298,7 +298,7 @@
       "floor": "2f",
       "name": "배포 담당",
       "room": "릴리스실",
-      "role": "Pages 배포 · 버전 · 롤백",
+      "role": "Pages 배포 · 버전·롤백 · 배포 전 권한 감사",
       "state": "idle",
       "task": "v3 Pages 반영 완료 · 다음 릴리스 대기",
       "ctx_pct": 41,
@@ -437,6 +437,13 @@
       "title": "교대 신호 지키기",
       "body": "맥락 50% 이상에 압축 2회면 새 세션으로 교대한다.",
       "hits": 3
+    },
+    {
+      "id": "R9",
+      "scope": "2F",
+      "title": "롤백 없이 배포 없음",
+      "body": "배포 전 직전 버전 스냅샷을 남기고, 1F 인수 확인 뒤 완료한다.",
+      "hits": 1
     }
   ],
   "pipeline": {
@@ -499,15 +506,22 @@
         "id": "ship",
         "name": "운영 배포",
         "agent": "release"
+      },
+      {
+        "id": "accept",
+        "name": "운영 인수",
+        "agent": "lemon"
       }
     ],
     "items": [
       {
         "id": "D-14",
         "title": "사무실 v3 — 1F·2F 통합",
-        "stage": "ship",
+        "stage": "accept",
         "status": "moving",
-        "since": "2026-11-30T12:20:03+09:00"
+        "since": "2026-11-30T12:28:54+09:00",
+        "prev_version": "v2.1",
+        "rollback_ready": true
       },
       {
         "id": "D-13",
@@ -519,7 +533,7 @@
       {
         "id": "D-12",
         "title": "WPS 교안 앱 오프라인 임베드",
-        "stage": "ship",
+        "stage": "verify",
         "status": "blocked",
         "since": "2026-11-29T18:00:00+09:00"
       }

@@ -222,7 +222,7 @@ function railHTML(p) {
     const agent = byId(s.agent);
     return `<div class="stage">
       <div class="stage-name">${esc(s.name)} <em>${esc(agent?.name || '')}</em><b>${mine.length}</b></div>
-      <ul>${mine.length ? mine.map(it => `<li class="${it.status}"><i></i>${esc(it.title)}</li>`).join('') : `<li><span class="none">비어 있음</span></li>`}</ul>
+      <ul>${mine.length ? mine.map(it => `<li class="${it.status}"><i></i><span class="pl-t">${esc(it.title)}</span>${it.rollback_ready ? `<em class="rb" title="직전 버전으로 되돌릴 준비됨">↩ ${esc(it.prev_version || '')}</em>` : ''}</li>`).join('') : `<li><span class="none">비어 있음</span></li>`}</ul>
     </div>` + (i < stages.length - 1 ? arrow : '');
   }).join('');
 }
