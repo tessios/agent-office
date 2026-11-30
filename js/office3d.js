@@ -455,8 +455,8 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
   const wallSides = [
     { w: 20.3, pos: [0, 0, BLD.z1], rot: [0, 0, 0] },
     { w: 20.3, pos: [0, 0, BLD.z0], rot: [0, Math.PI, 0] },
-    { w: 14.2, pos: [BLD.x1, 0, 0], rot: [0, -Math.PI / 2, 0] },
-    { w: 14.2, pos: [BLD.x0, 0, 0], rot: [0, Math.PI / 2, 0] },
+    { w: 14.2, pos: [BLD.x1, 0, 0], rot: [0, Math.PI / 2, 0] },     // 법선 +x (바깥)
+    { w: 14.2, pos: [BLD.x0, 0, 0], rot: [0, -Math.PI / 2, 0] },    // 법선 -x (바깥)
   ];
   const hLow = LEVEL2 - 0.06, hHigh = BLD.top - LEVEL2;
   for (const w of wallSides) {
@@ -635,6 +635,7 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
     let best = null, bestD = Infinity;
     for (const f of Object.values(floors)) {
       if (!f.root.visible) continue;
+      if (currentFloor !== 'all' && f.floor !== currentFloor) continue;
       const hits = raycaster.intersectObjects(f.pickables, false);
       if (hits.length && hits[0].distance < bestD) { bestD = hits[0].distance; best = hits[0].object; }
     }
@@ -711,6 +712,7 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
     const hide2 = key === '1f';
     floors['2f'].root.visible = !hide2;
     arch2.visible = !hide2;
+    renderer.shadowMap.needsUpdate = true;
   }
   setFloor('all', true);
 

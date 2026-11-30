@@ -347,7 +347,7 @@ button{font-family:inherit;color:inherit}
   .olabel .fmini{font-size:7.5px;padding:1px 2px}
   .olabel .ctx{font-size:8.5px}
   .deploy-head h3{font-size:11px}
-  .stage-wrap{margin:0 8px 8px;height:clamp(340px,46vh,430px);border-radius:11px}
+  .stage-wrap{margin:0 8px 8px;height:min(52vh,460px);height:min(52svh,460px);border-radius:11px}
   .hint{display:none}
   .stage-badge{font-size:9.5px;padding:3px 8px}
   .olabel{font-size:9.5px;padding:2px 6px 2px 5px;gap:3px}

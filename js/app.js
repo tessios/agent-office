@@ -455,6 +455,8 @@ $$('.fseg button[data-floor]').forEach(b => b.addEventListener('click', () => {
 /* ---------------------------------------------------------------- sheet */
 function openSheet(id) {
   const a = byId(id); if (!a) return;
+  // 다른 층 사람을 고르면 그 층 카메라로 먼저 옮겨 준다
+  if (state.floor !== 'all' && floorOf(a) !== state.floor) applyFloor(floorOf(a), false);
   state.sheetId = id;
   updateLabels();
   $('#sheetAva').innerHTML = `<svg viewBox="4 6 92 96">${agentSvg(a.id, a.state)}</svg>`;
