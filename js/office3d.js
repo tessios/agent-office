@@ -18,17 +18,23 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 /* ---------------------------------------------------------------- 기본 값 */
-const ROOM = { x0: -9.5, x1: 9.5, z0: -6.5, z1: 6.5, h: 3.6 };
-const DOOR = { z: 5.0, w: 2.2, h: 2.9 };
-const DESKS = [
+const ROOM_OPS = { x0: -9.5, x1: 9.5, z0: -6.5, z1: 6.5, h: 3.6 };
+const DOOR_OPS = { z: 5.0, w: 2.2, h: 2.9 };
+const DESKS_OPS = [
   { x: -0.2, z: -3.2 }, { x: 2.1, z: -3.2 }, { x: 4.4, z: -3.2 }, { x: 6.7, z: -3.2 },
   { x: -0.2, z: 0.7 }, { x: 2.1, z: 0.7 }, { x: 4.4, z: 0.7 }, { x: 6.7, z: 0.7 },
 ];
-const DESK_OF = { claude: 0, gemini: 1, myeonghwa: 2, cloba: 3, lemon: 4, blog: 5, reviews: 6, hemory: 7 };
+const DESK_OF_OPS = { claude: 0, gemini: 1, myeonghwa: 2, cloba: 3, lemon: 4, blog: 5, reviews: 6, hemory: 7 };
+/* 2F 기술실 — 3×2 책상. 왼쪽은 검수 게이트·랙·데모 존으로 비워 둔다 */
+const DESKS_TECH = [
+  { x: 1.5, z: -3.2 }, { x: 3.9, z: -3.2 }, { x: 6.3, z: -3.2 },
+  { x: 1.5, z: 0.7 }, { x: 3.9, z: 0.7 }, { x: 6.3, z: 0.7 },
+];
+const DESK_OF_TECH = { runner: 0, apps: 1, pipelines: 2, qa: 3, icaps: 4, release: 5 };
 const SEAT_DZ = 0.86, STAND_DZ = 1.5;
 const CH_SCALE = 1.34;
 
-const C = {
+const C_OPS = {
   floorA: '#C9A170', floorB: '#BE9665', floorEdge: '#8F6C46', floorSeam: '#9C784C',
   wall: '#F2E6CE', wall2: '#EADCC0', trim: '#DFCFAF', base: '#D5C3A3',
   wood: '#C09466', woodLt: '#D8B98E', woodDk: '#9A7347',
@@ -40,6 +46,14 @@ const C = {
   screen: '#EDF3FB', screenDk: '#DCE7F5', glow: '#FFE7B8',
   chair: '#8E9195', chairDk: '#6F7276',
 };
+
+/* 2F 기술실 팔레트 — 같은 건물의 결을 유지하고 바닥만 조금 차갑게 */
+const C_TECH = Object.assign({}, C_OPS, {
+  floorA: '#C6B295', floorB: '#BCA787', floorEdge: '#8C7455', floorSeam: '#9A8464',
+  rug: '#D8D2C4', rug2: '#C9C2B2',
+  sage: '#9FB0A6', sageDk: '#7C8D84',
+  green: '#8AA582', green2: '#A2BC98', greenDk: '#6A8564',
+});
 
 const FUR = {
   /* 레몬 — 초록 토끼 (마스코트, 유지) */
@@ -58,6 +72,19 @@ const FUR = {
   hemory:   { fur: '#8E949B', dark: '#6B7178', belly: '#DDDFE1', inner: '#A9AFB4', extra: '#565C63' },
   /* 클로바 — 코끼리: 밝은 청회색 + 큰 귀·긴 코 */
   cloba:    { fur: '#9CB0C6', dark: '#7E93AA', belly: '#DCE4EE', inner: '#E7A7AE', extra: '#4E575F' },
+  /* ---- 2F 기술실 ---- */
+  /* 파이프라인 — 여우: 주황 몸 + 뾰족 귀·흰 꼬리끝 */
+  pipelines:{ fur: '#D9873F', dark: '#A75F22', belly: '#FBEFDD', inner: '#F0C8A0', extra: '#412816' },
+  /* QA — 부엉이: 갈색 깃 + 접시 같은 얼굴·큰 눈·노란 부리 */
+  qa:       { fur: '#B9A385', dark: '#7B6A52', belly: '#F6EEDF', inner: '#D8C6A8', extra: '#D39A2B' },
+  /* ICAPS — 비버: 진한 갈색 + 앞니·납작 꼬리 */
+  icaps:    { fur: '#A5744C', dark: '#6E462A', belly: '#EFDCC4', inner: '#C79E78', extra: '#2B2118' },
+  /* 앱 — 판다: 흰 몸 + 검은 귀·눈두덩·팔다리 */
+  apps:     { fur: '#F2EFE6', dark: '#2E2C29', belly: '#FFFFFF', inner: '#3A3733', extra: '#26251F' },
+  /* 러너 — 수달: 부드러운 밤색 + 긴 수염 */
+  runner:   { fur: '#8C7552', dark: '#5C4A30', belly: '#E9DDC6', inner: '#BC9F77', extra: '#2E251A' },
+  /* 배포 — 너구리: 회색 + 눈가 검은 마스크·링 꼬리 */
+  release:  { fur: '#9AA0A6', dark: '#3B4045', belly: '#E9E6DE', inner: '#C6C2B8', extra: '#282C31' },
 };
 
 /* ---------------------------------------------------------------- 유틸 */
@@ -122,7 +149,9 @@ GRID.nx = Math.floor((9.3 - GRID.x0) / GRID.size);
 GRID.nz = Math.floor((6.3 - GRID.z0) / GRID.size);
 
 class Nav {
-  constructor() {
+  constructor(room = ROOM_OPS, door = DOOR_OPS) {
+    this.room = room;
+    this.door = door;
     this.blocked = new Uint8Array(GRID.nx * GRID.nz);
     this.stamp = 0;
     this.obstacles = [];
@@ -135,7 +164,8 @@ class Nav {
         const x = GRID.x0 + (ix + 0.5) * GRID.size;
         const z = GRID.z0 + (iz + 0.5) * GRID.size;
         let b = 0;
-        if (x < ROOM.x0 + 0.55 || x > ROOM.x1 - 0.55 || z < ROOM.z0 + 0.55 || z > ROOM.z1 - 0.55) b = 1;
+        const RM = this.room;
+        if (x < RM.x0 + 0.55 || x > RM.x1 - 0.55 || z < RM.z0 + 0.55 || z > RM.z1 - 0.55) b = 1;
         for (const [a, c, d, e] of this.obstacles) {
           if (x > a && x < d && z > c && z < e) { b = 1; break; }
         }
@@ -146,7 +176,7 @@ class Nav {
     for (let iz = 0; iz < GRID.nz; iz++) {
       for (let ix = 0; ix < 3; ix++) {
         const z = GRID.z0 + (iz + 0.5) * GRID.size;
-        if (Math.abs(z - DOOR.z) < 1.2) this.blocked[iz * GRID.nx + ix] = 0;
+        if (Math.abs(z - this.door.z) < 1.2) this.blocked[iz * GRID.nx + ix] = 0;
       }
     }
   }
@@ -237,7 +267,17 @@ class Nav {
 }
 
 /* ================================================================ 사무실 */
-export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onReady }) {
+export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onReady, cfg = {} }) {
+  /* ---------- 층 설정 (1F 운영실 / 2F 기술실) ---------- */
+  const FLOOR = cfg.floor || '1f';
+  const DECOR = cfg.decor || 'ops';
+  const ROOM = cfg.room || ROOM_OPS;
+  const DOOR = cfg.door || DOOR_OPS;
+  const DESKS = cfg.desks || DESKS_OPS;
+  const DESK_OF = cfg.deskOf || DESK_OF_OPS;
+  const C = cfg.palette || C_OPS;
+  const FLOOR_TAG = cfg.tag || '1F';
+
   /* ---------- 렌더러 ---------- */
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -519,6 +559,7 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
   const deskProps = {
     claude: 'glasses', gemini: 'camera', myeonghwa: 'calendar', cloba: 'books',
     lemon: 'trophy', blog: 'plant', reviews: 'parcel', hemory: 'mic',
+    runner: 'robot', apps: 'blocks', pipelines: 'graph', qa: 'loupe', icaps: 'blueprint', release: 'rocket',
   };
   for (let i = 0; i < DESKS.length; i++) buildDesk(i, DESKS[i], deskProps[Object.keys(DESK_OF).find(k => DESK_OF[k] === i)] || 'plant');
 
@@ -567,6 +608,12 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
     if (prop === 'plant') { B.cyl(0.055, 0.045, 0.1, C.terracotta, [px, 0.82, pz]); B.sph(0.09, C.green, [px, 0.92, pz], [0, 0, 0], [1, 0.8, 1]); B.sph(0.06, C.green2, [px + 0.06, 0.88, pz - 0.02]); }
     if (prop === 'parcel') { B.box(0.2, 0.14, 0.16, '#D2AF83', [px, 0.86, pz]); B.box(0.2, 0.015, 0.03, '#E8D9BE', [px, 0.93, pz]); }
     if (prop === 'mic') { B.cyl(0.035, 0.05, 0.03, C.dark, [px, 0.79, pz]); B.cyl(0.012, 0.012, 0.13, C.metalDk, [px, 0.86, pz]); B.sph(0.045, '#9C93B8', [px, 0.94, pz]); }
+    if (prop === 'robot') { B.box(0.16, 0.1, 0.13, '#EDE8DC', [px, 0.82, pz]); B.sph(0.055, '#EDE8DC', [px, 0.9, pz]); G.sph(0.02, '#7FE3A8', [px - 0.02, 0.91, pz + 0.045]); G.sph(0.02, '#7FE3A8', [px + 0.025, 0.91, pz + 0.045]); }
+    if (prop === 'blocks') { for (const [bx, by, bw, cs] of [[-0.06, 0.8, 0.1, '#8FA9C4'], [0.05, 0.8, 0.09, '#C9B481'], [0, 0.87, 0.08, '#A9BBA0']]) B.box(bw, 0.05, bw, cs, [px + bx, by, pz]); }
+    if (prop === 'graph') { B.box(0.26, 0.02, 0.2, '#FBF6E8', [px, 0.795, pz]); for (const [gx, gz] of [[-0.07, -0.04], [0.06, 0.03], [-0.02, 0.06]]) G.box(0.035, 0.008, 0.035, '#6C8FB8', [px + gx, 0.808, pz + gz]); B.box(0.02, 0.006, 0.11, '#8FA9C4', [px - 0.01, 0.806, pz], [0, 0.7, 0]); }
+    if (prop === 'loupe') { B.torus(0.055, 0.012, C.metalDk, [px, 0.81, pz], [Math.PI / 2, 0, 0]); B.cyl(0.008, 0.008, 0.09, C.metalDk, [px + 0.06, 0.81, pz + 0.05], [Math.PI / 2, 0, 0], 6); G.cyl(0.045, 0.045, 0.004, '#CFE3EE', [px, 0.815, pz], [0, 0, 0], 12); }
+    if (prop === 'blueprint') { B.box(0.22, 0.015, 0.28, '#DCE6EE', [px, 0.795, pz], [0, 0.15, 0]); for (let k = 0; k < 3; k++) B.box(0.16, 0.002, 0.006, '#8FA9C4', [px, 0.805, pz - 0.08 + k * 0.07], [0, 0.15, 0]); }
+    if (prop === 'rocket') { B.cyl(0.03, 0.045, 0.14, '#F2EDE2', [px, 0.86, pz], [0, 0, 0], 10); B.cone(0.03, 0.06, '#C2453C', [px, 0.95, pz], [0, 0, 0], 10); B.box(0.02, 0.04, 0.02, C.metalDk, [px - 0.04, 0.83, pz]); }
     // 작은 데스크 스탠드 (따뜻한 빛)
     B.cyl(0.05, 0.06, 0.02, C.metalDk, [x - 0.82, 0.78, z - 0.18], [0, 0, 0], 10);
     B.cyl(0.012, 0.012, 0.3, C.metalDk, [x - 0.82, 0.93, z - 0.18], [0, 0, 0], 6);
@@ -673,29 +720,47 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
     }
   }
 
-  /* ---------- 결재 데스크 ---------- */
+  /* ---------- 결재 데스크 (1F) / 검수 게이트 (2F) ---------- */
   const AD = { x: -6.95, z: 2.45 };
-  B.box(2.5, 0.98, 0.72, C.woodLt, [AD.x, 0.49, AD.z]);
-  B.box(2.6, 0.07, 0.8, C.wood, [AD.x, 1.0, AD.z]);
-  B.box(2.4, 0.55, 0.06, C.woodDk, [AD.x, 0.46, AD.z + 0.38]);
-  // 결재함(서류 트레이) · 종 · 도장
-  B.box(0.42, 0.05, 0.3, '#E7DFCD', [AD.x - 0.72, 1.06, AD.z]);
-  B.box(0.42, 0.04, 0.3, '#F4EDDD', [AD.x - 0.72, 1.1, AD.z]);
-  B.box(0.4, 0.01, 0.28, '#FBF6E8', [AD.x - 0.72, 1.13, AD.z]);
-  B.cyl(0.07, 0.09, 0.06, '#D8B860', [AD.x + 0.05, 1.06, AD.z], [0, 0, 0], 12);
-  B.cyl(0.02, 0.02, 0.14, C.woodDk, [AD.x + 0.05, 1.03, AD.z], [0, 0, 0], 8);
-  B.cyl(0.035, 0.04, 0.1, '#8C6B55', [AD.x + 0.3, 1.08, AD.z], [0, 0, 0], 10);
-  B.box(0.26, 0.02, 0.34, '#FBF6E8', [AD.x + 0.62, 1.04, AD.z], [0, -0.2, 0]);
-  // 데스크 의자
-  B.box(0.48, 0.08, 0.46, C.chair, [AD.x - 0.1, 0.44, AD.z - 0.78]);
-  B.box(0.46, 0.5, 0.07, C.chair, [AD.x - 0.1, 0.72, AD.z - 1.02]);
-  B.cyl(0.04, 0.04, 0.4, C.metal, [AD.x - 0.1, 0.22, AD.z - 0.78], [0, 0, 0], 8);
+  if (DECOR === 'ops') {
+    B.box(2.5, 0.98, 0.72, C.woodLt, [AD.x, 0.49, AD.z]);
+    B.box(2.6, 0.07, 0.8, C.wood, [AD.x, 1.0, AD.z]);
+    B.box(2.4, 0.55, 0.06, C.woodDk, [AD.x, 0.46, AD.z + 0.38]);
+    // 결재함(서류 트레이) · 종 · 도장
+    B.box(0.42, 0.05, 0.3, '#E7DFCD', [AD.x - 0.72, 1.06, AD.z]);
+    B.box(0.42, 0.04, 0.3, '#F4EDDD', [AD.x - 0.72, 1.1, AD.z]);
+    B.box(0.4, 0.01, 0.28, '#FBF6E8', [AD.x - 0.72, 1.13, AD.z]);
+    B.cyl(0.07, 0.09, 0.06, '#D8B860', [AD.x + 0.05, 1.06, AD.z], [0, 0, 0], 12);
+    B.cyl(0.02, 0.02, 0.14, C.woodDk, [AD.x + 0.05, 1.03, AD.z], [0, 0, 0], 8);
+    B.cyl(0.035, 0.04, 0.1, '#8C6B55', [AD.x + 0.3, 1.08, AD.z], [0, 0, 0], 10);
+    B.box(0.26, 0.02, 0.34, '#FBF6E8', [AD.x + 0.62, 1.04, AD.z], [0, -0.2, 0]);
+    // 데스크 의자
+    B.box(0.48, 0.08, 0.46, C.chair, [AD.x - 0.1, 0.44, AD.z - 0.78]);
+    B.box(0.46, 0.5, 0.07, C.chair, [AD.x - 0.1, 0.72, AD.z - 1.02]);
+    B.cyl(0.04, 0.04, 0.4, C.metal, [AD.x - 0.1, 0.22, AD.z - 0.78], [0, 0, 0], 8);
+  } else {
+    /* 검수 게이트 — 2F에서 만든 결과가 1F로 내려가기 전에 통과하는 벤치 */
+    B.box(2.5, 0.07, 0.86, '#D9D3C6', [AD.x, 0.94, AD.z]);
+    B.box(2.56, 0.04, 0.9, C.metalDk, [AD.x, 0.88, AD.z]);
+    for (const sx of [-1.05, 1.05]) for (const sz of [-0.32, 0.32])
+      B.cyl(0.04, 0.05, 0.86, C.metalDk, [AD.x + sx, 0.44, AD.z + sz], [0, 0, 0], 8);
+    B.box(2.3, 0.5, 0.06, '#A8A29A', [AD.x, 0.6, AD.z + 0.42]);
+    // 모니터(검수 결과) + 계기 2개 + OK 스탬프
+    B.box(0.7, 0.44, 0.05, C.dark, [AD.x - 0.7, 1.28, AD.z - 0.24]);
+    G.box(0.64, 0.38, 0.012, '#DDE9F6', [AD.x - 0.7, 1.28, AD.z - 0.212]);
+    for (let k = 0; k < 3; k++) G.box(0.3 + (k % 2) * 0.14, 0.02, 0.004, k === 0 ? '#7FB88A' : '#B7C9DC', [AD.x - 0.84, 1.38 - k * 0.08, AD.z - 0.205]);
+    B.cyl(0.09, 0.09, 0.05, '#E7E2D6', [AD.x + 0.3, 0.98, AD.z], [Math.PI / 2, 0, 0], 14);
+    G.cyl(0.06, 0.06, 0.004, '#8FBF9A', [AD.x + 0.3, 0.985, AD.z + 0.028], [Math.PI / 2, 0, 0], 12);
+    B.box(0.2, 0.06, 0.14, '#8C6B55', [AD.x + 0.78, 1.0, AD.z]);
+    B.box(0.14, 0.1, 0.1, '#B8B2A4', [AD.x + 0.2, 1.02, AD.z]);
+    B.cyl(0.03, 0.03, 0.12, C.metal, [AD.x + 1.02, 1.02, AD.z], [0, 0, 0], 8);
+  }
   // 사인 패널
   const signTex = canvasTex(512, 160, (g, w, h) => {
     g.fillStyle = '#F7EEDC'; g.fillRect(0, 0, w, h);
     g.strokeStyle = '#B99B6C'; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10);
     g.fillStyle = '#4A4033'; g.font = 'bold 62px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('결재 · APPROVAL', w / 2, h / 2 + 4);
+    g.fillText(DECOR === 'ops' ? '결재 · APPROVAL' : '검수 · QA GATE', w / 2, h / 2 + 4);
   });
   const signPanel = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 0.62), new THREE.MeshBasicMaterial({ map: signTex, side: THREE.DoubleSide }));
   signPanel.position.set(AD.x, 2.42, AD.z - 0.05);
@@ -786,12 +851,12 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
   B.box(0.78, 0.58, 0.04, '#DCE4D6', [8.2, 2.95, ROOM.z0 + 0.06]);
   B.box(0.62, 0.46, 0.04, C.woodDk, [1.55, 2.7, ROOM.z0 + 0.03]);
   B.box(0.5, 0.34, 0.03, '#EBDCC4', [1.55, 2.7, ROOM.z0 + 0.06]);
-  // 1F 입간판 (문 옆)
+  // 층 입간판 (문 옆)
   const standTex = canvasTex(256, 256, (g, w, h) => {
     g.fillStyle = '#F8F1E1'; g.fillRect(0, 0, w, h);
     g.strokeStyle = '#B99B6C'; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8);
     g.fillStyle = '#4A4033'; g.textAlign = 'center';
-    g.font = 'bold 76px sans-serif'; g.fillText('1F', w / 2, 108);
+    g.font = 'bold 76px sans-serif'; g.fillText(FLOOR_TAG, w / 2, 108);
     g.font = 'bold 30px sans-serif'; g.fillText('AGENT OFFICE', w / 2, 160);
     g.font = '24px sans-serif'; g.fillStyle = '#8A7C63'; g.fillText('TESSIOS', w / 2, 200);
   });
@@ -826,6 +891,90 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
     scene.add(pool);
   }
 
+  /* ---------- 2F 기술실 전용 설비 ---------- */
+  let deployPod = null, deployT = 0, deployActive = true;
+  if (DECOR === 'tech') {
+    // 서버 랙 2대 (오른벽)
+    for (const [rz, seed] of [[-2.7, 0], [-1.45, 1]]) {
+      B.box(0.62, 1.9, 0.82, '#4E545A', [ROOM.x1 - 0.55, 0.95, rz]);
+      B.box(0.56, 0.06, 0.76, '#3C4146', [ROOM.x1 - 0.55, 1.92, rz]);
+      for (let k = 0; k < 7; k++) {
+        B.box(0.03, 0.1, 0.72, '#5C6268', [ROOM.x1 - 0.24, 0.34 + k * 0.22, rz]);
+        G.box(0.012, 0.03, 0.03, k % 3 === seed % 3 ? '#7FE3A8' : '#E8C06A', [ROOM.x1 - 0.225, 0.36 + k * 0.22, rz - 0.26]);
+      }
+      B.box(0.02, 1.8, 0.02, '#2F3438', [ROOM.x1 - 0.23, 0.95, rz + 0.4]);
+    }
+    // 빌드 보드 — 뒤벽 모니터 3장 + 진행 바
+    const boardTex = canvasTex(512, 300, (g, w, h) => {
+      g.fillStyle = '#22303C'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#8FD4A8'; g.font = 'bold 34px sans-serif'; g.fillText('BUILD · DEPLOY', 26, 48);
+      g.fillStyle = '#5B7183'; g.fillRect(26, 74, w - 52, 12);
+      g.fillStyle = '#8FD4A8'; g.fillRect(26, 74, (w - 52) * 0.78, 12);
+      for (let k = 0; k < 5; k++) {
+        g.fillStyle = k < 4 ? '#8FD4A8' : '#E8C06A';
+        g.beginPath(); g.arc(40 + k * 34, 118, 9, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#3C4C5A'; g.fillRect(56 + k * 34, 112, 56, 6);
+      }
+      for (let k = 0; k < 6; k++) {
+        g.fillStyle = '#4C5F70';
+        g.fillRect(26 + (k % 3) * 156, 158 + Math.floor(k / 3) * 62, 140, 46);
+      }
+      g.fillStyle = '#8FD4A8'; g.fillRect(26, 158, 140, 46);
+    });
+    for (let k = 0; k < 3; k++) {
+      B.box(1.42, 0.86, 0.06, '#2C3A45', [0.2 + k * 1.54, 2.28, ROOM.z0 + 0.1]);
+      const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.74), new THREE.MeshBasicMaterial({ map: boardTex }));
+      scr.position.set(0.2 + k * 1.54, 2.28, ROOM.z0 + 0.14);
+      scene.add(scr);
+    }
+    // 화이트보드에 아키텍처 스케치 (기존 보드 위에 얹는 선)
+    for (let k = 0; k < 5; k++) {
+      G.box(0.34, 0.012, 0.006, '#7C8FA4', [7.35 + k * 0.22, 2.06 + (k % 2) * 0.14, ROOM.z0 + 0.075]);
+    }
+    // 배포 슈트 — 2F에서 1F로 내려가는 관
+    B.cyl(0.26, 0.26, 2.9, '#B9C2C9', [ROOM.x1 - 0.7, 1.62, 2.15], [0, 0, 0], 16);
+    for (let k = 0; k < 5; k++) B.cyl(0.3, 0.3, 0.06, '#8E999F', [ROOM.x1 - 0.7, 0.4 + k * 0.62, 2.15], [0, 0, 0], 16);
+    B.cyl(0.42, 0.3, 0.16, '#8E999F', [ROOM.x1 - 0.7, 0.22, 2.15], [0, 0, 0], 16);
+    const tubeTex = canvasTex(128, 256, (g, w, h) => {
+      g.fillStyle = '#F7F2E6'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#3E4A54'; g.font = 'bold 40px sans-serif'; g.textAlign = 'center';
+      g.fillText('1F', w / 2, 96);
+      g.font = 'bold 22px sans-serif'; g.fillText('DEPLOY', w / 2, 132);
+      g.beginPath(); g.moveTo(w / 2, 170); g.lineTo(w / 2 - 16, 200); g.lineTo(w / 2 + 16, 200); g.closePath(); g.fill();
+    });
+    const tubeLabel = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 1.0), new THREE.MeshBasicMaterial({ map: tubeTex, side: THREE.DoubleSide }));
+    tubeLabel.position.set(ROOM.x1 - 0.7, 1.6, 2.44);
+    scene.add(tubeLabel);
+    deployPod = new THREE.Group();
+    const podB = new Builder();
+    podB.box(0.26, 0.26, 0.26, '#E6D9BE', [0, 0, 0]);
+    podB.box(0.27, 0.05, 0.27, '#C9A87C', [0, 0.02, 0]);
+    const podM = podB.build(matteM, { cast: false, receive: false });
+    if (podM) deployPod.add(podM);
+    deployPod.position.set(ROOM.x1 - 0.7, 2.6, 2.15);
+    deployPod.visible = false;
+    scene.add(deployPod);
+
+    // 계단 입구 — 아래층으로 내려가는 개구부 + 난간
+    B.box(1.5, 0.02, 1.7, '#6E6252', [-4.9, 0.006, 4.5]);
+    for (let k = 0; k < 3; k++) B.box(1.4, 0.18, 0.34, '#B7AB95', [-4.9, -0.09 - k * 0.18, 4.1 + k * 0.36]);
+    for (const sx of [-5.68, -4.12]) {
+      B.cyl(0.03, 0.03, 0.95, C.metalDk, [sx, 0.48, 3.72], [0, 0, 0], 8);
+      B.cyl(0.03, 0.03, 0.95, C.metalDk, [sx, 0.48, 5.28], [0, 0, 0], 8);
+      B.box(0.05, 0.05, 1.62, C.metalDk, [sx, 0.95, 4.5]);
+    }
+    const stairTex = canvasTex(256, 128, (g, w, h) => {
+      g.fillStyle = '#F7F2E6'; g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#3E4A54'; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6);
+      g.fillStyle = '#3E4A54'; g.font = 'bold 54px sans-serif'; g.textAlign = 'center';
+      g.fillText('↓ 1F', w / 2, 88);
+    });
+    const stairSign = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.36), new THREE.MeshBasicMaterial({ map: stairTex, side: THREE.DoubleSide }));
+    stairSign.position.set(-4.9, 1.7, 5.32);
+    scene.add(stairSign);
+    B.box(0.06, 0.6, 0.06, C.metalDk, [-4.9, 1.2, 5.32]);
+  }
+
   /* ---------- 정적 메시 굽기 ---------- */
   const staticMatte = B.build(matteM, { cast: true, receive: true });
   if (staticMatte) scene.add(staticMatte);
@@ -842,8 +991,13 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
   scene.add(hourHand, minHand);
 
   /* ---------- 이동 격자 ---------- */
-  const nav = new Nav();
+  const nav = new Nav(ROOM, DOOR);
   for (const d of DESKS) nav.addRect(d.x - 1.02, d.z - 0.56, d.x + 1.02, d.z + 0.56, 0.24);
+  if (DECOR === 'tech') {
+    nav.addRect(ROOM.x1 - 1.05, -3.2, ROOM.x1, -1.0);   // 서버 랙
+    nav.addRect(ROOM.x1 - 1.15, 1.55, ROOM.x1, 2.75);   // 배포 슈트
+    nav.addRect(-5.8, 3.6, -4.0, 5.5);                  // 계단 개구부
+  }
   nav.addRect(-8.75, -6.45, -5.55, -5.3);        // 소파
   nav.addRect(-7.95, -4.9, -6.28, -3.95);        // 커피 테이블
   nav.addRect(-6.25, -4.66, -5.35, -3.75);       // 안락의자
@@ -1056,9 +1210,11 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
     else B.sph(headR, f.fur, [0, hy, 0], [0, 0, 0], hs);
 
     /* 주둥이 · 코 · 볼 */
-    B.sph(headR * 0.46, mz, [0, hy - headR * 0.30, headR * 0.58], [0, 0, 0], [1.25, 0.86, 0.62]);
-    B.sph(headR * 0.15, f.extra, [0, hy - headR * 0.16, headR * 0.95], [0, 0, 0], [1.15, 0.9, 0.95]);
-    for (const s of [-1, 1]) B.sph(headR * 0.17, '#E8B0A6', [s * headR * 0.64, hy - headR * 0.46, headR * 0.66], [0, 0, 0], [1, 0.62, 0.5]);
+    if (!spec.noMuzzle) {
+      B.sph(headR * 0.46, mz, [0, hy - headR * 0.30, headR * 0.58], [0, 0, 0], [1.25, 0.86, 0.62]);
+      B.sph(headR * 0.15, f.extra, [0, hy - headR * 0.16, headR * 0.95], [0, 0, 0], [1.15, 0.9, 0.95]);
+      for (const s of [-1, 1]) B.sph(headR * 0.17, '#E8B0A6', [s * headR * 0.64, hy - headR * 0.46, headR * 0.66], [0, 0, 0], [1, 0.62, 0.5]);
+    }
 
     /* ---- 종별 특징 ---- */
     if (kind === 'rabbit') {
@@ -1139,6 +1295,52 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
       }
       for (const s of [-1, 1]) B.cone(headR * 0.09, headR * 0.5, '#FFFFFF', [s * headR * 0.32, hy - headR * 0.6, headR * 0.56], [-1.3, 0, s * 0.18], 8);
       B.cap(headR * 0.09, headR * 0.5, f.dark, [0, bodyY - 0.22, -bodyR * 1.02], [1.4, 0, 0]);
+    } else if (kind === 'fox') {
+      /* 뾰족 귀 + 길게 뻗은 주둥이 + 흰 끝의 부푼 꼬리 */
+      for (const s of [-1, 1]) {
+        B.cone(headR * 0.30, headR * 0.80, f.fur, [s * headR * 0.46, hy + headR * 0.92, -headR * 0.02], [0, 0, s * 0.30], 4);
+        B.cone(headR * 0.17, headR * 0.46, f.inner, [s * headR * 0.46, hy + headR * 0.90, headR * 0.10], [0, 0, s * 0.30], 4);
+      }
+      B.cone(headR * 0.30, headR * 0.74, f.fur, [0, hy - headR * 0.28, headR * 0.64], [Math.PI / 2 + 0.16, 0, 0], 10);
+      B.sph(headR * 0.21, f.belly, [0, hy - headR * 0.42, headR * 0.74], [0, 0, 0], [1.15, 0.66, 0.9]);
+      B.cap(headR * 0.33, headR * 1.45, f.fur, [0, bodyY + 0.02, -bodyR * 1.02], [0.95, 0, 0], [1, 1, 0.85]);
+      B.sph(headR * 0.25, f.belly, [0, bodyY + headR * 0.46, -bodyR * 1.62], [0, 0, 0], [1, 1.05, 0.9]);
+    } else if (kind === 'owl') {
+      /* 접시형 얼굴 원판 2장 + 큰 눈 + 노란 부리 + 귀깃 */
+      for (const s of [-1, 1]) {
+        B.cyl(headR * 0.44, headR * 0.44, 0.03, f.belly, [s * headR * 0.34, hy + headR * 0.02, headR * 0.84], [Math.PI / 2, 0, 0], 20);
+        B.cyl(headR * 0.46, headR * 0.46, 0.014, f.inner, [s * headR * 0.34, hy + headR * 0.02, headR * 0.86], [Math.PI / 2, 0, 0], 20);
+      }
+      B.cone(headR * 0.13, headR * 0.32, f.extra, [0, hy - headR * 0.16, headR * 1.0], [Math.PI / 2, 0, 0], 4);
+      for (const s of [-1, 1]) B.cone(headR * 0.16, headR * 0.52, f.fur, [s * headR * 0.52, hy + headR * 0.92, -headR * 0.06], [0, 0, s * 0.42], 5);
+      for (const s of [-1, 1]) B.sph(headR * 0.30, f.dark, [s * (bodyR + 0.02), bodyY, -0.02], [0, 0, s * 0.18], [0.45, 1.2, 0.9]);
+      B.cone(headR * 0.2, headR * 0.52, f.dark, [0, bodyY - 0.16, -bodyR * 0.98], [-1.95, 0, 0], 6);
+    } else if (kind === 'panda') {
+      /* 검은 귀·눈두덩·어깨 띠 — 흰 몸과 대비 */
+      for (const s of [-1, 1]) B.sph(headR * 0.28, f.dark, [s * headR * 0.62, hy + headR * 0.74, -headR * 0.06], [0, 0, 0], [1, 1, 0.55]);
+      B.box(bodyR * 1.62, bodyR * 0.42, bodyR * 1.1, f.dark, [0, bodyY + bodyR * 0.5, 0.0]);
+      for (const s of [-1, 1]) B.sph(bodyR * 0.42, f.dark, [s * (bodyR * 0.62), bodyY - bodyR * 0.5, -bodyR * 0.2], [0, 0, 0], [1, 0.9, 0.9]);
+    } else if (kind === 'beaver') {
+      /* 작은 귀 + 앞니 2개 + 납작하고 넓은 꼬리 */
+      for (const s of [-1, 1]) B.sph(headR * 0.17, f.dark, [s * headR * 0.62, hy + headR * 0.68, -headR * 0.04], [0, 0, 0], [1, 1, 0.6]);
+      for (const s of [-1, 1]) B.box(headR * 0.15, headR * 0.24, 0.02, '#FBF6E8', [s * headR * 0.08, hy - headR * 0.64, headR * 0.90]);
+      B.box(headR * 0.56, 0.07, headR * 0.95, f.dark, [0, bodyY - 0.26, -bodyR * 1.24], [0.18, 0, 0]);
+      for (let k = 0; k < 3; k++) B.box(headR * 0.5, 0.012, 0.02, '#56381F', [0, bodyY - 0.22, -bodyR * 1.24 - 0.12 + k * 0.12]);
+    } else if (kind === 'otter') {
+      /* 작은 귀 + 수염 + 가늘고 긴 꼬리 */
+      for (const s of [-1, 1]) B.sph(headR * 0.15, f.dark, [s * headR * 0.60, hy + headR * 0.64, -headR * 0.05], [0, 0, 0], [1, 1, 0.6]);
+      for (const s of [-1, 1]) for (let k = 0; k < 3; k++)
+        B.box(headR * 0.44, 0.006, 0.006, '#F1E8D6', [s * headR * 0.58, hy - headR * 0.34 + k * 0.055, headR * 0.80], [0, 0, s * (0.12 - k * 0.12)]);
+      B.cap(headR * 0.20, headR * 1.15, f.fur, [0, bodyY - 0.12, -bodyR * 1.0], [1.1, 0, 0], [1, 1, 0.8]);
+    } else if (kind === 'raccoon') {
+      /* 눈가 검은 마스크 + 링 꼬리 + 뾰족 귀 */
+      for (const s of [-1, 1]) {
+        B.cone(headR * 0.24, headR * 0.54, f.fur, [s * headR * 0.50, hy + headR * 0.86, -headR * 0.02], [0, 0, s * 0.26], 4);
+        B.cone(headR * 0.13, headR * 0.32, f.inner, [s * headR * 0.50, hy + headR * 0.84, headR * 0.10], [0, 0, s * 0.26], 4);
+      }
+      B.sph(headR * 0.64, '#2B2E31', [0, hy + headR * 0.10, headR * 0.52], [0, 0, 0], [1.15, 0.34, 0.55]);
+      B.cap(headR * 0.27, headR * 1.2, f.fur, [0, bodyY - 0.02, -bodyR * 1.0], [1.0, 0, 0], [1, 1, 0.85]);
+      for (let k = 0; k < 3; k++) B.cyl(headR * 0.28, headR * 0.28, headR * 0.16, '#3B4045', [0, bodyY + 0.14 + k * 0.17, -bodyR * 1.34 - k * 0.05], [1.0, 0, 0], 12);
     }
 
     const bodyMesh = B.build(matteM, { cast: false, receive: false });
@@ -1158,12 +1360,13 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
 
     /* 눈 (깜빡임) */
     const eyeB = new Builder();
-    const ex = headR * 0.34 * hs[0], ey = hy + headR * 0.09 * hs[1];
-    const ez = headR * hs[2] * 0.9;                       // 늘린 얼굴(얼룩말 등)에서도 눈이 표면에 오도록
+    const ex = headR * (spec.eyeX ?? 0.34) * hs[0], ey = hy + headR * (spec.eyeY ?? 0.09) * hs[1];
+    const ez = headR * hs[2] * (spec.eyeZ ?? 0.9);        // 늘린 얼굴(얼룩말 등)에서도 눈이 표면에 오도록
+    const eyeR = headR * (spec.eyeR ?? 0.165);
     for (const s of [-1, 1]) {
-      if (spec.eyePatch) eyeB.sph(headR * 0.27, f.belly, [s * ex, ey, ez - headR * 0.05], [0, 0, 0], [1.1, 1.05, 0.4]);
-      eyeB.sph(headR * 0.165, '#2B2723', [s * ex, ey, ez], [0, 0, 0], [1, 1.1, 0.7]);
-      eyeB.sph(headR * 0.06, '#FFFFFF', [s * ex + headR * 0.05, ey + headR * 0.11, ez + headR * 0.09]);
+      if (spec.eyePatch) eyeB.sph(headR * (spec.patchR ?? 0.27), spec.patchColor || f.belly, [s * ex, ey, ez - headR * 0.05], [0, 0, 0], [1.1, 1.05, 0.4]);
+      eyeB.sph(eyeR, '#2B2723', [s * ex, ey, ez], [0, 0, 0], [1, 1.1, 0.7]);
+      eyeB.sph(eyeR * 0.36, '#FFFFFF', [s * ex + eyeR * 0.3, ey + eyeR * 0.66, ez + eyeR * 0.54]);
     }
     const eyes = eyeB.build(matteM, { cast: false, receive: false });
     rig.add(eyes);
@@ -1257,7 +1460,8 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
   }
 
   function ids_color(id) {
-    return ({ lemon: '#E9B44C', claude: '#B5835A', gemini: '#6C8FB8', myeonghwa: '#E3A79A', blog: '#D8B87E', reviews: '#C98252', hemory: '#9A8FA8', cloba: '#8C9498' })[id] || '#C2453C';
+    return ({ lemon: '#E9B44C', claude: '#B5835A', gemini: '#6C8FB8', myeonghwa: '#E3A79A', blog: '#D8B87E', reviews: '#C98252', hemory: '#9A8FA8', cloba: '#8C9498',
+      runner: '#C9922E', apps: '#7E9BB8', pipelines: '#D9873F', qa: '#7C8FA4', icaps: '#A5744C', release: '#5F8C7A' })[id] || '#C2453C';
   }
 
   /* ---------- 책상 클릭 판정 ---------- */
@@ -1552,7 +1756,10 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
 
       // 깃발 · 머그 · 김
       const flagOn = this.state === 'awaiting' || this.state === 'handoff';
-      ch.flag.visible = flagOn;
+      const cycA = ((this.t + this.waitPhase) % 5.2);
+      const gesturing = this.state === 'awaiting' ? cycA < 2.2 : this.state === 'handoff';
+      // 깃발은 손을 든 동안만 — 내려 둔 동안 깃대가 몸을 뚫고 보이지 않게
+      ch.flag.visible = flagOn && gesturing;
       if (flagOn) {
         ch.flag.rotation.x = -ch.armR.rotation.x * 0.92;   // 깃대는 세워 둔 채 손을 따라 올라간다
         ch.flag.rotation.z = Math.sin(this.t * 2.1) * 0.06;
@@ -1560,8 +1767,6 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
         ch.flag.children[1].material.color.set(this.state === 'handoff' ? '#C2453C' : '#E0A02E');
       }
       // ⁉ 말풍선 — 손을 든 제스처 동안만(여러 명이 대기해도 8개가 동시에 뜨지 않게)
-      const cycA = ((this.t + this.waitPhase) % 5.2);
-      const gesturing = this.state === 'awaiting' ? cycA < 2.2 : this.state === 'handoff';
       ch.bubble.visible = flagOn && gesturing && this.alpha > 0.25;
       if (ch.bubble.visible) {
         camRight.setFromMatrixColumn(camera.matrixWorld, 0);
@@ -1690,6 +1895,8 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
     setHover(e.clientX, e.clientY);
   });
   canvas.addEventListener('pointerleave', () => canvas.classList.remove('pointing'));
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); running = false; }, false);
+  canvas.addEventListener('webglcontextrestored', () => { running = true; shadowBaked = false; onResize(); }, false);
 
   function select(id) {
     selectedId = id;
@@ -1792,7 +1999,9 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
   function onResize() {
     const w = wrap.clientWidth, h = wrap.clientHeight;
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSmall() ? 1.4 : 1.6));
+    // 전체 보기처럼 한 층이 낮게 들어가면 픽셀비를 낮춰 두 캔버스가 동시에 돌아도 가볍게
+    const cap = h < 330 ? 1.0 : isSmall() ? 1.4 : 1.6;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, cap));
     renderer.setSize(w, h, false);
     fitCamera();
   }
@@ -1803,15 +2012,30 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
   /* ---------- 애니메이션 ---------- */
   const clock = new THREE.Clock();
   let running = true;
+  let paused = false;
   let shadowBaked = false;
   let frame = 0;
 
   function step(dt) {
+    dt = Math.min(dt, 0.1);
     frame++;
     controls.update();
     camera.updateMatrixWorld();
     for (const a of agents.values()) a.update(dt);
     updateMinions(dt);
+    if (deployPod) {
+      // 배포 레일에 '운영 배포'가 움직일 때는 자주, 평소에는 가끔 — 장식이 아니라 신호
+      const period = deployActive ? 9.5 : 26;
+      deployT += dt;
+      const cyc = deployT % period;
+      deployPod.visible = cyc < 2.6;
+      if (deployPod.visible) {
+        const t = cyc / 2.6;
+        deployPod.position.y = 2.62 - t * t * 1.95;
+        deployPod.rotation.y = t * 2.4;
+        deployPod.scale.setScalar(1 - t * 0.18);
+      }
+    }
     if (selectedId) {
       const a = agents.get(selectedId);
       if (a) highlight.position.set(a.pos.x, 0.03, a.pos.z);
@@ -1829,7 +2053,7 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
   }
   function animate() {
     requestAnimationFrame(animate);
-    if (!running) return;
+    if (!running || paused) return;
     step(Math.min(clock.getDelta(), 0.05));
     renderFrame();
   }
@@ -1872,8 +2096,20 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
 
   animate();
 
+  function setDeployActive(v) {
+    deployActive = !!v;
+    if (!deployActive && deployPod) { deployPod.visible = false; deployT = 0; }
+  }
+  function setPaused(v) {
+    const next = !!v;
+    if (paused && !next) clock.getDelta();
+    paused = next;
+    if (!paused) { onResize(); renderFrame(); }
+  }
+  function refreshLabels() { if (onFrame) onFrame(); }
+
   return {
-    setData, project, select, clearSelect, focus, resetView, zoomBy, resize,
+    setData, project, select, clearSelect, focus, resetView, zoomBy, resize, setPaused, setDeployActive, refreshLabels, floor: FLOOR,
     setFrameHandler, renderer, scene, camera, controls, step, renderFrame, advance,
     debug: () => [...agents.values()].map(a => ({
       id: a.id, state: a.state, mode: a.mode, path: a.path.length, wp: a.wp,
@@ -1896,4 +2132,18 @@ const SPECS = {
   reviews:   { kind: 'tiger',    desk: 6, headR: 0.33,  headY: 1.03, bodyR: 0.265, eyePatch: true, bodyTex: 'tiger', headTex: 'tiger' }, // 호랑이
   hemory:    { kind: 'rhino',    desk: 7, headR: 0.30,  headY: 0.98, headTopF: 1.35, bodyR: 0.30, wide: 1.15 }, // 코뿔소
   cloba:     { kind: 'elephant', desk: 3, headR: 0.32,  headY: 1.01, headTopF: 1.15, bodyR: 0.31, wide: 1.12 }, // 코끼리
+
+  /* ---- 2F 기술실 ---- */
+  runner:    { kind: 'otter',    desk: 0, headR: 0.31, headY: 1.02, bodyR: 0.25 },                        // 수달
+  apps:      { kind: 'panda',    desk: 1, headR: 0.34, headY: 1.04, headTopF: 1.15, bodyR: 0.28, wide: 1.12, eyePatch: true, patchR: 0.30, patchColor: '#2C2B27' }, // 판다
+  pipelines: { kind: 'fox',      desk: 2, headR: 0.31, headY: 1.03, headScale: [1, 0.95, 1.06], bodyR: 0.25, headTopF: 1.5 }, // 여우
+  qa:        { kind: 'owl',      desk: 3, headR: 0.36, headY: 1.06, headTopF: 1.22, bodyR: 0.29, wide: 1.12, noMuzzle: true, eyeR: 0.235, eyeX: 0.36, eyeY: 0.04, eyeZ: 0.96, shoulderY: 0.72 }, // 부엉이
+  icaps:     { kind: 'beaver',   desk: 4, headR: 0.32, headY: 1.02, bodyR: 0.29, wide: 1.16, headTopF: 1.15 }, // 비버
+  release:   { kind: 'raccoon',  desk: 5, headR: 0.32, headY: 1.03, headTopF: 1.3, bodyR: 0.26, eyePatch: true, patchR: 0.24, patchColor: '#2B2E31' }, // 너구리
+};
+
+/* 층별 설정 — app.js가 두 층을 각각 initOffice로 세운다 */
+export const FLOOR_CFG = {
+  '1f': { floor: '1f', tag: '1F', decor: 'ops', room: ROOM_OPS, door: DOOR_OPS, desks: DESKS_OPS, deskOf: DESK_OF_OPS, palette: C_OPS },
+  '2f': { floor: '2f', tag: '2F', decor: 'tech', room: ROOM_OPS, door: DOOR_OPS, desks: DESKS_TECH, deskOf: DESK_OF_TECH, palette: C_TECH },
 };

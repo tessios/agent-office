@@ -11,6 +11,13 @@ const FUR = {
   reviews:  { fur: '#EE7418', fur2: '#C05E1C', belly: '#FFF4E4', inner: '#F3C7A0', line: '#1B1B1B', accent: '#1B1B1B' },
   hemory:   { fur: '#8E949B', fur2: '#6B7178', belly: '#DDDFE1', inner: '#A9AFB4', line: '#4B5158', accent: '#F0E8D7' },
   cloba:    { fur: '#9CB0C6', fur2: '#7E93AA', belly: '#DCE4EE', inner: '#E7A7AE', line: '#4E575F', accent: '#FFFFFF' },
+  /* 2F 기술실 */
+  pipelines:{ fur: '#D9873F', fur2: '#A75F22', belly: '#FBEFDD', inner: '#F0C8A0', line: '#412816', accent: '#412816' },
+  qa:       { fur: '#B9A385', fur2: '#7B6A52', belly: '#F6EEDF', inner: '#D8C6A8', line: '#5B4C36', accent: '#D39A2B' },
+  icaps:    { fur: '#A5744C', fur2: '#6E462A', belly: '#EFDCC4', inner: '#C79E78', line: '#3A2413', accent: '#FBF6E8' },
+  apps:     { fur: '#F2EFE6', fur2: '#DFDBD0', belly: '#FFFFFF', inner: '#2E2C29', line: '#2B2A27', accent: '#2B2A27' },
+  runner:   { fur: '#8C7552', fur2: '#5C4A30', belly: '#E9DDC6', inner: '#BC9F77', line: '#2E251A', accent: '#2E251A' },
+  release:  { fur: '#9AA0A6', fur2: '#6B7278', belly: '#E9E6DE', inner: '#C6C2B8', line: '#282C31', accent: '#2B2E31' },
 };
 
 function eyes(x1, x2, y, closed) {
@@ -133,6 +140,74 @@ function animalHead(id, st) {
         <path d="M44 62c2 2 4 3 6 3M56 62c-2 2-4 3-6 3" stroke="${f.fur2}" stroke-width="1.2" fill="none"/>
         <path d="M41 60l-5 9 4 1 4-8zM59 60l5 9-4 1-4-8z" fill="${f.accent}"/>
         <ellipse cx="34" cy="52" rx="3.4" ry="2.2" fill="#E8B6B0" opacity=".5"/><ellipse cx="66" cy="52" rx="3.4" ry="2.2" fill="#E8B6B0" opacity=".5"/>
+      </g>`;
+    case 'pipelines': // 여우
+      return `<g>
+        <path d="M32 30L28 11l17 9z" fill="${f.fur}"/><path d="M34 27l-2-9 8 4z" fill="${f.inner}"/>
+        <path d="M68 30L72 11 55 20z" fill="${f.fur}"/><path d="M66 27l2-9-8 4z" fill="${f.inner}"/>
+        <circle cx="50" cy="45" r="22" fill="${f.fur}"/>
+        <path d="M31 47q4-8 9-4-3 3-2 7zM69 47q-4-8-9-4 3 3 2 7z" fill="${f.belly}" opacity=".85"/>
+        <ellipse cx="50" cy="57" rx="10" ry="7.5" fill="${f.belly}"/>
+        ${eyes(42, 58, 43, closed)}
+        <path d="M50 51.6l3.2-1.8 3.2 1.8-3.2 2.6z" fill="${f.line}"/>
+        <path d="M50 54.2v2.8M50 57q-2.6 2.2-4.6.2M50 57q2.6 2.2 4.6.2" stroke="${f.line}" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      </g>`;
+    case 'qa': // 부엉이
+      return `<g>
+        <path d="M31 27l-6-14 14 6z" fill="${f.fur}"/><path d="M69 27l6-14-14 6z" fill="${f.fur}"/>
+        <circle cx="50" cy="46" r="23" fill="${f.fur}"/>
+        <ellipse cx="40" cy="45" rx="12" ry="13.5" fill="${f.belly}"/>
+        <ellipse cx="60" cy="45" rx="12" ry="13.5" fill="${f.belly}"/>
+        <circle cx="40" cy="45" r="7.6" fill="#FFFFFF" stroke="${f.fur2}" stroke-width="1.1"/>
+        <circle cx="60" cy="45" r="7.6" fill="#FFFFFF" stroke="${f.fur2}" stroke-width="1.1"/>
+        <circle cx="40" cy="45" r="4" fill="#2A2723"/><circle cx="60" cy="45" r="4" fill="#2A2723"/>
+        <circle cx="41.5" cy="43.5" r="1.3" fill="#fff"/><circle cx="61.5" cy="43.5" r="1.3" fill="#fff"/>
+        <path d="M50 51.5l-3.4 4.6h6.8z" fill="${f.accent}"/>
+        <path d="M37 63q13 6 26 0" stroke="${f.fur2}" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".7"/>
+      </g>`;
+    case 'apps': // 판다
+      return `<g>
+        <circle cx="32" cy="26" r="7.6" fill="${f.accent}"/><circle cx="68" cy="26" r="7.6" fill="${f.accent}"/>
+        <circle cx="50" cy="45" r="22" fill="${f.fur}" stroke="#E2DED3" stroke-width="1"/>
+        <ellipse cx="41" cy="43" rx="7.4" ry="9" fill="${f.accent}" transform="rotate(-14 41 43)"/>
+        <ellipse cx="59" cy="43" rx="7.4" ry="9" fill="${f.accent}" transform="rotate(14 59 43)"/>
+        <circle cx="41.4" cy="43" r="2.7" fill="#fff"/><circle cx="58.6" cy="43" r="2.7" fill="#fff"/>
+        <ellipse cx="50" cy="56" rx="8" ry="6" fill="${f.belly}"/>
+        <path d="M47.2 53.4h5.6l-2.8 2.8z" fill="${f.accent}"/>
+        <path d="M50 56.2v2.4M50 58.4q-2.2 1.8-4 .2M50 58.4q2.2 1.8 4 .2" stroke="${f.line}" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      </g>`;
+    case 'icaps': // 비버
+      return `<g>
+        <circle cx="34" cy="29" r="6.2" fill="${f.fur2}"/><circle cx="66" cy="29" r="6.2" fill="${f.fur2}"/>
+        <circle cx="50" cy="45" r="22" fill="${f.fur}"/>
+        <ellipse cx="50" cy="56" rx="12" ry="8" fill="${f.belly}"/>
+        ${eyes(42, 58, 43, closed)}
+        <ellipse cx="50" cy="52.6" rx="3.8" ry="2.8" fill="${f.line}"/>
+        <rect x="46.3" y="55.4" width="3.3" height="7.2" rx="1" fill="#FFFFFF" stroke="#E4DCCB" stroke-width=".6"/>
+        <rect x="50.4" y="55.4" width="3.3" height="7.2" rx="1" fill="#FFFFFF" stroke="#E4DCCB" stroke-width=".6"/>
+        <g stroke="${f.fur2}" stroke-width="1" opacity=".7"><path d="M37 60l-7 2M63 60l7 2M37 63l-7 4M63 63l7 4"/></g>
+      </g>`;
+    case 'runner': // 수달
+      return `<g>
+        <circle cx="35" cy="30" r="5" fill="${f.fur2}"/><circle cx="65" cy="30" r="5" fill="${f.fur2}"/>
+        <circle cx="50" cy="45" r="22" fill="${f.fur}"/>
+        <ellipse cx="50" cy="54" rx="13" ry="9.5" fill="${f.belly}"/>
+        ${eyes(42, 58, 43, closed)}
+        <path d="M47 51.4l3-1.8 3 1.8-3 2.4z" fill="${f.line}"/>
+        <path d="M50 54v2M50 56q-2.4 2-4.2.2M50 56q2.4 2 4.2.2" stroke="${f.line}" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <g stroke="${f.belly}" stroke-width="1.1" opacity=".95" stroke-linecap="round"><path d="M36 54l-9-2M36 56.5l-9 1.5M64 54l9-2M64 56.5l9 1.5"/></g>
+      </g>`;
+    case 'release': // 너구리
+      return `<g>
+        <path d="M32 28l-3-15 15 8z" fill="${f.fur}"/><path d="M34 25l-1.6-8 7 4z" fill="${f.inner}"/>
+        <path d="M68 28l3-15-15 8z" fill="${f.fur}"/><path d="M66 25l1.6-8-7 4z" fill="${f.inner}"/>
+        <circle cx="50" cy="45" r="22" fill="${f.fur}"/>
+        <path d="M28 40q22-9 44 0v10q-22 9-44 0z" fill="${f.accent}" opacity=".9"/>
+        <ellipse cx="50" cy="57" rx="10" ry="7" fill="${f.belly}"/>
+        <circle cx="42" cy="42" r="4.6" fill="#F5F2EA"/><circle cx="58" cy="42" r="4.6" fill="#F5F2EA"/>
+        <circle cx="42" cy="42" r="2.4" fill="#2A2723"/><circle cx="58" cy="42" r="2.4" fill="#2A2723"/>
+        <path d="M47 53l3-1.6 3 1.6-3 2.2z" fill="#2B2E31"/>
+        <path d="M50 55v2.4M50 57.4q-2.4 2-4.2.2M50 57.4q2.4 2 4.2.2" stroke="${f.line}" stroke-width="1.2" fill="none" stroke-linecap="round"/>
       </g>`;
   }
   return '';

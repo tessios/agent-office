@@ -1,13 +1,18 @@
 /* ============================================================================
-   에이전트 사무실 — 데이터 · 패널 · 상세 시트
-   office-status.json 하나를 읽어 3D 사무실과 패널을 함께 갱신한다.
+   에이전트 사무실 v3 — 2층 건물 (1F 운영실 · 2F 기술실)
+   office-status.json 하나를 읽어 두 층의 3D 사무실과 패널을 함께 갱신한다.
 ============================================================================ */
-
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const STORE_KEY = 'agent_office_ack_v1';
 const VIEW_KEY = 'agent_office_view_v1';
+const FLOOR_KEY = 'agent_office_floor_v1';
+
+const FLOORS = {
+  '1f': { id: '1f', name: '운영실', short: '1F', tag: '1F 운영실' },
+  '2f': { id: '2f', name: '기술실', short: '2F', tag: '2F 기술실' },
+};
 
 const STATE = {
   working:  { label: '작업 중',   color: 'var(--work)',    icon: '💻' },
@@ -18,7 +23,10 @@ const STATE = {
 };
 const ORDER = { awaiting: 0, handoff: 1, working: 2, idle: 3, offline: 4 };
 
-const state = { data: null, acks: {}, view: 'floor', sheetId: null, office: null, labels: new Map() };
+const state = {
+  data: null, acks: {}, view: 'floor', floor: '1f',
+  sheetId: null, offices: { '1f': null, '2f': null }, labels: new Map(), ready: {},
+};
 
 /* ---------------------------------------------------------------- helpers */
 function loadAcks() { try { state.acks = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { state.acks = {}; } }
@@ -45,7 +53,10 @@ function fmtWait(iso) {
 }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const byId = id => (state.data?.agents || []).find(a => a.id === id);
+const floorOf = a => (a?.floor === '2f' ? '2f' : '1f');
+const agentsOf = f => (state.data?.agents || []).filter(a => floorOf(a) === f);
 const agentSvg = (id, st) => (typeof animalSVG === 'function' ? animalSVG(id, st) : '');
+const floorTag = a => FLOORS[floorOf(a)]?.short || '1F';
 
 /* ---------------------------------------------------------------- counts */
 function renderCounts() {
@@ -54,28 +65,51 @@ function renderCounts() {
   agents.forEach(a => counts[a.state] = (counts[a.state] || 0) + 1);
   const parts = ['working', 'awaiting', 'handoff', 'idle', 'offline'].filter(k => counts[k])
     .map(k => `<span class="count" data-s="${k}"><i></i>${STATE[k].label} <b>${counts[k]}</b></span>`);
-  $('#counts').innerHTML = parts.join('') || `<span class="count">직원 없음</span>`;
-  const active = agents.filter(a => a.state !== 'offline').length;
+  const f1 = agentsOf('1f').length, f2 = agentsOf('2f').length;
+  const splits = `<span class="count fcount" data-f="1f"><em>1F</em><b>${f1}</b></span><span class="count fcount tech" data-f="2f"><em>2F</em><b>${f2}</b></span>`;
+  $('#counts').innerHTML = (parts.length ? parts.join('') : `<span class="count">직원 없음</span>`) + splits;
+  const visible = visibleFloors();
+  const active = agents.filter(a => a.state !== 'offline' && visible.includes(floorOf(a))).length;
   $('#badgeCount').textContent = `${active}명 근무`;
-  $('#floorSub').textContent = `${state.data?.meta?.floor || 'TESSIOS 1F'} · 업무 존 · 라운지 · 결재 데스크`;
+  $('#r1count').textContent = `${f1}명`;
+  $('#r2count').textContent = `${f2}명`;
+  $('#floorSub').textContent = floorSubText();
+}
+function visibleFloors() {
+  return state.floor === 'all' ? ['1f', '2f'] : [state.floor];
+}
+function floorSubText() {
+  if (state.floor === 'all') {
+    const n = (state.data?.agents || []).length;
+    return `2층 건물 · 1F+2F ${n}명`;
+  }
+  const f = FLOORS[state.floor];
+  const n = agentsOf(state.floor).length;
+  const rooms = state.data?.meta?.floors?.find(x => x.id === state.floor)?.rooms;
+  return `${f.tag} · ${n}명${rooms ? ' · ' + rooms : ''}`;
 }
 
 /* ---------------------------------------------------------------- labels */
+function labelRoot(floor) { return $(`#labels${floor === '2f' ? '2' : '1'}`); }
+
 function buildLabels() {
-  const root = $('#labels');
-  root.innerHTML = '';
   state.labels.clear();
-  for (const a of state.data?.agents || []) {
-    const el = document.createElement('button');
-    el.className = 'olabel';
-    el.dataset.id = a.id;
-    el.dataset.state = a.state;
-    el.type = 'button';
-    const short = String(a.name || '').replace(/\s*담당$/, '');
-    el.innerHTML = `<i></i><span class="nm">${esc(short)}</span><span class="ctx">${a.ctx_pct ?? 0}%</span><span class="bub">${STATE[a.state]?.icon || ''}</span>`;
-    el.addEventListener('click', (e) => { e.stopPropagation(); openSheet(a.id); state.office?.select(a.id); });
-    root.appendChild(el);
-    state.labels.set(a.id, el);
+  for (const floor of ['1f', '2f']) {
+    const root = labelRoot(floor);
+    if (!root) continue;
+    root.innerHTML = '';
+    for (const a of agentsOf(floor)) {
+      const el = document.createElement('button');
+      el.className = 'olabel';
+      el.dataset.id = a.id;
+      el.dataset.state = a.state;
+      el.type = 'button';
+      const short = String(a.name || '').replace(/\s*담당$/, '');
+      el.innerHTML = `<i></i><span class="nm">${esc(short)}</span><span class="ctx">${a.ctx_pct ?? 0}%</span><span class="bub">${STATE[a.state]?.icon || ''}</span>`;
+      el.addEventListener('click', (e) => { e.stopPropagation(); openSheet(a.id); state.offices[floor]?.select(a.id); });
+      root.appendChild(el);
+      state.labels.set(a.id, el);
+    }
   }
   updateLabels();
 }
@@ -97,18 +131,25 @@ function updateLabels() {
   }
 }
 function positionLabels() {
-  if (!state.office || state.view !== 'floor') return;
+  if (state.view !== 'floor') return;
+  for (const floor of ['1f', '2f']) positionFloorLabels(floor);
+}
+function positionFloorLabels(floor) {
+  const off = state.offices[floor];
+  const root = labelRoot(floor);
+  if (!off || !root || root.style.display === 'none') return;
   const placed = [];
   const items = [];
-  for (const [id, el] of state.labels) {
-    const p = state.office.project(id);
+  for (const a of agentsOf(floor)) {
+    const el = state.labels.get(a.id);
+    if (!el) continue;
+    const p = off.project(a.id);
     if (!p || !p.visible) { el.style.display = 'none'; continue; }
     el.style.display = '';
     const W = el.offsetWidth || 70, H = el.offsetHeight || 20;
-    const x = Math.min(Math.max(p.x, W / 2 + 6), (el.parentElement.clientWidth || 400) - W / 2 - 6);
-    items.push({ el, id, x, y: p.y - 8, w: W, h: H });
+    const x = Math.min(Math.max(p.x, W / 2 + 6), (root.clientWidth || 400) - W / 2 - 6);
+    items.push({ el, id: a.id, x, y: p.y - 8, w: W, h: H });
   }
-  // 겹치는 이름표는 최대 두 번만 살짝 위로 (그 이상 밀면 화면 밖으로 나간다)
   items.sort((a, b) => a.y - b.y);
   for (const it of items) {
     let y = it.y;
@@ -131,8 +172,9 @@ function renderApprovals() {
   $('#apList').innerHTML = list.length ? list.map(a => {
     const from = byId(a.from);
     const longWait = (Date.now() - new Date(a.requested_at)) > 12 * 3600 * 1000;
+    const fl = from ? floorTag(from) : (a.floor === '2f' ? '2F' : '1F');
     return `<li class="ap" data-p="${a.priority ?? 3}">
-      <div class="ap-top"><span class="prio">P${a.priority ?? 3}</span><span class="ap-kind">${esc(a.kind || '확인')}</span></div>
+      <div class="ap-top"><span class="prio">P${a.priority ?? 3}</span><span class="ap-floor ${fl === '2F' ? 'tech' : ''}">${fl}</span><span class="ap-kind">${esc(a.kind || '확인')}</span></div>
       <p class="ap-title">${esc(a.title)}</p>
       <div class="ap-meta"><span class="dot"></span>${esc(from?.name || '—')}<span>·</span><span>${fmtAgo(a.requested_at)} 접수</span></div>
       ${a.note ? `<p class="ap-note">${esc(a.note)}</p>` : ''}
@@ -156,6 +198,7 @@ function renderApprovals() {
   $('#ackHead').classList.toggle('hidden', acked.length === 0);
   $('#ackCount').textContent = acked.length;
   renderAcks();
+  if (typeof renderHub === 'function') renderHub();
 }
 function renderAcks() {
   const acked = Object.entries(state.acks)
@@ -167,14 +210,14 @@ function renderAcks() {
   }));
 }
 
-/* ---------------------------------------------------------------- pipeline */
-function renderPipeline() {
-  const p = state.data?.pipeline;
+/* ---------------------------------------------------------------- pipelines */
+const arrow = `<div class="pl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14M14 7l5 5-5 5"/></svg></div>`;
+
+function railHTML(p) {
   const stages = p?.stages || [];
   const items = p?.items || [];
-  if (!stages.length) { $('#plRail').innerHTML = `<div class="empty">결재 라인 정보가 없습니다.</div>`; return; }
-  const arrow = `<div class="pl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14M14 7l5 5-5 5"/></svg></div>`;
-  $('#plRail').innerHTML = stages.map((s, i) => {
+  if (!stages.length) return `<div class="empty">라인 정보가 없습니다.</div>`;
+  return stages.map((s, i) => {
     const mine = items.filter(it => it.stage === s.id);
     const agent = byId(s.agent);
     return `<div class="stage">
@@ -182,7 +225,17 @@ function renderPipeline() {
       <ul>${mine.length ? mine.map(it => `<li class="${it.status}"><i></i>${esc(it.title)}</li>`).join('') : `<li><span class="none">비어 있음</span></li>`}</ul>
     </div>` + (i < stages.length - 1 ? arrow : '');
   }).join('');
-  $('#plSummary').textContent = stages.map(s => `${s.name} ${items.filter(it => it.stage === s.id).length}`).join(' → ');
+}
+function renderPipeline() {
+  const p = state.data?.pipeline;
+  $('#plRail').innerHTML = railHTML(p);
+  const stages = p?.stages || [], items = p?.items || [];
+  $('#plSummary').textContent = stages.length ? stages.map(s => `${s.name} ${items.filter(it => it.stage === s.id).length}`).join(' → ') : '';
+
+  const d = state.data?.deploy;
+  $('#dpRail').innerHTML = railHTML(d);
+  const ds = d?.stages || [], di = d?.items || [];
+  $('#dpSummary').textContent = ds.length ? ds.map(s => `${s.name} ${di.filter(it => it.stage === s.id).length}`).join(' → ') : '';
 }
 
 /* ---------------------------------------------------------------- handoff · rules */
@@ -195,7 +248,7 @@ function renderHandoff() {
     const desc = a.state === 'handoff' ? '새 세션으로 교대 권장'
       : a.ctx_pct >= 85 ? `맥락 ${a.ctx_pct}% — 곧 한계`
       : `맥락 ${a.ctx_pct}% · 압축 ${a.compactions}회`;
-    return `<li class="${a.state === 'handoff' ? '' : 'warn'}"><div><div class="h-name">${esc(a.name)}</div><div class="h-desc">${desc}</div></div></li>`;
+    return `<li class="${a.state === 'handoff' ? '' : 'warn'}"><div><div class="h-name">${esc(a.name)} <span class="fchip ${floorOf(a) === '2f' ? 'tech' : ''}">${floorTag(a)}</span></div><div class="h-desc">${desc}</div></div></li>`;
   });
   $('#hoCount').textContent = rows.length;
   $('#hoList').innerHTML = rows.length ? rows.join('') : `<li style="border-left-color:var(--rest)"><div class="h-name">모두 안정</div><div class="h-desc">교대가 필요한 세션이 없습니다.</div></li>`;
@@ -203,28 +256,44 @@ function renderHandoff() {
 function renderRules() {
   const rules = state.data?.rules || [];
   $('#ruCount').textContent = rules.length;
-  $('#ruList').innerHTML = rules.map(r => `<li class="rule"><span class="hits">${r.hits ?? 0}</span><b>${esc(r.title)}</b><p>${esc(r.body)}</p></li>`).join('')
+  $('#ruList').innerHTML = rules.map(r => `<li class="rule"><span class="hits">${r.hits ?? 0}</span><b>${r.scope ? `<i class="scope">${esc(r.scope)}</i>` : ''}${esc(r.title)}</b><p>${esc(r.body)}</p></li>`).join('')
     || `<li class="empty">규칙이 없습니다.</li>`;
 }
 
 /* ---------------------------------------------------------------- staff list */
+function staffRow(a) {
+  return `<button class="srow" role="listitem" data-state="${a.state}" data-id="${a.id}" data-floor="${floorOf(a)}">
+    <span class="ava" aria-hidden="true"><svg viewBox="4 6 92 96">${agentSvg(a.id, a.state)}</svg></span>
+    <span style="min-width:0">
+      <h4><i></i>${esc(a.name)}<span class="fchip ${floorOf(a) === '2f' ? 'tech' : ''}">${floorTag(a)}</span><span class="pill" style="font-weight:600">${esc(a.room || '')}</span></h4>
+      <p>${esc(a.task || '')}</p>
+      <span class="smeta"><span>${STATE[a.state]?.label || a.state}</span><span>·</span><span>${a.ctx_pct ?? 0}%</span><span>·</span><span>압축 ${a.compactions ?? 0}</span><span>·</span><span>${esc(a.model || '')}</span></span>
+    </span>
+    <span class="sright"><b>${a.ctx_pct ?? 0}%</b>${fmtAgo(a.last_active)}</span>
+  </button>`;
+}
 function renderStaffList() {
-  const agents = [...(state.data?.agents || [])].sort((a, b) => (ORDER[a.state] ?? 9) - (ORDER[b.state] ?? 9));
-  $('#staffList').innerHTML = agents.map(a => `
-    <button class="srow" role="listitem" data-state="${a.state}" data-id="${a.id}">
-      <span class="ava" aria-hidden="true"><svg viewBox="4 6 92 96">${agentSvg(a.id, a.state)}</svg></span>
-      <span style="min-width:0">
-        <h4><i></i>${esc(a.name)}<span class="pill" style="font-weight:600">${esc(a.room || '')}</span></h4>
-        <p>${esc(a.task || '')}</p>
-        <span class="smeta"><span>${STATE[a.state]?.label || a.state}</span><span>·</span><span>${a.ctx_pct ?? 0}%</span><span>·</span><span>압축 ${a.compactions ?? 0}</span><span>·</span><span>${esc(a.model || '')}</span></span>
-      </span>
-      <span class="sright"><b>${a.ctx_pct ?? 0}%</b>${fmtAgo(a.last_active)}</span>
-    </button>`).join('') || `<div class="empty">직원 정보가 없습니다.</div>`;
+  const groups = state.floor === 'all' ? ['2f', '1f'] : [state.floor];
+  const html = groups.map(f => {
+    const agents = agentsOf(f).sort((a, b) => (ORDER[a.state] ?? 9) - (ORDER[b.state] ?? 9));
+    if (!agents.length) return '';
+    const head = state.floor === 'all'
+      ? `<div class="list-floor ${f === '2f' ? 'tech' : ''}"><b>${FLOORS[f].short}</b> ${FLOORS[f].name}<span>${agents.length}명</span></div>`
+      : '';
+    return head + agents.map(staffRow).join('');
+  }).join('');
+  $('#staffList').innerHTML = html || `<div class="empty">직원 정보가 없습니다.</div>`;
   $$('#staffList .srow').forEach(el => el.addEventListener('click', () => {
     openSheet(el.dataset.id);
     if (state.view === 'list') return;
-    state.office?.select(el.dataset.id);
+    state.offices[el.dataset.floor]?.select(el.dataset.id);
   }));
+}
+
+/* ---------------------------------------------------------------- 배포 신호 */
+function hasDeploying() {
+  const d = state.data?.deploy;
+  return !!(d && (d.items || []).some(it => it.stage === 'ship' && it.status === 'moving'));
 }
 
 /* ---------------------------------------------------------------- meta */
@@ -243,11 +312,105 @@ function renderMeta() {
   } else banner.classList.add('hidden');
 }
 
+/* ---------------------------------------------------------------- 빠른 허브 */
+function renderHub() {
+  const agents = state.data?.agents || [];
+  const approvals = (state.data?.approvals || []).filter(a => !state.acks[a.id]);
+  const meta = state.data?.meta?.hub || {};
+  const working = agents.filter(a => a.state === 'working').length;
+  const f2 = agentsOf('2f').length;
+  $('#hubTaskCount').textContent = `${approvals.length + (meta.tasks_open || 0)}건`;
+  $('#hubNoteCount').textContent = meta.notes_indexed ? `${meta.notes_indexed}건` : '—';
+  $('#hubAiCount').textContent = `${approvals.length}건`;
+  $('#hubAiDesc').textContent = `레몬과 ${agents.length}명(2F ${f2}명) 중 ${working}명 작업 중 · 결재 대기 ${approvals.length}건.`;
+}
+
+const FOCUS_TOTAL = 25 * 60;
+const focus = { left: FOCUS_TOTAL, running: false, timer: null };
+const clock2 = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+function paintFocus() {
+  const card = $('#focusCard');
+  if (!card) return;
+  $('#focusTime').textContent = clock2(focus.left);
+  card.classList.toggle('run', focus.running);
+  card.classList.toggle('done', focus.left === 0 && !focus.running);
+  const btn = $('#focusBtn');
+  if (focus.running) btn.innerHTML = 'Pause <span aria-hidden="true">❚❚</span>';
+  else if (focus.left === 0) btn.innerHTML = 'Again <span aria-hidden="true">↻</span>';
+  else if (focus.left < FOCUS_TOTAL) btn.innerHTML = 'Resume <span aria-hidden="true">▸</span>';
+  else btn.innerHTML = 'Start Focus <span aria-hidden="true">▸</span>';
+  $('#focusReset').hidden = focus.left === FOCUS_TOTAL && !focus.running;
+  $('#focusHint').textContent = focus.left === 0 ? '끝났습니다. 잠깐 쉬어 가세요.'
+    : focus.running ? '집중 중 · 한 번에 한 가지.'
+    : focus.left < FOCUS_TOTAL ? '잠시 멈췄습니다.' : 'one step at a time.';
+}
+function stopFocus() { focus.running = false; clearInterval(focus.timer); focus.timer = null; paintFocus(); }
+function startFocus() {
+  if (focus.left === 0) focus.left = FOCUS_TOTAL;
+  focus.running = true;
+  clearInterval(focus.timer);
+  focus.timer = setInterval(() => {
+    focus.left = Math.max(0, focus.left - 1);
+    if (focus.left === 0) { stopFocus(); toast('집중 25분 완료 · 잠깐 쉬어 가세요'); }
+    else paintFocus();
+  }, 1000);
+  paintFocus();
+}
+function wireHub() {
+  $('#focusBtn').addEventListener('click', () => (focus.running ? stopFocus() : startFocus()));
+  $('#focusReset').addEventListener('click', () => { stopFocus(); focus.left = FOCUS_TOTAL; paintFocus(); toast('타이머를 25:00으로 되돌렸습니다'); });
+  const goApprovals = () => {
+    document.querySelector('.col-left')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('#apList')?.animate([{ background: '#FBF2E2' }, { background: 'transparent' }], { duration: 900 });
+    toast('레몬 — 결재 대기함에서 확인할 수 있습니다');
+  };
+  $('#aiBtn').addEventListener('click', goApprovals);
+  $('#tabLemon').addEventListener('click', goApprovals);
+  $$('.tabbar [data-nav]').forEach(el => el.addEventListener('click', () => {
+    $$('.tabbar [data-nav]').forEach(x => x.classList.remove('on'));
+    el.classList.add('on');
+  }));
+  paintFocus();
+}
+
+/* ---------------------------------------------------------------- 건물 요약 (모바일 전체 보기) */
+function renderFloorSummary() {
+  const box = $('#floorSummary');
+  if (!box) return;
+  box.innerHTML = ['2f', '1f'].map(f => {
+    const list = agentsOf(f);
+    const c = {};
+    list.forEach(a => c[a.state] = (c[a.state] || 0) + 1);
+    const rows = ['working', 'awaiting', 'handoff', 'idle', 'offline'].filter(k => c[k])
+      .map(k => `<span data-s="${k}"><em></em>${STATE[k].label} <b>${c[k]}</b></span>`).join('');
+    return `<button class="fsum ${f === '2f' ? 'tech' : ''}" data-floor="${f}">
+      <div class="fs-top"><b>${FLOORS[f].short}</b><span>${FLOORS[f].name}</span><i>${list.length}명</i></div>
+      <div class="fs-rows">${rows || '<span>직원 없음</span>'}</div>
+      <div class="fs-go">들어가기 →</div>
+    </button>`;
+  }).join('');
+  box.querySelectorAll('[data-floor]').forEach(b => b.addEventListener('click', () => applyFloor(b.dataset.floor)));
+}
+
+function updateFloorBadges() {
+  const agents = state.data?.agents || [];
+  $$('.fseg button[data-floor]').forEach(b => {
+    const f = b.dataset.floor;
+    const n = f === 'all' ? agents.filter(a => a.state === 'awaiting').length
+      : agentsOf(f).filter(a => a.state === 'awaiting').length;
+    b.dataset.badge = n ? String(n) : '';
+    b.title = n ? `${FLOORS[f]?.tag || '전체'} · 결재 대기 ${n}건` : '';
+  });
+}
+
 /* ---------------------------------------------------------------- render all */
 function renderAll() {
-  renderCounts(); buildLabels(); renderApprovals(); renderPipeline(); renderHandoff(); renderRules(); renderStaffList(); renderMeta();
+  renderCounts(); buildLabels(); renderApprovals(); renderHub(); renderPipeline(); renderHandoff(); renderRules(); renderStaffList(); renderMeta();
+  renderFloorSummary(); updateFloorBadges();
+  applyFloor(state.floor, false);
   applyView(state.view);
-  if (state.office) state.office.setData(state.data.agents || []);
+  if (state.offices['1f']) state.offices['1f'].setData(agentsOf('1f'));
+  if (state.offices['2f']) state.offices['2f'].setData(agentsOf('2f'));
 }
 
 /* ---------------------------------------------------------------- view */
@@ -260,11 +423,53 @@ function applyView(v) {
     const on = b.dataset.view === v;
     b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
-  if (!isList) requestAnimationFrame(() => { state.office?.resize(); positionLabels(); });
+  if (!isList) requestAnimationFrame(() => { resizeVisible(); positionLabels(); });
 }
 $$('.seg button[data-view]').forEach(b => b.addEventListener('click', () => {
   applyView(b.dataset.view);
   try { localStorage.setItem(VIEW_KEY, b.dataset.view); } catch (e) {}
+}));
+
+/* ---------------------------------------------------------------- floor switch */
+function resizeVisible() {
+  for (const f of visibleFloors()) state.offices[f]?.resize();
+}
+function applyFloor(f, save = true) {
+  state.floor = f;
+  const stack = $('#floorStack');
+  stack.dataset.floor = f;
+  $$('.fpanel').forEach(p => {
+    const id = p.dataset.floor;
+    p.classList.toggle('on', f === 'all' || f === id);
+  });
+  $('#fslab').classList.toggle('hidden', f !== 'all');
+  $$('.fseg button[data-floor]').forEach(b => {
+    const on = b.dataset.floor === f;
+    b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  for (const id of ['1f', '2f']) {
+    const off = state.offices[id];
+    const visible = f === 'all' || f === id;
+    const root = labelRoot(id);
+    if (root) root.style.display = visible ? '' : 'none';
+    if (off) {
+      off.setPaused(!visible);
+      if (visible) off.resize();
+    } else if (visible) {
+      // 아직 3D가 없으면 로딩 문구만
+    }
+  }
+  document.querySelectorAll('.office').forEach(el => el.classList.toggle('two-floors', f === 'all'));
+  if (state.data) { renderCounts(); renderFloorSummary(); updateFloorBadges(); renderStaffList(); if (state.view === 'floor') requestAnimationFrame(positionLabels); }
+  if (state.offices['2f']) state.offices['2f'].setDeployActive(hasDeploying());
+  if (save) {
+    try { localStorage.setItem(FLOOR_KEY, f); } catch (e) {}
+    try { history.replaceState(null, '', f === 'all' ? '#all' : '#' + f); } catch (e) {}
+  }
+}
+$$('.fseg button[data-floor]').forEach(b => b.addEventListener('click', () => {
+  applyFloor(b.dataset.floor);
+  toast(b.dataset.floor === 'all' ? '두 층을 함께 봅니다' : `${FLOORS[b.dataset.floor].tag}으로 전환`);
 }));
 
 /* ---------------------------------------------------------------- sheet */
@@ -273,7 +478,7 @@ function openSheet(id) {
   state.sheetId = id;
   updateLabels();
   $('#sheetAva').innerHTML = `<svg viewBox="4 6 92 96">${agentSvg(a.id, a.state)}</svg>`;
-  $('#sheetName').textContent = a.name;
+  $('#sheetName').innerHTML = `${esc(a.name)} <span class="fchip ${floorOf(a) === '2f' ? 'tech' : ''}">${floorTag(a)}</span>`;
   $('#sheetRoom').textContent = a.room || '';
   $('#sheetRole').textContent = a.role || '';
   const st = STATE[a.state] || { label: a.state, color: 'var(--off)' };
@@ -305,7 +510,7 @@ function closeSheet() {
   setTimeout(() => { $('#sheetBg').classList.add('hidden'); $('#sheet').hidden = true; }, 190);
   state.sheetId = null;
   updateLabels();
-  state.office?.clearSelect();
+  for (const f of ['1f', '2f']) state.offices[f]?.clearSelect();
 }
 $('#sheetBg').addEventListener('click', closeSheet);
 $('#sheetClose').addEventListener('click', closeSheet);
@@ -339,42 +544,46 @@ $('#ackToggle').addEventListener('click', () => {
 
 /* ---------------------------------------------------------------- 3D 시작 */
 async function boot3D() {
-  let initOffice;
+  let initOffice, FLOOR_CFG;
   try {
     const mod = await Promise.race([
       import('./office3d.js'),
       new Promise((_, rej) => setTimeout(() => rej(new Error('3D 로딩 시간 초과')), 20000)),
     ]);
     initOffice = mod.initOffice;
+    FLOOR_CFG = mod.FLOOR_CFG;
   } catch (e) {
     showFallback('3D 라이브러리를 불러오지 못했습니다(네트워크 차단·시간 초과). 아래 리스트로 상태를 확인하세요.');
     return;
   }
-  try {
+  const paneFor = id => document.querySelector(`.fpanel[data-floor="${id}"] .fstage`);
+  const results = await Promise.allSettled(['1f', '2f'].map(async (id) => {
     const office = await initOffice({
-      canvas: $('#officeCanvas'),
-      wrap: $('#stageWrap'),
-      onSelect: (id) => openSheet(id),
+      canvas: document.getElementById(id === '2f' ? 'officeCanvas2' : 'officeCanvas1'),
+      wrap: paneFor(id),
+      cfg: FLOOR_CFG[id],
+      onSelect: (aid) => openSheet(aid),
       onApproveDesk: () => {
         document.querySelector('.col-left')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         $('#apList')?.animate([{ background: '#FBF2E2' }, { background: 'transparent' }], { duration: 900 });
         toast('결재 대기함 — 왼쪽 패널에서 확인할 수 있습니다');
       },
     });
-    state.office = office;
-    office.setFrameHandler(positionLabels);
-    if (state.data) renderAll(); else office.setData([]);
-    requestAnimationFrame(() => {
-      office.resize();
-      $('#stageLoad').classList.add('done');
-      setTimeout(() => $('#stageLoad').remove(), 600);
-      positionLabels();
-    });
-    setTimeout(() => $('#hint').classList.add('fade'), 7000);
-  } catch (err) {
-    console.error('[office3d]', err);
-    showFallback('브라우저가 WebGL을 지원하지 않거나 3D 화면을 만들지 못했습니다. 아래 리스트로 상태를 확인하세요.');
+    office.setFrameHandler(() => positionFloorLabels(id));
+    office.setData(agentsOf(id));
+    return { id, office };
+  }));
+  let ok = 0;
+  for (const r of results) {
+    if (r.status === 'fulfilled') { state.offices[r.value.id] = r.value.office; ok++; }
+    else console.error('[office3d]', r.reason);
   }
+  if (!ok) { showFallback('브라우저가 WebGL을 지원하지 않거나 3D 화면을 만들지 못했습니다. 아래 리스트로 상태를 확인하세요.'); return; }
+  $('#stageLoad').classList.add('done');
+  setTimeout(() => $('#stageLoad')?.remove(), 600);
+  if (state.data) renderAll();
+  applyFloor(state.floor, false);
+  setTimeout(() => $('#hint').classList.add('fade'), 7000);
 }
 
 function showFallback(msg) {
@@ -385,30 +594,43 @@ function showFallback(msg) {
 }
 
 $('#fallbackList').addEventListener('click', () => applyView('list'));
-$('#zoomIn').addEventListener('click', () => state.office?.zoomBy(1.18));
-$('#zoomOut').addEventListener('click', () => state.office?.zoomBy(0.85));
-$('#resetView').addEventListener('click', () => state.office?.resetView());
-$('#officeCanvas').addEventListener('dblclick', () => state.office?.resetView());
-new ResizeObserver(() => positionLabels()).observe($('#stageWrap'));
+$('#zoomIn').addEventListener('click', () => visibleFloors().forEach(f => state.offices[f]?.zoomBy(1.18)));
+$('#zoomOut').addEventListener('click', () => visibleFloors().forEach(f => state.offices[f]?.zoomBy(0.85)));
+$('#resetView').addEventListener('click', () => visibleFloors().forEach(f => state.offices[f]?.resetView()));
+document.querySelectorAll('canvas').forEach(c => c.addEventListener('dblclick', () => visibleFloors().forEach(f => state.offices[f]?.resetView())));
+new ResizeObserver(() => { resizeVisible(); positionLabels(); }).observe($('#stageWrap'));
 
 /* ---------------------------------------------------------------- load */
+let loading = false;
 async function loadData(manual) {
-  if (manual) $('#refresh').classList.add('spin');
+  if (loading) return;
+  loading = true;
+  const btn = $('#refresh');
+  if (manual) { btn.classList.add('spin'); btn.disabled = true; }
   try {
-    const res = await fetch('office-status.json?t=' + Date.now(), { cache: 'no-store' });
+    // CDN·브라우저 캐시를 모두 무시하고 항상 최산 파일을 받는다
+    const res = await fetch('office-status.json?t=' + Date.now(), { cache: 'no-store', headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache' } });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     if (!data || !Array.isArray(data.agents)) throw new Error('형식 오류');
     state.data = data;
+    state.lastFetch = Date.now();
     renderAll();
+    if (manual) {
+      const t = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false });
+      const n = (data.agents || []).length;
+      toast(`${t} 기준 ${n}명 상태를 새로 반영했습니다`);
+      $('#updatedAgo').textContent = '방금 갱신';
+    }
   } catch (err) {
     if (!state.data) {
       $('#apList').innerHTML = `<li class="empty">office-status.json 을 읽지 못했습니다.<br><span style="font-size:11px">${esc(err.message)}</span></li>`;
       $('#staleBanner').classList.remove('hidden');
       $('#staleBanner').innerHTML = `<b>데이터를 불러오지 못했습니다</b><span>${esc(err.message)} · 잠시 후 새로고침해 주세요.</span>`;
-    } else toast('새 데이터를 받지 못해 이전 상태를 보여줍니다');
+    } else toast(manual ? '갱신에 실패했습니다 · 이전 상태를 보여줍니다' : '새 데이터를 받지 못해 이전 상태를 보여줍니다');
   } finally {
-    setTimeout(() => $('#refresh').classList.remove('spin'), 700);
+    loading = false;
+    if (manual) setTimeout(() => { btn.classList.remove('spin'); btn.disabled = false; }, 400);
   }
 }
 
@@ -417,7 +639,10 @@ loadAcks();
 try {
   const v = localStorage.getItem(VIEW_KEY);
   if (v === 'list' || v === 'floor') state.view = v;
+  const f = (location.hash || '').replace('#', '') || localStorage.getItem(FLOOR_KEY);
+  if (f === '1f' || f === '2f' || f === 'all') state.floor = f;
 } catch (e) {}
+wireHub();
 tickClock();
 loadData();
 boot3D();
@@ -425,3 +650,4 @@ setInterval(tickClock, 20000);
 setInterval(() => { if (document.visibilityState === 'visible') loadData(false); }, 60000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadData(false); });
 window.__officeApp = state;
+window.__officeFocus = focus;

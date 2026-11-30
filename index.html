@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>에이전트 사무실 · TESSIOS 1F</title>
-<meta name="description" content="AI 에이전트 8명이 일하는 3D 사무실 — 기린·사자·호랑이·코뿔소·얼룩말·코끼리·고양이·토끼가 책상에서 타이핑하고, 결재를 기다리며 손을 들고, 소파에서 커피를 마십니다.">
+<title>에이전트 사무실 v3 · TESSIOS 1F 운영 · 2F 기술</title>
+<meta name="description" content="AI 에이전트가 일하는 2층 3D 사무실 — 1F 운영실(기린·사자·호랑이·코뿔소·얼룩말·코끼리·고양이·토끼)과 2F 기술실(여우·부엉이·비버·판다·수달·너구리)이 이어져 움직입니다. 결재를 기다리며 손을 들고, 소파에서 커피를 마시고, 2F 결과물이 배포 슈트로 1F에 내려옵니다.">
 <meta name="theme-color" content="#F6F3EC">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -34,8 +34,8 @@
         <svg width="26" height="26" viewBox="0 0 40 40"><ellipse cx="20" cy="24" rx="12" ry="10.5" fill="#A8C97A"/><ellipse cx="13" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><ellipse cx="27" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><circle cx="16" cy="23" r="1.8" fill="#241F1A"/><circle cx="24" cy="23" r="1.8" fill="#241F1A"/><path d="M18.5 27.5q1.5 1.4 3 0" stroke="#241F1A" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="11" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/><ellipse cx="29" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/></svg>
       </span>
       <div>
-        <h1>에이전트 사무실</h1>
-        <p>TESSIOS 1F · 8명이 일하는 중</p>
+        <h1>에이전트 사무실 <span class="vtag">v3</span></h1>
+        <p>TESSIOS 2층 건물 · 1F 운영실 · 2F 기술실</p>
       </div>
     </div>
     <div class="topbar-right">
@@ -49,6 +49,53 @@
 
   <div class="stale hidden" id="staleBanner" role="status"></div>
 
+  <section class="hub" id="hub" aria-label="빠른 허브">
+    <article class="hcard tasks">
+      <div class="hhead"><span class="hicon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.4"/><path d="M9 4.5V3h6v1.5"/><path d="M8.6 10.2l1.5 1.5 2.6-2.7M8.6 15.4l1.5 1.5 2.6-2.7M15 10.6h1.4M15 15.8h1.4"/></svg>
+      </span><h3>Tasks</h3><span class="hcount" id="hubTaskCount">0</span></div>
+      <p class="hdesc">열린 안건과 오늘 할 일을 한눈에.</p>
+      <span class="hill" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><rect x="11" y="14" width="30" height="38" rx="5" fill="#FBF9F1" stroke="#CBD7B5" stroke-width="1.6"/><rect x="19" y="9.5" width="14" height="7.5" rx="3.4" fill="#E3EBCE" stroke="#C4D2A9" stroke-width="1.2"/><path d="M17.5 26l3 3 5.5-6.2M17.5 35.5l3 3 5.5-6.2M17.5 45l3 3 5.5-6.2" stroke="#8CA368" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 27.6h7.5M29 37.1h7.5M29 46.6h5" stroke="#D9D3C4" stroke-width="2.2" stroke-linecap="round"/><path d="M43 48h14l-1.6 8.4a2 2 0 0 1-2 1.6h-6.8a2 2 0 0 1-2-1.6z" fill="#E6C79C"/><ellipse cx="50" cy="41" rx="5.2" ry="7.4" fill="#A8C97A"/><ellipse cx="55.4" cy="45.4" rx="3.4" ry="4.6" fill="#93B96A"/></svg>
+      </span>
+      <a class="hbtn" href="https://tessios.github.io/work-dashboard/" target="_blank" rel="noopener">View Tasks <span aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="hcard focus" id="focusCard">
+      <div class="hhead"><span class="hicon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="13" r="7.2"/><path d="M12 9.6V13l2.3 1.5M9.4 3.2h5.2M12 3.2V5"/></svg>
+      </span><h3>Focus Timer</h3><button class="freset" id="focusReset" title="초기화" aria-label="타이머 초기화" hidden>↺</button></div>
+      <div class="ftime" id="focusTime">25:00</div>
+      <p class="hdesc" id="focusHint">one step at a time.</p>
+      <span class="hill" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><rect x="26" y="10" width="12" height="6" rx="2.6" fill="#EFD39B"/><path d="M32 16v4" stroke="#E4C07C" stroke-width="3.4" stroke-linecap="round"/><circle cx="32" cy="37" r="16.5" fill="#FFF8E9" stroke="#E8C88E" stroke-width="2.2"/><circle cx="32" cy="37" r="1.9" fill="#B9832A"/><path d="M32 37V27.5" stroke="#C08F27" stroke-width="2.6" stroke-linecap="round"/><path d="M32 37l7 4.4" stroke="#C08F27" stroke-width="2.2" stroke-linecap="round"/><path d="M23 28.5a12 12 0 0 1 6-5" stroke="#F2DDB2" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </span>
+      <button class="hbtn solid" id="focusBtn">Start Focus <span aria-hidden="true">▸</span></button>
+    </article>
+
+    <article class="hcard notes">
+      <div class="hhead"><span class="hicon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h8.2l3.3 3.3v13.2a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14.5 3.6v3.4h3.4M8.8 11h6.4M8.8 14.4h6.4M8.8 17.8h3.8"/></svg>
+      </span><h3>Notes</h3><span class="hcount" id="hubNoteCount">—</span></div>
+      <p class="hdesc">회의록·녹음이 지식 노트로 쌓입니다.</p>
+      <span class="hill" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><g transform="rotate(-7 28 32)"><rect x="12" y="13" width="29" height="38" rx="4.4" fill="#FCFAF3" stroke="#D3CBEA" stroke-width="1.6"/><path d="M18.5 21.5h16M18.5 28h16M18.5 34.5h10" stroke="#D8CFEC" stroke-width="2.2" stroke-linecap="round"/></g><path d="M41 44.5 51.5 25l5 2.9L46 47.5l-6.4 1.6z" fill="#DCD3F1" stroke="#B0A2CF" stroke-width="1.3" stroke-linejoin="round"/><path d="M45.2 41.5l5 2.9" stroke="#B0A2CF" stroke-width="1.2"/></svg>
+      </span>
+      <a class="hbtn" href="https://tessios.github.io/second-brain/" target="_blank" rel="noopener">Open Notes <span aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="hcard ai">
+      <div class="hhead"><span class="hicon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.4h14a2 2 0 0 1 2 2v7.2a2 2 0 0 1-2 2H9.6L5.6 21v-3.4H5a2 2 0 0 1-2-2V8.4a2 2 0 0 1 2-2z"/><path d="M8.6 11.3h.01M12 11.3h.01M15.4 11.3h.01"/></svg>
+      </span><h3>AI Assistant</h3><span class="hcount" id="hubAiCount">0</span></div>
+      <p class="hdesc" id="hubAiDesc">레몬과 14명의 에이전트가 대기 중.</p>
+      <span class="hill" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M18 32a14 14 0 0 1 28 0" stroke="#DDA79B" stroke-width="3.2" fill="none" stroke-linecap="round"/><rect x="13.5" y="30.5" width="6" height="10.5" rx="3" fill="#DDA79B"/><rect x="44.5" y="30.5" width="6" height="10.5" rx="3" fill="#DDA79B"/><circle cx="32" cy="35" r="15" fill="#FDECE5" stroke="#EBC4B8" stroke-width="1.7"/><circle cx="26" cy="34" r="2.3" fill="#7A4038"/><circle cx="38" cy="34" r="2.3" fill="#7A4038"/><path d="M27.5 41q4.5 3.4 9 0" stroke="#7A4038" stroke-width="1.9" fill="none" stroke-linecap="round"/><path d="M29 19.5q2.6-5 7.6-4.2" stroke="#9CB86E" stroke-width="2.3" fill="none" stroke-linecap="round"/><ellipse cx="38.6" cy="14.6" rx="2.6" ry="1.5" fill="#A8C97A" transform="rotate(-18 38.6 14.6)"/></svg>
+      </span>
+      <button class="hbtn" id="aiBtn">결재함으로 <span aria-hidden="true">→</span></button>
+    </article>
+  </section>
+
   <main class="layout">
     <aside class="col-left">
       <section class="panel" aria-labelledby="apTitle">
@@ -56,7 +103,7 @@
           <h2 id="apTitle">결재 대기함</h2>
           <span class="pill" id="apCount">0</span>
         </div>
-        <p class="panel-sub">대표 확인이 필요한 안건 · 오래 기다린 순</p>
+        <p class="panel-sub">대표 확인이 필요한 안건 · 1F·2F 통합 · 오래 기다린 순</p>
         <ul class="approval-list" id="apList"></ul>
         <div class="ack-head hidden" id="ackHead">
           <button class="ack-toggle" id="ackToggle" aria-expanded="false">
@@ -71,17 +118,40 @@
     <section class="col-center">
       <div class="office">
         <div class="office-head">
-          <h2>3D 사무실 <span class="sub" id="floorSub">1F · 업무 존 · 라운지 · 결재 데스크</span></h2>
-          <div class="seg" role="tablist" aria-label="보기 방식">
-            <button role="tab" data-view="floor" class="on" aria-selected="true">사무실</button>
-            <button role="tab" data-view="list" aria-selected="false">리스트</button>
+          <h2>3D 사무실 <span class="sub" id="floorSub">1F 운영실 · 8명</span></h2>
+          <div class="head-tools">
+            <div class="fseg" role="tablist" aria-label="층 선택">
+              <button role="tab" data-floor="1f" class="on" aria-selected="true" aria-label="1F 운영실">1F<span> 운영실</span></button>
+              <button role="tab" data-floor="2f" aria-selected="false" aria-label="2F 기술실">2F<span> 기술실</span></button>
+              <button role="tab" data-floor="all" aria-selected="false" aria-label="전체 보기">전체<span> 보기</span></button>
+            </div>
+            <div class="seg" role="tablist" aria-label="보기 방식">
+              <button role="tab" data-view="floor" class="on" aria-selected="true">사무실</button>
+              <button role="tab" data-view="list" aria-selected="false">리스트</button>
+            </div>
           </div>
         </div>
 
         <div class="stage-wrap" id="stageWrap">
-          <canvas id="officeCanvas" aria-label="3D 사무실 — 캐릭터를 누르면 상세 정보가 열립니다"></canvas>
-          <div class="labels" id="labels" aria-hidden="false"></div>
-          <div class="stage-badge" id="stageBadge"><span id="badgeLive">● LIVE</span> <b id="badgeCount">8명</b></div>
+          <div class="floor-stack" id="floorStack">
+            <section class="fpanel" data-floor="2f" aria-label="2F 기술실">
+              <div class="fribbon"><b>2F</b> 기술실 <span>웹앱 · ICAPS · 파이프라인 · 자동화 · QA · 배포</span><i id="r2count">6명</i></div>
+              <div class="fstage">
+                <canvas id="officeCanvas2" aria-label="2F 기술실 3D — 캐릭터를 누르면 상세 정보가 열립니다"></canvas>
+                <div class="labels" id="labels2"></div>
+              </div>
+            </section>
+            <div class="fslab" id="fslab" aria-hidden="true"><span>↓ 배포 · 검수 · 승인</span></div>
+            <section class="fpanel" data-floor="1f" aria-label="1F 운영실">
+              <div class="fribbon"><b>1F</b> 운영실 <span>총괄 · 기획 · 검토 · 콘텐츠 · 가족 · 기록</span><i id="r1count">8명</i></div>
+              <div class="fstage">
+                <canvas id="officeCanvas1" aria-label="1F 운영실 3D — 캐릭터를 누르면 상세 정보가 열립니다"></canvas>
+                <div class="labels" id="labels1"></div>
+              </div>
+            </section>
+          </div>
+          <div class="floor-summary" id="floorSummary" aria-label="건물 요약"></div>
+          <div class="stage-badge" id="stageBadge"><span id="badgeLive">● LIVE</span> <b id="badgeCount">0명</b></div>
 
           <div class="stage-ui">
             <div class="hint" id="hint">드래그 회전 · 휠/핀치 확대 · 캐릭터를 눌러 상세 · 더블클릭 초기화</div>
@@ -95,7 +165,7 @@
           </div>
 
           <div class="stage-load" id="stageLoad">
-            <div><div class="spin-ring"></div><b>사무실을 짓는 중…</b><span>바닥 · 책상 8개 · 라운지 소파</span></div>
+            <div><div class="spin-ring"></div><b>2층 사무실을 짓는 중…</b><span>1F 책상 8개 · 2F 책상 6개 · 라운지 · 배포 슈트</span></div>
           </div>
           <div class="fallback hidden" id="fallback">
             <div class="fb-card">
@@ -112,10 +182,20 @@
 
         <div class="pipeline" aria-labelledby="plTitle">
           <div class="pl-head">
-            <h3 id="plTitle">3단 결재 라인</h3>
+            <h3 id="plTitle">3단 결재 라인 <em class="fchip">1F</em></h3>
             <span id="plSummary">기획 → 검토 → 승인</span>
           </div>
           <div class="pl-rail" id="plRail"></div>
+          <div class="pl-head deploy-head">
+            <h3>기술실 → 운영실 배포·검수 <em class="fchip tech">2F→1F</em></h3>
+            <span id="dpSummary"></span>
+          </div>
+          <div class="pl-rail deploy-rail" id="dpRail"></div>
+          <div class="tech-notes" aria-label="기술실 운영 방식">
+            <span><b>토의</b> 제안 → 비판 → 중재, DONE까지</span>
+            <span><b>분할</b> 긴 작업은 6단계로</span>
+            <span><b>검증</b> 1차 → 2차 통과 뒤 배포</span>
+          </div>
         </div>
       </div>
     </section>
@@ -128,7 +208,7 @@
       </section>
       <section class="panel" aria-labelledby="ruTitle">
         <div class="panel-head"><h2 id="ruTitle">운영 규칙</h2><span class="pill" id="ruCount">0</span></div>
-        <p class="panel-sub">같은 실수를 반복하지 않기 위한 게시판</p>
+        <p class="panel-sub">1F·2F가 같이 지키는 게시판</p>
         <ul class="rules-list" id="ruList"></ul>
       </section>
     </aside>
@@ -139,6 +219,28 @@
     <span>공개용 일반화 데이터 · 개인정보 없음</span>
   </footer>
 </div>
+
+<nav class="tabbar" aria-label="빠른 이동">
+  <a href="#top" class="tbtn on" data-nav="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.4v-5.4H9.4V20H5a1 1 0 0 1-1-1z"/></svg>
+    <span>Home</span>
+  </a>
+  <a href="#stageWrap" class="tbtn" data-nav="office">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V7.5h9V20M13 20v-8.5h7V20M4 20h16"/><path d="M6.8 10.5h1.2M10 10.5h1.2M6.8 13.8h1.2M10 13.8h1.2M15.2 14.5h1.4M15.2 17.2h1.4"/></svg>
+    <span>사무실</span>
+  </a>
+  <button class="tmid" id="tabLemon" aria-label="레몬 · 결재 대기함"><span class="tlemon">
+    <svg viewBox="0 0 40 40" width="26" height="26"><ellipse cx="20" cy="24" rx="12" ry="10.5" fill="#A8C97A"/><ellipse cx="13" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><ellipse cx="27" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><circle cx="16" cy="23" r="1.8" fill="#241F1A"/><circle cx="24" cy="23" r="1.8" fill="#241F1A"/><path d="M18.5 27.5q1.5 1.4 3 0" stroke="#241F1A" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="11" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/><ellipse cx="29" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/></svg>
+  </span></button>
+  <a class="tbtn" href="https://tessios.github.io/work-dashboard/" target="_blank" rel="noopener" data-nav="tasks">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="15" rx="2.4"/><path d="M8.8 10.2l1.5 1.5 2.5-2.6M8.8 15.2l1.5 1.5 2.5-2.6M14.6 10.8H16M14.6 15.8H16"/></svg>
+    <span>할 일</span>
+  </a>
+  <a class="tbtn" href="https://tessios.github.io/second-brain/" target="_blank" rel="noopener" data-nav="insights">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19.5V13M10 19.5V8M15 19.5v-4.5M20 19.5V5.5"/></svg>
+    <span>인사이트</span>
+  </a>
+</nav>
 
 <div class="sheet-bg hidden" id="sheetBg"></div>
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName" hidden>

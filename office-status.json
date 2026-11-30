@@ -1,72 +1,94 @@
 {
   "meta": {
     "app": "에이전트 사무실",
-    "floor": "TESSIOS 1F",
-    "updated_at": "2026-11-30T07:29:39+09:00",
+    "version": "v3",
+    "floor": "TESSIOS 2F 건물",
+    "updated_at": "2026-11-30T12:15:34+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
-    "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지."
+    "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지.",
+    "hub": {
+      "tasks_open": 6,
+      "notes_indexed": 295
+    },
+    "floors": [
+      {
+        "id": "1f",
+        "name": "운영실",
+        "rooms": "총괄·기획·검토·콘텐츠·가족·기록"
+      },
+      {
+        "id": "2f",
+        "name": "기술실",
+        "rooms": "웹앱·ICAPS·파이프라인·자동화·QA·배포"
+      }
+    ]
   },
   "agents": [
     {
       "id": "claude",
+      "floor": "1f",
       "name": "클로드",
       "room": "기획·개발실",
       "role": "기획 · 코딩 · 구조 설계",
       "state": "awaiting",
-      "task": "맥 로그인 대기 · 대기 중 기획 요청 0건",
-      "ctx_pct": 12,
+      "task": "2F 기술실 설계 검토 요청 대기",
+      "ctx_pct": 14,
       "compactions": 0,
       "model": "Claude Opus",
       "account_alias": "업무",
-      "last_active": "2026-11-30T07:29:30+09:00",
+      "last_active": "2026-11-30T10:58:00+09:00",
       "log": [
-        "3D 사무실 마감 후 새 요청 대기",
-        "평면도 4×2 복도형 배치 확정",
-        "상태 5종 전이 규칙 정리",
-        "모바일 리스트 전환안 제안"
+        "3D 사무실 v3 2층 구조 설계 요청 접수",
+        "2F 기술담당 6명 역할 분담안 작성",
+        "층 전환 UI 3탭 안 제안",
+        "모바일 전체 보기 높이 기준 검토"
       ]
     },
     {
       "id": "gemini",
+      "floor": "1f",
       "name": "제미나이",
       "room": "미디어·검토실",
       "role": "이미지 · 영상 · 교차 검토",
-      "state": "idle",
-      "task": "글 검토·이미지 처리 대기",
-      "ctx_pct": 28,
+      "state": "working",
+      "task": "기존 사무실 아티팩트 검토 · v3 교차 검토",
+      "ctx_pct": 31,
       "compactions": 0,
       "model": "Gemini Pro",
       "account_alias": "업무",
-      "last_active": "2026-11-30T07:29:30+09:00",
+      "last_active": "2026-11-30T12:15:34+09:00",
       "log": [
-        "뽑시 2화 카피·이미지 검토 마무리",
-        "3안 시안 렌더링 완료",
-        "대비·가독성 자체 점검 통과",
-        "선택안 확정 후 리사이즈 예정"
+        "2F 기술실 기록(멀티봇·토의 봇) 검토 완료",
+        "기술담당 사무실 기록 검색 중",
+        "2F 동물 6종 실루엣 검토 의견 준비",
+        "층 전환 UI 문구 대조",
+        "검토 결과 요약 예정"
       ]
     },
     {
       "id": "lemon",
+      "floor": "1f",
       "name": "레몬",
       "room": "총괄실",
       "role": "조율 · 브리핑 · 결재 상신",
       "state": "working",
-      "task": "아침 브리핑·업무 대시보드·사무실 현황 동기화 중",
-      "ctx_pct": 42,
+      "task": "2F 기술실 통합 배포 조율 · 현황 동기화",
+      "ctx_pct": 46,
       "compactions": 0,
       "model": "Lemon Core",
       "account_alias": "기본",
-      "last_active": "2026-11-30T07:29:30+09:00",
+      "last_active": "2026-11-30T11:04:00+09:00",
       "log": [
-        "11/29 완료 6건·신규 액션 6건 반영",
-        "결재 대기 3건을 우선순위로 정렬",
-        "내일 일정 2건 캘린더 반영",
-        "규칙 게시판 6장 최신화"
+        "v3 통합 작업 지시 분배",
+        "2F 기술담당 6명 배치 확정",
+        "배포·검수 라인 신설",
+        "현황 파일 1F+2F 갱신"
       ]
     },
     {
       "id": "myeonghwa",
+      "floor": "1f",
       "name": "명화",
       "room": "가족·생활 데스크",
       "role": "가족 일정 · 생활 · 커머스 협업",
@@ -76,10 +98,9 @@
       "compactions": 0,
       "model": "Family Desk",
       "account_alias": "가족",
-      "last_active": "2026-11-30T07:29:31+09:00",
+      "last_active": "2026-11-30T09:10:00+09:00",
       "log": [
         "주말 일정 확인 완료",
-        "주말 일정 2건 조율",
         "장바구니 후보 3건 정리",
         "다음 확인은 내일 아침"
       ],
@@ -87,6 +108,7 @@
     },
     {
       "id": "blog",
+      "floor": "1f",
       "name": "블로그 담당",
       "room": "콘텐츠 제작실",
       "role": "원고 · 이미지 배치 · 발행 준비",
@@ -96,16 +118,17 @@
       "compactions": 1,
       "model": "Writer",
       "account_alias": "부계정",
-      "last_active": "2026-11-30T07:29:31+09:00",
+      "last_active": "2026-11-30T10:20:00+09:00",
       "log": [
         "3채널 4편 발행 완료 · 다음 글 승인 대기",
         "소제목 4개 다듬음",
         "이미지 6장 배치",
-        "맥락 78% · 압축 2회 — 새 세션 권장"
+        "맥락 58% · 압축 1회"
       ]
     },
     {
       "id": "reviews",
+      "floor": "1f",
       "name": "체험단 담당",
       "room": "리뷰 데스크",
       "role": "체험단 · 리뷰 · 응모",
@@ -115,16 +138,16 @@
       "compactions": 1,
       "model": "Scout",
       "account_alias": "부계정",
-      "last_active": "2026-11-30T07:29:31+09:00",
+      "last_active": "2026-11-30T08:40:00+09:00",
       "log": [
         "무신사 53건·레뷰 7건 응모 완료",
         "무과금 후보 3건 추림",
-        "응모 문구 초안 작성",
         "대표 확인 후 제출 예정"
       ]
     },
     {
       "id": "hemory",
+      "floor": "1f",
       "name": "Hemory 담당",
       "room": "음성기록실",
       "role": "녹음 · 전사 · 요약",
@@ -134,31 +157,150 @@
       "compactions": 0,
       "model": "Transcriber",
       "account_alias": "개인",
-      "last_active": "2026-11-30T07:29:31+09:00",
+      "last_active": "2026-11-30T08:05:00+09:00",
       "log": [
-        "v1.8.4 배포 · 목소리 색인 대기",
+        "v1.8.4 배포 유지",
         "2건 전사 완료",
-        "요약 카드 생성 중",
-        "드라이브 업로드 대기"
+        "요약 카드 생성 완료"
       ]
     },
     {
       "id": "cloba",
+      "floor": "1f",
       "name": "클로바 담당",
       "room": "지식수집실",
       "role": "회의록 수집 · 세컨 브레인",
       "state": "working",
-      "task": "08:15 수집 1회차 준비 (40건)",
-      "ctx_pct": 16,
+      "task": "회의록 1회차 수집 · 지식 노트 동기화",
+      "ctx_pct": 19,
       "compactions": 0,
       "model": "Collector",
       "account_alias": "업무",
-      "last_active": "2026-11-30T07:29:31+09:00",
+      "last_active": "2026-11-30T10:45:00+09:00",
       "log": [
-        "클로바노트 39건 반영 · 200건 5일 배치",
+        "클로바노트 39건 반영",
         "회의록 12건 분류 완료",
         "지식 노트 295건 동기화",
         "다음 배치는 23:00"
+      ]
+    },
+    {
+      "id": "runner",
+      "floor": "2f",
+      "name": "러너 담당",
+      "room": "자동화실",
+      "role": "맥 러너 · GitHub Actions · 텔레그램 핫라인",
+      "state": "working",
+      "task": "맥 러너 순차 실행 · 크롬 탭 10개 유지",
+      "ctx_pct": 37,
+      "compactions": 0,
+      "model": "Runner",
+      "account_alias": "업무",
+      "last_active": "2026-11-30T11:03:00+09:00",
+      "log": [
+        "맥 러너 대기열 1건씩 순차 처리",
+        "CDP 9222 세션 확인",
+        "텔레그램 중복 알림 차단 필터 적용",
+        "자율 학습 알림은 오피스 로그로만"
+      ]
+    },
+    {
+      "id": "apps",
+      "floor": "2f",
+      "name": "앱 담당",
+      "room": "웹앱실",
+      "role": "웹앱 · 대시보드 · 정적 배포",
+      "state": "working",
+      "task": "업무 대시보드 v6 · 사무실 v3 화면 반영",
+      "ctx_pct": 52,
+      "compactions": 1,
+      "model": "App Builder",
+      "account_alias": "업무",
+      "last_active": "2026-11-30T11:00:00+09:00",
+      "log": [
+        "2층 전환 UI 3탭 구현",
+        "층별 상태 필터 연결",
+        "빠른 허브 4카드·집중 타이머",
+        "배포 전 검수 요청"
+      ]
+    },
+    {
+      "id": "pipelines",
+      "floor": "2f",
+      "name": "파이프라인 담당",
+      "room": "데이터실",
+      "role": "전사 · 성문 색인 · 제안·비판·중재 토의",
+      "state": "idle",
+      "task": "성문 색인 2건 대기 · 파이프라인 정상",
+      "ctx_pct": 26,
+      "compactions": 0,
+      "model": "Pipeline",
+      "account_alias": "개인",
+      "last_active": "2026-11-30T09:55:00+09:00",
+      "log": [
+        "192차원 성문 벡터 색인 유지",
+        "3역 토의 라운드 규칙 유지",
+        "페르소나 진화 기록 보관",
+        "다음 녹음 대기"
+      ]
+    },
+    {
+      "id": "qa",
+      "floor": "2f",
+      "name": "QA 담당",
+      "room": "검수실",
+      "role": "1차·2차 검증(본부장 2차검증) · Playwright · 익명화 점검",
+      "state": "working",
+      "task": "사무실 v3 데스크톱·모바일 검수 · 콘솔 0건 확인",
+      "ctx_pct": 44,
+      "compactions": 0,
+      "model": "Verifier",
+      "account_alias": "업무",
+      "last_active": "2026-11-30T11:04:00+09:00",
+      "log": [
+        "1F·2F 전환 시나리오 3종 작성",
+        "390×844 세로 화면 점검",
+        "2차 검증 체크리스트 적용",
+        "GIF·스크린샷 보관"
+      ]
+    },
+    {
+      "id": "icaps",
+      "floor": "2f",
+      "name": "ICAPS 담당",
+      "room": "설계실",
+      "role": "ICAPS 플랫폼 · WPS 교안 앱",
+      "state": "idle",
+      "task": "ICAPS v3.1 개정 보류 · WPS 교안 대기",
+      "ctx_pct": 33,
+      "compactions": 1,
+      "model": "Platform",
+      "account_alias": "업무",
+      "last_active": "2026-11-30T09:20:00+09:00",
+      "log": [
+        "7대 세그먼트 구조 유지",
+        "WPS 웹앱 오프라인 임베드 점검",
+        "긴 작업은 6단계로 나눠 진행",
+        "개정은 다음 지시 때"
+      ]
+    },
+    {
+      "id": "release",
+      "floor": "2f",
+      "name": "배포 담당",
+      "room": "릴리스실",
+      "role": "Pages 배포 · 버전 · 롤백",
+      "state": "awaiting",
+      "task": "3D 사무실 v3 배포 승인 대기",
+      "ctx_pct": 41,
+      "compactions": 0,
+      "model": "Shipper",
+      "account_alias": "업무",
+      "last_active": "2026-11-30T11:05:00+09:00",
+      "log": [
+        "v3 빌드 · 아이콘·매니페스트 유지 확인",
+        "2차 검증 통과 확인 후 배포",
+        "승인되면 Pages 반영"
       ]
     }
   ],
@@ -216,41 +358,79 @@
       "requested_at": "2026-11-30T07:29:33+09:00",
       "kind": "확인",
       "note": "사진 5컷·배출 수치 대기"
+    },
+    {
+      "id": "TD-9f21c7",
+      "title": "3D 사무실 v3(1F+2F) 배포 승인",
+      "from": "release",
+      "priority": 2,
+      "requested_at": "2026-11-30T11:05:00+09:00",
+      "kind": "배포",
+      "note": "QA 검수 통과 · 아이콘·매니페스트·safe-area 유지"
+    },
+    {
+      "id": "TD-3c8d40",
+      "title": "2F 기술담당 6명 명단·동물 확정",
+      "from": "claude",
+      "priority": 3,
+      "requested_at": "2026-11-30T10:58:00+09:00",
+      "kind": "확인",
+      "note": "여우·부엉이·비버·판다·수달·너구리 배치안"
     }
   ],
   "rules": [
     {
       "id": "R1",
+      "scope": "1F",
       "title": "발행 전 한 번 더",
       "body": "발행·게시 전에 초안과 태그를 대표에게 보여주고 확인받는다.",
       "hits": 12
     },
     {
       "id": "R2",
+      "scope": "1F",
       "title": "1일 1고품질",
       "body": "양보다 한 건의 완성도. 급하게 여러 건을 뿌리지 않는다.",
       "hits": 9
     },
     {
       "id": "R3",
+      "scope": "공통",
       "title": "개인정보는 올리지 않는다",
       "body": "실명·연락처·주소·현장명은 익명화하고 얼굴은 가린다.",
       "hits": 7
     },
     {
       "id": "R4",
+      "scope": "2F",
       "title": "탭 10개 이하",
       "body": "작업 화면을 정리하고 한 번에 한 작업씩 순차 실행한다.",
       "hits": 5
     },
     {
       "id": "R5",
+      "scope": "공통",
       "title": "비용은 먼저 확인",
       "body": "결제·유료 전환·자동 갱신은 대표 승인 뒤에 진행한다.",
       "hits": 4
     },
     {
       "id": "R6",
+      "scope": "2F",
+      "title": "검수 없이 배포 없음",
+      "body": "Playwright 콘솔 0건·모바일 확인 뒤에 1F로 내려보낸다.",
+      "hits": 3
+    },
+    {
+      "id": "R7",
+      "scope": "2F",
+      "title": "시크릿은 코드에 두지 않는다",
+      "body": "키·토큰은 저장소가 아니라 러너 환경변수에만 둔다.",
+      "hits": 2
+    },
+    {
+      "id": "R8",
+      "scope": "공통",
       "title": "교대 신호 지키기",
       "body": "맥락 50% 이상에 압축 2회면 새 세션으로 교대한다.",
       "hits": 3
@@ -277,11 +457,11 @@
     ],
     "items": [
       {
-        "id": "P-34",
-        "title": "뽑시 3화 — 의자 에피소드 기획",
+        "id": "P-36",
+        "title": "사무실 v3 2층 구조 기획",
         "stage": "plan",
         "status": "moving",
-        "since": "2026-11-29T23:40:00+09:00"
+        "since": "2026-11-30T10:50:00+09:00"
       },
       {
         "id": "P-35",
@@ -296,6 +476,49 @@
         "stage": "approve",
         "status": "blocked",
         "since": "2026-11-29T20:45:00+09:00"
+      }
+    ]
+  },
+  "deploy": {
+    "label": "기술실 구현 → 검수 → 운영 배포",
+    "stages": [
+      {
+        "id": "build",
+        "name": "기술실 구현",
+        "agent": "apps"
+      },
+      {
+        "id": "verify",
+        "name": "검수",
+        "agent": "qa"
+      },
+      {
+        "id": "ship",
+        "name": "운영 배포",
+        "agent": "release"
+      }
+    ],
+    "items": [
+      {
+        "id": "D-14",
+        "title": "사무실 v3 — 1F·2F 통합",
+        "stage": "verify",
+        "status": "moving",
+        "since": "2026-11-30T10:40:00+09:00"
+      },
+      {
+        "id": "D-13",
+        "title": "업무 대시보드 v6 모바일",
+        "stage": "build",
+        "status": "moving",
+        "since": "2026-11-30T09:30:00+09:00"
+      },
+      {
+        "id": "D-12",
+        "title": "WPS 교안 앱 오프라인 임베드",
+        "stage": "ship",
+        "status": "blocked",
+        "since": "2026-11-29T18:00:00+09:00"
       }
     ]
   }
