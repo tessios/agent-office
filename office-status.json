@@ -22,7 +22,8 @@
     "name": "기술실",
     "rooms": "웹앱·ICAPS·파이프라인·자동화·QA·배포·창작 스튜디오"
    }
-  ]
+  ],
+  "schema_version": 2
  },
  "agents": [
   {

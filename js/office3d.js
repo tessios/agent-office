@@ -1826,11 +1826,11 @@ function createFloor(cfg, LEVEL, D) {
       for (let k = 0; k < 3; k++) B.cyl(headR * 0.28, headR * 0.28, headR * 0.16, '#3B4045', [0, bodyY + 0.14 + k * 0.17, -bodyR * 1.34 - k * 0.05], [1.0, 0, 0], 12);
     } else if (kind === 'turtle') {
       /* 둥근 등딱지 2겹 + 육각 판 + 짧은 부리 */
-      B.sph(headR * 1.02, f.dark, [0, bodyY + 0.10, -bodyR * 1.02], [0, 0, 0], [1.52, 1.22, 0.82]);
-      B.sph(headR * 0.92, f.fur, [0, bodyY + 0.10, -bodyR * 1.14], [0, 0, 0], [1.42, 1.12, 0.72]);
-      B.sph(headR * 0.84, f.inner, [0, bodyY + 0.11, -bodyR * 1.26], [0, 0, 0], [1.30, 1.02, 0.62]);
-      for (const [ox, oy] of [[0, 0.34], [-0.44, 0.06], [0.44, 0.06], [0, -0.30]]) {
-        B.sph(headR * 0.24, f.dark, [ox * headR * 1.2, bodyY + 0.10 + oy * headR, -bodyR * 1.62], [0, 0, 0], [1, 1, 0.35]);
+      B.sph(headR * 1.04, f.dark, [0, bodyY + 0.12, -bodyR * 1.05], [0, 0, 0], [1.56, 1.26, 0.98]);
+      B.sph(headR * 0.94, f.fur, [0, bodyY + 0.12, -bodyR * 1.22], [0, 0, 0], [1.44, 1.14, 0.86]);
+      B.sph(headR * 0.86, f.inner, [0, bodyY + 0.13, -bodyR * 1.40], [0, 0, 0], [1.30, 1.02, 0.70]);
+      for (const [ox, oy] of [[0, 0.40], [-0.50, 0.10], [0.50, 0.10], [0, -0.30]]) {
+        B.sph(headR * 0.22, f.dark, [ox * headR * 1.25, bodyY + 0.12 + oy * headR, -bodyR * 2.05], [0, 0, 0], [1, 1, 0.45]);
       }
       B.cone(headR * 0.15, headR * 0.30, f.extra, [0, hy - headR * 0.26, headR * 0.92], [Math.PI / 2, 0, 0], 5);
       B.cap(headR * 0.30, headR * 0.5, f.fur, [0, bodyY + bodyR * 0.82, -headR * 0.05], [0.25, 0, 0], [1, 1, 0.9]);
@@ -1840,8 +1840,8 @@ function createFloor(cfg, LEVEL, D) {
       for (let k = 0; k < 8; k++) {
         const a = (k / 8) * Math.PI * 2 + 0.39;
         const dx = Math.cos(a), dz = Math.sin(a);
-        B.cap(0.055, 0.26, f.fur, [dx * bodyR * 0.92, 0.30, dz * bodyR * 0.92], [dz * 0.85, 0, -dx * 0.85], [1, 1, 0.95]);
-        B.sph(0.048, f.inner, [dx * bodyR * 1.52, 0.16, dz * bodyR * 1.52]);
+        B.cap(0.058, 0.34, f.fur, [dx * bodyR * 1.02, 0.30, dz * bodyR * 1.02], [dz * 1.02, 0, -dx * 1.02], [1, 1, 0.95]);
+        B.sph(0.05, f.inner, [dx * bodyR * 1.78, 0.13, dz * bodyR * 1.78]);
       }
       B.sph(headR * 0.20, f.inner, [0, hy + headR * 0.72, headR * 0.72], [0, 0, 0], [1.4, 0.9, 0.5]);
     }
