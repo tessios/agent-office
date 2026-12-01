@@ -25,12 +25,13 @@ const DESKS_OPS = [
   { x: -0.2, z: 0.7 }, { x: 2.1, z: 0.7 }, { x: 4.4, z: 0.7 }, { x: 6.7, z: 0.7 },
 ];
 const DESK_OF_OPS = { claude: 0, gemini: 1, myeonghwa: 2, cloba: 3, lemon: 4, blog: 5, reviews: 6, hemory: 7 };
-/* 2F 기술실 — 3×2 책상. 왼쪽은 검수 게이트·랙·데모 존으로 비워 둔다 */
+/* 2F 기술실 — 3×2 책상 + 왼쪽 창작 스튜디오 2자리(원고실·컷실) */
 const DESKS_TECH = [
   { x: 1.5, z: -3.2 }, { x: 3.9, z: -3.2 }, { x: 6.3, z: -3.2 },
   { x: 1.5, z: 0.7 }, { x: 3.9, z: 0.7 }, { x: 6.3, z: 0.7 },
+  { x: -1.9, z: 0.7 }, { x: -4.1, z: 0.7 },
 ];
-const DESK_OF_TECH = { runner: 0, apps: 1, pipelines: 2, qa: 3, icaps: 4, release: 5 };
+const DESK_OF_TECH = { runner: 0, apps: 1, pipelines: 2, qa: 3, icaps: 4, release: 5, novel: 6, webtoon: 7 };
 const SEAT_DZ = 0.86, STAND_DZ = 1.5;
 const CH_SCALE = 1.34;
 
@@ -86,6 +87,10 @@ const FUR = {
   runner:   { fur: '#8C7552', dark: '#5C4A30', belly: '#E9DDC6', inner: '#BC9F77', extra: '#2E251A' },
   /* 배포 — 너구리: 회색 + 눈가 검은 마스크·링 꼬리 */
   release:  { fur: '#9AA0A6', dark: '#3B4045', belly: '#E9E6DE', inner: '#C6C2B8', extra: '#282C31' },
+  /* 소설 — 거북이: 이끼빛 등딱지 + 크림색 배 */
+  novel:    { fur: '#9DB48E', dark: '#5E7355', belly: '#F1EBD8', inner: '#C8D6B4', extra: '#3D4A34' },
+  /* 웹툰 — 문어: 자줏빛 몸 + 밝은 빨판 */
+  webtoon:  { fur: '#A98AB8', dark: '#7A5F8C', belly: '#EADFF0', inner: '#D6C3E0', extra: '#3C2F47' },
 };
 
 /* ---------------------------------------------------------------- 유틸 */
@@ -1042,11 +1047,18 @@ function createFloor(cfg, LEVEL, D) {
   B.box(9.9, 0.022, 7.1, '#C7BCA6', [3.3, 0.014, -1.3]);
   B.box(9.6, 0.024, 6.8, '#CFC5B1', [3.3, 0.016, -1.3]);
 
+  // 창작 스튜디오 러그 (2F 왼쪽 — 소설·웹툰 담당 자리)
+  if (DECOR === 'tech') {
+    B.box(4.9, 0.02, 3.3, '#CBD6C3', [-3.0, 0.011, 0.9]);
+    B.box(4.5, 0.022, 2.9, '#BFCCB6', [-3.0, 0.013, 0.9]);
+  }
+
   /* ---------- 책상 8개 ---------- */
   const deskProps = {
     claude: 'glasses', gemini: 'camera', myeonghwa: 'calendar', cloba: 'books',
     lemon: 'trophy', blog: 'plant', reviews: 'parcel', hemory: 'mic',
     runner: 'robot', apps: 'blocks', pipelines: 'graph', qa: 'loupe', icaps: 'blueprint', release: 'rocket',
+    novel: 'quill', webtoon: 'panels',
   };
   for (let i = 0; i < DESKS.length; i++) buildDesk(i, DESKS[i], deskProps[Object.keys(DESK_OF).find(k => DESK_OF[k] === i)] || 'plant');
 
@@ -1101,6 +1113,23 @@ function createFloor(cfg, LEVEL, D) {
     if (prop === 'loupe') { B.torus(0.055, 0.012, C.metalDk, [px, 0.81, pz], [Math.PI / 2, 0, 0]); B.cyl(0.008, 0.008, 0.09, C.metalDk, [px + 0.06, 0.81, pz + 0.05], [Math.PI / 2, 0, 0], 6); G.cyl(0.045, 0.045, 0.004, '#CFE3EE', [px, 0.815, pz], [0, 0, 0], 12); }
     if (prop === 'blueprint') { B.box(0.22, 0.015, 0.28, '#DCE6EE', [px, 0.795, pz], [0, 0.15, 0]); for (let k = 0; k < 3; k++) B.box(0.16, 0.002, 0.006, '#8FA9C4', [px, 0.805, pz - 0.08 + k * 0.07], [0, 0.15, 0]); }
     if (prop === 'rocket') { B.cyl(0.03, 0.045, 0.14, '#F2EDE2', [px, 0.86, pz], [0, 0, 0], 10); B.cone(0.03, 0.06, '#C2453C', [px, 0.95, pz], [0, 0, 0], 10); B.box(0.02, 0.04, 0.02, C.metalDk, [px - 0.04, 0.83, pz]); }
+    // 소설 — 만년필 + 잉크병 + 원고 더미
+    if (prop === 'quill') {
+      B.cyl(0.045, 0.05, 0.05, '#3E4A5C', [px - 0.04, 0.805, pz], [0, 0, 0], 10);
+      B.cyl(0.008, 0.008, 0.09, '#E8E2D2', [px + 0.05, 0.86, pz], [0.2, 0, 0.5], 6);
+      B.cone(0.012, 0.05, '#C9A24E', [px + 0.07, 0.91, pz], [0.2, 0, 0.5], 6);
+      B.box(0.16, 0.02, 0.22, '#FBF6E8', [px - 0.02, 0.79, pz + 0.18], [0, 0.12, 0]);
+      for (let k = 0; k < 3; k++) B.box(0.1, 0.002, 0.005, '#B9B2A2', [px - 0.02, 0.802 + k * 0.004, pz + 0.14 + k * 0.03], [0, 0.12, 0]);
+    }
+    // 웹툰 — 3컷 콘티 보드
+    if (prop === 'panels') {
+      B.box(0.26, 0.18, 0.012, '#F7F3E8', [px, 0.9, pz], [-0.35, 0.22, 0]);
+      for (const [ox, oy] of [[-0.06, 0.04], [0.02, 0.04], [-0.02, -0.04]]) {
+        B.box(0.06, 0.045, 0.004, '#DCD6C6', [px + ox, 0.9 + oy, pz + 0.008], [-0.35, 0.22, 0]);
+      }
+      B.cyl(0.01, 0.01, 0.09, C.metalDk, [px + 0.02, 0.82, pz - 0.03], [0.3, 0, 0], 6);
+      B.box(0.03, 0.006, 0.09, '#8A6E4E', [px + 0.03, 0.795, pz - 0.03], [0, 0.3, 0]);
+    }
     // 작은 데스크 스탠드 (따뜻한 빛)
     B.cyl(0.05, 0.06, 0.02, C.metalDk, [x - 0.82, 0.78, z - 0.18], [0, 0, 0], 10);
     B.cyl(0.012, 0.012, 0.3, C.metalDk, [x - 0.82, 0.93, z - 0.18], [0, 0, 0], 6);
@@ -1795,6 +1824,26 @@ function createFloor(cfg, LEVEL, D) {
       B.sph(headR * 0.64, '#2B2E31', [0, hy + headR * 0.10, headR * 0.52], [0, 0, 0], [1.15, 0.34, 0.55]);
       B.cap(headR * 0.27, headR * 1.2, f.fur, [0, bodyY - 0.02, -bodyR * 1.0], [1.0, 0, 0], [1, 1, 0.85]);
       for (let k = 0; k < 3; k++) B.cyl(headR * 0.28, headR * 0.28, headR * 0.16, '#3B4045', [0, bodyY + 0.14 + k * 0.17, -bodyR * 1.34 - k * 0.05], [1.0, 0, 0], 12);
+    } else if (kind === 'turtle') {
+      /* 둥근 등딱지 2겹 + 육각 판 + 짧은 부리 */
+      B.sph(headR * 1.02, f.dark, [0, bodyY + 0.10, -bodyR * 1.02], [0, 0, 0], [1.52, 1.22, 0.82]);
+      B.sph(headR * 0.92, f.fur, [0, bodyY + 0.10, -bodyR * 1.14], [0, 0, 0], [1.42, 1.12, 0.72]);
+      B.sph(headR * 0.84, f.inner, [0, bodyY + 0.11, -bodyR * 1.26], [0, 0, 0], [1.30, 1.02, 0.62]);
+      for (const [ox, oy] of [[0, 0.34], [-0.44, 0.06], [0.44, 0.06], [0, -0.30]]) {
+        B.sph(headR * 0.24, f.dark, [ox * headR * 1.2, bodyY + 0.10 + oy * headR, -bodyR * 1.62], [0, 0, 0], [1, 1, 0.35]);
+      }
+      B.cone(headR * 0.15, headR * 0.30, f.extra, [0, hy - headR * 0.26, headR * 0.92], [Math.PI / 2, 0, 0], 5);
+      B.cap(headR * 0.30, headR * 0.5, f.fur, [0, bodyY + bodyR * 0.82, -headR * 0.05], [0.25, 0, 0], [1, 1, 0.9]);
+    } else if (kind === 'octopus') {
+      /* 매끈한 머리(망토) + 여덟 팔 */
+      B.sph(headR * 0.94, f.fur, [0, hy + headR * 0.42, -headR * 0.04], [0, 0, 0], [1.04, 1.18, 1.0]);
+      for (let k = 0; k < 8; k++) {
+        const a = (k / 8) * Math.PI * 2 + 0.39;
+        const dx = Math.cos(a), dz = Math.sin(a);
+        B.cap(0.055, 0.26, f.fur, [dx * bodyR * 0.92, 0.30, dz * bodyR * 0.92], [dz * 0.85, 0, -dx * 0.85], [1, 1, 0.95]);
+        B.sph(0.048, f.inner, [dx * bodyR * 1.52, 0.16, dz * bodyR * 1.52]);
+      }
+      B.sph(headR * 0.20, f.inner, [0, hy + headR * 0.72, headR * 0.72], [0, 0, 0], [1.4, 0.9, 0.5]);
     }
 
     const bodyMesh = B.build(matteM, { cast: false, receive: false });
@@ -1915,7 +1964,8 @@ function createFloor(cfg, LEVEL, D) {
 
   function ids_color(id) {
     return ({ lemon: '#E9B44C', claude: '#B5835A', gemini: '#6C8FB8', myeonghwa: '#E3A79A', blog: '#D8B87E', reviews: '#C98252', hemory: '#9A8FA8', cloba: '#8C9498',
-      runner: '#C9922E', apps: '#7E9BB8', pipelines: '#D9873F', qa: '#7C8FA4', icaps: '#A5744C', release: '#5F8C7A' })[id] || '#C2453C';
+      runner: '#C9922E', apps: '#7E9BB8', pipelines: '#D9873F', qa: '#7C8FA4', icaps: '#A5744C', release: '#5F8C7A',
+      novel: '#7FA36F', webtoon: '#9A76AB' })[id] || '#C2453C';
   }
 
   /* ---------- 책상 클릭 판정 ---------- */
@@ -2452,6 +2502,9 @@ const SPECS = {
   qa:        { kind: 'owl',      desk: 3, headR: 0.36, headY: 1.06, headTopF: 1.22, bodyR: 0.29, wide: 1.12, noMuzzle: true, eyeR: 0.235, eyeX: 0.36, eyeY: 0.04, eyeZ: 0.96, shoulderY: 0.72 }, // 부엉이
   icaps:     { kind: 'beaver',   desk: 4, headR: 0.32, headY: 1.02, bodyR: 0.29, wide: 1.16, headTopF: 1.15 }, // 비버
   release:   { kind: 'raccoon',  desk: 5, headR: 0.32, headY: 1.03, headTopF: 1.3, bodyR: 0.26, eyePatch: true, patchR: 0.24, patchColor: '#2B2E31' }, // 너구리
+  /* ---- 2F 창작 스튜디오 ---- */
+  novel:     { kind: 'turtle',   desk: 6, headR: 0.31, headY: 1.02, headTopF: 1.16, bodyR: 0.27, wide: 1.1, noMuzzle: true, eyeR: 0.155, shoulderY: 0.82, armLen: 0.16 }, // 거북이(소설)
+  webtoon:   { kind: 'octopus',  desk: 7, headR: 0.37, headY: 0.97, headTopF: 1.34, bodyR: 0.21, wide: 1.0, noMuzzle: true, eyeR: 0.185, shoulderY: 0.62, armLen: 0.08, armR: 0.045, legLen: 0.05, legR: 0.045 }, // 문어(웹툰)
 };
 
 /* 층별 설정 — app.js가 두 층을 각각 initOffice로 세운다 */

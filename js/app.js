@@ -300,7 +300,7 @@ function staffRow(a) {
     <span style="min-width:0">
       <h4><i></i>${esc(a.name)}<span class="fchip ${floorOf(a) === '2f' ? 'tech' : ''}">${floorTag(a)}</span><span class="pill" style="font-weight:600">${esc(a.room || '')}</span></h4>
       <p>${esc(a.task || '')}</p>
-      <span class="smeta"><span>${STATE[a.state]?.label || a.state}</span><span>·</span><span>${a.ctx_pct ?? 0}%</span><span>·</span><span>압축 ${a.compactions ?? 0}</span><span>·</span><span>${esc(a.model || '')}</span></span>
+      <span class="smeta"><span>${STATE[a.state]?.label || a.state}</span><span>·</span><span>${a.ctx_pct ?? 0}%</span><span>·</span><span>압축 ${a.compactions ?? 0}</span><span>·</span><span>${esc(a.model || '')}</span>${a.brain ? `<span>·</span><span>기억 ${a.brain.active_count ?? 0}</span>` : ''}</span>
     </span>
     <span class="sright"><b>${a.ctx_pct ?? 0}%</b>${fmtAgo(a.last_active)}</span>
   </button>`;
@@ -511,6 +511,16 @@ function openSheet(id) {
       <div class="cell"><div class="k">계정</div><div class="v">${esc(a.account_alias || '—')}</div></div>
     </div>
     ${(a.log && a.log.length) ? `<h5>최근 기록</h5><ul class="logs">${a.log.map(l => `<li><i></i><span>${esc(l)}</span></li>`).join('')}</ul>` : ''}
+    ${a.brain ? `<h5>프로젝트 두뇌${a.brain.ref ? ` <span class="brain-ref">${esc(a.brain.ref)}</span>` : ''}</h5>
+      <div class="brain">
+        <div class="brain-nums">
+          <span><b>${a.brain.active_count ?? 0}</b>누적 기억</span>
+          <span><b>${a.brain.learned_7d ?? 0}</b>최근 7일 학습</span>
+          <span>${a.brain.has_conflict ? '판단 대기 1건' : '충돌 없음'}</span>
+        </div>
+        ${(a.brain.recent && a.brain.recent.length) ? `<ul class="brain-rules">${a.brain.recent.map(r => `<li><i class="bt bt-${esc(r.type || 'etc')}">${esc((r.type || 'etc').toUpperCase())}</i><span>${esc(r.label || '')}</span></li>`).join('')}</ul>` : ''}
+        <div class="brain-note">규칙 원문은 공개 파일에 두지 않습니다 · 상세는 Drive 비공개 폴더${a.brain.updated ? ` · ${esc(a.brain.updated)} 갱신` : ''}</div>
+      </div>` : ''}
     ${aps.length ? `<h5>이 직원의 결재 대기 ${aps.length}건</h5><div class="sheet-aps">${aps.map(x => `<button data-ack="${esc(x.id)}"><span style="margin:0;color:var(--ink);font-size:11.5px">${esc(x.title)}</span><span>확인</span></button>`).join('')}</div>` : ''}
   `;
   $$('#sheetBody [data-ack]').forEach(b => b.addEventListener('click', () => {

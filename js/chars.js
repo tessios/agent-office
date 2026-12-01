@@ -18,6 +18,9 @@ const FUR = {
   apps:     { fur: '#F2EFE6', fur2: '#DFDBD0', belly: '#FFFFFF', inner: '#2E2C29', line: '#2B2A27', accent: '#2B2A27' },
   runner:   { fur: '#8C7552', fur2: '#5C4A30', belly: '#E9DDC6', inner: '#BC9F77', line: '#2E251A', accent: '#2E251A' },
   release:  { fur: '#9AA0A6', fur2: '#6B7278', belly: '#E9E6DE', inner: '#C6C2B8', line: '#282C31', accent: '#2B2E31' },
+  /* 2F 창작 스튜디오 */
+  novel:    { fur: '#9DB48E', fur2: '#5E7355', belly: '#F1EBD8', inner: '#C8D6B4', line: '#3D4A34', accent: '#7C9269' },
+  webtoon:  { fur: '#A98AB8', fur2: '#7A5F8C', belly: '#EADFF0', inner: '#D6C3E0', line: '#3C2F47', accent: '#C9A7D6' },
 };
 
 function eyes(x1, x2, y, closed) {
@@ -208,6 +211,30 @@ function animalHead(id, st) {
         <circle cx="42" cy="42" r="2.4" fill="#2A2723"/><circle cx="58" cy="42" r="2.4" fill="#2A2723"/>
         <path d="M47 53l3-1.6 3 1.6-3 2.2z" fill="#2B2E31"/>
         <path d="M50 55v2.4M50 57.4q-2.4 2-4.2.2M50 57.4q2.4 2 4.2.2" stroke="${f.line}" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      </g>`;
+    case 'novel': // 거북이
+      return `<g>
+        <ellipse cx="50" cy="52" rx="33" ry="25" fill="${f.fur2}"/>
+        <ellipse cx="50" cy="50" rx="26" ry="19" fill="${f.accent}"/>
+        <ellipse cx="50" cy="49" rx="18" ry="12.5" fill="${f.inner}"/>
+        <circle cx="34" cy="38" r="3.4" fill="${f.fur2}"/><circle cx="66" cy="38" r="3.4" fill="${f.fur2}"/>
+        <circle cx="34" cy="62" r="3" fill="${f.fur2}"/><circle cx="66" cy="62" r="3" fill="${f.fur2}"/>
+        <circle cx="50" cy="46" r="20" fill="${f.fur}"/>
+        <ellipse cx="50" cy="55" rx="9.5" ry="6.6" fill="${f.belly}"/>
+        ${eyes(43, 57, 43, closed)}
+        <path d="M47 51l3-1.4 3 1.4-3 2z" fill="${f.line}"/>
+        <path d="M50 53.4v2M50 55.4q-2.2 1.8-4 .1M50 55.4q2.2 1.8 4 .1" stroke="${f.line}" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      </g>`;
+    case 'webtoon': // 문어
+      return `<g>
+        <path d="M30 58q-6 12-2 20M40 62q-4 10-1 17M50 63q0 11 0 18M60 62q4 10 1 17M70 58q6 12 2 20" stroke="${f.fur2}" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M30 58q-6 12-2 20M40 62q-4 10-1 17M50 63q0 11 0 18M60 62q4 10 1 17M70 58q6 12 2 20" stroke="${f.fur}" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="50" cy="44" r="23" fill="${f.fur}"/>
+        <ellipse cx="50" cy="33" rx="9" ry="6" fill="${f.accent}" opacity=".55"/>
+        <ellipse cx="50" cy="57" rx="10" ry="6.6" fill="${f.belly}"/>
+        ${eyes(42, 58, 43, closed)}
+        <path d="M46.5 51.5q3.5 2.6 7 0" stroke="${f.line}" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+        <circle cx="38" cy="50" r="2" fill="${f.inner}"/><circle cx="62" cy="50" r="2" fill="${f.inner}"/>
       </g>`;
   }
   return '';
