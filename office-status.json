@@ -8,7 +8,7 @@
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지. 프로젝트 두뇌는 숫자·일반 라벨만.",
     "hub": {
-      "tasks_open": 23,
+      "tasks_open": 22,
       "notes_indexed": 295
     },
     "floors": [
@@ -511,15 +511,6 @@
       "note": "life"
     },
     {
-      "id": "TD-4d2096",
-      "title": "웹소설 1~3화 집필 개시 여부",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-02T07:26:55+09:00",
-      "kind": "업무",
-      "note": "content"
-    },
-    {
       "id": "TD-3ef1d7",
       "title": "겨울 아이 간식 5종 성분표 비교",
       "from": "lemon",
@@ -527,15 +518,6 @@
       "requested_at": "2026-12-02T07:26:55+09:00",
       "kind": "업무",
       "note": "content"
-    },
-    {
-      "id": "TD-68b0c9",
-      "title": "맥 원격 러너(mac-commander) 반복 실패 점검",
-      "from": "lemon",
-      "priority": 1,
-      "requested_at": "2026-12-01T07:26:14+09:00",
-      "kind": "업무",
-      "note": "dev"
     },
     {
       "id": "TD-906dd2",
