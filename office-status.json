@@ -38,7 +38,7 @@
       "compactions": 0,
       "model": "Claude Opus",
       "account_alias": "업무",
-      "last_active": "2026-12-02T07:40:00+09:00",
+      "last_active": "2026-12-02T07:26:00+09:00",
       "log": [
         "낮잠소리 수정본·영문 검수 지원 마침",
         "업무 대시보드 기록 버그 지적 반영 확인",
@@ -59,7 +59,7 @@
       "compactions": 0,
       "model": "Gemini Pro",
       "account_alias": "업무",
-      "last_active": "2026-12-02T07:40:00+09:00",
+      "last_active": "2026-12-02T07:26:00+09:00",
       "log": [
         "낮잠소리 영문 검수 8건 반영",
         "모노톤 버튼·구분선 검토 마침",
@@ -80,7 +80,7 @@
       "compactions": 1,
       "model": "Lemon Core",
       "account_alias": "기본",
-      "last_active": "2026-12-02T07:40:00+09:00",
+      "last_active": "2026-12-02T07:26:00+09:00",
       "log": [
         "3대 대시보드 동시 갱신 시작",
         "3대 대시보드 동시 갱신·실서버 확인",
@@ -101,7 +101,7 @@
       "compactions": 0,
       "model": "Family Desk",
       "account_alias": "가족",
-      "last_active": "2026-12-02T07:40:00+09:00",
+      "last_active": "2026-12-02T07:26:00+09:00",
       "log": [
         "가족 대시보드 복구 결정 대기",
         "주말 일정 확인 완료",
@@ -122,7 +122,7 @@
       "compactions": 1,
       "model": "Writer",
       "account_alias": "부계정",
-      "last_active": "2026-12-02T07:40:00+09:00",
+      "last_active": "2026-12-02T07:26:00+09:00",
       "log": [
         "티스토리 /352·/353 공개 확인",
         "어제 3편 × 3채널 발행 마감",
@@ -143,7 +143,7 @@
       "compactions": 1,
       "model": "Scout",
       "account_alias": "부계정",
-      "last_active": "2026-12-02T07:40:00+09:00",
+      "last_active": "2026-12-02T07:26:00+09:00",
       "log": [
         "아동 티셔츠 텍스트 리뷰 1건 등록",
         "포토리뷰 4건 등록 완료",
@@ -164,7 +164,7 @@
       "compactions": 1,
       "model": "Transcriber",
       "account_alias": "개인",
-      "last_active": "2026-12-02T07:40:00+09:00",
+      "last_active": "2026-12-02T07:26:00+09:00",
       "log": [
         "v1.9.4 '말한 구간 확인 중' 고착 수정 배포",
         "구간 재생 실기 확인 요청",
@@ -185,7 +185,7 @@
       "compactions": 0,
       "model": "Collector",
       "account_alias": "업무",
-      "last_active": "2026-12-02T07:40:00+09:00",
+      "last_active": "2026-12-02T07:26:00+09:00",
       "log": [
         "12/1 40건 수집(121/242)",
         "분할 수집 81/242 유지",
@@ -206,7 +206,7 @@
       "compactions": 0,
       "model": "Runner",
       "account_alias": "업무",
-      "last_active": "2026-12-02T07:40:00+09:00",
+      "last_active": "2026-12-02T07:26:00+09:00",
       "log": [
         "12/1 아침 17회 연속 성공 확인",
         "9~12초 만에 연속 실패 알림",
@@ -227,7 +227,7 @@
       "compactions": 1,
       "model": "App Builder",
       "account_alias": "업무",
-      "last_active": "2026-12-02T07:40:00+09:00",
+      "last_active": "2026-12-02T07:26:00+09:00",
       "log": [
         "tasks.json v8 푸시",
         "tasks.json v7 반영",
@@ -248,7 +248,7 @@
       "compactions": 0,
       "model": "Pipeline",
       "account_alias": "개인",
-      "last_active": "2026-12-02T07:40:00+09:00",
+      "last_active": "2026-12-02T07:26:00+09:00",
       "log": [
         "야간 배치 이상 없음",
         "클로바노트 배치 1회차 완료",
@@ -267,7 +267,7 @@
       "compactions": 0,
       "model": "Verifier",
       "account_alias": "업무",
-      "last_active": "2026-12-02T07:40:00+09:00",
+      "last_active": "2026-12-02T07:26:00+09:00",
       "log": [
         "tasks.json v8 항목 검수",
         "기록 패널 표시 확인",
@@ -288,7 +288,7 @@
       "compactions": 1,
       "model": "Platform",
       "account_alias": "업무",
-      "last_active": "2026-12-02T07:40:00+09:00",
+      "last_active": "2026-12-02T07:26:00+09:00",
       "log": [
         "개정 보류 유지",
         "개정 보류 유지"
@@ -306,7 +306,7 @@
       "compactions": 0,
       "model": "Shipper",
       "account_alias": "업무",
-      "last_active": "2026-12-02T07:40:00+09:00",
+      "last_active": "2026-12-02T07:26:00+09:00",
       "log": [
         "work-dashboard 배포 확인 중",
         "업무 대시보드 반영 확인",
@@ -327,7 +327,7 @@
       "compactions": 0,
       "model": "Novel Desk",
       "account_alias": "업무",
-      "last_active": "2026-12-02T07:40:00+09:00",
+      "last_active": "2026-12-02T07:26:00+09:00",
       "log": [
         "프로젝트 두뇌 13건 반영",
         "1부 바이블 v4 확정본 저장",
@@ -365,7 +365,7 @@
       "compactions": 0,
       "model": "Toon Desk",
       "account_alias": "업무",
-      "last_active": "2026-12-02T07:40:00+09:00",
+      "last_active": "2026-12-02T07:26:00+09:00",
       "log": [
         "프로젝트 두뇌 10건 반영",
         "3화 3채널 발행 완료",
@@ -743,13 +743,13 @@
             "title": "낮잠소리 펜션 후기 티스토리 국·영문 + 네이버 공개",
             "status": "done",
             "who": "blog",
-            "at": "07:38"
+            "at": "07:26"
           },
           {
             "title": "연말 정리 2안 — 사진 5컷 대기",
             "status": "action",
             "who": "blog",
-            "at": "07:38"
+            "at": "07:26"
           }
         ]
       },
@@ -761,31 +761,31 @@
             "title": "Hemory v1.9.3·v1.9.4 — 마이크·'말한 구간 확인 중' 수정",
             "status": "done",
             "who": "hemory",
-            "at": "07:38"
+            "at": "07:26"
           },
           {
             "title": "에이전트 사무실 v3.2 — 창작 스튜디오·프로젝트 두뇌",
             "status": "done",
             "who": "apps",
-            "at": "07:38"
+            "at": "07:26"
           },
           {
             "title": "GitHub 보안 전수 점검 — 유출 전사 52건 삭제",
             "status": "done",
             "who": "pipelines",
-            "at": "07:38"
+            "at": "07:26"
           },
           {
             "title": "공개 저장소 4곳 익명화·접근 잠금 결정",
             "status": "action",
             "who": "lemon",
-            "at": "07:38"
+            "at": "07:26"
           },
           {
             "title": "클로바노트 121/242 · 남은 120건",
             "status": "progress",
             "who": "cloba",
-            "at": "07:38"
+            "at": "07:26"
           }
         ]
       },
@@ -797,19 +797,19 @@
             "title": "통합 오프닝 v4 — '배웁니다' 끊김 수정",
             "status": "done",
             "who": "lemon",
-            "at": "07:38"
+            "at": "07:26"
           },
           {
             "title": "12/2(수) 종일 연차",
             "status": "updated",
             "who": "lemon",
-            "at": "07:38"
+            "at": "07:26"
           },
           {
             "title": "12/7~8 현장 품질진단 준비 (D-5)",
             "status": "action",
             "who": "lemon",
-            "at": "07:38"
+            "at": "07:26"
           }
         ]
       },
@@ -821,19 +821,19 @@
             "title": "쿠팡 리뷰 1건 — 70건·20,831점",
             "status": "done",
             "who": "reviews",
-            "at": "07:38"
+            "at": "07:26"
           },
           {
             "title": "다음 리뷰 만료 12/27 (D-25)",
             "status": "updated",
             "who": "reviews",
-            "at": "07:38"
+            "at": "07:26"
           },
           {
             "title": "12월 SKT VIP PICK 선택 · 오늘 T day",
             "status": "action",
             "who": "lemon",
-            "at": "07:38"
+            "at": "07:26"
           }
         ]
       }
