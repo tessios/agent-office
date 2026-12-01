@@ -3,7 +3,7 @@
   "app": "에이전트 사무실",
   "version": "v3.2",
   "floor": "TESSIOS 반투명 2층 건물",
-  "updated_at": "2026-12-01T07:27:34+09:00",
+  "updated_at": "2026-12-01T11:30:00+09:00",
   "stale_after_min": 45,
   "owner": "레몬",
   "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지. 프로젝트 두뇌는 숫자·일반 라벨만.",
@@ -333,8 +333,8 @@
    ],
    "brain": {
     "ref": "p-novel",
-    "active_count": 12,
-    "learned_7d": 12,
+    "active_count": 13,
+    "learned_7d": 13,
     "recent": [
      {
       "type": "canon",
@@ -370,16 +370,16 @@
    ],
    "brain": {
     "ref": "p-webtoon",
-    "active_count": 9,
-    "learned_7d": 8,
+    "active_count": 10,
+    "learned_7d": 9,
     "recent": [
      {
       "type": "canon",
       "label": "설정 1건 갱신"
      },
      {
-      "type": "decision",
-      "label": "방향 결정 1건 갱신"
+      "type": "lesson",
+      "label": "교훈 1건 갱신"
      }
     ],
     "has_conflict": false,
