@@ -79,7 +79,7 @@ const FUR = {
   pipelines:{ fur: '#D9873F', dark: '#A75F22', belly: '#FBEFDD', inner: '#F0C8A0', extra: '#412816' },
   /* QA — 부엉이: 갈색 깃 + 접시 같은 얼굴·큰 눈·노란 부리 */
   qa:       { fur: '#B9A385', dark: '#7B6A52', belly: '#F6EEDF', inner: '#D8C6A8', extra: '#D39A2B' },
-  /* ICAPS — 비버: 진한 갈색 + 앞니·납작 꼬리 */
+  /* 검사 플랫폼 — 비버: 진한 갈색 + 앞니·납작 꼬리 */
   icaps:    { fur: '#A5744C', dark: '#6E462A', belly: '#EFDCC4', inner: '#C79E78', extra: '#2B2118' },
   /* 앱 — 판다: 흰 몸 + 검은 귀·눈두덩·팔다리 */
   apps:     { fur: '#F2EFE6', dark: '#2E2C29', belly: '#FFFFFF', inner: '#3A3733', extra: '#26251F' },
