@@ -200,6 +200,7 @@ async function startCouncil() {
     S.run.message = '러너가 이슈를 확인하고 시작하기를 기다립니다';
     saveRun();
     paintRun();
+    try { $('#cxStatus')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
     schedulePoll(4000);
   } catch (e) {
     failRun(e);
