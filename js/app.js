@@ -620,6 +620,9 @@ function wireWeather() {
   const close = () => { pop.classList.add('hidden'); chip.setAttribute('aria-expanded', 'false'); };
   chip.addEventListener('click', e => {
     e.stopPropagation();
+    // 실시간 값을 못 받은 상태에서 누르면 한 번 더 시도한다
+    const w = state.weather;
+    if (w && (w.source === 'fallback' || w.source === 'cached')) bootWeather(true);
     const hidden = pop.classList.contains('hidden');
     pop.classList.toggle('hidden', !hidden);
     chip.setAttribute('aria-expanded', hidden ? 'true' : 'false');
