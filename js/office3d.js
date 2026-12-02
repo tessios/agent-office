@@ -909,6 +909,7 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
 
   /* ---------- 선택 · 클릭 ---------- */
   const floorOf = new Map();
+  const SLAB_PLANE = new THREE.Plane(new THREE.Vector3(0, 1, 0), -(3.62 + 0.165));
   let selectedId = null;
   const raycaster = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
@@ -941,12 +942,21 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
     }
     if (!hits.length) return null;
     hits.sort((a, b) => a.distance - b.distance);
+    // '건물 전체'에서 2F 바닥을 누르면 광선이 1F까지 뚫고 내려간다 — 슬래브에 먼저 막히면 1F 히트는 버린다
+    let slabD = Infinity;
+    if (currentFloor === 'all') {
+      const p = new THREE.Vector3();
+      if (raycaster.ray.intersectPlane(SLAB_PLANE, p)) {
+        if (Math.abs(p.x) <= 9.85 && Math.abs(p.z) <= 6.85) slabD = raycaster.ray.origin.distanceTo(p);
+      }
+    }
     let meeting = null;
     for (const h of hits) {
       const u = h.object.userData;
-      if (u.agentId) return { type: 'agent', id: u.agentId };
-      if (u.approval) return { type: 'approval' };
-      if (u.meeting && !meeting) meeting = { type: 'meeting' };
+      const belowSlab = h.distance > slabD + 0.01 && (floorOf.get(u.agentId) || '1f') === '1f';
+      if (u.agentId && !belowSlab) return { type: 'agent', id: u.agentId };
+      if (u.approval && !belowSlab) return { type: 'approval' };
+      if (u.meeting && !meeting && !belowSlab) meeting = { type: 'meeting' };
     }
     return meeting;
   }
