@@ -20,7 +20,7 @@
       {
         "id": "2f",
         "name": "기술실",
-        "rooms": "웹앱·ICAPS·파이프라인·자동화·QA·배포·창작 스튜디오"
+        "rooms": "웹앱·검사 플랫폼·파이프라인·자동화·QA·배포·창작 스튜디오"
       }
     ],
     "schema_version": 3,
@@ -322,11 +322,11 @@
     {
       "id": "icaps",
       "floor": "2f",
-      "name": "ICAPS 담당",
+      "name": "검사 플랫폼 담당",
       "room": "설계실",
-      "role": "ICAPS 플랫폼 · WPS 교안 앱",
+      "role": "검사 플랫폼 · 용접 교안 앱",
       "state": "idle",
-      "task": "ICAPS v3.1 개정 보류 · 교안 대기",
+      "task": "검사 플랫폼 v3.1 개정 보류 · 교안 대기",
       "ctx_pct": 16,
       "compactions": 1,
       "model": "Platform",
@@ -468,7 +468,7 @@
     },
     {
       "id": "TD-747c8b",
-      "title": "12/7~8 포항LNG발전 품질진단 준비",
+      "title": "12/7~8 현장 품질진단 준비",
       "from": "lemon",
       "priority": 2,
       "requested_at": "2026-12-01T07:26:14+09:00",
