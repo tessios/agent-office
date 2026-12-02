@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>에이전트 사무실 v3.1 · TESSIOS 반투명 2층 건물</title>
+<title>에이전트 사무실 v3.3 · 회의록·레벨업·창밖 날씨</title>
 <meta name="description" content="AI 에이전트가 일하는 2층 3D 사무실 — 1F 운영실(기린·사자·호랑이·코뿔소·얼룩말·코끼리·고양이·토끼)과 2F 기술실(여우·부엉이·비버·판다·수달·너구리)이 이어져 움직입니다. 결재를 기다리며 손을 들고, 소파에서 커피를 마시고, 2F 결과물이 배포 슈트로 1F에 내려옵니다.">
 <meta name="theme-color" content="#F6F3EC">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -34,8 +34,8 @@
         <svg width="26" height="26" viewBox="0 0 40 40"><ellipse cx="20" cy="24" rx="12" ry="10.5" fill="#A8C97A"/><ellipse cx="13" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><ellipse cx="27" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><circle cx="16" cy="23" r="1.8" fill="#241F1A"/><circle cx="24" cy="23" r="1.8" fill="#241F1A"/><path d="M18.5 27.5q1.5 1.4 3 0" stroke="#241F1A" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="11" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/><ellipse cx="29" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/></svg>
       </span>
       <div>
-        <h1>에이전트 사무실 <span class="vtag">v3.1</span></h1>
-        <p>TESSIOS 반투명 2층 건물 · 1F 운영실 · 2F 기술실</p>
+        <h1>에이전트 사무실 <span class="vtag">v3.3</span></h1>
+        <p>TESSIOS 반투명 2층 건물 · 회의록 · 레벨업 · 창밖 날씨</p>
       </div>
     </div>
     <div class="topbar-right">
@@ -82,6 +82,17 @@
         <svg viewBox="0 0 64 64"><g transform="rotate(-7 28 32)"><rect x="12" y="13" width="29" height="38" rx="4.4" fill="#FCFAF3" stroke="#D3CBEA" stroke-width="1.6"/><path d="M18.5 21.5h16M18.5 28h16M18.5 34.5h10" stroke="#D8CFEC" stroke-width="2.2" stroke-linecap="round"/></g><path d="M41 44.5 51.5 25l5 2.9L46 47.5l-6.4 1.6z" fill="#DCD3F1" stroke="#B0A2CF" stroke-width="1.3" stroke-linejoin="round"/><path d="M45.2 41.5l5 2.9" stroke="#B0A2CF" stroke-width="1.2"/></svg>
       </span>
       <a class="hbtn" href="https://tessios.github.io/second-brain/" target="_blank" rel="noopener">Open Notes <span aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="hcard meet" id="meetingCard">
+      <div class="hhead"><span class="hicon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 5.4h15.6v10.1H8.9L4.2 19.6V5.4z"/><path d="M7.8 9.1h8.4M7.8 12.3h5.4M13.6 12.3h2.6"/></svg>
+      </span><h3>Decisions</h3><span class="hcount" id="hubMeetingCount">0</span></div>
+      <p class="hdesc">최근 협업에서 정한 것과 다음 할 일.</p>
+      <span class="hill" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><rect x="10" y="14" width="30" height="38" rx="4" fill="#FAF8F1" stroke="#CFC9B9" stroke-width="1.6"/><path d="M17 22h16M17 28.5h16M17 35h9" stroke="#D6D0C0" stroke-width="2.2" stroke-linecap="round"/><circle cx="41" cy="42" r="7.4" fill="#EDE9DD" stroke="#B9B2A1" stroke-width="1.5"/><path d="M41 38.4V42l2.6 1.7" stroke="#7A7466" stroke-width="1.8" fill="none" stroke-linecap="round"/><rect x="36" y="8.5" width="13" height="9" rx="2" fill="#E7E3D7" stroke="#C2BCAB" stroke-width="1.3"/><path d="M39 11.4h7M39 14.4h4.6" stroke="#A9A291" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </span>
+      <button class="hbtn" id="meetingBtn">회의록 열기 <span aria-hidden="true">→</span></button>
     </article>
 
     <article class="hcard ai">
@@ -147,9 +158,14 @@
             <div class="labels" id="labels"></div>
           </div>
           <div class="stage-badge" id="stageBadge"><span id="badgeLive">● LIVE</span> <b id="badgeCount">0명</b></div>
+          <button class="wchip" id="weatherChip" type="button" aria-label="창밖 날씨 자세히" aria-expanded="false">
+            <span class="wico" id="weatherIco" aria-hidden="true"></span>
+            <span class="wtx" id="weatherTx">날씨 확인 중</span>
+          </button>
+          <div class="wpop hidden" id="weatherPop" role="status"></div>
 
           <div class="stage-ui">
-            <div class="hint" id="hint">드래그 회전 · 휠/핀치 확대 · 캐릭터를 눌러 상세 · 더블클릭 초기화</div>
+            <div class="hint" id="hint">드래그 회전 · 휠/핀치 확대 · 캐릭터를 눌러 상세 · 회의 테이블을 눌러 회의록</div>
             <div class="stage-btns">
               <button class="sbtn" id="zoomOut" aria-label="축소" title="축소">−</button>
               <button class="sbtn" id="zoomIn" aria-label="확대" title="확대">＋</button>
@@ -160,7 +176,7 @@
           </div>
 
           <div class="stage-load" id="stageLoad">
-            <div><div class="spin-ring"></div><b>반투명 2층 건물을 짓는 중…</b><span>1F 운영실 8명 · 2F 기술실 6명 · 외벽 유리 · 계단 · 배포 슈트</span></div>
+            <div><div class="spin-ring"></div><b>반투명 2층 건물을 짓는 중…</b><span>1F 운영실 · 2F 기술실 · 회의록 · 레벨업 · 창밖 날씨</span></div>
           </div>
           <div class="fallback hidden" id="fallback">
             <div class="fb-card">
@@ -171,7 +187,7 @@
           </div>
         </div>
 
-        <p class="stage-cap">드래그 회전 · 핀치 확대 · 이름표를 눌러 상세 · 더블탭 초기화</p>
+        <p class="stage-cap">드래그 회전 · 핀치 확대 · 이름표를 눌러 상세 · 회의 테이블 = 회의록</p>
 
         <div class="staff-list hidden" id="staffList" role="list"></div>
 
@@ -253,6 +269,23 @@
   </div>
   <div class="sheet-body" id="sheetBody"></div>
 </aside>
+<div class="meet-wrap hidden" id="meetWrap">
+  <div class="meet-bg" id="meetBg"></div>
+  <section class="meet-sheet" id="meetSheet" role="dialog" aria-modal="true" aria-labelledby="meetTitle">
+    <div class="meet-head">
+      <div>
+        <h3 id="meetTitle">회의록 · 결정 로그</h3>
+        <p id="meetSub">최근 협업에서 정한 것과 다음 할 일</p>
+      </div>
+      <button class="sheet-close" id="meetClose" aria-label="닫기">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+    <div class="meet-list" id="meetList"></div>
+    <p class="meet-foot">공개용 요약입니다 · 실명·연락처·사내 고유 명칭 없이 일반화해 기록합니다.<br>레몬이 <code>office-status.json</code>의 <code>meetings</code>에 남깁니다.</p>
+  </section>
+</div>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/chars.js"></script>

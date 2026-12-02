@@ -192,8 +192,14 @@ function renderApprovals() {
   }).join('') : `<li class="empty">대기 중인 결재가 없습니다.<br>레몬이 새 안건을 올리면 여기에 표시됩니다.</li>`;
 
   $$('#apList [data-ack]').forEach(b => b.addEventListener('click', () => {
+    const ap = (state.data?.approvals || []).find(x => x.id === b.dataset.ack);
     state.acks[b.dataset.ack] = new Date().toISOString();
-    saveAcks(); renderApprovals(); toast('확인 표시를 저장했습니다 · ID를 복사해 레몬에게 전달하세요');
+    saveAcks();
+    const r = ap?.from ? awardXp(ap.from, XP_PER_ACK, 'ap:' + b.dataset.ack) : null;
+    renderApprovals();
+    if (r && r.after.lv > r.before.lv) toast(`${r.name} Lv.${r.after.lv} 달성 · 결재 처리 +${XP_PER_ACK} XP`);
+    else if (r) toast(`${r.name} +${XP_PER_ACK} XP · Lv.${r.after.lv}`);
+    else toast('확인 표시를 저장했습니다 · ID를 복사해 레몬에게 전달하세요');
   }));
   $$('#apList [data-copy]').forEach(b => b.addEventListener('click', () => copy(b.dataset.copy)));
 
@@ -298,9 +304,9 @@ function staffRow(a) {
   return `<button class="srow" role="listitem" data-state="${a.state}" data-id="${a.id}" data-floor="${floorOf(a)}">
     <span class="ava" aria-hidden="true"><svg viewBox="4 6 92 96">${agentSvg(a.id, a.state)}</svg></span>
     <span style="min-width:0">
-      <h4><i></i>${esc(a.name)}<span class="fchip ${floorOf(a) === '2f' ? 'tech' : ''}">${floorTag(a)}</span><span class="pill" style="font-weight:600">${esc(a.room || '')}</span></h4>
+      <h4><i></i>${esc(a.name)}<span class="fchip ${floorOf(a) === '2f' ? 'tech' : ''}">${floorTag(a)}</span>${lvChip(a)}<span class="pill" style="font-weight:600">${esc(a.room || '')}</span></h4>
       <p>${esc(a.task || '')}</p>
-      <span class="smeta"><span>${STATE[a.state]?.label || a.state}</span><span>·</span><span>${a.ctx_pct ?? 0}%</span><span>·</span><span>압축 ${a.compactions ?? 0}</span><span>·</span><span>${esc(a.model || '')}</span>${a.brain ? `<span>·</span><span>기억 ${a.brain.active_count ?? 0}</span>` : ''}</span>
+      <span class="smeta"><span>${STATE[a.state]?.label || a.state}</span><span>·</span><span>경험치 ${progressOf(a).xp}/${progressOf(a).next}</span><span>·</span><span>${a.ctx_pct ?? 0}%</span><span>·</span><span>압축 ${a.compactions ?? 0}</span><span>·</span><span>${esc(a.model || '')}</span>${a.brain ? `<span>·</span><span>기억 ${a.brain.active_count ?? 0}</span>` : ''}</span>
     </span>
     <span class="sright"><b>${a.ctx_pct ?? 0}%</b>${fmtAgo(a.last_active)}</span>
   </button>`;
@@ -406,6 +412,230 @@ function wireHub() {
   paintFocus();
 }
 
+/* ---------------------------------------------------------------- 레벨 · 경험치 */
+const XP_KEY = 'agent_office_xp_v1';
+const XP_PER_ACK = 40;   /* update_status.py의 XP_CLOSE와 같은 값 — 서버 반영 때 숫자가 튀지 않게 */
+const xpAwards = (() => {
+  try { return JSON.parse(localStorage.getItem(XP_KEY) || '{}') || {}; } catch (e) { return {}; }
+})();
+/* 서버(update_status.py)의 next_need와 같은 식을 쓴다 */
+const nextNeed = lv => Math.round(60 + 28 * Math.pow(Math.max(1, lv) - 1, 1.35));
+function bonusXp(id) {
+  return Object.values(xpAwards).reduce((s, x) => s + (x && x.agent === id ? (x.xp || 0) : 0), 0);
+}
+function progressOf(a) {
+  let lv = Math.max(1, Number(a.level) || 1);
+  let xp = Math.max(0, Number(a.xp) || 0) + bonusXp(a.id);
+  let next = Number(a.xp_next) || nextNeed(lv);
+  let guard = 0;
+  while (xp >= next && guard++ < 40) { xp -= next; lv += 1; next = nextNeed(lv); }
+  return { lv, xp, next, pct: Math.max(2, Math.min(100, Math.round((xp / Math.max(1, next)) * 100))) };
+}
+function lvChip(a, extra = '') {
+  const p = progressOf(a);
+  return `<span class="lvchip${extra}" title="경험치 ${p.xp} / ${p.next}">Lv.<b>${p.lv}</b></span>`;
+}
+function saveXp() { try { localStorage.setItem(XP_KEY, JSON.stringify(xpAwards)); } catch (e) {} }
+/* 서버가 결재를 내려 경험치를 이미 준 안건은 로컬 보너스를 지운다(이중 지급 방지) */
+function reconcileXp(data) {
+  const ids = new Set((data?.approvals || []).map(x => x.id));
+  let changed = false;
+  for (const k of Object.keys(xpAwards)) {
+    const apId = k.startsWith('ap:') ? k.slice(3) : k;
+    if (!ids.has(apId)) { delete xpAwards[k]; changed = true; }
+  }
+  if (changed) saveXp();
+}
+function awardXp(agentId, amount, key) {
+  const a = byId(agentId);
+  if (!a) return null;
+  if (xpAwards[key]) return null;             // 같은 안건으로 두 번 오르지 않게
+  const before = progressOf(a);
+  xpAwards[key] = { agent: agentId, xp: amount, at: new Date().toISOString() };
+  saveXp();
+  const after = progressOf(a);
+  try {
+    renderStaffList();
+    // 시트 전체를 다시 그리면 스크롤·포커스가 날아가므로 경험치 블록만 바꾼다
+    if (state.sheetId === agentId) {
+      const blk = document.querySelector('#sheet .xpblock');
+      if (blk) blk.outerHTML = xpBlockHTML(a);
+    }
+  } catch (e) {}
+  return { before, after, name: a.name };
+}
+function xpBlockHTML(a) {
+  const p = progressOf(a);
+  const title = levelTitle(p.lv);
+  return `<div class="xpblock">
+    <div class="xptop"><b>Lv.${p.lv} · ${title}</b><span>${p.xp} / ${p.next} XP</span></div>
+    <div class="xpbar"><i style="width:${p.pct}%"></i></div>
+    <div class="xpnote">결재를 처리하거나 일을 마치면 경험치가 오릅니다 · 다음 레벨까지 ${Math.max(0, p.next - p.xp)} XP</div>
+  </div>`;
+}
+const LEVEL_TITLES = ['수습', '주니어', '에이전트', '시니어', '리드', '수석', '총괄'];
+function levelTitle(lv) {
+  if (lv >= 16) return '총괄';
+  if (lv >= 13) return '수석';
+  if (lv >= 10) return '리드';
+  if (lv >= 7) return '시니어';
+  if (lv >= 4) return '에이전트';
+  return '주니어';
+}
+
+/* ---------------------------------------------------------------- 회의록 · 결정 로그 */
+const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+function meetDateText(d) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || ''));
+  if (!m) return d || '—';
+  const dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return `${Number(m[2])}.${Number(m[3])} (${DOW[dt.getDay()] || ''})`;
+}
+function meetingList() {
+  return [...(state.data?.meetings || [])]
+    .filter(m => m && (m.agenda || m.title))
+    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+}
+function renderMeetings() {
+  const ms = meetingList();
+  const cnt = $('#hubMeetingCount');
+  if (cnt) cnt.textContent = ms.length ? `${ms.length}건` : '0건';
+  const list = $('#meetList');
+  if (!list) return;
+  const sub = $('#meetSub');
+  if (sub) sub.textContent = ms.length
+    ? `최근 ${ms.length}건 · 마지막 ${meetDateText(ms[0].date)}`
+    : '아직 남긴 회의록이 없습니다';
+  const today = new Date().toLocaleDateString('sv-SE');
+  const sig = JSON.stringify(ms) + today;
+  if (sig === renderMeetings._sig) return;   // 60초 폴링마다 통째로 다시 그리지 않는다
+  renderMeetings._sig = sig;
+  const keepTop = list.scrollTop;
+  list.innerHTML = ms.length ? ms.map(m => {
+    const people = (Array.isArray(m.participants) ? m.participants : []).map(id => {
+      const a = byId(id);
+      const nm = a?.name || id;
+      return `<span class="m-person"><span class="m-ava" aria-hidden="true">${a ? `<svg viewBox="4 6 92 96">${agentSvg(a.id, 'idle')}</svg>` : ''}</span>${esc(nm)}</span>`;
+    }).join('');
+    return `<article class="meet-item${String(m.date || '').slice(0, 10) === today ? ' now' : ''}">
+      <div class="m-top"><span class="m-date">${esc(meetDateText(m.date))}</span>${m.place ? `<span class="m-place">${esc(m.place)}</span>` : ''}</div>
+      <h4>${esc(m.agenda || m.title || '')}</h4>
+      ${people ? `<div class="m-people">${people}</div>` : ''}
+      ${m.decision ? `<p class="m-dec"><b>결정</b>${esc(m.decision)}</p>` : ''}
+      ${m.next ? `<p class="m-next"><b>다음</b>${esc(m.next)}</p>` : ''}
+    </article>`;
+  }).join('') : `<div class="empty" style="padding:26px 12px;text-align:center;font-size:11.5px;color:var(--ink-3)">
+      회의록이 아직 없습니다.<br>레몬이 office-status.json의 meetings에 남기면 여기에 쌓입니다.</div>`;
+  list.scrollTop = keepTop;
+}
+let meetOpen = false, meetOpener = null;
+function openMeetings() {
+  renderMeetings();
+  const wrap = $('#meetWrap');
+  if (!wrap) return;
+  meetOpener = document.activeElement;
+  wrap.classList.remove('hidden');
+  meetOpen = true;
+  if (window.innerWidth > 720) document.body.style.overflow = 'hidden';
+  setTimeout(() => $('#meetClose')?.focus({ preventScroll: true }), 40);
+}
+function closeMeetings() {
+  const wrap = $('#meetWrap');
+  if (!wrap) return;
+  wrap.classList.add('hidden');
+  meetOpen = false;
+  document.body.style.overflow = '';
+  try { meetOpener?.focus?.({ preventScroll: true }); } catch (e) {}
+  meetOpener = null;
+}
+function wireMeetings() {
+  $('#meetingBtn')?.addEventListener('click', openMeetings);
+  $('#meetingCard')?.addEventListener('click', e => { if (e.target.closest('button')) return; openMeetings(); });
+  $('#meetClose')?.addEventListener('click', closeMeetings);
+  $('#meetBg')?.addEventListener('click', closeMeetings);
+  // Esc는 가장 위에 열린 것 하나만 닫는다(모달 → 시트 → 날씨 팝업 순)
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && meetOpen) { e.stopImmediatePropagation(); closeMeetings(); }
+  }, true);
+}
+
+/* ---------------------------------------------------------------- 창밖 날씨 */
+let wmod = null;
+const WIND16 = ['북', '북북동', '북동', '동북동', '동', '동남동', '남동', '남남동', '남', '남남서', '남서', '서남서', '서', '서북서', '북서', '북북서'];
+function windText(deg) {
+  if (deg == null) return '—';
+  return WIND16[Math.round((((deg % 360) + 360) % 360) / 22.5) % 16] + '풍';
+}
+async function bootWeather(force) {
+  try {
+    if (!wmod) wmod = await import('./weather.js');
+  } catch (e) { console.warn('[weather] 모듈 없음', e); return; }
+  const w = await wmod.loadWeather({ force: !!force });
+  state.weather = w;
+  paintWeather(w);
+  state.office?.setWeather(w);
+  // 첫 로드가 네트워크 때문에 비었으면 8초 뒤 한 번만 다시 시도한다(무한 재시도 방지)
+  if (!bootWeather._retried && w.source !== 'live' && w.source !== 'cache') {
+    bootWeather._retried = true;
+    setTimeout(() => bootWeather(true), 8000);
+  }
+}
+function paintWeather(w) {
+  if (!w || !wmod) return;
+  const chip = $('#weatherChip');
+  if (chip) {
+    const t = w.temp == null ? '' : ` ${Math.round(w.temp)}°`;
+    const ico = $('#weatherIco');
+    if (ico) ico.innerHTML = wmod.weatherSVG(w.key);
+    $('#weatherTx').textContent = `${w.label || '흐림'}${t}`;
+    chip.dataset.stale = (w.source === 'live' || w.source === 'cache') ? '0' : '1';
+    chip.title = w.source === 'live' ? '창밖 실시간 날씨 — 눌러서 자세히'
+      : w.source === 'cache' ? '최근 확인한 날씨 — 눌러서 자세히'
+      : '날씨를 불러오지 못해 기본 하늘로 표시 중';
+  }
+  const pop = $('#weatherPop');
+  if (pop) {
+    const live = w.source === 'live';
+    const rows = [
+      ['기온', w.temp == null ? '—' : `${w.temp.toFixed(1)}°C`],
+      ['체감', w.feels == null ? '—' : `${w.feels.toFixed(1)}°C`],
+      ['습도', w.humidity == null ? '—' : `${Math.round(w.humidity)}%`],
+      ['바람', w.wind == null ? '—' : `${w.wind.toFixed(1)} m/s ${windText(w.windDir)}`],
+      ['구름', w.cloud == null ? '—' : `${Math.round(w.cloud)}%`],
+    ];
+    if (w.tmax != null && w.tmin != null) rows.push(['오늘', `${Math.round(w.tmin)}° / ${Math.round(w.tmax)}°`]);
+    const note = live ? 'Open-Meteo 실시간 · 사무실 인근 좌표 기준'
+      : w.source === 'cache' ? '최근 확인값 · 15분 캐시'
+      : w.source === 'cached' ? `${w.staleMin != null ? w.staleMin + '분 전 값' : '최근 값'} · 연결이 느려 캐시를 씁니다`
+      : '기본 하늘로 표시 중 · 연결되면 자동으로 바뀝니다';
+    pop.innerHTML = `<h5><span class="wico">${wmod.weatherSVG(w.key)}</span>창밖 날씨 · ${esc(w.day ? '낮' : '밤')}</h5>`
+      + rows.map(([k, v]) => `<div class="wrow"><span>${k}</span><b>${esc(v)}</b></div>`).join('')
+      + `<div class="wnote">${esc(note)}</div>`;
+  }
+  if (state.office) state.office.setWeather(w);
+}
+function wireWeather() {
+  const chip = $('#weatherChip'), pop = $('#weatherPop');
+  if (!chip || !pop) return;
+  const close = () => { pop.classList.add('hidden'); chip.setAttribute('aria-expanded', 'false'); };
+  chip.addEventListener('click', e => {
+    e.stopPropagation();
+    const hidden = pop.classList.contains('hidden');
+    pop.classList.toggle('hidden', !hidden);
+    chip.setAttribute('aria-expanded', hidden ? 'true' : 'false');
+  });
+  document.addEventListener('click', e => {
+    if (!pop.classList.contains('hidden') && !e.target.closest('#weatherPop') && !e.target.closest('#weatherChip')) close();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (meetOpen || state.sheetId) return;      // 모달·시트가 위에 있으면 그쪽이 먼저 닫힌다
+    if (pop.classList.contains('hidden')) return;
+    close();
+    chip.focus({ preventScroll: true });
+  });
+}
+
 /* ---------------------------------------------------------------- 건물 요약 (모바일 전체 보기) */
 function renderFloorSummary() {
   const box = $('#floorSummary');
@@ -439,7 +669,8 @@ function updateFloorBadges() {
 /* ---------------------------------------------------------------- render all */
 function renderAll() {
   [renderCounts, buildLabels, renderApprovals, renderWorklog, renderHub, renderPipeline,
-   renderHandoff, renderRules, renderStaffList, renderMeta, renderFloorSummary, updateFloorBadges]
+   renderHandoff, renderRules, renderStaffList, renderMeta, renderFloorSummary, updateFloorBadges,
+   renderMeetings]
     .forEach(fn => { try { fn(); } catch (e) { console.error('[render]', fn.name, e); } });
   applyFloor(state.floor, false);
   applyView(state.view);
@@ -510,6 +741,7 @@ function openSheet(id) {
       <div class="cell"><div class="k">모델</div><div class="v">${esc(a.model || '—')}</div></div>
       <div class="cell"><div class="k">계정</div><div class="v">${esc(a.account_alias || '—')}</div></div>
     </div>
+    ${xpBlockHTML(a)}
     ${(a.log && a.log.length) ? `<h5>최근 기록</h5><ul class="logs">${a.log.map(l => `<li><i></i><span>${esc(l)}</span></li>`).join('')}</ul>` : ''}
     ${a.brain ? `<h5>프로젝트 두뇌${a.brain.ref ? ` <span class="brain-ref">${esc(a.brain.ref)}</span>` : ''}</h5>
       <div class="brain">
@@ -524,7 +756,12 @@ function openSheet(id) {
     ${aps.length ? `<h5>이 직원의 결재 대기 ${aps.length}건</h5><div class="sheet-aps">${aps.map(x => `<button data-ack="${esc(x.id)}"><span style="margin:0;color:var(--ink);font-size:11.5px">${esc(x.title)}</span><span>확인</span></button>`).join('')}</div>` : ''}
   `;
   $$('#sheetBody [data-ack]').forEach(b => b.addEventListener('click', () => {
-    state.acks[b.dataset.ack] = new Date().toISOString(); saveAcks(); renderApprovals(); openSheet(id); toast('확인 표시를 저장했습니다');
+    const ap = (state.data?.approvals || []).find(x => x.id === b.dataset.ack);
+    state.acks[b.dataset.ack] = new Date().toISOString(); saveAcks();
+    const r = ap?.from ? awardXp(ap.from, XP_PER_ACK, 'ap:' + b.dataset.ack) : null;
+    renderApprovals(); openSheet(id);
+    if (r && r.after.lv > r.before.lv) toast(`${r.name} Lv.${r.after.lv} 달성 · 결재 처리 +${XP_PER_ACK} XP`);
+    else toast('확인 표시를 저장했습니다');
   }));
   $('#sheetBg').classList.remove('hidden'); $('#sheet').hidden = false;
   requestAnimationFrame(() => { $('#sheetBg').classList.add('open'); $('#sheet').classList.add('open'); });
@@ -586,6 +823,7 @@ async function boot3D() {
       canvas: $('#officeCanvas'),
       wrap: $('#buildingStage'),
       onSelect: (aid) => openSheet(aid),
+      onMeeting: () => openMeetings(),
       onApproveDesk: () => {
         document.querySelector('.col-left')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         $('#apList')?.animate([{ background: '#FBF2E2' }, { background: 'transparent' }], { duration: 900 });
@@ -593,6 +831,7 @@ async function boot3D() {
       },
     });
     state.office = office;
+    if (state.weather) office.setWeather(state.weather);
     office.setFrameHandler(() => positionLabels());
     office.setData(state.data?.agents || []);
     office.setFloor(state.floor, true);
@@ -638,6 +877,7 @@ async function loadData(manual) {
     const data = await res.json();
     if (!data || !Array.isArray(data.agents)) throw new Error('형식 오류');
     state.data = data;
+    reconcileXp(data);
     state.lastFetch = Date.now();
     renderAll();
     if (manual) {
@@ -667,11 +907,18 @@ try {
   if (f === '1f' || f === '2f' || f === 'all') state.floor = f;
 } catch (e) {}
 wireHub();
+wireMeetings();
+wireWeather();
 tickClock();
 loadData();
 boot3D();
+bootWeather();
 setInterval(tickClock, 20000);
 setInterval(() => { if (document.visibilityState === 'visible') loadData(false); }, 60000);
+setInterval(() => { if (document.visibilityState === 'visible') bootWeather(true); }, 20 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadData(false); });
 window.__officeApp = state;
 window.__officeFocus = focus;
+window.__officeWeather = () => state.weather;
+window.__officeMeetings = openMeetings;
+window.__officeSetWeather = w => { state.weather = w; paintWeather(w); state.office?.setWeather(w); };

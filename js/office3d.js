@@ -95,6 +95,9 @@ const FUR = {
 
 /* ---------------------------------------------------------------- 유틸 */
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+/* 상태 파일의 id가 바뀌어도(예: family) 같은 동물·책상을 쓴다 */
+const AGENT_ALIAS = { assistant: 'family' };
+const canonAgent = id => AGENT_ALIAS[id] || id;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const damp = (a, b, lambda, dt) => lerp(a, b, 1 - Math.exp(-lambda * dt));
@@ -279,7 +282,7 @@ class Nav {
 const LEVEL2 = 3.95;                  // 2F 바닥 높이 (1F 천장 3.62 + 슬래브 0.33)
 const BLD = { x0: -9.85, x1: 9.85, z0: -6.85, z1: 6.85, top: 7.66 };
 
-export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onReady }) {
+export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeeting, onReady }) {
   /* ---------- 렌더러 ---------- */
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -340,8 +343,9 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
   fitCamera();
 
   /* ---------- 조명 ---------- */
-  scene.add(new THREE.HemisphereLight('#FFF7E6', '#9C8A72', 0.58));
-  scene.add(new THREE.AmbientLight('#FFF3DF', 0.15));
+  const hemi = new THREE.HemisphereLight('#FFF7E6', '#9C8A72', 0.58);
+  const amb = new THREE.AmbientLight('#FFF3DF', 0.15);
+  scene.add(hemi, amb);
 
   const sun = new THREE.DirectionalLight('#FFF1CE', 2.3);
   sun.position.set(-13, 20, 14);
@@ -354,9 +358,9 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
   sun.target.position.set(0, 3.2, -0.5);
   scene.add(sun, sun.target);
 
-  const fill = new THREE.DirectionalLight('#E9F0FF', 0.34);
-  fill.position.set(14, 10, 12);
-  scene.add(fill);
+  const sunFill = new THREE.DirectionalLight('#E9F0FF', 0.34);
+  sunFill.position.set(14, 10, 12);
+  scene.add(sunFill);
 
   /* ---------- 두 층 ---------- */
   const ctxCommon = { scene, camera, canvas, wrap, isSmall };
@@ -565,26 +569,317 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
   AB.box(0.12, 3.0, 0.12, '#C4BBA8', [BLD.x0 - 1.4, 1.5, 6.4]);
   AB.box(0.12, 3.0, 0.12, '#C4BBA8', [BLD.x0 - 1.4, 1.5, 3.6]);
 
-  /* 바깥 풍경 — 뒤쪽 도시 스카이라인 + 앞뜰 나무 */
-  const skyTex = canvasTex(512, 256, (g, w, h) => {
-    const grad = g.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, '#CFE1EE');
-    grad.addColorStop(0.45, '#E8EEDF');
-    grad.addColorStop(0.75, '#FBEBC8');
-    grad.addColorStop(1, '#F2D6A8');
-    g.fillStyle = grad; g.fillRect(0, 0, w, h);
-    g.globalAlpha = 0.55; g.fillStyle = '#C9B79E';
-    for (let i = 0; i < 16; i++) {
-      const bw = 22 + (i * 17) % 40, bh = 40 + (i * 37) % 110;
-      g.fillRect(i * 33 - 8, h - bh, bw, bh);
-    }
-    g.globalAlpha = 0.5; g.fillStyle = '#B9C99C';
-    for (let i = 0; i < 22; i++) { g.beginPath(); g.arc(i * 25, h - 6, 13, Math.PI, 0); g.fill(); }
-  });
+  /* 바깥 풍경 — 뒤쪽 도시 스카이라인 + 앞뜰 나무 (하늘은 날씨·낮밤에 따라 다시 그린다) */
+  // 화면을 가득 채우는 하늘 그라디언트(경계 없음) + 지평선 스카이라인 판
+  const bgCanvas = document.createElement('canvas');
+  bgCanvas.width = 128; bgCanvas.height = 256;
+  const bgCtx = bgCanvas.getContext('2d');
+  const bgTex = new THREE.CanvasTexture(bgCanvas);
+  bgTex.colorSpace = THREE.SRGBColorSpace;
+  scene.background = bgTex;
+
+  const skyCanvas = document.createElement('canvas');
+  skyCanvas.width = 512; skyCanvas.height = 256;
+  const skyCtx = skyCanvas.getContext('2d');
+  const skyTex = new THREE.CanvasTexture(skyCanvas);
+  skyTex.colorSpace = THREE.SRGBColorSpace;
   skyTex.wrapS = skyTex.wrapT = THREE.ClampToEdgeWrapping;
-  const sky = new THREE.Mesh(new THREE.PlaneGeometry(46, 15), new THREE.MeshBasicMaterial({ map: skyTex }));
-  sky.position.set(0, 5.2, -17);
+  const skyMat = new THREE.MeshBasicMaterial({ map: skyTex, transparent: true, depthWrite: false });
+  const sky = new THREE.Mesh(new THREE.PlaneGeometry(52, 17), skyMat);
+  sky.position.set(0, 5.0, -17);
+  sky.renderOrder = -2;
   scene.add(sky);
+
+  /* 하늘 팔레트 — 흐림/비/눈/밤마다 같은 스카이라인을 다른 공기로 칠한다 */
+  const SKY_PAL = {
+    clear:   { top: '#A6C4DE', mid: '#D9E7E2', low: '#F9E9C6', bot: '#F1D5A6', sil: '#C9B79E', lawn: '#B9C99C', fog: '#EBDCC2', void: '#EFE4CD' },
+    partly:  { top: '#B4C8DB', mid: '#DFE6DD', low: '#F6E6C8', bot: '#EBD3AE', sil: '#C6B49C', lawn: '#B7C79B', fog: '#E7DAC2', void: '#ECE0C9' },
+    cloudy:  { top: '#BCC2C6', mid: '#D7D8D3', low: '#E8E2D4', bot: '#DBD0BC', sil: '#BBB0A0', lawn: '#AFBD96', fog: '#E2D8C5', void: '#E5DCC9' },
+    fog:     { top: '#D1D1CB', mid: '#DEDCD4', low: '#EBE6DB', bot: '#E3DBCD', sil: '#C3BAA9', lawn: '#B5BFA0', fog: '#E5DDCF', void: '#E8E1D3' },
+    drizzle: { top: '#A7B2BA', mid: '#C6CAC7', low: '#DCD6C9', bot: '#D0C5B1', sil: '#ADA596', lawn: '#A3AE8C', fog: '#D7CEBD', void: '#DCD3C2' },
+    rain:    { top: '#98A5AE', mid: '#BCC2C1', low: '#D3CEC2', bot: '#C6BBA9', sil: '#A49C8E', lawn: '#9CA787', fog: '#CFC6B6', void: '#D4CBBA' },
+    showers: { top: '#9DA9B2', mid: '#C0C5C3', low: '#D6D0C4', bot: '#C9BEAC', sil: '#A79F91', lawn: '#9EAA89', fog: '#D2C9B9', void: '#D7CEBD' },
+    snow:    { top: '#A7B6C4', mid: '#C6D1D9', low: '#E3E7E9', bot: '#DBDFDF', sil: '#9FA9B0', lawn: '#BCC7BC', fog: '#D3DADE', void: '#DDE2E4' },
+    storm:   { top: '#7C8792', mid: '#A6ACAF', low: '#C4C1B9', bot: '#B7AC9C', sil: '#948D82', lawn: '#8E9A7E', fog: '#C2BAA9', void: '#C7BFAF' },
+  };
+  const NIGHT_TONE = new THREE.Color('#2B3140');
+  const _c1 = new THREE.Color(), _c2 = new THREE.Color();
+  const skyColor = (hex, night, amt = 0.84) => {
+    _c1.set(hex);
+    if (night) _c1.lerp(NIGHT_TONE, amt);
+    return '#' + _c1.getHexString();
+  };
+  let skyDrawnFor = '';
+  function paintSky(w) {
+    const P = SKY_PAL[w.key] || SKY_PAL.cloudy;
+    const night = !w.day;
+    const sig = `${w.key}|${night ? 'n' : 'd'}`;
+    if (sig === skyDrawnFor) return;
+    skyDrawnFor = sig;
+
+    /* 1) 화면 전체 하늘 — 세로 그라디언트 + 해/달 빛무리 */
+    const bg = bgCtx, bw = 128, bh = 256;
+    const gb = bg.createLinearGradient(0, 0, 0, bh);
+    gb.addColorStop(0, skyColor(P.top, night));
+    gb.addColorStop(0.42, skyColor(P.mid, night));
+    gb.addColorStop(0.72, skyColor(P.low, night));
+    gb.addColorStop(1, skyColor(P.bot, night));
+    bg.fillStyle = gb; bg.fillRect(0, 0, bw, bh);
+
+    // 해는 시각에 따라 왼쪽 → 오른쪽으로, 밤에는 달
+    const hh = Number(String(w.localTime || '').slice(11, 13));
+    const frac = isFinite(hh) ? clamp((hh - 6) / 12, 0, 1) : 0.5;
+    const sx = 16 + frac * (bw - 32), sy = 86 - Math.sin(frac * Math.PI) * 44;
+    const glow = bg.createRadialGradient(sx, sy, 1, sx, sy, night ? 26 : 46);
+    if (night) {
+      glow.addColorStop(0, 'rgba(236,240,248,.95)');
+      glow.addColorStop(0.16, 'rgba(226,233,245,.55)');
+      glow.addColorStop(1, 'rgba(200,214,238,0)');
+    } else {
+      glow.addColorStop(0, 'rgba(255,249,229,.95)');
+      glow.addColorStop(0.22, 'rgba(255,240,203,.58)');
+      glow.addColorStop(1, 'rgba(255,235,190,0)');
+    }
+    const softness = { clear: 1, partly: 0.72, cloudy: 0.28, fog: 0.18, drizzle: 0.18, rain: 0.12, showers: 0.14, snow: 0.35, storm: 0.1 }[w.key] ?? 0.5;
+    bg.globalAlpha = softness;
+    bg.fillStyle = glow;
+    bg.beginPath(); bg.arc(sx, sy, night ? 26 : 46, 0, Math.PI * 2); bg.fill();
+    if (night && softness > 0.25) {
+      bg.globalAlpha = 0.95; bg.fillStyle = '#F2F5FA';
+      bg.beginPath(); bg.arc(sx, sy, night ? 7 : 9, 0, Math.PI * 2); bg.fill();
+    }
+    bg.globalAlpha = 1;
+    bgTex.needsUpdate = true;
+
+    /* 2) 지평선 — 스카이라인과 잔디만, 위는 투명 */
+    const g = skyCtx, wd = 512, ht = 256;
+    g.clearRect(0, 0, wd, ht);
+    const baseY = ht - 26;
+    g.globalAlpha = night ? 0.62 : 0.3;
+    _c2.set(skyColor(P.sil, night, 0.92));
+    if (!night) _c2.lerp(new THREE.Color('#7A7466'), 0.55);
+    const silHex = '#' + _c2.getHexString();
+    _c1.set(silHex).lerp(new THREE.Color(skyColor(P.sil, night, 0.98)), 0.45);
+    const silTop = '#' + _c1.getHexString();
+    for (let i = 0; i < 16; i++) {
+      const bwd = 20 + (i * 17) % 34, bht = 20 + (i * 37) % 62;
+      const tg = g.createLinearGradient(0, baseY - bht, 0, baseY);
+      tg.addColorStop(0, silHex);
+      tg.addColorStop(1, silTop);
+      g.fillStyle = tg;
+      g.fillRect(i * 33 - 8, baseY - bht, bwd, bht);
+    }
+    if (night) {
+      g.globalAlpha = 0.92; g.fillStyle = '#F5D89C';
+      for (let i = 0; i < 16; i++) {
+        const bwd = 20 + (i * 17) % 34, bht = 20 + (i * 37) % 62;
+        for (let r = 0; r < Math.floor(bht / 22); r++) for (let c = 0; c < Math.floor(bwd / 14); c++) {
+          if ((i * 7 + r * 3 + c * 5) % 4 === 0) continue;
+          g.fillRect(i * 33 - 8 + 5 + c * 14, baseY - bht + 8 + r * 22, 5, 7);
+        }
+      }
+    }
+    // 지평선 근처 옅은 띠 — 스카이라인이 허공에 뜨지 않게
+    const haze = g.createLinearGradient(0, baseY - 44, 0, baseY + 6);
+    haze.addColorStop(0, 'rgba(0,0,0,0)');
+    haze.addColorStop(1, skyColor(P.low, night));
+    g.globalAlpha = 0.26; g.fillStyle = haze;
+    g.fillRect(0, baseY - 44, wd, 50);
+    g.globalAlpha = night ? 0.3 : 0.55; g.fillStyle = skyColor(P.lawn, night);
+    for (let i = 0; i < 26; i++) { g.beginPath(); g.arc(i * 22, baseY + 12, 13, Math.PI, 0); g.fill(); }
+    g.globalAlpha = 1;
+    skyTex.needsUpdate = true;
+  }
+
+  /* ---------- 창밖 날씨: 하늘·구름·비·눈·낮밤 조명 ---------- */
+  const WEATHER_KEY = { clear: 1, partly: 1, cloudy: 1, fog: 1, drizzle: 1, rain: 1, showers: 1, snow: 1, storm: 1 };
+  const RAINY = new Set(['drizzle', 'rain', 'showers', 'storm']);
+  const wGroup = new THREE.Group();
+  scene.add(wGroup);
+
+  // 구름 — 판 하나를 공유하고 층마다 조금씩 흘려보낸다
+  const cloudMat = new THREE.MeshLambertMaterial({
+    color: '#F8F5EC', transparent: true, opacity: 0.92, depthWrite: false, emissive: '#FFFFFF', emissiveIntensity: 0.06,
+  });
+  const CLOUD_N = isSmall() ? 5 : 8;
+  const clouds = [];
+  for (let i = 0; i < CLOUD_N; i++) {
+    const cg = new THREE.Group();
+    const s = rnd(0.5, 0.86);
+    const n = 4 + (i % 3);
+    for (let k = 0; k < n; k++) {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(rnd(0.8, 1.4) * s, 9, 6), cloudMat);
+      m.position.set(rnd(-2.9, 2.9) * s, rnd(-0.2, 0.3) * s, rnd(-0.6, 0.6) * s);
+      m.scale.set(1, rnd(0.4, 0.55), 1);
+      cg.add(m);
+    }
+    cg.position.set(-22 + i * (44 / Math.max(1, CLOUD_N - 1)) + rnd(-2.5, 2.5), rnd(10.6, 14.2), rnd(-16.4, -12.4));
+    cg.renderOrder = -1;
+    cg.userData.v = rnd(0.28, 0.7) * (i % 2 ? 1 : -1);
+    wGroup.add(cg);
+    clouds.push(cg);
+  }
+
+  // 비 — 건물 밖(창밖) 영역에만 떨어지는 선분
+  const RAIN_N = isSmall() ? 420 : 800;
+  const rainGeo = new THREE.BufferGeometry();
+  const rainPos = new Float32Array(RAIN_N * 6);
+  const rainDrop = [];
+  const outsidePoint = () => {
+    for (let k = 0; k < 10; k++) {
+      const x = rnd(-23, 23), z = rnd(-17.5, 13);
+      if (Math.abs(x) > 10.9 || Math.abs(z) > 7.9) return [x, z];
+    }
+    return [13.2, 0];
+  };
+  for (let i = 0; i < RAIN_N; i++) {
+    const [x, z] = outsidePoint();
+    rainDrop.push({ x, z, y: rnd(-1, 16), v: rnd(12, 19), len: rnd(0.75, 1.35) });
+  }
+  rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+  const rainMat = new THREE.LineBasicMaterial({ color: '#8DA3B4', transparent: true, opacity: 0.0, depthWrite: false });
+  const rainMesh = new THREE.LineSegments(rainGeo, rainMat);
+  rainMesh.frustumCulled = false;
+  wGroup.add(rainMesh);
+
+  // 눈 — 천천히 흔들리며 내리는 점
+  const SNOW_N = isSmall() ? 420 : 760;
+  const snowGeo = new THREE.BufferGeometry();
+  const snowPos = new Float32Array(SNOW_N * 3);
+  const snowFlake = [];
+  for (let i = 0; i < SNOW_N; i++) {
+    const [x, z] = outsidePoint();
+    snowFlake.push({ x, z, y: rnd(-1, 15), v: rnd(0.5, 1.15), ph: rnd(0, 6.28), amp: rnd(0.08, 0.3) });
+  }
+  snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+  const snowMat = new THREE.PointsMaterial({ color: '#FFFFFF', size: isSmall() ? 0.22 : 0.2, transparent: true, opacity: 0.0, depthWrite: false, sizeAttenuation: true });
+  const snowMesh = new THREE.Points(snowGeo, snowMat);
+  snowMesh.frustumCulled = false;
+  wGroup.add(snowMesh);
+
+  // 밤 실내등 — 낮에는 꺼 두고 해가 지면 1F·2F에 따뜻한 빛을 올린다
+  const lampLow = new THREE.PointLight('#FFD9A4', 0, 26, 2);
+  lampLow.position.set(0.2, 2.55, 0.4);
+  const lampHigh = new THREE.PointLight('#FFD9A4', 0, 24, 2);
+  lampHigh.position.set(0.2, 6.5, 0.4);
+  wGroup.add(lampLow, lampHigh);
+
+  const wLight = { sun: 2.3, hemi: 0.58, amb: 0.15, fill: 0.34, exp: 1.0, lamp: 0, cloud: 0.9 };
+  const wTarget = { ...wLight };
+  let weather = { key: 'cloudy', day: true, cloud: 70 };
+  let flashT = 0;
+
+  const cloudCountFor = k => (k === 'clear' ? 2 : k === 'partly' ? 5 : k === 'fog' ? 3 : CLOUD_N);
+  function applyWeatherLook(w) {
+    const P = SKY_PAL[w.key] || SKY_PAL.cloudy;
+    const night = !w.day;
+    paintSky(w);
+    scene.fog.color = new THREE.Color(skyColor(P.fog, night));
+    const fogFar = { clear: 140, partly: 128, cloudy: 118, fog: 78, drizzle: 108, rain: 104, showers: 102, snow: 96, storm: 92 }[w.key] ?? 118;
+    const fogNear = { clear: 78, partly: 68, cloudy: 58, fog: 26, drizzle: 52, rain: 48, showers: 46, snow: 44, storm: 38 }[w.key] ?? 58;
+    scene.fog.near = fogNear; scene.fog.far = fogFar;
+
+    const sunI = night ? 0.2 : ({ clear: 2.3, partly: 2.05, cloudy: 1.2, fog: 0.8, snow: 1.0, storm: 0.55 }[w.key] ?? 0.9);
+    wTarget.sun = sunI;
+    wTarget.hemi = night ? 0.24 : (w.key === 'clear' ? 0.62 : w.key === 'cloudy' ? 0.5 : 0.46);
+    wTarget.amb = night ? 0.09 : 0.15;
+    wTarget.fill = night ? 0.18 : 0.34;
+    wTarget.exp = night ? 0.86 : 1.0;
+    wTarget.lamp = night ? 1 : 0;
+
+    sun.color.set(night ? '#9FB4CF' : (w.key === 'clear' || w.key === 'partly' ? '#FFF1CE' : '#EDEFF2'));
+    // 낮에는 시각에 따라 해의 방향을 동쪽 → 서쪽으로 옮긴다
+    if (!night && w.localTime) {
+      const hh = Number(String(w.localTime).slice(11, 13));
+      if (isFinite(hh)) {
+        const a = clamp((hh - 6) / 12, 0, 1) * Math.PI;
+        sun.position.set(-Math.cos(a) * 19, Math.sin(a) * 18 + 3.5, 12);
+      }
+    } else if (night) sun.position.set(-10, 14, 16);
+
+    cloudMat.color.set(night ? '#5A6374' : (w.key === 'storm' ? '#9AA2AA' : w.key === 'rain' || w.key === 'snow' ? '#E7E8E6' : '#F8F5EC'));
+    cloudMat.opacity = w.key === 'clear' ? 0.42 : w.key === 'partly' ? 0.6 : w.key === 'fog' ? 0.42 : w.key === 'storm' ? 0.82 : 0.72;
+    const count = cloudCountFor(w.key);
+    clouds.forEach((c, i) => {
+      c.visible = i < count;
+      c.userData.scale = w.key === 'storm' || w.key === 'rain' ? 1.28 : w.key === 'clear' || w.key === 'partly' ? 0.85 : 1.05;
+    });
+    rainMat.opacity = w.key === 'storm' ? 0.62 : w.key === 'drizzle' ? 0.34 : 0.52;
+    rainMat.color.set(night ? '#9FB4C6' : (w.key === 'drizzle' ? '#93A7B4' : '#6F8697'));
+    rainMesh.visible = RAINY.has(w.key);
+    snowMat.opacity = w.key === 'snow' ? 0.95 : 0;
+    snowMesh.visible = w.key === 'snow';
+    flashT = 0;
+  }
+
+  function setWeather(w) {
+    if (!w || !WEATHER_KEY[w.key]) w = { ...w, key: 'cloudy' };
+    weather = { ...weather, ...w };
+    applyWeatherLook(weather);
+  }
+  const getWeather = () => ({ ...weather });
+
+  paintSky(weather);
+  applyWeatherLook(weather);
+
+  function updateWeather(dt) {
+    // 구름은 늘 조금씩 흐른다
+    for (const c of clouds) {
+      c.position.x += c.userData.v * dt;
+      if (c.position.x > 26) c.position.x = -26;
+      if (c.position.x < -26) c.position.x = 26;
+      const sc = damp(c.scale.x, c.userData.scale || 1, 3, dt);
+      c.scale.setScalar(sc);
+    }
+    // 비
+    if (rainMesh.visible) {
+      for (let i = 0; i < RAIN_N; i++) {
+        const d = rainDrop[i];
+        d.y -= d.v * dt;
+        if (d.y < -0.6) { d.y = rnd(14, 17); d.v = rnd(11, 17); }
+        const o = i * 6;
+        rainPos[o] = d.x; rainPos[o + 1] = d.y; rainPos[o + 2] = d.z;
+        rainPos[o + 3] = d.x + 0.05; rainPos[o + 4] = d.y + d.len; rainPos[o + 5] = d.z;
+      }
+      rainGeo.attributes.position.needsUpdate = true;
+    }
+    // 눈
+    if (snowMesh.visible) {
+      for (let i = 0; i < SNOW_N; i++) {
+        const f = snowFlake[i];
+        f.y -= f.v * dt;
+        f.ph += dt * 1.4;
+        if (f.y < -0.4) { f.y = rnd(12, 15); const q = outsidePoint(); f.x = q[0]; f.z = q[1]; }
+        const o = i * 3;
+        snowPos[o] = f.x + Math.sin(f.ph) * f.amp;
+        snowPos[o + 1] = f.y;
+        snowPos[o + 2] = f.z + Math.cos(f.ph * 0.8) * f.amp;
+      }
+      snowGeo.attributes.position.needsUpdate = true;
+    }
+    // 조명·노출은 부드럽게 이동
+    wLight.sun = damp(wLight.sun, wTarget.sun, 2.4, dt);
+    wLight.hemi = damp(wLight.hemi, wTarget.hemi, 2.4, dt);
+    wLight.amb = damp(wLight.amb, wTarget.amb, 2.4, dt);
+    wLight.fill = damp(wLight.fill, wTarget.fill, 2.4, dt);
+    wLight.exp = damp(wLight.exp, wTarget.exp, 2.4, dt);
+    wLight.lamp = damp(wLight.lamp, wTarget.lamp, 1.6, dt);
+    sun.intensity = wLight.sun;
+    sunFill.intensity = wLight.fill;
+    hemi.intensity = wLight.hemi;
+    amb.intensity = wLight.amb;
+    renderer.toneMappingExposure = wLight.exp;
+    lampLow.intensity = wLight.lamp * 13;
+    lampHigh.intensity = wLight.lamp * 10;
+    // 뇌우 — 아주 짧은 번쩍임
+    if (weather.key === 'storm') {
+      flashT -= dt;
+      if (flashT <= 0) flashT = rnd(4.5, 11);
+      const f = flashT < 0.14 ? 1.6 : 0;
+      lampHigh.intensity = wLight.lamp * 10 + f;
+      skyMat.color.setScalar(flashT < 0.1 ? 1.5 : 1);
+    } else if (skyMat.color.r !== 1) skyMat.color.setScalar(1);
+  }
 
   const tree = (x, z, s) => {
     AB.cyl(0.16 * s, 0.2 * s, 1.5 * s, '#8A6C4C', [x, 0.75 * s, z], [0, 0, 0], 8);
@@ -637,17 +932,23 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
     ndc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
     ndc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
     raycaster.setFromCamera(ndc, camera);
-    let best = null, bestD = Infinity;
+    // 두 층의 히트를 한 번에 모아 거리순으로 본다 — 캐릭터가 회의 테이블보다 우선
+    const hits = [];
     for (const f of Object.values(floors)) {
       if (!f.root.visible) continue;
       if (currentFloor !== 'all' && f.floor !== currentFloor) continue;
-      const hits = raycaster.intersectObjects(f.pickables, false);
-      if (hits.length && hits[0].distance < bestD) { bestD = hits[0].distance; best = hits[0].object; }
+      hits.push(...raycaster.intersectObjects(f.pickables, false));
     }
-    if (!best) return null;
-    if (best.userData.agentId) return { type: 'agent', id: best.userData.agentId };
-    if (best.userData.approval) return { type: 'approval' };
-    return null;
+    if (!hits.length) return null;
+    hits.sort((a, b) => a.distance - b.distance);
+    let meeting = null;
+    for (const h of hits) {
+      const u = h.object.userData;
+      if (u.agentId) return { type: 'agent', id: u.agentId };
+      if (u.approval) return { type: 'approval' };
+      if (u.meeting && !meeting) meeting = { type: 'meeting' };
+    }
+    return meeting;
   }
   function setHover(clientX, clientY) {
     const hit = pick(clientX, clientY);
@@ -656,20 +957,35 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
   }
 
   let down = null;
-  canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId }; canvas.classList.add('dragging'); });
-  window.addEventListener('pointerup', e => {
+  const activePtr = new Set();
+  let multiTouch = false;
+  canvas.addEventListener('pointerdown', e => {
+    activePtr.add(e.pointerId);
+    if (activePtr.size > 1) multiTouch = true;      // 두 손가락 확대는 클릭으로 치지 않는다
+    down = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId };
+    canvas.classList.add('dragging');
+  });
+  const endPointer = e => {
+    activePtr.delete(e.pointerId);
     canvas.classList.remove('dragging');
-    if (!down) return;
-    const dx = e.clientX - down.x, dy = e.clientY - down.y;
-    const quick = performance.now() - down.t < 600;
+    const wasMulti = multiTouch;
+    if (!activePtr.size) multiTouch = false;
+    const d = down;
     down = null;
+    if (!d) return;
+    if (e.pointerId !== d.id || wasMulti || e.type === 'pointercancel') return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    const quick = performance.now() - d.t < 600;
     if (Math.hypot(dx, dy) > 7 || !quick) return;
     if (e.target !== canvas) return;
     const hit = pick(e.clientX, e.clientY);
     if (!hit) return;
     if (hit.type === 'agent') select(hit.id);
     else if (hit.type === 'approval') onApproveDesk && onApproveDesk();
-  });
+    else if (hit.type === 'meeting') onMeeting && onMeeting();
+  };
+  window.addEventListener('pointerup', endPointer);
+  window.addEventListener('pointercancel', endPointer);
   let hoverTimer = 0;
   canvas.addEventListener('pointermove', e => {
     if (down) return;
@@ -825,6 +1141,7 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
     stepCamera(dt);
     controls.update();
     camera.updateMatrixWorld();
+    updateWeather(dt);
     for (const f of Object.values(floors)) if (f.root.visible) f.step(dt);
   }
   function renderFrame() {
@@ -873,6 +1190,7 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onRead
     setData, project, select, clearSelect, focus, resetView, zoomBy, resize, setPaused, setDeployActive, refreshLabels,
     setFloor, get floor() { return currentFloor; },
     setFrameHandler, renderer, scene, camera, controls, step, renderFrame, advance,
+    setWeather, getWeather,
     floors,
     debug: () => all().map(a => ({
       id: a.id, floor: floorOf.get(a.id), state: a.state, mode: a.mode, path: a.path.length, wp: a.wp,
@@ -1234,6 +1552,23 @@ function createFloor(cfg, LEVEL, D) {
     for (const [dx, dz] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]]) {
       B.box(0.045, 0.42, 0.045, C.metalDk, [sx + dx, 0.21, sz + dz]);
     }
+  }
+
+  /* ---------- 회의 공간 표지 (1F 검토 테이블 옆) ---------- */
+  if (DECOR === 'ops') {
+    const meetTex = canvasTex(256, 128, (g, w, h) => {
+      g.fillStyle = '#F5F2E9'; g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#9C9585'; g.lineWidth = 5; g.strokeRect(4, 4, w - 8, h - 8);
+      g.fillStyle = '#33312B'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = 'bold 40px sans-serif'; g.fillText('회의록', w / 2, 50);
+      g.fillStyle = '#6B665A'; g.font = 'bold 20px sans-serif'; g.fillText('MINUTES · DECISIONS', w / 2, 92);
+    });
+    const meetSign = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 0.46), new THREE.MeshBasicMaterial({ map: meetTex, side: THREE.DoubleSide }));
+    meetSign.position.set(2.36, 1.04, 5.32);
+    meetSign.rotation.y = -0.5;
+    scene.add(meetSign);
+    B.cyl(0.018, 0.018, 1.04, '#8D8878', [2.36, 0.52, 5.32]);
+    B.cyl(0.15, 0.18, 0.035, '#B5AE9C', [2.36, 0.02, 5.32], [0, 0, 0], 14);
   }
 
   /* ---------- 결재 데스크 (1F) / 검수 게이트 (2F) ---------- */
@@ -1659,8 +1994,9 @@ function createFloor(cfg, LEVEL, D) {
   };
 
   function makeCharacter(id) {
-    const spec = SPECS[id] || SPECS.lemon;
-    const f = FUR[id] || FUR.lemon;
+    const cid = canonAgent(id);
+    const spec = SPECS[cid] || SPECS.lemon;
+    const f = FUR[cid] || FUR.lemon;
     const kind = spec.kind;
     const root = new THREE.Group();
     const rig = new THREE.Group();   // 몸 기울기·갸우뚱용 묶음
@@ -1982,6 +2318,13 @@ function createFloor(cfg, LEVEL, D) {
   apHb.position.set(AD.x, 1.3, AD.z);
   apHb.userData.approval = true;
   scene.add(apHb); pickables.push(apHb);
+  if (DECOR === 'ops') {
+    const meetHb = new THREE.Mesh(new THREE.BoxGeometry(4.4, 2.0, 3.4),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+    meetHb.position.set(4.35, 1.0, 4.35);
+    meetHb.userData.meeting = true;
+    scene.add(meetHb); pickables.push(meetHb);
+  }
 
   /* ---------- 꼬마 서브에이전트 ---------- */
   const minions = [];
@@ -2030,8 +2373,9 @@ function createFloor(cfg, LEVEL, D) {
       ring.position.y = 0.022;
       scene.add(ring);
       stateRings.set(id, ring);
-      this.desk = DESKS[DESK_OF[id] ?? 0];
-      this.deskIndex = DESK_OF[id] ?? 0;
+      const cid = canonAgent(id);
+      this.desk = DESKS[DESK_OF[cid] ?? 0];
+      this.deskIndex = DESK_OF[cid] ?? 0;
       this.pos = new THREE.Vector3(this.desk.x, 0, this.desk.z + STAND_DZ);
       this.yaw = Math.PI;
       this.state = 'offline';

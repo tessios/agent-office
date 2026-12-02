@@ -30,6 +30,7 @@ function eyes(x1, x2, y, closed) {
 }
 
 function animalHead(id, st) {
+  id = canonChar(id);
   const f = FUR[id] || FUR.lemon;
   const closed = st === 'idle' || st === 'offline';
   switch (id) {
@@ -240,7 +241,12 @@ function animalHead(id, st) {
   return '';
 }
 
+/* 상태 파일의 id가 바뀌어도(예: family) 같은 동물로 그린다 */
+const CHAR_ALIAS = { assistant: 'family' };
+function canonChar(id) { return CHAR_ALIAS[id] || id; }
+
 function animalSVG(id, st) {
+  id = canonChar(id);
   const f = FUR[id] || FUR.lemon;
   const closed = st === 'idle' || st === 'offline';
   const raised = st === 'awaiting';

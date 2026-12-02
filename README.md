@@ -1,4 +1,4 @@
-# 에이전트 사무실 v3.2 · TESSIOS 반투명 2층 건물 (1F 운영실 · 2F 기술실·창작 스튜디오)
+# 에이전트 사무실 v3.3 · 회의록 · 레벨업 · 창밖 날씨 (TESSIOS 반투명 2층 건물)
 
 AI 에이전트 16명이 **실제로 걸어 다니는 2층 3D 사무실**입니다.
 서버도, 맥 데몬도 없이 **`office-status.json` 한 파일**로 동작합니다.
@@ -7,6 +7,18 @@ AI 에이전트 16명이 **실제로 걸어 다니는 2층 3D 사무실**입니�
 - 주소: https://tessios.github.io/agent-office/
 - 저장소: `tessios/agent-office` (공개)
 - 공개 저장소이므로 **개인정보·실명·연락처·주소·계좌·사내 기밀은 넣지 않습니다.**
+
+## v3.3에서 달라진 것 — 회의록 · 레벨업 · 창밖 날씨
+
+| 항목 | v3.2 | v3.3 |
+| --- | --- | --- |
+| 회의록 | 없음 | **1F 검토 테이블(회의 공간)을 누르거나 상단 허브 [Decisions] 카드**로 여는 **회의록 · 결정 로그** 패널. 날짜·안건·참여 직원·결정·다음 할 일을 모노톤 카드로 표시 |
+| 캐릭터 성장 | 없음 | 16명 전원에게 **`level` · `xp` · `xp_next`**. 결재를 처리하면(+30) 또는 레몬이 결재를 내리면(+40) 그 직원 경험치가 오르고, 넘치면 **레벨업 토스트**. 카드·상세 시트에 `Lv.14 · 수석` 칩과 경험치 바 |
+| 창밖 날씨 | 고정된 크림색 배경 | **Open-Meteo(키 불필요) 실시간** — 사무실 인근 좌표(37.38, 126.64)의 하늘색·구름·비·눈·안개·낮/밤 조명을 3D 창밖에 반영. 무대 오른쪽 위 칩(눌러서 기온·체감·습도·바람·구름·오늘 최고/최저) |
+| 데이터 | `agents`·`approvals`·`worklog` | **`meetings` 배열 + `agents[].level/xp/xp_next`** 추가. `update_status.py`가 둘 다 보존하고 `--add-meeting`·`--xp`로 지원 |
+
+- 날씨는 **API 키·서버가 없습니다.** 브라우저가 `api.open-meteo.com`을 직접 읽고 15분 캐시하며, 실패하면 마지막 값 → 없으면 기본(흐림·낮)으로 조용히 폴백합니다. 8초 뒤 한 번 자동 재시도.
+- 공개 저장소이므로 회의록에도 **실명·연락처·계정·사내 고유 프로젝트명을 쓰지 않고** 일반화된 표현만 씁니다. 좌표만 쓰고 주소는 쓰지 않습니다.
 
 ## v3.1에서 달라진 것 — 한 채의 반투명 2층 건물
 
@@ -78,14 +90,17 @@ AI 에이전트 16명이 **실제로 걸어 다니는 2층 3D 사무실**입니�
 
 발밑의 **상태색 링**과 이름표의 점·아이콘으로 뒤에서도 상태를 구분합니다.
 
-## 빠른 허브 (상단 4카드)
+## 빠른 허브 (상단 5카드)
 
-따뜻한 파스텔 톤 4분할 카드입니다. 모두 실제 값으로 채워집니다.
+따뜻한 파스텔 톤 + 모노톤 5분할 카드입니다. 모두 실제 값으로 채워집니다.
 
 - **Tasks** — 열린 안건 + `meta.hub.tasks_open` 합계, [View Tasks] → `work-dashboard`
 - **Focus Timer** — 25:00 카운트다운, Start / Pause / Resume / ↺ 리셋. 0이 되면 토스트
 - **Notes** — `meta.hub.notes_indexed` 지식 노트 수, [Open Notes] → `second-brain`
+- **Decisions** — `meetings` 건수, [회의록 열기] → 회의록 · 결정 로그 패널
 - **AI Assistant** — 에이전트 수·작업 중 인원·결재 대기 수, [결재함으로] → 결재 대기함으로 이동
+
+모바일(≤720px)에서는 2열로 접히고 마지막 카드가 한 줄을 다 씁니다.
 
 ## 조작
 
@@ -95,6 +110,8 @@ AI 에이전트 16명이 **실제로 걸어 다니는 2층 3D 사무실**입니�
 - 층 탭의 빨간 배지 = 그 층의 **결재 대기 건수**
 - 우측 상단 **🔄 갱신** = `office-status.json?t=...` + `cache:'no-store'`로 CDN·브라우저 캐시를 무시하고 즉시 다시 읽습니다 (토스트에 시각·인원 표시)
 - 마지막으로 본 층은 `#2f` 같은 해시와 localStorage에 저장됩니다
+- **1F 검토 테이블(회의 공간)을 클릭/탭**하면 회의록이 열립니다. `Esc`·바깥 클릭·✕로 닫습니다.
+- 캐릭터 상세 시트에는 **레벨·경험치 바**가, 목록 카드에는 `Lv.N` 칩이 붙습니다
 - 모바일: **건물 전체가 한 화면**에 들어오고, 층 탭에서 그 층 이름표가 표시됩니다. 하단 탭바, 상세는 바텀시트
 
 ## 홈 화면 앱 (앱 아이콘 · PWA)
@@ -120,7 +137,11 @@ AI 에이전트 16명이 **실제로 걸어 다니는 2층 3D 사무실**입니�
     "floors": [{ "id": "1f", "name": "운영실" }, { "id": "2f", "name": "기술실" }],
     "hub": { "tasks_open": 6, "notes_indexed": 295 }
   },
-  "agents": [{ "id": "qa", "floor": "2f", "name": "QA 담당", "room": "검수실", "state": "working", "…": "…" }],
+  "agents": [{ "id": "qa", "floor": "2f", "name": "QA 담당", "room": "검수실", "state": "working",
+               "level": 10, "xp": 111, "xp_next": 604, "…": "…" }],
+  "meetings": [{ "date": "2026-12-02", "place": "1F 검토 테이블", "agenda": "사무실 v3.3 범위 확정",
+                 "participants": ["lemon", "claude", "gemini", "apps", "qa"],
+                 "decision": "세 기능을 한 번에 올린다", "next": "구현 → 검토 → 실서버 확인" }],
   "approvals": [{ "id": "TD-…", "title": "…", "from": "release", "priority": 2, "…": "…" }],
   "rules": [{ "id": "R6", "scope": "2F", "title": "검수 없이 배포 없음", "body": "…", "hits": 3 }],
   "pipeline": { "stages": [기획·검토·승인], "items": [] },
@@ -129,6 +150,9 @@ AI 에이전트 16명이 **실제로 걸어 다니는 2층 3D 사무실**입니�
 ```
 
 - `agents[].floor`가 없으면 **1F**로 취급합니다(v2 파일도 그대로 열립니다).
+- `agents[].level`·`xp`·`xp_next`가 없으면 화면은 `Lv.1`로 그립니다. 다음 레벨 필요 경험치는 `round(60 + 28·(level-1)^1.35)` — 웹(`js/app.js`)과 `update_status.py`가 같은 식을 씁니다.
+- `meetings`는 최신순으로 정렬해 보여 주고, `date`가 오늘이면 점이 초록으로 켜집니다. 참여 직원은 `agents[].id`.
+- `agents[].id`가 바뀌어도(예: `family`) `js/chars.js`·`js/office3d.js`의 별칭 표가 같은 동물·책상으로 그립니다.
 ### `worklog` — 오늘의 업무(업무 종류별 묶음)
 
 ```jsonc
@@ -166,11 +190,21 @@ python3 update_status.py --dir downloads/agent-office \
 # 허브 카드 숫자
 python3 update_status.py --dir downloads/agent-office --hub-tasks 6 --hub-notes 295
 
+# 회의록 남기기 (v3.3 패널에 그대로 쌓인다 · 최근 12건 유지)
+python3 update_status.py --dir downloads/agent-office \
+  --add-meeting --agenda "주말 원고 발행 범위" --participants blog,lemon,qa \
+  --place "1F 검토 테이블" --decision "토요일 1편만 발행" --next "일요일 회고"
+
+# 경험치 주기 / 결재 내리기(올린 직원 +40 XP 자동)
+python3 update_status.py --dir downloads/agent-office --agent blog --xp 40
+python3 update_status.py --dir downloads/agent-office --close-approval TD-1a2b3c
+
 # 아침 브리핑: 업무 대시보드 '액션 필요' → 결재함 + push
 python3 update_status.py --dir downloads/agent-office --from-tasks --push
 ```
 
-- 쓰기 전에 전화번호·이메일·주민번호·계좌·주소 패턴을 검사하고, 걸리면 **아무것도 쓰지 않고 중단**합니다(`--force`로만 무시).
+- 쓰기 전에 전화번호·이메일·주민번호·계좌·주소 패턴을 검사하고, 걸리면 **아무것도 쓰지 않고 중단**합니다(`--force`로만 무시). `2026-12-02` 같은 날짜는 계좌번호로 오인하지 않습니다.
+- `meetings`·`level`·`xp`·`xp_next`는 갱신 때마다 그대로 보존되고, 없으면 기본값을 채웁니다.
 - 아침 브리핑(`scheduled-actions/my-day-preparation`)은 **work-dashboard → agent-office(1F+2F) → blog-dashboard** 세 개를 한 번에 밀고, 각 라이브 URL을 캐시 버스팅으로 확인하도록 명시돼 있습니다.
 
 ## 만든 방식 (v3)

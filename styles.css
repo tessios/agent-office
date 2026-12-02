@@ -380,7 +380,7 @@ button{font-family:inherit;color:inherit}
 }
 
 /* ================================================================ v3 빠른 허브 */
-.hub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:2px 2px 16px}
+.hub{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:2px 2px 16px}
 .hcard{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 15px 13px;border-radius:20px;
   border:1px solid rgba(160,150,130,.22);box-shadow:0 1px 2px rgba(60,50,30,.03),0 10px 26px rgba(60,50,30,.04);
   min-height:158px;overflow:hidden}
@@ -390,6 +390,7 @@ button{font-family:inherit;color:inherit}
 .hcard.focus{background:linear-gradient(160deg,#FEF7E9,#FAEFD6)}
 .hcard.notes{background:linear-gradient(160deg,#F4F1FB,#ECE7F8)}
 .hcard.ai{background:linear-gradient(160deg,#FDF1F0,#F9E6E3)}
+.hcard.meet{background:linear-gradient(160deg,#F3F2ED,#E9E7DE)}
 .hhead{display:flex;align-items:center;gap:8px;position:relative;z-index:1}
 .hhead h3{margin:0;font-size:13.5px;font-weight:750;letter-spacing:-.01em;color:#3A352C}
 .hicon{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.72);
@@ -552,3 +553,93 @@ button{font-family:inherit;color:inherit}
 .wl-i.done .wl-t{color:var(--ink-2);font-weight:500}
 .wl-at{margin-left:auto;flex:none;font-size:10px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .wl-grp+.wl-grp{padding-top:9px;border-top:1px dashed var(--line)}
+
+
+/* ============================ v3.3 · 창밖 날씨 ============================ */
+.wchip{position:absolute;right:10px;top:10px;z-index:5;display:inline-flex;align-items:center;gap:6px;
+  height:26px;padding:0 10px 0 7px;border-radius:999px;cursor:pointer;
+  background:rgba(255,252,244,.88);border:1px solid rgba(190,178,156,.65);color:#5C5648;
+  font-size:10.5px;font-weight:600;letter-spacing:.01em;backdrop-filter:blur(4px);
+  box-shadow:0 1px 2px rgba(60,50,30,.05);transition:background .2s,color .2s,border-color .2s}
+.wchip:hover{background:#FFFDF7;border-color:rgba(160,148,124,.8)}
+.wchip .wico{display:grid;place-items:center;width:15px;height:15px;color:#7C7565}
+.wchip .wico svg{width:15px;height:15px}
+.wchip .wtx{white-space:nowrap;font-variant-numeric:tabular-nums}
+.wchip[data-stale="1"]{color:#8B8474}
+.wchip[data-stale="1"] .wico{color:#A39B88}
+.wpop{position:absolute;right:10px;top:42px;z-index:7;width:214px;padding:11px 13px 12px;border-radius:13px;
+  background:rgba(253,251,245,.97);border:1px solid #E2DACB;box-shadow:0 10px 26px rgba(40,34,20,.12);
+  font-size:11px;color:#4A453B;backdrop-filter:blur(6px)}
+.wpop h5{margin:0 0 7px;font-size:11px;font-weight:750;color:#2E2A24;display:flex;align-items:center;gap:5px}
+.wpop h5 .wico{display:grid;place-items:center;width:14px;height:14px;color:#6E6757}
+.wpop h5 .wico svg{width:14px;height:14px}
+.wpop .wrow{display:flex;justify-content:space-between;gap:10px;padding:2.5px 0;color:#6B6558}
+.wpop .wrow b{color:#332F28;font-weight:650;font-variant-numeric:tabular-nums}
+.wpop .wnote{margin-top:7px;padding-top:7px;border-top:1px dashed #E4DDCE;font-size:9.5px;color:#8B8474;line-height:1.5}
+@media (max-width:720px){
+  .wchip{right:8px;top:8px;height:24px;font-size:9.5px;padding:0 8px 0 6px}
+  .wpop{right:8px;top:38px;width:196px;font-size:10.5px}
+}
+
+/* ============================ v3.3 · 레벨업 ============================ */
+.lvchip{display:inline-flex;align-items:center;gap:3px;height:17px;padding:0 6px;border-radius:999px;
+  background:#F1EEE5;border:1px solid #DFD8C7;color:#6B6250;font-size:9.5px;font-weight:750;
+  letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lvchip b{font-weight:800;color:#4B4436}
+.lvchip.up{background:#F3F6EA;border-color:#CBD7B5;color:#5E7040}
+.xpblock{margin-top:11px;padding:10px 11px 11px;border-radius:11px;background:#FBFAF6;border:1px solid #E7E2D5}
+.xpblock .xptop{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:#6B6558}
+.xpblock .xptop b{font-size:13px;color:#2E2A24;font-weight:800;letter-spacing:-.01em}
+.xpblock .xptop span{font-variant-numeric:tabular-nums}
+.xpbar{margin-top:7px;height:6px;border-radius:99px;background:#ECE8DD;overflow:hidden}
+.xpbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#B9C99C,#8CA368);transition:width .5s cubic-bezier(.2,.7,.3,1)}
+.xpblock .xpnote{margin-top:6px;font-size:9.5px;color:#8B8474;line-height:1.45}
+.srow .lvchip{margin-left:6px;vertical-align:middle}
+
+/* ============================ v3.3 · 회의록 ============================ */
+.meet-wrap{position:fixed;inset:0;z-index:60;display:grid;place-items:center}
+.meet-bg{position:absolute;inset:0;background:rgba(30,27,22,.34);backdrop-filter:blur(3px);animation:meetFade .18s ease}
+.meet-sheet{position:relative;width:min(560px,calc(100vw - 32px));max-height:min(84vh,760px);display:flex;flex-direction:column;
+  background:var(--paper-2);border:1px solid var(--line-2);border-radius:20px;box-shadow:0 24px 60px rgba(30,25,15,.22);
+  animation:meetRise .22s cubic-bezier(.2,.7,.3,1)}
+.meet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 20px 13px;border-bottom:1px solid var(--line)}
+.meet-head h3{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.02em;color:#2C2922}
+.meet-head p{margin:3px 0 0;font-size:11px;color:var(--ink-3)}
+.meet-head .sheet-close{position:static;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink-2);display:grid;place-items:center;cursor:pointer}
+.meet-head .sheet-close:hover{background:#F2EFE7;color:var(--ink)}
+.meet-list{padding:6px 14px 4px;overflow:auto;-webkit-overflow-scrolling:touch;flex:1}
+.meet-item{position:relative;padding:13px 8px 14px 16px;border-bottom:1px solid var(--line)}
+.meet-item:last-child{border-bottom:0}
+.meet-item::before{content:"";position:absolute;left:0;top:19px;width:6px;height:6px;border-radius:50%;background:#C6BFAE}
+.meet-item.now::before{background:#8CA368;box-shadow:0 0 0 3px rgba(140,163,104,.16)}
+.m-top{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--ink-3);letter-spacing:.01em}
+.m-top .m-date{font-weight:700;color:#6C6557;font-variant-numeric:tabular-nums}
+.m-top .m-place{padding:1px 6px;border-radius:999px;background:#F1EEE6;border:1px solid #E4DECF;color:#7A7264;font-size:9.5px}
+.meet-item h4{margin:5px 0 7px;font-size:13.5px;font-weight:750;letter-spacing:-.01em;color:#26231D;line-height:1.38}
+.m-people{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.m-person{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px 0 3px;border-radius:999px;
+  background:#F3F1EA;border:1px solid #E5E0D2;font-size:10px;color:#5F594C}
+.m-person .m-ava{width:15px;height:15px;display:grid;place-items:center;border-radius:50%;background:#E9E5DA;overflow:hidden}
+.m-person .m-ava svg{width:15px;height:17px;display:block;margin-top:1px}
+.m-dec,.m-next{margin:0;font-size:11.5px;line-height:1.55;color:#454136}
+.m-dec b,.m-next b{display:inline-block;min-width:26px;margin-right:5px;font-size:9.5px;font-weight:800;
+  color:#6B7F4C;letter-spacing:.04em;vertical-align:1px}
+.m-next b{color:#8A7A5E}
+.m-next{color:#5E584C}
+.meet-foot{margin:0;padding:11px 20px 15px;border-top:1px solid var(--line);font-size:9.5px;color:var(--ink-3);line-height:1.6}
+.meet-foot code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9px;background:#F1EEE6;padding:0 3px;border-radius:3px}
+@keyframes meetFade{from{opacity:0}to{opacity:1}}
+@keyframes meetRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@media (max-width:720px){
+  .hub .hcard:last-child{grid-column:span 2;min-height:132px}
+  .meet-wrap{place-items:end center}
+  .meet-sheet{width:100%;max-height:86vh;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom,0px);
+    animation:meetUp .24s cubic-bezier(.2,.7,.3,1)}
+  .meet-head{padding:16px 16px 12px}
+  .meet-list{padding:4px 10px 2px}
+  .meet-item{padding:12px 6px 13px 14px}
+  .meet-item h4{font-size:12.5px}
+  .meet-foot{padding:10px 16px 14px}
+  @keyframes meetUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+}
