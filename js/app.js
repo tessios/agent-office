@@ -922,6 +922,7 @@ setInterval(() => { if (document.visibilityState === 'visible') loadData(false);
 setInterval(() => { if (document.visibilityState === 'visible') bootWeather(true); }, 20 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadData(false); });
 window.__officeApp = state;
+window.__officeReload = loadData;   // 기술 토의 결과 반영 뒤 화면을 새로 고친다
 window.__officeFocus = focus;
 window.__officeWeather = () => state.weather;
 window.__officeMeetings = openMeetings;
