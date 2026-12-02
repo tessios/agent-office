@@ -433,7 +433,7 @@ function progressOf(a) {
 }
 function lvChip(a, extra = '') {
   const p = progressOf(a);
-  return `<span class="lvchip${extra}" title="경험치 ${p.xp} / ${p.next}">Lv.<b>${p.lv}</b></span>`;
+  return `<span class="lvchip${extra}" title="경험치 ${p.xp} / ${p.next}" aria-label="레벨 ${p.lv}, 경험치 ${p.xp} / ${p.next}">Lv.<b>${p.lv}</b></span>`;
 }
 function saveXp() { try { localStorage.setItem(XP_KEY, JSON.stringify(xpAwards)); } catch (e) {} }
 /* 서버가 결재를 내려 경험치를 이미 준 안건은 로컬 보너스를 지운다(이중 지급 방지) */

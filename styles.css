@@ -598,7 +598,7 @@ button{font-family:inherit;color:inherit}
 
 /* ============================ v3.3 · 회의록 ============================ */
 .meet-wrap{position:fixed;inset:0;z-index:60;display:grid;place-items:center}
-.meet-bg{position:absolute;inset:0;background:rgba(30,27,22,.34);backdrop-filter:blur(3px);animation:meetFade .18s ease}
+.meet-bg{position:absolute;inset:0;background:rgba(30,27,22,.34);backdrop-filter:blur(3px)}
 .meet-sheet{position:relative;width:min(560px,calc(100vw - 32px));max-height:min(84vh,760px);display:flex;flex-direction:column;
   background:var(--paper-2);border:1px solid var(--line-2);border-radius:20px;box-shadow:0 24px 60px rgba(30,25,15,.22);
   animation:meetRise .22s cubic-bezier(.2,.7,.3,1)}
@@ -629,8 +629,7 @@ button{font-family:inherit;color:inherit}
 .m-next{color:#5E584C}
 .meet-foot{margin:0;padding:11px 20px 15px;border-top:1px solid var(--line);font-size:9.5px;color:var(--ink-3);line-height:1.6}
 .meet-foot code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9px;background:#F1EEE6;padding:0 3px;border-radius:3px}
-@keyframes meetFade{from{opacity:0}to{opacity:1}}
-@keyframes meetRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes meetRise{from{transform:translateY(14px) scale(.985)}to{transform:none}}
 @media (max-width:720px){
   .hub .hcard:last-child{grid-column:span 2;min-height:132px}
   .meet-wrap{place-items:end center}
@@ -641,5 +640,5 @@ button{font-family:inherit;color:inherit}
   .meet-item{padding:12px 6px 13px 14px}
   .meet-item h4{font-size:12.5px}
   .meet-foot{padding:10px 16px 14px}
-  @keyframes meetUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  @keyframes meetUp{from{transform:translateY(28px)}to{transform:none}}
 }
