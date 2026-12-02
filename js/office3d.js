@@ -24,7 +24,7 @@ const DESKS_OPS = [
   { x: -0.2, z: -3.2 }, { x: 2.1, z: -3.2 }, { x: 4.4, z: -3.2 }, { x: 6.7, z: -3.2 },
   { x: -0.2, z: 0.7 }, { x: 2.1, z: 0.7 }, { x: 4.4, z: 0.7 }, { x: 6.7, z: 0.7 },
 ];
-const DESK_OF_OPS = { claude: 0, gemini: 1, myeonghwa: 2, cloba: 3, lemon: 4, blog: 5, reviews: 6, hemory: 7 };
+const DESK_OF_OPS = { claude: 0, gemini: 1, family: 2, cloba: 3, lemon: 4, blog: 5, reviews: 6, hemory: 7 };
 /* 2F 기술실 — 3×2 책상 + 왼쪽 창작 스튜디오 2자리(원고실·컷실) */
 const DESKS_TECH = [
   { x: 1.5, z: -3.2 }, { x: 3.9, z: -3.2 }, { x: 6.3, z: -3.2 },
@@ -64,8 +64,8 @@ const FUR = {
   claude:   { fur: '#D9A441', dark: '#A87B25', belly: '#F7E7C2', inner: '#E8C97F', extra: '#6B3E16', mane: '#6E2E10' },
   /* 제미나이 — 얼룩말: 흰 바탕 + 검은 줄무늬 */
   gemini:   { fur: '#F7F4EB', dark: '#2C3034', belly: '#FFFFFF', inner: '#3D4348', extra: '#2C3034', muzzle: '#3A4046' },
-  /* 명화 — 고양이 (유지) */
-  myeonghwa:{ fur: '#F3E8D2', dark: '#DCC9A8', belly: '#FFF9EC', inner: '#E7AFA7', extra: '#5A4034' },
+  /* 가족 비서 — 고양이 (유지) */
+  family:{ fur: '#F3E8D2', dark: '#DCC9A8', belly: '#FFF9EC', inner: '#E7AFA7', extra: '#5A4034' },
   /* 블로그 — 기린: 노란 갈색 + 갈색 점무늬 */
   blog:     { fur: '#EBBE6A', dark: '#A9702F', belly: '#F8E4BF', inner: '#C08A44', extra: '#8A5A28' },
   /* 체험단 — 호랑이: 주황 바탕 + 검은 줄무늬 */
@@ -1055,7 +1055,7 @@ function createFloor(cfg, LEVEL, D) {
 
   /* ---------- 책상 8개 ---------- */
   const deskProps = {
-    claude: 'glasses', gemini: 'camera', myeonghwa: 'calendar', cloba: 'books',
+    claude: 'glasses', gemini: 'camera', family: 'calendar', cloba: 'books',
     lemon: 'trophy', blog: 'plant', reviews: 'parcel', hemory: 'mic',
     runner: 'robot', apps: 'blocks', pipelines: 'graph', qa: 'loupe', icaps: 'blueprint', release: 'rocket',
     novel: 'quill', webtoon: 'panels',
@@ -1963,7 +1963,7 @@ function createFloor(cfg, LEVEL, D) {
   }
 
   function ids_color(id) {
-    return ({ lemon: '#E9B44C', claude: '#B5835A', gemini: '#6C8FB8', myeonghwa: '#E3A79A', blog: '#D8B87E', reviews: '#C98252', hemory: '#9A8FA8', cloba: '#8C9498',
+    return ({ lemon: '#E9B44C', claude: '#B5835A', gemini: '#6C8FB8', family: '#E3A79A', blog: '#D8B87E', reviews: '#C98252', hemory: '#9A8FA8', cloba: '#8C9498',
       runner: '#C9922E', apps: '#7E9BB8', pipelines: '#D9873F', qa: '#7C8FA4', icaps: '#A5744C', release: '#5F8C7A',
       novel: '#7FA36F', webtoon: '#9A76AB' })[id] || '#C2453C';
   }
@@ -2489,7 +2489,7 @@ const SPECS = {
   lemon:     { kind: 'rabbit',   desk: 4, headR: 0.33,  headY: 1.03 },                                  // 초록 토끼
   claude:    { kind: 'lion',     desk: 0, headR: 0.32,  headY: 1.02, headTopF: 1.75, bodyR: 0.27 },    // 사자
   gemini:    { kind: 'zebra',    desk: 1, headR: 0.30,  headY: 1.06, headScale: [0.92, 1.0, 1.14], eyePatch: true, bodyTex: 'zebra', headTex: 'zebra', legTex: 'zebraLeg', muzzle: '#3A4046' }, // 얼룩말
-  myeonghwa: { kind: 'cat',      desk: 2, headR: 0.33,  headY: 1.03 },                                  // 고양이
+  family: { kind: 'cat',      desk: 2, headR: 0.33,  headY: 1.03 },                                  // 고양이
   blog:      { kind: 'giraffe',  desk: 5, headR: 0.25,  headY: 1.58, headTopF: 1.42, bodyR: 0.25, neck: true, eyePatch: true, bodyTex: 'giraffe', headTex: 'giraffe', shoulderY: 0.8 }, // 기린
   reviews:   { kind: 'tiger',    desk: 6, headR: 0.33,  headY: 1.03, bodyR: 0.265, eyePatch: true, bodyTex: 'tiger', headTex: 'tiger' }, // 호랑이
   hemory:    { kind: 'rhino',    desk: 7, headR: 0.30,  headY: 0.98, headTopF: 1.35, bodyR: 0.30, wide: 1.15 }, // 코뿔소

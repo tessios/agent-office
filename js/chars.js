@@ -1,12 +1,12 @@
 /* ============ 동물 캐릭터 (2D 아바타) ============
    3D 사무실(js/office3d.js)의 종과 같은 동물로 맞춰 목록·상세 시트에 씁니다.
-   레몬=초록 토끼 · 클로드=사자 · 제미나이=얼룩말 · 명화=고양이
+   레몬=초록 토끼 · 클로드=사자 · 제미나이=얼룩말 · 가족 비서=고양이
    블로그=기린 · 체험단=호랑이 · Hemory=코뿔소 · 클로바=코끼리                */
 const FUR = {
   lemon:    { fur: '#A8C97A', fur2: '#8CAF5E', belly: '#F1F6E0', inner: '#E9ADB1', line: '#5E6C46', accent: '#F5E6B4' },
   claude:   { fur: '#D9A441', fur2: '#A87B25', belly: '#F7E7C2', inner: '#E8C97F', line: '#5C3413', accent: '#6E2E10' },
   gemini:   { fur: '#F7F4EB', fur2: '#2C3034', belly: '#FFFFFF', inner: '#3D4348', line: '#2C3034', accent: '#2C3034' },
-  myeonghwa:{ fur: '#F3E8D2', fur2: '#DCC9A8', belly: '#FFF9EC', inner: '#E7AFA7', line: '#7A5C46', accent: '#5A4034' },
+  family:{ fur: '#F3E8D2', fur2: '#DCC9A8', belly: '#FFF9EC', inner: '#E7AFA7', line: '#7A5C46', accent: '#5A4034' },
   blog:     { fur: '#EBBE6A', fur2: '#A9702F', belly: '#F8E4BF', inner: '#C08A44', line: '#7A4A1C', accent: '#8A5A28' },
   reviews:  { fur: '#EE7418', fur2: '#C05E1C', belly: '#FFF4E4', inner: '#F3C7A0', line: '#1B1B1B', accent: '#1B1B1B' },
   hemory:   { fur: '#8E949B', fur2: '#6B7178', belly: '#DDDFE1', inner: '#A9AFB4', line: '#4B5158', accent: '#F0E8D7' },
@@ -77,7 +77,7 @@ function animalHead(id, st) {
         <ellipse cx="47" cy="60" rx="1.4" ry="1.1" fill="#1B1E22"/><ellipse cx="53" cy="60" rx="1.4" ry="1.1" fill="#1B1E22"/>
         <ellipse cx="35" cy="52" rx="3" ry="1.8" fill="#E8B6B0" opacity=".5"/><ellipse cx="65" cy="52" rx="3" ry="1.8" fill="#E8B6B0" opacity=".5"/>
       </g>`;
-    case 'myeonghwa': // 고양이 (샴 포인트)
+    case 'family': // 고양이 (샴 포인트)
       return `<g>
         <path d="M30 28l2-18 16 10z" fill="${f.fur}"/><path d="M34 25l1-9 8 5z" fill="${f.inner}"/>
         <path d="M70 28l-2-18-16 10z" fill="${f.fur}"/><path d="M66 25l-1-9-8 5z" fill="${f.inner}"/>

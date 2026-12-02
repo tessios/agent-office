@@ -90,9 +90,9 @@
       ]
     },
     {
-      "id": "myeonghwa",
+      "id": "family",
       "floor": "1f",
-      "name": "명화",
+      "name": "가족 비서",
       "room": "가족·생활 데스크",
       "role": "가족 일정 · 생활 · 커머스 협업",
       "state": "idle",
