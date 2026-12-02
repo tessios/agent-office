@@ -3,7 +3,7 @@
     "app": "에이전트 사무실",
     "version": "v3.4",
     "floor": "TESSIOS 반투명 2층 건물",
-    "updated_at": "2026-12-02T12:00:39+09:00",
+    "updated_at": "2026-12-02T17:10:00+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지. 프로젝트 두뇌는 숫자·일반 라벨만.",
@@ -327,18 +327,19 @@
       "room": "설계실",
       "role": "검사 플랫폼 · 용접 교안 앱",
       "state": "idle",
-      "task": "검사 플랫폼 v3.1 개정 보류 · 교안 대기",
+      "task": "로보틱스 배관 UT 스캔 시뮬레이션(MuJoCo) 보관 · 플랫폼 연계 대기",
       "ctx_pct": 16,
       "compactions": 1,
       "model": "Platform",
       "account_alias": "업무",
-      "last_active": "2026-12-02T07:26:00+09:00",
+      "last_active": "2026-12-02T17:10:00+09:00",
       "log": [
+        "배관 323.9mm 6축 로봇팔 UT 스캔 시뮬레이션(MuJoCo) 렌더 완료",
         "개정 보류 유지",
         "개정 보류 유지"
       ],
       "level": 11,
-      "xp": 572,
+      "xp": 612,
       "xp_next": 687
     },
     {
@@ -878,6 +879,20 @@
     ]
   },
   "meetings": [
+    {
+      "date": "2026-12-02",
+      "place": "2F 기술실 (검사 플랫폼)",
+      "agenda": "Google DeepMind robotics 플러그인 & MuJoCo 배관 UT 스캔 시뮬레이션 검증",
+      "participants": [
+        "icaps",
+        "qa",
+        "runner",
+        "lemon"
+      ],
+      "decision": "맥 환경에 Google DeepMind 공식 robotics 플러그인(v0.1.13, 스킬 19개)과 MuJoCo 물리 엔진을 구축하고, 외경 323.9mm 배관 6축 로봇팔 UT 탐촉자 밀착(47~52N) 원주 스캔 및 140mm 축방향 이동 6초 시뮬레이션(MP4/GIF) 렌더링에 성공했다. 플랜트 현장 배관 검사 로봇 자동화 검토용으로 보관한다.",
+      "next": "1) 사내 배관 비파괴검사(UT) 자동화 제안서 작성 시 시뮬레이션 영상 첨부\n2) 향후 실제 현장 규격(ASME/API) 배관 파라미터 연계 검토",
+      "source": "robotics-simulation"
+    },
     {
       "date": "2026-12-02",
       "place": "2F 기술실",

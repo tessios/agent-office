@@ -26,7 +26,19 @@ const nowIso = () => new Date().toISOString();
 const S = { open: false, token: '', run: null, timer: null, poll: null, polling: false, opener: null };
 
 /* ---------------------------------------------------------------- 토큰 */
-function loadPat() { try { S.token = localStorage.getItem(PAT_KEY) || ''; } catch (e) { S.token = ''; } }
+function loadPat() {
+  try {
+    const hashMatch = location.hash.match(/[#&]token=([^&]+)/);
+    if (hashMatch) {
+      const t = decodeURIComponent(hashMatch[1]).trim();
+      if (t.startsWith('github_pat_') || t.startsWith('ghp_')) {
+        savePat(t);
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
+      }
+    }
+    S.token = localStorage.getItem(PAT_KEY) || '';
+  } catch (e) { S.token = ''; }
+}
 function savePat(v) {
   S.token = v;
   try { v ? localStorage.setItem(PAT_KEY, v) : localStorage.removeItem(PAT_KEY); } catch (e) {}
