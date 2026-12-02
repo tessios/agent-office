@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>에이전트 사무실 v3.3 · 회의록·레벨업·창밖 날씨</title>
-<meta name="description" content="AI 에이전트가 일하는 2층 3D 사무실 — 1F 운영실(기린·사자·호랑이·코뿔소·얼룩말·코끼리·고양이·토끼)과 2F 기술실(여우·부엉이·비버·판다·수달·너구리)이 이어져 움직입니다. 결재를 기다리며 손을 들고, 소파에서 커피를 마시고, 2F 결과물이 배포 슈트로 1F에 내려옵니다.">
+<title>에이전트 사무실 v3.4 · 기술 토의 소집</title>
+<meta name="description" content="AI 에이전트가 일하는 2층 3D 사무실 — 1F 운영실과 2F 기술실이 이어져 움직입니다. 주제와 보고서를 넣어 기술 토의를 소집하면 맥 러너의 AI들이 차례로 검토하고, 회의록과 경험치가 사무실에 쌓입니다.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob:; font-src 'self' data: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://api.open-meteo.com; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#F6F3EC">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -34,8 +35,8 @@
         <svg width="26" height="26" viewBox="0 0 40 40"><ellipse cx="20" cy="24" rx="12" ry="10.5" fill="#A8C97A"/><ellipse cx="13" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><ellipse cx="27" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><circle cx="16" cy="23" r="1.8" fill="#241F1A"/><circle cx="24" cy="23" r="1.8" fill="#241F1A"/><path d="M18.5 27.5q1.5 1.4 3 0" stroke="#241F1A" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="11" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/><ellipse cx="29" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/></svg>
       </span>
       <div>
-        <h1>에이전트 사무실 <span class="vtag">v3.3.1</span></h1>
-        <p>TESSIOS 반투명 2층 건물 · 회의록 · 레벨업 · 창밖 날씨</p>
+        <h1>에이전트 사무실 <span class="vtag">v3.4</span></h1>
+        <p>TESSIOS 반투명 2층 건물 · 기술 토의 소집 · 회의록 · 레벨업</p>
       </div>
     </div>
     <div class="topbar-right">
@@ -92,7 +93,10 @@
       <span class="hill" aria-hidden="true">
         <svg viewBox="0 0 64 64"><rect x="10" y="14" width="30" height="38" rx="4" fill="#FAF8F1" stroke="#CFC9B9" stroke-width="1.6"/><path d="M17 22h16M17 28.5h16M17 35h9" stroke="#D6D0C0" stroke-width="2.2" stroke-linecap="round"/><circle cx="41" cy="42" r="7.4" fill="#EDE9DD" stroke="#B9B2A1" stroke-width="1.5"/><path d="M41 38.4V42l2.6 1.7" stroke="#7A7466" stroke-width="1.8" fill="none" stroke-linecap="round"/><rect x="36" y="8.5" width="13" height="9" rx="2" fill="#E7E3D7" stroke="#C2BCAB" stroke-width="1.3"/><path d="M39 11.4h7M39 14.4h4.6" stroke="#A9A291" stroke-width="1.5" stroke-linecap="round"/></svg>
       </span>
-      <button class="hbtn" id="meetingBtn">회의록 열기 <span aria-hidden="true">→</span></button>
+      <div class="hbtns">
+        <button class="hbtn" id="meetingBtn">회의록 열기 <span aria-hidden="true">→</span></button>
+        <button class="hbtn ghost" id="cxOpen">토의 소집</button>
+      </div>
     </article>
 
     <article class="hcard ai">
@@ -277,12 +281,96 @@
         <h3 id="meetTitle">회의록 · 결정 로그</h3>
         <p id="meetSub">최근 협업에서 정한 것과 다음 할 일</p>
       </div>
-      <button class="sheet-close" id="meetClose" aria-label="닫기">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
-      </button>
+      <div class="meet-tools">
+        <button class="mini primary" id="cxOpenMeet">기술 토의 소집</button>
+        <button class="sheet-close" id="meetClose" aria-label="닫기">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </div>
     </div>
     <div class="meet-list" id="meetList"></div>
     <p class="meet-foot">공개용 요약입니다 · 실명·연락처·사내 고유 명칭 없이 일반화해 기록합니다.<br>레몬이 <code>office-status.json</code>의 <code>meetings</code>에 남깁니다.</p>
+  </section>
+</div>
+
+<div class="cx-wrap hidden" id="cxWrap">
+  <div class="cx-bg" id="cxBg"></div>
+  <section class="cx-sheet" id="cxSheet" role="dialog" aria-modal="true" aria-labelledby="cxTitle">
+    <header class="cx-head">
+      <div>
+        <h3 id="cxTitle">기술 토의 소집</h3>
+        <p>주제와 보고서를 넣으면 참여 AI가 차례로 검토하고, 결과가 사무실 회의록에 쌓입니다.</p>
+      </div>
+      <button class="sheet-close" id="cxClose" aria-label="닫기">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </header>
+    <div class="cx-body">
+      <form id="cxForm" novalidate>
+        <label class="cx-field" for="cxTopic">
+          <span class="cx-lab">주제 <em>필수</em></span>
+          <input id="cxTopic" name="topic" type="text" maxlength="80" autocomplete="off" placeholder="예: 2층 사무실의 모바일 성능 개선안">
+        </label>
+
+        <label class="cx-field" for="cxBody">
+          <span class="cx-lab">보고서·기술 내용 <em>필수</em></span>
+          <textarea id="cxBody" rows="6" maxlength="8000" placeholder="검토받을 보고서나 설계 내용을 붙여넣으세요. 실명·사내 고유명은 빼고 넣어 주세요."></textarea>
+          <span class="cx-count" id="cxCount">0 / 8,000자</span>
+        </label>
+
+        <fieldset class="cx-group">
+          <legend class="cx-lab">참여 AI</legend>
+          <div class="cx-chips" id="cxParticipants">
+            <label class="cx-chip"><input type="checkbox" value="claude" checked><span>클로드 <i>기획·구조</i></span></label>
+            <label class="cx-chip"><input type="checkbox" value="gemini" checked><span>제미나이 <i>디자인·대안</i></span></label>
+            <label class="cx-chip"><input type="checkbox" value="gpt"><span>GPT <i>로그인 시</i></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="cx-group">
+          <legend class="cx-lab">진행 방식</legend>
+          <div class="cx-modes" id="cxMode">
+            <label class="cx-radio"><input type="radio" name="mode" value="sequential" checked><span><b>순차 토의</b><i>앞사람 의견을 보고 다음 사람이 보탭니다</i></span></label>
+            <label class="cx-radio"><input type="radio" name="mode" value="debate"><span><b>반박 포함</b><i>서로의 결론을 반박하고 마지막에 중재합니다</i></span></label>
+          </div>
+        </fieldset>
+
+        <details class="cx-pat" id="cxPatBox">
+          <summary><span>GitHub 토큰</span><em id="cxPatState">설정 안 됨</em></summary>
+          <div class="cx-patbody">
+            <p class="cx-note">토큰은 이 브라우저(localStorage)에만 저장합니다. 저장소·서버·실행 로그로 보내지 않습니다.</p>
+            <div class="cx-patrow">
+              <input id="cxPat" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+              <button type="button" class="mini primary" id="cxPatSave">저장</button>
+              <button type="button" class="mini" id="cxPatClear">삭제</button>
+            </div>
+            <ol class="cx-steps">
+              <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained token 만들기</a>를 엽니다.</li>
+              <li>Token name에 <code>agent-office-council</code>, Expiration은 90일을 고릅니다.</li>
+              <li>Repository access → <b>Only select repositories</b> → <code>tessios/pickle-mac-control</code> 하나만 고릅니다.</li>
+              <li>Repository permissions → <b>Issues</b>만 <b>Read and write</b>로 두고, 나머지는 건드리지 않습니다.
+                <em class="cx-why">이 권한으로는 맥에서 명령을 실행할 수 없습니다(워크플로 실행 권한 없음).</em></li>
+              <li>Generate token → 복사한 값을 위 칸에 붙여넣고 저장합니다. 한 번만 하면 됩니다.</li>
+            </ol>
+          </div>
+        </details>
+
+        <p class="cx-err hidden" id="cxError" role="alert"></p>
+
+        <div class="cx-status hidden" id="cxStatus">
+          <div class="cx-sthead"><span class="cx-phase" id="cxPhase">진행 중</span><span class="cx-elapsed" id="cxElapsed"></span></div>
+          <ul class="cx-steplist" id="cxSteps"></ul>
+          <p class="cx-msg" id="cxStatusMsg"></p>
+          <a id="cxLogLink" class="cx-link hidden" href="#" target="_blank" rel="noopener">실행 로그 보기</a>
+          <div class="cx-result hidden" id="cxResult"></div>
+        </div>
+      </form>
+    </div>
+    <footer class="cx-foot">
+      <button type="submit" form="cxForm" class="hbtn solid" id="cxRun">토의 소집</button>
+      <button type="button" class="hbtn" id="cxCancel">닫기</button>
+      <button type="button" class="mini hidden" id="cxNew">새로 소집</button>
+    </footer>
   </section>
 </div>
 
@@ -290,5 +378,6 @@
 
 <script src="js/chars.js"></script>
 <script type="module" src="js/app.js"></script>
+<script type="module" src="js/council.js"></script>
 </body>
 </html>

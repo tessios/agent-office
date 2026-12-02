@@ -516,9 +516,10 @@ function renderMeetings() {
       const a = byId(id);
       const nm = a?.name || id;
       return `<span class="m-person"><span class="m-ava" aria-hidden="true">${a ? `<svg viewBox="4 6 92 96">${agentSvg(a.id, 'idle')}</svg>` : ''}</span>${esc(nm)}</span>`;
-    }).join('');
+    }).join('')
+      + (Array.isArray(m.external) ? m.external.map(id => `<span class="m-person ext"><span class="m-ava" aria-hidden="true"></span>${esc(id === 'gpt' ? 'GPT' : id)}</span>`).join('') : '');
     return `<article class="meet-item${String(m.date || '').slice(0, 10) === today ? ' now' : ''}">
-      <div class="m-top"><span class="m-date">${esc(meetDateText(m.date))}</span>${m.place ? `<span class="m-place">${esc(m.place)}</span>` : ''}</div>
+      <div class="m-top"><span class="m-date">${esc(meetDateText(m.date))}</span>${m.place ? `<span class="m-place">${esc(m.place)}</span>` : ''}${m.source === 'tech-council' ? '<span class="m-src">기술 토의</span>' : ''}</div>
       <h4>${esc(m.agenda || m.title || '')}</h4>
       ${people ? `<div class="m-people">${people}</div>` : ''}
       ${m.decision ? `<p class="m-dec"><b>결정</b>${esc(m.decision)}</p>` : ''}
