@@ -1,9 +1,9 @@
 {
   "meta": {
     "app": "에이전트 사무실",
-    "version": "v3.5",
+    "version": "v3.6",
     "floor": "TESSIOS 반투명 2층 건물",
-    "updated_at": "2026-12-04T07:30:20+09:00",
+    "updated_at": "2026-12-04T20:45:00+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지. 프로젝트 두뇌는 숫자·일반 라벨만.",
@@ -20,7 +20,7 @@
       {
         "id": "2f",
         "name": "기술실",
-        "rooms": "웹앱·검사 플랫폼·파이프라인·자동화·QA·배포·창작 스튜디오"
+        "rooms": "웹앱·검사 플랫폼·파이프라인·자동화·QA·배포·창작 스튜디오·카피"
       }
     ],
     "schema_version": 3,
@@ -32,7 +32,8 @@
       "live-weather",
       "tech-council",
       "activity-time",
-      "cross-check"
+      "cross-check",
+      "copy-desk"
     ]
   },
   "agents": [
@@ -454,6 +455,26 @@
       "level": 7,
       "xp": 2,
       "xp_next": 375
+    },
+    {
+      "id": "gpt",
+      "floor": "2f",
+      "name": "GPT",
+      "room": "창작 스튜디오 · 카피 데스크",
+      "role": "카피·후킹 문안 · 말맛 다듬기",
+      "state": "idle",
+      "task": "입주 완료 · 숏폼 후킹·판매 카피 첫 문안 대기",
+      "ctx_pct": 0,
+      "compactions": 0,
+      "model": "GPT",
+      "account_alias": "개인",
+      "last_active": "2026-12-04T20:45:00+09:00",
+      "log": [
+        "사무실 17번째 멤버로 입주 · 카피 데스크 배정"
+      ],
+      "level": 1,
+      "xp": 0,
+      "xp_next": 60
     }
   ],
   "approvals": [
@@ -838,6 +859,12 @@
         "key": "dev",
         "label": "개발·앱",
         "items": [
+          {
+            "title": "에이전트 사무실 v3.6 — GPT 카피 데스크 입주",
+            "status": "done",
+            "who": "apps",
+            "at": "20:45"
+          },
           {
             "title": "실습 웹앱 저장소 백업·삭제 완료",
             "status": "done",

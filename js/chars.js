@@ -21,6 +21,8 @@ const FUR = {
   /* 2F 창작 스튜디오 */
   novel:    { fur: '#9DB48E', fur2: '#5E7355', belly: '#F1EBD8', inner: '#C8D6B4', line: '#3D4A34', accent: '#7C9269' },
   webtoon:  { fur: '#A98AB8', fur2: '#7A5F8C', belly: '#EADFF0', inner: '#D6C3E0', line: '#3C2F47', accent: '#C9A7D6' },
+  /* 2F 창작 스튜디오 · 카피 데스크 */
+  gpt:      { fur: '#C79A6B', fur2: '#8C6440', belly: '#F7EBD6', inner: '#EAC9A3', line: '#5A422E', accent: '#BFA277' },
 };
 
 function eyes(x1, x2, y, closed) {
@@ -236,6 +238,25 @@ function animalHead(id, st) {
         ${eyes(42, 58, 43, closed)}
         <path d="M46.5 51.5q3.5 2.6 7 0" stroke="${f.line}" stroke-width="1.4" fill="none" stroke-linecap="round"/>
         <circle cx="38" cy="50" r="2" fill="${f.inner}"/><circle cx="62" cy="50" r="2" fill="${f.inner}"/>
+      </g>`;
+    case 'gpt': // 사슴
+      return `<g>
+        <g stroke="${f.accent}" stroke-width="3.2" stroke-linecap="round" fill="none">
+          <path d="M38 31l-3-13 2-8M34 20l-8-4M72 31l3-13-2-8M66 20l8-4"/>
+          <path d="M38 26l-8-5M72 26l8-5"/>
+        </g>
+        <ellipse cx="26" cy="34" rx="9" ry="4.6" fill="${f.fur}" transform="rotate(-24 26 34)"/>
+        <ellipse cx="25" cy="33.4" rx="5" ry="2.4" fill="${f.inner}" transform="rotate(-24 25 33)"/>
+        <ellipse cx="74" cy="34" rx="9" ry="4.6" fill="${f.fur}" transform="rotate(24 74 34)"/>
+        <ellipse cx="75" cy="33.4" rx="5" ry="2.4" fill="${f.inner}" transform="rotate(24 75 33)"/>
+        <circle cx="50" cy="45" r="22" fill="${f.fur}"/>
+        <ellipse cx="50" cy="56" rx="12" ry="9" fill="${f.belly}"/>
+        <ellipse cx="41" cy="44" rx="5.2" ry="4.2" fill="${f.belly}" opacity=".7"/>
+        <ellipse cx="59" cy="44" rx="5.2" ry="4.2" fill="${f.belly}" opacity=".7"/>
+        ${eyes(42, 58, 43, closed)}
+        <ellipse cx="50" cy="53" rx="4.2" ry="3" fill="${f.line}"/>
+        <path d="M50 55.8v2.6M50 58.4q-2.6 2.2-4.6.2M50 58.4q2.6 2.2 4.6.2" stroke="${f.line}" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="34" cy="52" rx="3.4" ry="2" fill="#E8B6B0" opacity=".5"/><ellipse cx="66" cy="52" rx="3.4" ry="2" fill="#E8B6B0" opacity=".5"/>
       </g>`;
   }
   return '';
