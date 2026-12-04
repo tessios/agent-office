@@ -102,7 +102,10 @@ const CROSS_GROUPS = [
 ];
 function crossGroups(cc) {
   if (!cc) return [];
-  const asList = v => (Array.isArray(v) ? v : [v]).map(x => String(x ?? '').trim()).filter(Boolean);
+  const asList = v => (Array.isArray(v) ? v : [v])
+    .flatMap(x => String(x ?? '').split(/\r?\n+/))
+    .map(s => s.replace(/^[-*·•\s]+/, '').trim())
+    .filter(Boolean);
   if (Array.isArray(cc)) {
     const items = asList(cc);
     return items.length ? [{ label: '검수', cls: 'num', items }] : [];
