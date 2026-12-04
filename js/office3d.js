@@ -2207,18 +2207,18 @@ function createFloor(cfg, LEVEL, D) {
     } else if (kind === 'deer') {
       /* 사슴(카피) — 가지 진 뿔 + 옆으로 선 긴 귀 + 눈가·주둥이의 크림 털 */
       for (const s of [-1, 1]) {
-        // 뿔: 위로 자란 줄기 + 앞뒤로 갈라진 가지
-        B.cyl(headR * 0.055, headR * 0.075, headR * 0.62, '#E7D9BE',
-          [s * headR * 0.38, hy + headR * 1.14, -headR * 0.12], [0.12, 0, s * 0.32], 7);
-        B.cyl(headR * 0.042, headR * 0.052, headR * 0.34, '#E7D9BE',
-          [s * headR * 0.66, hy + headR * 1.34, headR * 0.04], [0.62, 0, s * 0.95], 6);
-        B.cyl(headR * 0.036, headR * 0.046, headR * 0.30, '#E7D9BE',
-          [s * headR * 0.44, hy + headR * 1.46, -headR * 0.22], [-0.42, 0, s * 0.42], 6);
+        // 뿔: 위로 길게 자란 줄기 + 앞뒤로 갈라진 가지 (멀리서도 사슴)
+        B.cyl(headR * 0.060, headR * 0.085, headR * 0.95, '#E7D9BE',
+          [s * headR * 0.40, hy + headR * 1.32, -headR * 0.10], [0.10, 0, s * 0.34], 7);
+        B.cyl(headR * 0.045, headR * 0.060, headR * 0.50, '#E7D9BE',
+          [s * headR * 0.72, hy + headR * 1.62, headR * 0.10], [0.78, 0, s * 1.0], 6);
+        B.cyl(headR * 0.040, headR * 0.055, headR * 0.42, '#E7D9BE',
+          [s * headR * 0.47, hy + headR * 1.72, -headR * 0.22], [-0.50, 0, s * 0.45], 6);
         // 귀 — 머리 옆으로 길게 뻗어 사슴 실루엣
-        B.cap(headR * 0.17, headR * 0.44, f.fur,
-          [s * headR * 0.82, hy + headR * 0.40, -headR * 0.10], [0.1, 0, s * 1.02], [1, 1, 0.52]);
-        B.cap(headR * 0.10, headR * 0.28, f.inner,
-          [s * headR * 0.86, hy + headR * 0.41, -headR * 0.04], [0.1, 0, s * 1.02], [1, 1, 0.42]);
+        B.cap(headR * 0.18, headR * 0.50, f.fur,
+          [s * headR * 0.84, hy + headR * 0.40, -headR * 0.10], [0.1, 0, s * 1.02], [1, 1, 0.52]);
+        B.cap(headR * 0.11, headR * 0.32, f.inner,
+          [s * headR * 0.88, hy + headR * 0.41, -headR * 0.04], [0.1, 0, s * 1.02], [1, 1, 0.42]);
         // 눈가 밝은 탈
         B.sph(headR * 0.135, f.belly, [s * headR * 0.34, hy + headR * 0.07, headR * 0.70], [0, 0, 0], [1.1, 0.95, 0.30]);
       }
@@ -2896,7 +2896,7 @@ const SPECS = {
   novel:     { kind: 'turtle',   desk: 6, headR: 0.31, headY: 1.02, headTopF: 1.16, bodyR: 0.27, wide: 1.1, noMuzzle: true, eyeR: 0.155, shoulderY: 0.82, armLen: 0.16 }, // 거북이(소설)
   webtoon:   { kind: 'octopus',  desk: 7, headR: 0.37, headY: 0.97, headTopF: 1.34, bodyR: 0.21, wide: 1.0, noMuzzle: true, eyeR: 0.185, shoulderY: 0.62, armLen: 0.08, armR: 0.045, legLen: 0.05, legR: 0.045 }, // 문어(웹툰)
   /* ---- 2F 창작 스튜디오 · 카피 데스크 ---- */
-  gpt:       { kind: 'deer',     desk: 8, headR: 0.315, headY: 1.04, headTopF: 1.78, bodyR: 0.25 },  // 사슴(카피)
+  gpt:       { kind: 'deer',     desk: 8, headR: 0.315, headY: 1.04, headTopF: 2.32, bodyR: 0.25 },  // 사슴(카피)
 };
 
 /* 층별 설정 — app.js가 두 층을 각각 initOffice로 세운다 */
