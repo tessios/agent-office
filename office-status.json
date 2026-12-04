@@ -1,7 +1,7 @@
 {
   "meta": {
     "app": "에이전트 사무실",
-    "version": "v3.4",
+    "version": "v3.5",
     "floor": "TESSIOS 반투명 2층 건물",
     "updated_at": "2026-12-04T07:30:20+09:00",
     "stale_after_min": 45,
@@ -30,7 +30,9 @@
       "minutes",
       "levels",
       "live-weather",
-      "tech-council"
+      "tech-council",
+      "activity-time",
+      "cross-check"
     ]
   },
   "agents": [

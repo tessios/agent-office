@@ -157,6 +157,7 @@ function readForm() {
     body: ($('#cxBody')?.value || '').trim(),
     participants: $$('#cxParticipants input[type=checkbox]').filter(x => x.checked).map(x => x.value),
     mode: $('#cxMode input[type=radio]:checked')?.value || 'sequential',
+    cross: $('#cxCross') ? !!$('#cxCross').checked : true,
   };
 }
 function validate(f) {
@@ -192,15 +193,16 @@ async function startCouncil() {
   btn.textContent = '접수 중…';
   const id = newRequestId();
   S.run = {
-    request_id: id, topic: f.topic, participants: f.participants, mode: f.mode,
+    request_id: id, topic: f.topic, participants: f.participants, mode: f.mode, cross: f.cross,
     phase: 'sending', startedAt: nowIso(), message: '비공개 저장소에 안건을 올리는 중', issue: null, issueUrl: null,
   };
   saveRun();
   paintRun();
 
   try {
-    const payload = { request_id: id, topic: f.topic, body: f.body, participants: f.participants, mode: f.mode, created_at: nowIso(), client: 'agent-office' };
+    const payload = { request_id: id, topic: f.topic, body: f.body, participants: f.participants, mode: f.mode, cross_check: f.cross, created_at: nowIso(), client: 'agent-office' };
     const body = '기술 토의 소집 요청입니다. 아래 JSON은 에이전트 사무실 화면이 만든 값입니다.\n\n'
+      + `- 교차검증 순찰: ${f.cross ? '포함' : '생략'} (cross_check=${f.cross})\n\n`
       + '```json\n' + JSON.stringify(payload, null, 2) + '\n```\n';
     const { data } = await gh(`/repos/${REPO_B}/issues`, {
       method: 'POST',
@@ -244,7 +246,7 @@ async function pollOnce() {
     }
     if (lastProgress) {
       const ph = lastProgress.phase;
-      const map = { running: 'running', claude: 'running', gemini: 'running', gpt: 'running', synth: 'apply', publish: 'apply' };
+      const map = { running: 'running', claude: 'running', gemini: 'running', gpt: 'running', cross: 'cross', cross_check: 'cross', synth: 'apply', publish: 'apply' };
       const next = map[ph] || S.run.phase;
       if (next !== S.run.phase) { S.run.phase = next; changed = true; }
       if (lastProgress.message && lastProgress.message !== S.run.message) { S.run.message = lastProgress.message; changed = true; }
@@ -299,6 +301,7 @@ function resumeRun() {
 }
 function failRun(e) {
   if (!S.run) return;
+  if (S.run.phase !== 'error') S.run.failAt = S.run.phase;
   S.run.phase = 'error';
   S.run.error = e?.message || '알 수 없는 오류가 발생했습니다.';
   S.run.finishedAt = nowIso();
@@ -311,14 +314,20 @@ const STEPS = [
   { key: 'sending', label: '안건 접수', note: '비공개 저장소에 이슈로 올립니다' },
   { key: 'queued', label: '러너 대기', note: '맥 러너가 시작하기를 기다립니다' },
   { key: 'running', label: 'AI 토의', note: '참여 AI가 차례로 검토합니다' },
+  { key: 'cross', label: '교차검증 순찰', note: '숫자·단위 · 보안/익명화 · 논리만 골라 짚는 검수 턴' },
   { key: 'apply', label: '회의록 정리', note: '종합하고 사무실에 반영합니다' },
 ];
-const ORDER = ['sending', 'queued', 'running', 'apply', 'done'];
+const ORDER = ['sending', 'queued', 'running', 'cross', 'apply', 'done'];
 function stepState(key) {
   const cur = S.run?.phase || '';
-  if (cur === 'error') return key === 'apply' ? 'fail' : (ORDER.indexOf(key) < 3 ? 'done' : 'wait');
+  const k = ORDER.indexOf(key);
   if (cur === 'done') return 'done';
-  const i = ORDER.indexOf(cur), k = ORDER.indexOf(key);
+  if (cur === 'error') {
+    const at = Math.max(0, ORDER.indexOf(S.run?.failAt || ''));
+    if (k < at) return 'done';
+    return k === at ? 'fail' : 'wait';
+  }
+  const i = ORDER.indexOf(cur);
   if (i < 0 || k < 0) return 'wait';
   if (k < i) return 'done';
   if (k === i) return 'doing';
@@ -348,10 +357,12 @@ function paintRun() {
     log.classList.toggle('hidden', !S.run.issueUrl);
     log.textContent = '이슈·실행 기록 보기';
   }
-  $('#cxSteps').innerHTML = STEPS.map(st => {
-    const s = stepState(st.key);
-    return `<li data-s="${s}"><i></i><div><b>${esc(st.label)}</b><span>${esc(st.note)}</span></div></li>`;
-  }).join('');
+  $('#cxSteps').innerHTML = STEPS
+    .filter(st => !(st.key === 'cross' && S.run.cross === false))
+    .map(st => {
+      const s = stepState(st.key);
+      return `<li data-s="${s}"><i></i><div><b>${esc(st.label)}</b><span>${esc(st.note)}</span></div></li>`;
+    }).join('');
   $$('#cxForm input, #cxForm textarea').forEach(el => { el.disabled = running; });
   $('#cxRun').disabled = running;
   $('#cxRun').textContent = running ? '진행 중…' : '토의 소집';
@@ -362,6 +373,41 @@ function paintRun() {
   }, 1000);
   if (!running) { clearInterval(S.timer); S.timer = null; }
   paintResult();
+}
+
+function crossGroups(cc) {
+  if (!cc) return [];
+  const asList = v => (Array.isArray(v) ? v : [v]).map(x => String(x ?? '').trim()).filter(Boolean);
+  if (Array.isArray(cc) || typeof cc === 'string') {
+    const items = asList(cc);
+    return items.length ? [{ label: '검수', cls: 'num', items }] : [];
+  }
+  const defs = [
+    ['numbers', '숫자·단위', 'num', ['숫자', '단위']],
+    ['security', '보안·익명화', 'sec', ['보안', '익명화', '보안·익명화']],
+    ['logic', '논리', 'logk', ['논리', '논리 허점']],
+  ];
+  const out = [];
+  for (const [key, label, cls, alias] of defs) {
+    let v;
+    for (const n of [key, label, ...alias]) { if (cc[n] != null && cc[n] !== '') { v = cc[n]; break; } }
+    if (v == null) continue;
+    const items = asList(v);
+    if (items.length) out.push({ label, cls, items });
+  }
+  return out;
+}
+function crossBlockHTML(cc) {
+  const groups = crossGroups(cc);
+  if (!groups.length) return '';
+  const rows = groups.map(g => `<div class="cross-row" data-k="${g.cls}">
+      <dt>${esc(g.label)}</dt>
+      <dd>${g.items.map(i => `<span${/^없음[.。]?$/.test(i) ? ' class="none"' : ''}>${esc(i)}</span>`).join('')}</dd>
+    </div>`).join('');
+  return `<div class="crossblock result">
+    <div class="cross-h"><span class="cross-tag">교차검증 체크</span><span class="cross-sub">지적만 남깁니다 · 자동 수정 없음</span></div>
+    <dl>${rows}</dl>
+  </div>`;
 }
 
 function paintResult() {
@@ -376,6 +422,8 @@ function paintResult() {
   const applied = r.applied
     ? ` · 경험치 +${XP_PER_COUNCIL} (${ok.join(', ')})`
     : '';
+  const cc = r.cross_check || sum.cross_check || null;
+  const crossHTML = crossBlockHTML(cc);
   box.classList.remove('hidden');
   box.innerHTML = `
     <div class="cx-rhead"><span class="cx-badge">${r.applied ? '회의록에 반영됨' : '회의록 정리됨'}</span><span class="cx-when">${esc(r.status === 'partial' ? '일부 참여' : '완료')}</span></div>
@@ -383,6 +431,7 @@ function paintResult() {
     ${sum.decision ? `<p class="cx-rdec"><b>결정</b><span>${esc(sum.decision)}</span></p>` : ''}
     ${sum.next ? `<p class="cx-rnext"><b>다음</b><span>${esc(sum.next)}</span></p>` : ''}
     ${sum.dissent ? `<p class="cx-rnext"><b>이견</b><span>${esc(sum.dissent)}</span></p>` : ''}
+    ${crossHTML || (S.run.cross === false ? '' : `<p class="cx-rnote">교차검증 체크는 이번 결과에 담기지 않았습니다 — 러너가 v3.4이거나 검수 턴이 실패했을 수 있습니다.</p>`)}
     <p class="cx-rpeople">참여 ${esc(ok.join(' · ') || '—')}${failed.length ? ` · 미참여 ${esc(failed.join(' · '))}` : ''}${esc(applied)}</p>
     ${r.applied
       ? `<p class="cx-rnote">사무실 회의록과 경험치에 자동 반영했습니다.</p>`
@@ -412,10 +461,11 @@ function wire() {
   $('#cxPatClear')?.addEventListener('click', () => { savePat(''); paintPat(); });
   $('#cxNew')?.addEventListener('click', () => {
     S.run = null; saveRun(); paintRun(); setFormError('');
-    $('#cxForm')?.reset(); syncCount();
+    $('#cxForm')?.reset(); syncCount(); syncCross();
     $('#cxTopic')?.focus();
   });
   $('#cxBody')?.addEventListener('input', syncCount);
+  $('#cxCross')?.addEventListener('change', syncCross);
   document.addEventListener('keydown', e => {
     if (!S.open) return;
     if (e.key === 'Escape') { e.stopImmediatePropagation(); closeCouncil(); }
@@ -428,6 +478,16 @@ function syncCount() {
   const el = $('#cxCount');
   if (el) el.textContent = `${n.toLocaleString()} / ${MAX_BODY.toLocaleString()}자`;
   el?.classList.toggle('over', n > MAX_BODY);
+}
+function syncCross() {
+  const on = $('#cxCross') ? !!$('#cxCross').checked : true;
+  const el = $('#cxCrossState');
+  if (el) {
+    el.textContent = on ? '포함' : '생략';
+    el.dataset.on = on ? '1' : '0';
+  }
+  const box = $('#cxCross')?.closest('.cx-cross');
+  if (box) box.classList.toggle('off', !on);
 }
 function trapTab(e) {
   const sheet = $('#cxSheet');
@@ -449,6 +509,7 @@ function boot() {
   paintPat();
   paintRun();
   syncCount();
+  syncCross();
   if (S.run && !['done', 'error'].includes(S.run.phase) && S.token) setTimeout(resumeRun, 1500);
 }
 

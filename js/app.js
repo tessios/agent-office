@@ -51,6 +51,88 @@ function fmtWait(iso) {
   if (h < 24) return h + '시간 ' + (rm ? rm + '분 ' : '') + '대기';
   return Math.floor(h / 24) + '일 ' + (h % 24) + '시간 대기';
 }
+
+/* ---------------------------------------------------------- 마지막 활동 시각
+   office-status.json에 실제로 찍힌 타임스탬프만 쓴다.
+   last_active(상태 갱신기가 기록) → last_seen·active_at·updated_at 순으로 보고,
+   log·activity 항목에 시각이 있으면 그중 가장 최근 값을 쓴다.
+   기록이 없으면 '대기'다 — 접속 중인지는 알 수 없으므로 지어내지 않는다. */
+function toMs(v) {
+  if (v == null || v === '') return 0;
+  if (typeof v === 'number') return v < 1e12 ? v * 1000 : v;
+  const t = new Date(v).getTime();
+  return Number.isFinite(t) ? t : 0;
+}
+function lastActiveMs(a) {
+  let best = 0;
+  for (const k of ['last_active', 'last_seen', 'active_at', 'updated_at']) {
+    const t = toMs(a?.[k]);
+    if (t > best) best = t;
+  }
+  for (const arr of [a?.activity, a?.log]) {
+    if (!Array.isArray(arr)) continue;
+    for (const e of arr) {
+      if (!e || typeof e !== 'object') continue;
+      const t = toMs(e.at ?? e.ts ?? e.time ?? e.updated_at);
+      if (t > best) best = t;
+    }
+  }
+  return best;
+}
+function activityOf(a) {
+  const t = lastActiveMs(a);
+  if (!t) return { text: '대기', cls: 'none', abs: '', title: '기록된 활동 시각이 없습니다' };
+  const m = Math.floor(Math.max(0, Date.now() - t) / 60000);
+  const text = m < 1 ? '방금'
+    : m < 60 ? `${m}분 전`
+    : m < 1440 ? `${Math.floor(m / 60)}시간 전`
+    : `${Math.floor(m / 1440)}일 전`;
+  const abs = new Date(t).toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const cls = m < 1 ? 'now' : m < 60 ? 'recent' : m < 1440 ? 'hours' : 'old';
+  return { text, cls, abs, title: `마지막 활동 ${abs} 기록` };
+}
+
+/* ---------------------------------------------------------- 교차검증 체크
+   기술 토의 결과·회의록의 cross_check를 [교차검증 체크] 블록으로 그린다.
+   모양: {numbers, security, logic} / 한글 키 / 문자열 배열 / 문자열 */
+const CROSS_GROUPS = [
+  ['numbers', '숫자·단위', 'num', ['숫자', '숫자·단위', '단위']],
+  ['security', '보안·익명화', 'sec', ['보안', '보안·익명화', '익명화']],
+  ['logic', '논리', 'logk', ['논리', '논리 허점']],
+];
+function crossGroups(cc) {
+  if (!cc) return [];
+  const asList = v => (Array.isArray(v) ? v : [v]).map(x => String(x ?? '').trim()).filter(Boolean);
+  if (Array.isArray(cc)) {
+    const items = asList(cc);
+    return items.length ? [{ label: '검수', cls: 'num', items }] : [];
+  }
+  if (typeof cc === 'string') {
+    const items = asList(cc);
+    return items.length ? [{ label: '검수', cls: 'num', items }] : [];
+  }
+  const out = [];
+  for (const [key, label, cls, alias] of CROSS_GROUPS) {
+    let v;
+    for (const n of [key, label, ...alias]) { if (cc[n] != null && cc[n] !== '') { v = cc[n]; break; } }
+    if (v == null) continue;
+    const items = asList(v);
+    if (items.length) out.push({ label, cls, items });
+  }
+  return out;
+}
+function crossBlockHTML(cc, extra = '') {
+  const groups = crossGroups(cc);
+  if (!groups.length) return '';
+  const rows = groups.map(g => `<div class="cross-row" data-k="${g.cls}">
+      <dt>${esc(g.label)}</dt>
+      <dd>${g.items.map(i => `<span${/^없음[.。]?$/.test(i) ? ' class="none"' : ''}>${esc(i)}</span>`).join('')}</dd>
+    </div>`).join('');
+  return `<div class="crossblock${extra}">
+    <div class="cross-h"><span class="cross-tag">교차검증 체크</span><span class="cross-sub">숫자·단위 · 보안/익명화 · 논리</span></div>
+    <dl>${rows}</dl>
+  </div>`;
+}
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const byId = id => (state.data?.agents || []).find(a => a.id === id);
 const floorOf = a => (a?.floor === '2f' ? '2f' : '1f');
@@ -301,6 +383,7 @@ function renderWorklog() {
 
 /* ---------------------------------------------------------------- staff list */
 function staffRow(a) {
+  const act = activityOf(a);
   return `<button class="srow" role="listitem" data-state="${a.state}" data-id="${a.id}" data-floor="${floorOf(a)}">
     <span class="ava" aria-hidden="true"><svg viewBox="4 6 92 96">${agentSvg(a.id, a.state)}</svg></span>
     <span style="min-width:0">
@@ -308,7 +391,7 @@ function staffRow(a) {
       <p>${esc(a.task || '')}</p>
       <span class="smeta"><span>${STATE[a.state]?.label || a.state}</span><span>·</span><span>경험치 ${progressOf(a).xp}/${progressOf(a).next}</span><span>·</span><span>${a.ctx_pct ?? 0}%</span><span>·</span><span>압축 ${a.compactions ?? 0}</span><span>·</span><span>${esc(a.model || '')}</span>${a.brain ? `<span>·</span><span>기억 ${a.brain.active_count ?? 0}</span>` : ''}</span>
     </span>
-    <span class="sright"><b>${a.ctx_pct ?? 0}%</b>${fmtAgo(a.last_active)}</span>
+    <span class="sright"><b>${a.ctx_pct ?? 0}%</b><span class="sact" data-a="${act.cls}" title="${esc(act.title)}">${esc(act.text)}</span></span>
   </button>`;
 }
 function renderStaffList() {
@@ -321,7 +404,8 @@ function renderStaffList() {
       : '';
     return head + agents.map(staffRow).join('');
   }).join('');
-  $('#staffList').innerHTML = html || `<div class="empty">직원 정보가 없습니다.</div>`;
+  const note = `<div class="list-note">마지막 활동은 <b>last_active</b>에 기록된 시각을 지금과 견준 값입니다 · 접속 중 표시가 아니며, 기록이 없으면 <b>대기</b>입니다.</div>`;
+  $('#staffList').innerHTML = (html ? note + html : '') || `<div class="empty">직원 정보가 없습니다.</div>`;
   $$('#staffList .srow').forEach(el => el.addEventListener('click', () => {
     openSheet(el.dataset.id);
     if (state.view === 'list') return;
@@ -524,6 +608,7 @@ function renderMeetings() {
       ${people ? `<div class="m-people">${people}</div>` : ''}
       ${m.decision ? `<p class="m-dec"><b>결정</b>${esc(m.decision)}</p>` : ''}
       ${m.next ? `<p class="m-next"><b>다음</b>${esc(m.next)}</p>` : ''}
+      ${crossBlockHTML(m.cross_check, ' compact')}
     </article>`;
   }).join('') : `<div class="empty" style="padding:26px 12px;text-align:center;font-size:11.5px;color:var(--ink-3)">
       회의록이 아직 없습니다.<br>레몬이 office-status.json의 meetings에 남기면 여기에 쌓입니다.</div>`;
@@ -733,10 +818,12 @@ function openSheet(id) {
   $('#sheetRoom').textContent = a.room || '';
   $('#sheetRole').textContent = a.role || '';
   const st = STATE[a.state] || { label: a.state, color: 'var(--off)' };
+  const act = activityOf(a);
   const aps = (state.data?.approvals || []).filter(x => x.from === a.id && !state.acks[x.id]);
   $('#sheetBody').innerHTML = `
     <div class="sheet-state"><span class="stdot" style="background:${st.color}"></span>${st.label}
-      <span style="margin-left:auto;font-weight:500;color:var(--ink-3);font-size:11px">${fmtAgo(a.last_active)} 활동</span></div>
+      <span class="actchip" data-a="${act.cls}" title="${esc(act.title)}">마지막 활동 <b>${esc(act.text)}</b></span></div>
+    <p class="actline">${act.abs ? `${esc(act.abs)} 기록 기준 · 접속 중 표시가 아닙니다` : '기록된 활동 시각이 없어 <b>대기</b>로 표시합니다'}</p>
     <div class="sheet-grid">
       <div class="cell wide"><div class="k">지금 하는 일</div><div class="v" style="font-weight:600">${esc(a.task || '—')}</div></div>
       <div class="cell"><div class="k">맥락 사용</div><div class="v">${a.ctx_pct ?? 0}%</div>

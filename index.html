@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>에이전트 사무실 v3.4 · 기술 토의 소집</title>
-<meta name="description" content="AI 에이전트가 일하는 2층 3D 사무실 — 1F 운영실과 2F 기술실이 이어져 움직입니다. 주제와 보고서를 넣어 기술 토의를 소집하면 맥 러너의 AI들이 차례로 검토하고, 회의록과 경험치가 사무실에 쌓입니다.">
+<title>에이전트 사무실 v3.5 · 기술 토의 소집 · 교차검증</title>
+<meta name="description" content="AI 에이전트가 일하는 2층 3D 사무실 — 1F 운영실과 2F 기술실이 이어져 움직입니다. 주제와 보고서를 넣어 기술 토의를 소집하면 맥 러너의 AI들이 차례로 검토하고 교차검증 순찰까지 거쳐 회의록과 경험치가 사무실에 쌓입니다. 캐릭터마다 마지막 활동 시각을 함께 보여 줍니다.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob:; font-src 'self' data: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://api.open-meteo.com; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#F6F3EC">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -35,8 +35,8 @@
         <svg width="26" height="26" viewBox="0 0 40 40"><ellipse cx="20" cy="24" rx="12" ry="10.5" fill="#A8C97A"/><ellipse cx="13" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><ellipse cx="27" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><circle cx="16" cy="23" r="1.8" fill="#241F1A"/><circle cx="24" cy="23" r="1.8" fill="#241F1A"/><path d="M18.5 27.5q1.5 1.4 3 0" stroke="#241F1A" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="11" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/><ellipse cx="29" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/></svg>
       </span>
       <div>
-        <h1>에이전트 사무실 <span class="vtag">v3.4</span></h1>
-        <p>TESSIOS 반투명 2층 건물 · 기술 토의 소집 · 회의록 · 레벨업</p>
+        <h1>에이전트 사무실 <span class="vtag">v3.5</span></h1>
+        <p>TESSIOS 반투명 2층 건물 · 기술 토의 소집 · 교차검증 · 레벨업</p>
       </div>
     </div>
     <div class="topbar-right">
@@ -210,6 +210,7 @@
             <span><b>토의</b> 제안 → 비판 → 중재, DONE까지</span>
             <span><b>분할</b> 긴 작업은 6단계로</span>
             <span><b>검증</b> 1차 → 2차 통과 뒤 배포</span>
+            <span><b>교차검증</b> 숫자·단위 · 보안 · 논리만 짚는 검수 턴</span>
           </div>
         </div>
       </div>
@@ -289,7 +290,7 @@
       </div>
     </div>
     <div class="meet-list" id="meetList"></div>
-    <p class="meet-foot">공개용 요약입니다 · 실명·연락처·사내 고유 명칭 없이 일반화해 기록합니다.<br>레몬이 <code>office-status.json</code>의 <code>meetings</code>에 남깁니다.</p>
+    <p class="meet-foot">공개용 요약입니다 · 실명·연락처·사내 고유 명칭 없이 일반화해 기록합니다.<br>기술 토의는 숫자·단위·보안·논리만 짚는 <b>[교차검증 체크]</b>를 함께 남깁니다.<br>레몬이 <code>office-status.json</code>의 <code>meetings</code>에 남깁니다.</p>
   </section>
 </div>
 
@@ -325,6 +326,17 @@
             <label class="cx-chip"><input type="checkbox" value="gemini" checked><span>제미나이 <i>디자인·대안</i></span></label>
             <label class="cx-chip"><input type="checkbox" value="gpt"><span>GPT <i>로그인 시</i></span></label>
           </div>
+        </fieldset>
+
+        <fieldset class="cx-group">
+          <legend class="cx-lab">교차검증 순찰 <em id="cxCrossState">포함</em></legend>
+          <label class="cx-cross" for="cxCross">
+            <input type="checkbox" id="cxCross" checked>
+            <span class="cx-cross-box">
+              <b>검수 턴을 한 번 더 엽니다</b>
+              <i>토의가 끝난 뒤 <b>숫자·단위 불일치</b>, <b>보안·익명화 유출 위험</b>, <b>논리 허점</b>만 골라 짚습니다. 고치지는 않고 지적만 남깁니다.</i>
+            </span>
+          </label>
         </fieldset>
 
         <fieldset class="cx-group">
