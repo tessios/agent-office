@@ -3,7 +3,7 @@
     "app": "에이전트 사무실",
     "version": "v3.6",
     "floor": "TESSIOS 반투명 2층 건물",
-    "updated_at": "2026-12-06T07:24:23+09:00",
+    "updated_at": "2026-12-06T07:24:39+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지. 프로젝트 두뇌는 숫자·일반 라벨만.",
@@ -481,6 +481,96 @@
   ],
   "approvals": [
     {
+      "id": "TD-99129e",
+      "title": "크몽 전자책 승인 확인 → 2주 런칭가 10,000원 전환",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-06T07:23:00+09:00",
+      "kind": "업무",
+      "note": "content"
+    },
+    {
+      "id": "TD-9c24af",
+      "title": "어도비 스톡·라인 크리에이터스 가입 → 3사 SVG·이모티콘 기획",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-06T07:23:00+09:00",
+      "kind": "업무",
+      "note": "content"
+    },
+    {
+      "id": "TD-befac9",
+      "title": "태블릿에 쿠팡·배민·쿠팡이츠 설치",
+      "from": "lemon",
+      "priority": 3,
+      "requested_at": "2026-12-06T07:23:00+09:00",
+      "kind": "업무",
+      "note": "life"
+    },
+    {
+      "id": "TD-21ac4b",
+      "title": "카카오 선물 체험단 — 누적 18건, 발표 12/9~12/14",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-05T07:30:00+09:00",
+      "kind": "업무",
+      "note": "review"
+    },
+    {
+      "id": "TD-70f107",
+      "title": "국제기술사(제36차) 심사·등록 신청 — 12/21 마감",
+      "from": "lemon",
+      "priority": 1,
+      "requested_at": "2026-12-04T07:25:00+09:00",
+      "kind": "업무",
+      "note": "work"
+    },
+    {
+      "id": "TD-07b663",
+      "title": "12/8(화) 10:30 품질목표 회신",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-04T07:25:00+09:00",
+      "kind": "업무",
+      "note": "work"
+    },
+    {
+      "id": "TD-0e5f4d",
+      "title": "메가박스 포인트 1,996P 12월 소멸 — 사용처 결정",
+      "from": "lemon",
+      "priority": 3,
+      "requested_at": "2026-12-04T07:25:00+09:00",
+      "kind": "업무",
+      "note": "life"
+    },
+    {
+      "id": "TD-b141d0",
+      "title": "공개 저장소 1곳 유지 여부 결정 — 실습 웹앱 보조 저장소",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-04T07:25:00+09:00",
+      "kind": "업무",
+      "note": "dev"
+    },
+    {
+      "id": "TD-c95c4e",
+      "title": "열무김치 3kg 오늘(12/4) 도착 예정 — 수령 확인",
+      "from": "lemon",
+      "priority": 3,
+      "requested_at": "2026-12-04T07:25:00+09:00",
+      "kind": "업무",
+      "note": "life"
+    },
+    {
+      "id": "TD-b8ed20",
+      "title": "네이버 임시저장함 깨진 초안 1건 삭제",
+      "from": "lemon",
+      "priority": 3,
+      "requested_at": "2026-12-04T07:25:00+09:00",
+      "kind": "업무",
+      "note": "content"
+    },
+    {
       "id": "TD-dcc1ba",
       "title": "연말 정리 2안 발행 — 사진 5컷 대기",
       "from": "blog",
@@ -490,11 +580,20 @@
       "note": "content"
     },
     {
-      "id": "TD-4d2096",
-      "title": "웹소설 1~3화 집필 개시 여부",
-      "from": "blog",
+      "id": "TD-68dfd5",
+      "title": "웹소설 1부 수정 → 포스타입 연재",
+      "from": "lemon",
       "priority": 2,
-      "requested_at": "2026-12-03T07:58:00+09:00",
+      "requested_at": "2026-12-06T07:24:39.223178+09:00",
+      "kind": "업무",
+      "note": "content"
+    },
+    {
+      "id": "TD-3ef1d7",
+      "title": "겨울 아이 간식 5종 성분표 비교",
+      "from": "lemon",
+      "priority": 3,
+      "requested_at": "2026-12-06T07:24:39.223198+09:00",
       "kind": "업무",
       "note": "content"
     },
@@ -526,11 +625,11 @@
       "note": "work"
     },
     {
-      "id": "TD-dc0f6e",
-      "title": "12/7~8 발전소 현장 품질진단 준비",
+      "id": "TD-70ffcb",
+      "title": "12/7~9 발전소 현장 품질진단 — 이동·숙소·체크리스트 준비",
       "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-03T07:58:00+09:00",
+      "priority": 1,
+      "requested_at": "2026-12-01T07:26:14+09:00",
       "kind": "업무",
       "note": "work"
     },
@@ -607,6 +706,60 @@
       "note": "life"
     },
     {
+      "id": "TD-6699f2",
+      "title": "주거비 세액공제 증빙 — 12월에 현금영수증 받기",
+      "from": "lemon",
+      "priority": 3,
+      "requested_at": "2026-12-06T07:24:39.223218+09:00",
+      "kind": "업무",
+      "note": "life"
+    },
+    {
+      "id": "TD-5188c3",
+      "title": "네이버 애드포스트 재신청 (2027년 1월)",
+      "from": "lemon",
+      "priority": 3,
+      "requested_at": "2026-12-06T07:24:39.223221+09:00",
+      "kind": "업무",
+      "note": "life"
+    },
+    {
+      "id": "TD-4ac91c",
+      "title": "리뷰노트 글리센정 선정 여부 확인",
+      "from": "lemon",
+      "priority": 3,
+      "requested_at": "2026-12-06T07:24:39.223224+09:00",
+      "kind": "업무",
+      "note": "review"
+    },
+    {
+      "id": "TD-1d2c1f",
+      "title": "토스프라임 처리 결과 확인",
+      "from": "lemon",
+      "priority": 3,
+      "requested_at": "2026-12-06T07:24:39.223227+09:00",
+      "kind": "업무",
+      "note": "life"
+    },
+    {
+      "id": "TD-6f72d0",
+      "title": "엠브레인 설문 — 남은 2건은 PC 로그인·본인 인증 필요",
+      "from": "lemon",
+      "priority": 3,
+      "requested_at": "2026-12-06T07:24:39.223231+09:00",
+      "kind": "업무",
+      "note": "life"
+    },
+    {
+      "id": "TD-26b201",
+      "title": "이모티콘 24컷 심사 · 뽑시 6화 네이버 임시저장(12/6 05:29) — 발행 대기",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-06T07:24:39.223234+09:00",
+      "kind": "업무",
+      "note": "content"
+    },
+    {
       "id": "TD-37ee03",
       "title": "먹짱이 에피소드 연재 시작 — 1화 기획",
       "from": "blog",
@@ -622,96 +775,6 @@
       "priority": 2,
       "requested_at": "2026-12-03T07:58:00+09:00",
       "kind": "확인",
-      "note": "life"
-    },
-    {
-      "id": "TD-70f107",
-      "title": "국제기술사(제36차) 심사·등록 신청 — 12/21 마감",
-      "from": "lemon",
-      "priority": 1,
-      "requested_at": "2026-12-04T07:25:00+09:00",
-      "kind": "업무",
-      "note": "work"
-    },
-    {
-      "id": "TD-07b663",
-      "title": "12/8(화) 10:30 품질목표 회신",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-04T07:25:00+09:00",
-      "kind": "업무",
-      "note": "work"
-    },
-    {
-      "id": "TD-0e5f4d",
-      "title": "메가박스 포인트 1,996P 12월 소멸 — 사용처 결정",
-      "from": "lemon",
-      "priority": 3,
-      "requested_at": "2026-12-04T07:25:00+09:00",
-      "kind": "업무",
-      "note": "life"
-    },
-    {
-      "id": "TD-6564e2",
-      "title": "카카오 선물 체험단 6건 응모 — 발표 12/9·12/14 대기",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-05T07:30:00+09:00",
-      "kind": "업무",
-      "note": "review"
-    },
-    {
-      "id": "TD-99129e",
-      "title": "크몽 전자책 승인 확인 → 2주 런칭가 10,000원 전환",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-06T07:23:00+09:00",
-      "kind": "업무",
-      "note": "content"
-    },
-    {
-      "id": "TD-9c24af",
-      "title": "어도비 스톡·라인 크리에이터스 가입 → 3사 SVG·이모티콘 기획",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-06T07:23:00+09:00",
-      "kind": "업무",
-      "note": "content"
-    },
-    {
-      "id": "TD-befac9",
-      "title": "태블릿에 쿠팡·배민·쿠팡이츠 설치",
-      "from": "lemon",
-      "priority": 3,
-      "requested_at": "2026-12-06T07:23:00+09:00",
-      "kind": "업무",
-      "note": "life"
-    },
-    {
-      "id": "TD-21ac4b",
-      "title": "카카오 선물 체험단 — 누적 18건, 발표 12/9~12/14",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-05T07:30:00+09:00",
-      "kind": "업무",
-      "note": "review"
-    },
-    {
-      "id": "TD-b141d0",
-      "title": "공개 저장소 1곳 유지 여부 결정 — 실습 웹앱 보조 저장소",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-04T07:25:00+09:00",
-      "kind": "업무",
-      "note": "dev"
-    },
-    {
-      "id": "TD-c95c4e",
-      "title": "열무김치 3kg 오늘(12/4) 도착 예정 — 수령 확인",
-      "from": "lemon",
-      "priority": 3,
-      "requested_at": "2026-12-04T07:25:00+09:00",
-      "kind": "업무",
       "note": "life"
     }
   ],
