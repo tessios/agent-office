@@ -445,7 +445,9 @@ function renderHub() {
   const meta = state.data?.meta?.hub || {};
   const working = agents.filter(a => a.state === 'working').length;
   const f2 = agentsOf('2f').length;
-  $('#hubTaskCount').textContent = `${approvals.length + (meta.tasks_open || 0)}건`;
+  // 결재 대기함은 업무 대시보드의 '액션 필요' 목록을 1:1로 미러링하므로,
+  // 두 값을 더하면 같은 안건이 두 번 세어진다. 중복을 피하려고 큰 쪽 하나만 쓴다.
+  $('#hubTaskCount').textContent = `${Math.max(approvals.length, meta.tasks_open || 0)}건`;
   $('#hubNoteCount').textContent = meta.notes_indexed ? `${meta.notes_indexed}건` : '—';
   $('#hubAiCount').textContent = `${approvals.length}건`;
   $('#hubAiDesc').textContent = `레몬과 ${agents.length}명(2F ${f2}명) 중 ${working}명 작업 중 · 결재 대기 ${approvals.length}건.`;

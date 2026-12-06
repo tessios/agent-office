@@ -129,7 +129,7 @@ AI 에이전트 17명이 **실제로 걸어 다니는 2층 3D 사무실**입니�
 
 따뜻한 파스텔 톤 + 모노톤 5분할 카드입니다. 모두 실제 값으로 채워집니다.
 
-- **Tasks** — 열린 안건 + `meta.hub.tasks_open` 합계, [View Tasks] → `work-dashboard`
+- **Tasks** — 열린 안건 수. 결재함이 `meta.hub.tasks_open`(액션 필요)을 미러링하므로 두 값을 더하지 않고 `Math.max(결재 대기, tasks_open)`로 중복 없이 표시, [View Tasks] → `work-dashboard`
 - **Focus Timer** — 25:00 카운트다운, Start / Pause / Resume / ↺ 리셋. 0이 되면 토스트
 - **Notes** — `meta.hub.notes_indexed` 지식 노트 수, [Open Notes] → `second-brain`
 - **Decisions** — `meetings` 건수, [회의록 열기] → 회의록 · 결정 로그 패널
