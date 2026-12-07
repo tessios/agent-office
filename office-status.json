@@ -3,12 +3,12 @@
     "app": "에이전트 사무실",
     "version": "v3.6",
     "floor": "TESSIOS 반투명 2층 건물",
-    "updated_at": "2026-12-07T07:24:16+09:00",
+    "updated_at": "2026-12-08T07:19:42+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지. 프로젝트 두뇌는 숫자·일반 라벨만.",
     "hub": {
-      "tasks_open": 33,
+      "tasks_open": 30,
       "notes_indexed": 433
     },
     "floors": [
@@ -44,19 +44,18 @@
       "room": "기획·개발실",
       "role": "기획 · 코딩 · 구조 설계",
       "state": "idle",
-      "task": "먹짱이 1화 기획 대기 · 다음 기술 글 기획",
-      "ctx_pct": 24,
+      "task": "먹짱이 1화 기획 · 다음 기술 글 기획",
+      "ctx_pct": 22,
       "compactions": 2,
       "model": "Claude Opus",
       "account_alias": "업무",
-      "last_active": "2026-12-07T07:22:13+09:00",
+      "last_active": "2026-12-08T07:19:37+09:00",
       "log": [
+        "중국 전기차 기획 마감",
+        "코로나 변이 팩트체크 구조 검토",
         "뽑시 6화 기획 마감",
         "일상 웃긴 SVG 21종 컨셉 마감",
-        "뽑시 6화 4컷 대사·원고 2,150자 전달",
-        "루이비통 클립 5씬 스토리보드·내레이션 전달",
-        "양자내성암호 논지 구성 중",
-        "루이비통 본문 기획안 전달"
+        "뽑시 6화 4컷 대사·원고 2,150자 전달"
       ],
       "level": 13,
       "xp": 33,
@@ -69,19 +68,18 @@
       "room": "미디어·검토실",
       "role": "이미지 · 영상 · 교차 검토",
       "state": "idle",
-      "task": "이모티콘 6세트·스톡 41종 검수 마감 · 오늘 글 검수 대기",
-      "ctx_pct": 26,
+      "task": "디자인허브 심사 결과 10:00 · 글 검수 대기",
+      "ctx_pct": 25,
       "compactions": 2,
       "model": "Gemini Pro",
       "account_alias": "업무",
-      "last_active": "2026-12-07T07:22:13+09:00",
+      "last_active": "2026-12-08T07:19:37+09:00",
       "log": [
+        "코로나 변이 팩트체크 검수 마감",
+        "시그니처 대문 GIF 검수",
         "라인 6세트 검수 마감",
         "스톡 41종 태그·문구 검수",
-        "6화 시간·횟수 논리 검수 지적 반영 확인",
-        "클립 검수 지적 8건 반영 확인",
-        "삽화 3장·요약카드 검수 마침",
-        "검수 10건 반영 완료"
+        "6화 시간·횟수 논리 검수 지적 반영 확인"
       ],
       "level": 12,
       "xp": 638,
@@ -94,19 +92,18 @@
       "room": "총괄실",
       "role": "조율 · 브리핑 · 결재 상신",
       "state": "working",
-      "task": "3대 대시보드 v13 갱신·라이브 검증 · 현장 진단 D-day 브리핑",
-      "ctx_pct": 56,
+      "task": "3대 대시보드 v14 갱신·라이브 검증 · 현장 진단 2일차 브리핑",
+      "ctx_pct": 44,
       "compactions": 2,
       "model": "Lemon Core",
       "account_alias": "기본",
-      "last_active": "2026-12-07T07:22:13+09:00",
+      "last_active": "2026-12-08T07:19:37+09:00",
       "log": [
+        "3대 대시보드 v14 갱신·검증",
+        "밤사이 발행분 RSS 실측 반영",
+        "10:00 디자인허브·10:30 품질목표 확인 대기",
         "3대 대시보드 v13 갱신·검증",
-        "현장 품질진단 D-day 체크",
-        "PayPal 상담 09:05 예약 확인",
-        "3대 대시보드 12/6 갱신 → live 확인 중",
-        "3대 대시보드 12/5 갱신 → live 확인 중",
-        "3대 대시보드 12/4 갱신·live 확인 중"
+        "현장 품질진단 D-day 체크"
       ],
       "level": 15,
       "xp": 175,
@@ -124,14 +121,13 @@
       "compactions": 0,
       "model": "Family Desk",
       "account_alias": "가족",
-      "last_active": "2026-12-07T07:22:13+09:00",
+      "last_active": "2026-12-08T07:19:37+09:00",
       "log": [
+        "연말 점심 후보 2곳 시간 확인",
         "연말 점심 후보 2곳 시간 확인",
         "12/27 두 타임 모두 열림 확인",
         "메뉴 택1 안내",
-        "연말 가족 일정 후보 정리",
-        "가족 대시보드 복구 결정 대기",
-        "주말 일정 확인 완료"
+        "연말 가족 일정 후보 정리"
       ],
       "side": true,
       "level": 8,
@@ -145,19 +141,18 @@
       "room": "콘텐츠 제작실",
       "role": "원고 · 이미지 배치 · 발행 준비",
       "state": "working",
-      "task": "뽑시 6화 3채널 발행 확인 · 부계정 39건",
-      "ctx_pct": 42,
+      "task": "중국 전기차 4채널·코로나 변이 공개 확인 · 부계정 41건",
+      "ctx_pct": 45,
       "compactions": 2,
       "model": "Writer",
       "account_alias": "부계정",
-      "last_active": "2026-12-07T07:22:13+09:00",
+      "last_active": "2026-12-08T07:19:37+09:00",
       "log": [
+        "중국 전기차 티스토리 /378·/379 공개 확인",
+        "코로나 변이 00:21 공개 · 시그니처 대문 적용",
+        "스레드 매일 2건 16:30 등록",
         "뽑시 6화 네이버 09:45·티스토리 /376·/377",
-        "스레드 첫 2건 게시",
-        "인아티클 5편 /325~321",
-        "티스토리 국·영문 6편 /370~375 공개 확인",
-        "워런 버핏·주방세제·고향사랑 부계정 발행 확인",
-        "부계정 4건 발행 → 공개 35건"
+        "스레드 첫 2건 게시"
       ],
       "level": 11,
       "xp": 558,
@@ -170,19 +165,18 @@
       "room": "리뷰 데스크",
       "role": "체험단 · 리뷰 · 응모",
       "state": "working",
-      "task": "카톡 주말 50건 완료(누적 68) · 발표 12/9~14 대기",
-      "ctx_pct": 36,
+      "task": "리뷰노트 10건 응모 완료 · 오늘 발표 19건 확인 대기",
+      "ctx_pct": 35,
       "compactions": 1,
       "model": "Scout",
       "account_alias": "부계정",
-      "last_active": "2026-12-07T07:22:13+09:00",
+      "last_active": "2026-12-08T07:19:37+09:00",
       "log": [
+        "리뷰노트 배송형 10건 응모",
+        "엠브레인 자동 참여 일시중지",
+        "발표 12/18 일정 반영",
         "카톡 체험단 50건 반영",
-        "발표 지난 38건 전수 확인",
-        "무신사 활동 116·신청 46·당첨 0 · 발표일 정정",
-        "레뷰 미선정 7 · 리뷰노트 미선정 2 확인",
-        "카카오 체험단 6건 신청 완료(무료 배송형)",
-        "경쟁률 15:1 컷오프 반영"
+        "발표 지난 38건 전수 확인"
       ],
       "level": 9,
       "xp": 270,
@@ -196,18 +190,17 @@
       "role": "녹음 · 전사 · 요약",
       "state": "idle",
       "task": "v1.9.4 안정 · 12월 녹음 전사 확인",
-      "ctx_pct": 34,
+      "ctx_pct": 33,
       "compactions": 0,
       "model": "Transcriber",
       "account_alias": "개인",
-      "last_active": "2026-12-07T07:22:13+09:00",
+      "last_active": "2026-12-08T07:19:37+09:00",
       "log": [
+        "12월 녹음 전사 확인 유지",
         "12월 녹음 4건 전사 확인",
         "12/3 녹음 4건 드라이브 확인",
         "주간 요약 대기",
-        "v1.9.4 고착 수정 배포 유지",
-        "v1.9.4 '말한 구간 확인 중' 고착 수정 배포",
-        "구간 재생 실기 확인 요청"
+        "v1.9.4 고착 수정 배포 유지"
       ],
       "level": 10,
       "xp": 483,
@@ -225,14 +218,13 @@
       "compactions": 0,
       "model": "Collector",
       "account_alias": "업무",
-      "last_active": "2026-12-07T07:22:13+09:00",
+      "last_active": "2026-12-08T07:19:37+09:00",
       "log": [
+        "주간 수집 전환 유지",
         "주간 수집 전환 확인",
         "누적 240/242 완료 → 주간 수집으로 전환",
         "12/5 배치 대기 — 진행 파일 무손상",
-        "12/3 배치 API 장애로 보류",
-        "진행 파일 무손상 확인",
-        "12/2 배치 기록 없음 · 오늘 08:15 재개 대기"
+        "12/3 배치 API 장애로 보류"
       ],
       "level": 8,
       "xp": 215,
@@ -245,19 +237,18 @@
       "room": "자동화실",
       "role": "맥 러너 · GitHub Actions · SRE(장애 감지·재시작)",
       "state": "working",
-      "task": "야간 러너·태블릿 ADB 정상 · 자동 출석 headless",
-      "ctx_pct": 32,
+      "task": "태블릿 슈퍼멤버스 설치 · 맥 크롬 확장 2종 로드",
+      "ctx_pct": 31,
       "compactions": 2,
       "model": "Runner",
       "account_alias": "업무",
-      "last_active": "2026-12-07T07:22:13+09:00",
+      "last_active": "2026-12-08T07:19:37+09:00",
       "log": [
+        "태블릿 슈퍼멤버스 설치·로그인 대기",
+        "리뷰언즈 엔서포터·데이터랩툴즈 헬퍼 개발자 로드",
+        "3일 주기 keepalive 첫 실행 확인",
         "자동 출석 스크립트 headless 세팅",
-        "태블릿 엠브레인 두 건 처리",
-        "크몽 zip 업로드·태블릿 자동화 실행 성공",
-        "코레일톡 설치 원격 실행 · 야간 워크플로 연속 성공",
-        "야간 워크플로 14회 전부 성공",
-        "임시저장 단계 재실행 중"
+        "태블릿 엠브레인 두 건 처리"
       ],
       "level": 9,
       "xp": 201,
@@ -270,19 +261,18 @@
       "room": "웹앱실",
       "role": "웹앱 · 대시보드 · 정적 배포",
       "state": "working",
-      "task": "업무 대시보드 v13 · 사무실 상태 갱신",
-      "ctx_pct": 46,
+      "task": "업무 대시보드 v14 · 사무실 상태 갱신",
+      "ctx_pct": 48,
       "compactions": 2,
       "model": "App Builder",
       "account_alias": "업무",
-      "last_active": "2026-12-07T07:22:13+09:00",
+      "last_active": "2026-12-08T07:19:37+09:00",
       "log": [
+        "업무 대시보드 v14 배포",
+        "사무실 worklog 미러 갱신",
         "미니앱 2종 배포",
         "세컨 브레인 3D 개편 배포",
-        "업무 대시보드 v12 푸시 · live 확인 대기",
-        "업무 대시보드 v11 푸시 · Pages 확인 중",
-        "v10 푸시·live 확인",
-        "현황판 미니앱 운영"
+        "업무 대시보드 v12 푸시 · live 확인 대기"
       ],
       "level": 11,
       "xp": 287,
@@ -295,19 +285,18 @@
       "room": "데이터실",
       "role": "전사 · 성문 색인 · 제안·비판·중재 토의",
       "state": "idle",
-      "task": "실습 저장소 백업 검증 마감",
-      "ctx_pct": 24,
-      "compactions": 0,
+      "task": "가족 DB 복구·keepalive 검증 마감",
+      "ctx_pct": 22,
+      "compactions": 1,
       "model": "Pipeline",
       "account_alias": "개인",
-      "last_active": "2026-12-07T07:22:13+09:00",
+      "last_active": "2026-12-08T07:19:37+09:00",
       "log": [
+        "가족 DB 정상 상태·API 응답 확인",
+        "keepalive 예약 첫 실행 확인",
         "드라이브 백업 SHA 검증 유지",
         "백업 SHA-256 검증 기록 확인",
-        "저장소 삭제 404 확인",
-        "야간 배치 이상 없음",
-        "클로바노트 배치 1회차 완료",
-        "화자 색인 표본 대기"
+        "저장소 삭제 404 확인"
       ],
       "level": 9,
       "xp": 384,
@@ -320,19 +309,18 @@
       "room": "검수실",
       "role": "1차·2차 검증 · 제안·비판·중재 게이트 · 익명화 점검",
       "state": "working",
-      "task": "12/7~9 현장 품질진단 체크리스트 · 12/8 회신 초안",
-      "ctx_pct": 36,
+      "task": "현장 품질진단 2일차 · 품질목표 회신 초안",
+      "ctx_pct": 38,
       "compactions": 1,
       "model": "Verifier",
       "account_alias": "업무",
-      "last_active": "2026-12-07T07:22:13+09:00",
+      "last_active": "2026-12-08T07:19:37+09:00",
       "log": [
+        "진단 2일차 확인 항목 정리",
+        "품질목표 회신 초안 완료",
         "진단 체크리스트 마감",
         "품질목표 회신 초안 착수",
-        "국제기술사 요건 증빙 확인 대기",
-        "현장 품질진단 준비·회신 초안 착수",
-        "품질진단 체크리스트 주말 확정 대기",
-        "국제기술사 요건 5개 확인"
+        "국제기술사 요건 증빙 확인 대기"
       ],
       "level": 10,
       "xp": 131,
@@ -350,14 +338,13 @@
       "compactions": 0,
       "model": "Platform",
       "account_alias": "업무",
-      "last_active": "2026-12-07T07:22:13+09:00",
+      "last_active": "2026-12-08T07:19:37+09:00",
       "log": [
+        "세그먼트 개정 보류 유지",
         "세그먼트 개정 보류 유지",
         "플랫폼 연계 정의 대기",
         "로보틱스 배관 UT 스캔 시뮬레이션 회의록 반영",
-        "배관 323.9mm 6축 로봇팔 UT 스캔 시뮬레이션(MuJoCo) 렌더 완료",
-        "개정 보류 유지",
-        "개정 보류 유지"
+        "배관 323.9mm 6축 로봇팔 UT 스캔 시뮬레이션(MuJoCo) 렌더 완료"
       ],
       "level": 11,
       "xp": 612,
@@ -370,19 +357,18 @@
       "room": "릴리스실",
       "role": "Pages 배포 · 버전·롤백 · 배포 전 권한 감사",
       "state": "working",
-      "task": "3개 Pages 반영 확인 준비 — 업무·블로그·사무실",
-      "ctx_pct": 26,
+      "task": "3개 Pages 반영 확인 — 업무·사무실·블로그",
+      "ctx_pct": 25,
       "compactions": 1,
       "model": "Shipper",
       "account_alias": "업무",
-      "last_active": "2026-12-07T07:22:13+09:00",
+      "last_active": "2026-12-08T07:19:37+09:00",
       "log": [
+        "업무 대시보드 v14 push",
+        "캐시 버스팅 검증 준비",
         "Pages 반영 확인 순서 정리",
         "work-dashboard v12 · blog data · office 상태 순차 확인",
-        "work-dashboard v11 · blog data · office 상태 순차 확인",
-        "work-dashboard v10 Pages 확인",
-        "blog-dashboard·office 확인 중",
-        "work-dashboard 배포 확인 중"
+        "work-dashboard v11 · blog data · office 상태 순차 확인"
       ],
       "level": 9,
       "xp": 210,
@@ -400,14 +386,13 @@
       "compactions": 0,
       "model": "Novel Desk",
       "account_alias": "업무",
-      "last_active": "2026-12-07T07:22:13+09:00",
+      "last_active": "2026-12-08T07:19:37+09:00",
       "log": [
+        "1부 수정 대기 유지",
         "1부 수정 대기 유지",
         "연재 채널 포스타입으로 정리",
         "집필 개시 여부 대기",
-        "프로젝트 두뇌 13건 반영",
-        "1부 바이블 v4 확정본 저장",
-        "플롯 develop → 교차 검토 반영"
+        "프로젝트 두뇌 13건 반영"
       ],
       "brain": {
         "ref": "p-novel",
@@ -437,19 +422,18 @@
       "room": "창작 스튜디오 · 컷실",
       "role": "웹툰 콘티 · 컷 제작 · 3채널 발행",
       "state": "working",
-      "task": "뽑시 6화 3채널 발행 완료 · 먹짱이 1화 4컷 대기",
+      "task": "뽑시 6화 마감 · 먹짱이 1화 4컷 대기",
       "ctx_pct": 26,
       "compactions": 1,
       "model": "Toon Desk",
       "account_alias": "업무",
-      "last_active": "2026-12-07T07:22:13+09:00",
+      "last_active": "2026-12-08T07:19:37+09:00",
       "log": [
+        "뽑시 6화 3채널 발행 유지",
+        "먹짱이 1화 소재 메모",
         "뽑시 6화 국·영문 /376·/377 공개",
         "먹짱이 1화 소재 메모",
-        "6화 임시저장 완료 — 카테고리·태그 10개 포함",
-        "뽑시 5화 국·영문·네이버 발행 마감",
-        "삽화 3장 제작 지원",
-        "뽑시 4화 3채널 발행 마감"
+        "6화 임시저장 완료 — 카테고리·태그 10개 포함"
       ],
       "brain": {
         "ref": "p-webtoon",
@@ -479,18 +463,18 @@
       "room": "창작 스튜디오 · 카피 데스크",
       "role": "카피·후킹 문안 · 말맛 다듬기",
       "state": "idle",
-      "task": "일상 웃긴 SVG 21종 마감 · 전자책 표지 심사 대기",
+      "task": "디자인허브 20종 결과 대기 · 카피 검수",
       "ctx_pct": 14,
       "compactions": 0,
       "model": "GPT",
       "account_alias": "개인",
-      "last_active": "2026-12-07T07:22:13+09:00",
+      "last_active": "2026-12-08T07:19:37+09:00",
       "log": [
+        "코로나 변이 제목·도입 문안",
+        "중국 전기차 클립 내레이션",
         "직장인 웃긴 SVG 21종 제출",
         "표지·썸네일 확인",
-        "서적풍 표지·썸네일 최종 확인",
-        "표지 기획안 3안 · 이미지 생성 착수",
-        "사무실 17번째 멤버로 입주 · 카피 데스크 배정"
+        "서적풍 표지·썸네일 최종 확인"
       ],
       "level": 1,
       "xp": 35,
@@ -499,13 +483,22 @@
   ],
   "approvals": [
     {
+      "id": "TD-11a7e4",
+      "title": "디자인허브 심사 결과 확인 (12/8 10:00)",
+      "from": "lemon",
+      "priority": 1,
+      "requested_at": "2026-12-08T07:19:37+09:00",
+      "kind": "업무",
+      "note": "수익화"
+    },
+    {
       "id": "TD-99129e",
       "title": "크몽 전자책 승인 확인 → 2주 런칭가 10,000원 전환",
       "from": "lemon",
       "priority": 2,
       "requested_at": "2026-12-06T07:23:00+09:00",
       "kind": "업무",
-      "note": "content"
+      "note": "전자책"
     },
     {
       "id": "TD-befac9",
@@ -514,259 +507,7 @@
       "priority": 3,
       "requested_at": "2026-12-06T07:23:00+09:00",
       "kind": "업무",
-      "note": "life"
-    },
-    {
-      "id": "TD-70f107",
-      "title": "국제기술사(제36차) 심사·등록 신청 — 12/21 마감",
-      "from": "lemon",
-      "priority": 1,
-      "requested_at": "2026-12-04T07:25:00+09:00",
-      "kind": "업무",
-      "note": "work"
-    },
-    {
-      "id": "TD-07b663",
-      "title": "12/8(화) 10:30 품질목표 회신",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-04T07:25:00+09:00",
-      "kind": "업무",
-      "note": "work"
-    },
-    {
-      "id": "TD-0e5f4d",
-      "title": "메가박스 포인트 1,996P 12월 소멸 — 사용처 결정",
-      "from": "lemon",
-      "priority": 3,
-      "requested_at": "2026-12-04T07:25:00+09:00",
-      "kind": "업무",
-      "note": "life"
-    },
-    {
-      "id": "TD-b141d0",
-      "title": "공개 저장소 1곳 유지 여부 결정 — 실습 웹앱 보조 저장소",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-04T07:25:00+09:00",
-      "kind": "업무",
-      "note": "dev"
-    },
-    {
-      "id": "TD-c95c4e",
-      "title": "열무김치 3kg 오늘(12/4) 도착 예정 — 수령 확인",
-      "from": "lemon",
-      "priority": 3,
-      "requested_at": "2026-12-04T07:25:00+09:00",
-      "kind": "업무",
-      "note": "life"
-    },
-    {
-      "id": "TD-b8ed20",
-      "title": "네이버 임시저장함 깨진 초안 1건 삭제",
-      "from": "lemon",
-      "priority": 3,
-      "requested_at": "2026-12-04T07:25:00+09:00",
-      "kind": "업무",
-      "note": "content"
-    },
-    {
-      "id": "TD-dcc1ba",
-      "title": "연말 정리 2안 발행 — 사진 5컷 대기",
-      "from": "blog",
-      "priority": 1,
-      "requested_at": "2026-11-30T21:10:10+09:00",
-      "kind": "확인",
-      "note": "content"
-    },
-    {
-      "id": "TD-68dfd5",
-      "title": "웹소설 1부 수정 → 포스타입 연재",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-06T07:24:39.223178+09:00",
-      "kind": "업무",
-      "note": "content"
-    },
-    {
-      "id": "TD-3ef1d7",
-      "title": "겨울 아이 간식 5종 성분표 비교",
-      "from": "lemon",
-      "priority": 3,
-      "requested_at": "2026-12-06T07:24:39.223198+09:00",
-      "kind": "업무",
-      "note": "content"
-    },
-    {
-      "id": "TD-e88691",
-      "title": "화자 표본 보강 — 자동 매칭 안 되는 3명",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-01T07:27:27+09:00",
-      "kind": "업무",
-      "note": "dev"
-    },
-    {
-      "id": "TD-195ab8",
-      "title": "Google Cloud Workspace API/MCP 정책 대응 — REST→MCP",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-01T07:26:14+09:00",
-      "kind": "업무",
-      "note": "dev"
-    },
-    {
-      "id": "TD-1801b8",
-      "title": "API 570 재인증 접수",
-      "from": "lemon",
-      "priority": 1,
-      "requested_at": "2026-12-01T07:27:27+09:00",
-      "kind": "업무",
-      "note": "work"
-    },
-    {
-      "id": "TD-906dd2",
-      "title": "Vibration Institute C024 재인증",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-02T07:26:55+09:00",
-      "kind": "업무",
-      "note": "work"
-    },
-    {
-      "id": "TD-57a973",
-      "title": "맥 크롬 클로드 로그인 — 기획 분업 재개",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-02T07:26:55+09:00",
-      "kind": "업무",
-      "note": "work"
-    },
-    {
-      "id": "TD-035f55",
-      "title": "통합 오프닝 v3 차트 구간 가사 캡션 제거 여부",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-01T07:27:27+09:00",
-      "kind": "업무",
-      "note": "work"
-    },
-    {
-      "id": "TD-61b328",
-      "title": "12월 SKT VIP PICK 1개 선택 · 12/2 T day",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-01T07:26:14+09:00",
-      "kind": "업무",
-      "note": "life"
-    },
-    {
-      "id": "TD-4b7508",
-      "title": "쿠팡 만료 임박 리뷰 2건 — 12/27 (D-24)",
-      "from": "reviews",
-      "priority": 2,
-      "requested_at": "2026-12-03T07:58:00+09:00",
-      "kind": "확인",
-      "note": "life"
-    },
-    {
-      "id": "TD-f53641",
-      "title": "가족 대시보드 Supabase 일시정지 — 복구 여부 결정",
-      "from": "lemon",
-      "priority": 1,
-      "requested_at": "2026-11-30T21:10:10+09:00",
-      "kind": "확인",
-      "note": "life"
-    },
-    {
-      "id": "TD-651dd4",
-      "title": "아시아나 마일리지 — 12/16 23:00 사용몰 종료 전 추가 사용 여부",
-      "from": "reviews",
-      "priority": 2,
-      "requested_at": "2026-12-03T07:58:00+09:00",
-      "kind": "확인",
-      "note": "life"
-    },
-    {
-      "id": "TD-87e827",
-      "title": "스타벅스 골드카드 잔액 환불 — 본인 통화",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-01T07:27:27+09:00",
-      "kind": "업무",
-      "note": "life"
-    },
-    {
-      "id": "TD-6699f2",
-      "title": "주거비 세액공제 증빙 — 12월에 현금영수증 받기",
-      "from": "lemon",
-      "priority": 3,
-      "requested_at": "2026-12-06T07:24:39.223218+09:00",
-      "kind": "업무",
-      "note": "life"
-    },
-    {
-      "id": "TD-5188c3",
-      "title": "네이버 애드포스트 재신청 (2027년 1월)",
-      "from": "lemon",
-      "priority": 3,
-      "requested_at": "2026-12-06T07:24:39.223221+09:00",
-      "kind": "업무",
-      "note": "life"
-    },
-    {
-      "id": "TD-4ac91c",
-      "title": "리뷰노트 글리센정 선정 여부 확인",
-      "from": "lemon",
-      "priority": 3,
-      "requested_at": "2026-12-06T07:24:39.223224+09:00",
-      "kind": "업무",
-      "note": "review"
-    },
-    {
-      "id": "TD-1d2c1f",
-      "title": "토스프라임 처리 결과 확인",
-      "from": "lemon",
-      "priority": 3,
-      "requested_at": "2026-12-06T07:24:39.223227+09:00",
-      "kind": "업무",
-      "note": "life"
-    },
-    {
-      "id": "TD-37ee03",
-      "title": "먹짱이 에피소드 연재 시작 — 1화 기획",
-      "from": "blog",
-      "priority": 2,
-      "requested_at": "2026-12-03T07:58:00+09:00",
-      "kind": "업무",
-      "note": "content"
-    },
-    {
-      "id": "TD-88d030",
-      "title": "12/27(일) 연말 점심 뷔페 — 시간·메뉴 선택 대기",
-      "from": "reviews",
-      "priority": 2,
-      "requested_at": "2026-12-03T07:58:00+09:00",
-      "kind": "확인",
-      "note": "life"
-    },
-    {
-      "id": "TD-51df35",
-      "title": "PayPal 휴면 제한 해제 — 상담 채팅 09:05",
-      "from": "lemon",
-      "priority": 1,
-      "requested_at": "2026-12-07T07:21:21+09:00",
-      "kind": "업무",
-      "note": "life"
-    },
-    {
-      "id": "TD-a8b5e2",
-      "title": "미리캔버스 디자인허브 심사 결과 확인 (12/8 10:00)",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-07T07:21:21+09:00",
-      "kind": "업무",
-      "note": "content"
+      "note": "생활"
     },
     {
       "id": "TD-2cda2d",
@@ -775,25 +516,241 @@
       "priority": 2,
       "requested_at": "2026-12-05T07:30:00+09:00",
       "kind": "업무",
-      "note": "review"
+      "note": "체험단"
     },
     {
-      "id": "TD-66c43a",
-      "title": "12/7~9 발전소 현장 품질진단 — 오늘 출발",
+      "id": "TD-70f107",
+      "title": "국제기술사(제36차) 심사·등록 신청 — 12/21 마감",
       "from": "lemon",
       "priority": 1,
-      "requested_at": "2026-12-01T07:26:14+09:00",
+      "requested_at": "2026-12-04T07:25:00+09:00",
       "kind": "업무",
-      "note": "work"
+      "note": "자격증"
     },
     {
-      "id": "TD-c15034",
-      "title": "엠브레인 — 남은 조사 없음, 패널 기초조사만 본인 인증 대기",
+      "id": "TD-f2ce03",
+      "title": "품질목표 회신 (12/8 10:30)",
+      "from": "lemon",
+      "priority": 1,
+      "requested_at": "2026-12-08T07:19:37+09:00",
+      "kind": "업무",
+      "note": "품질"
+    },
+    {
+      "id": "TD-0e5f4d",
+      "title": "메가박스 포인트 1,996P 12월 소멸 — 사용처 결정",
       "from": "lemon",
       "priority": 3,
-      "requested_at": "2026-12-07T07:22:16+09:00",
+      "requested_at": "2026-12-04T07:25:00+09:00",
       "kind": "업무",
-      "note": "life"
+      "note": "생활"
+    },
+    {
+      "id": "TD-b141d0",
+      "title": "공개 저장소 1곳 유지 여부 결정 — 실습 웹앱 보조 저장소",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-04T07:25:00+09:00",
+      "kind": "업무",
+      "note": "앱"
+    },
+    {
+      "id": "TD-c95c4e",
+      "title": "열무김치 3kg 오늘(12/4) 도착 예정 — 수령 확인",
+      "from": "lemon",
+      "priority": 3,
+      "requested_at": "2026-12-04T07:25:00+09:00",
+      "kind": "업무",
+      "note": "생활"
+    },
+    {
+      "id": "TD-b8ed20",
+      "title": "네이버 임시저장함 깨진 초안 1건 삭제",
+      "from": "lemon",
+      "priority": 3,
+      "requested_at": "2026-12-04T07:25:00+09:00",
+      "kind": "업무",
+      "note": "블로그"
+    },
+    {
+      "id": "TD-dcc1ba",
+      "title": "연말 정리 2안 발행 — 사진 5컷 대기",
+      "from": "blog",
+      "priority": 1,
+      "requested_at": "2026-11-30T21:10:10+09:00",
+      "kind": "업무",
+      "note": "블로그"
+    },
+    {
+      "id": "TD-68dfd5",
+      "title": "웹소설 1부 수정 → 포스타입 연재",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-06T07:24:39.223178+09:00",
+      "kind": "업무",
+      "note": "웹소설"
+    },
+    {
+      "id": "TD-3ef1d7",
+      "title": "겨울 아이 간식 5종 성분표 비교",
+      "from": "lemon",
+      "priority": 3,
+      "requested_at": "2026-12-06T07:24:39.223198+09:00",
+      "kind": "업무",
+      "note": "블로그"
+    },
+    {
+      "id": "TD-e88691",
+      "title": "화자 표본 보강 — 자동 매칭 안 되는 3명",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-01T07:27:27+09:00",
+      "kind": "업무",
+      "note": "Hemory"
+    },
+    {
+      "id": "TD-195ab8",
+      "title": "Google Cloud Workspace API/MCP 정책 대응 — REST→MCP",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-01T07:26:14+09:00",
+      "kind": "업무",
+      "note": "개발"
+    },
+    {
+      "id": "TD-1801b8",
+      "title": "API 570 재인증 접수",
+      "from": "lemon",
+      "priority": 1,
+      "requested_at": "2026-12-01T07:27:27+09:00",
+      "kind": "업무",
+      "note": "자격"
+    },
+    {
+      "id": "TD-906dd2",
+      "title": "Vibration Institute C024 재인증",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-02T07:26:55+09:00",
+      "kind": "업무",
+      "note": "자격"
+    },
+    {
+      "id": "TD-57a973",
+      "title": "맥 크롬 클로드 로그인 — 기획 분업 재개",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-02T07:26:55+09:00",
+      "kind": "업무",
+      "note": "AI 협업"
+    },
+    {
+      "id": "TD-035f55",
+      "title": "통합 오프닝 v3 차트 구간 가사 캡션 제거 여부",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-01T07:27:27+09:00",
+      "kind": "업무",
+      "note": "강의"
+    },
+    {
+      "id": "TD-61b328",
+      "title": "12월 SKT VIP PICK 1개 선택 · 12/2 T day",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-01T07:26:14+09:00",
+      "kind": "업무",
+      "note": "생활"
+    },
+    {
+      "id": "TD-4b7508",
+      "title": "쿠팡 만료 임박 리뷰 2건 — 12/27 (D-24)",
+      "from": "reviews",
+      "priority": 2,
+      "requested_at": "2026-12-03T07:58:00+09:00",
+      "kind": "업무",
+      "note": "쿠팡"
+    },
+    {
+      "id": "TD-651dd4",
+      "title": "아시아나 마일리지 — 12/16 23:00 사용몰 종료 전 추가 사용 여부",
+      "from": "reviews",
+      "priority": 2,
+      "requested_at": "2026-12-03T07:58:00+09:00",
+      "kind": "업무",
+      "note": "여행"
+    },
+    {
+      "id": "TD-87e827",
+      "title": "스타벅스 골드카드 잔액 환불 — 본인 통화",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-01T07:27:27+09:00",
+      "kind": "업무",
+      "note": "생활"
+    },
+    {
+      "id": "TD-918058",
+      "title": "주거비 세액공제 증빙 — 12/9 09:00 알림으로 이동",
+      "from": "lemon",
+      "priority": 1,
+      "requested_at": "2026-12-08T07:19:37+09:00",
+      "kind": "업무",
+      "note": "생활"
+    },
+    {
+      "id": "TD-5188c3",
+      "title": "네이버 애드포스트 재신청 (2027년 1월)",
+      "from": "lemon",
+      "priority": 3,
+      "requested_at": "2026-12-06T07:24:39.223221+09:00",
+      "kind": "업무",
+      "note": "수익화"
+    },
+    {
+      "id": "TD-4ac91c",
+      "title": "리뷰노트 글리센정 선정 여부 확인",
+      "from": "lemon",
+      "priority": 3,
+      "requested_at": "2026-12-06T07:24:39.223224+09:00",
+      "kind": "업무",
+      "note": "체험단"
+    },
+    {
+      "id": "TD-1d2c1f",
+      "title": "토스프라임 처리 결과 확인",
+      "from": "lemon",
+      "priority": 3,
+      "requested_at": "2026-12-06T07:24:39.223227+09:00",
+      "kind": "업무",
+      "note": "생활"
+    },
+    {
+      "id": "TD-c34a6e",
+      "title": "엠브레인 — 자동 참여 일시중지(12/7) · 패널 기초조사 본인 인증만 남음",
+      "from": "lemon",
+      "priority": 3,
+      "requested_at": "2026-12-08T07:19:37+09:00",
+      "kind": "업무",
+      "note": "설문"
+    },
+    {
+      "id": "TD-37ee03",
+      "title": "먹짱이 에피소드 연재 시작 — 1화 기획",
+      "from": "blog",
+      "priority": 2,
+      "requested_at": "2026-12-03T07:58:00+09:00",
+      "kind": "업무",
+      "note": "웹툰"
+    },
+    {
+      "id": "TD-88d030",
+      "title": "12/27(일) 연말 점심 뷔페 — 시간·메뉴 선택 대기",
+      "from": "reviews",
+      "priority": 2,
+      "requested_at": "2026-12-03T07:58:00+09:00",
+      "kind": "업무",
+      "note": "가족"
     }
   ],
   "rules": [
@@ -960,7 +917,7 @@
     ]
   },
   "worklog": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "label": "오늘 처리한 업무",
     "note": "업무 종류별로 묶은 오늘 기록 · 업무 대시보드 기록과 같은 내용",
     "groups": [
@@ -969,46 +926,34 @@
         "label": "블로그·콘텐츠·웹소설",
         "items": [
           {
-            "title": "전자책 ZIP 교체·심사 제출",
-            "status": "done",
-            "who": "gpt",
-            "at": "04:58"
-          },
-          {
-            "title": "뽑시 6화 3채널 발행 — /376·/377",
-            "status": "done",
-            "who": "webtoon",
-            "at": "10:20"
-          },
-          {
-            "title": "티스토리 인아티클 5편 /325~321",
+            "title": "중국 전기차 169곳 글 — 4채널 완성",
             "status": "done",
             "who": "blog",
-            "at": "10:54"
+            "at": "12/7 11:16"
           },
           {
-            "title": "라인 이모티콘 6세트 심사 제출",
-            "status": "done",
-            "who": "gpt",
-            "at": "12:20"
-          },
-          {
-            "title": "어도비 스톡 41종 In review",
+            "title": "코로나19 새 변이 팩트체크 글 공개 + 시그니처 대문 GIF 템플릿",
             "status": "done",
             "who": "blog",
-            "at": "13:26"
+            "at": "00:21"
           },
           {
-            "title": "스레드 첫 2건 게시 + 첫 댓글",
+            "title": "스레드 매일 2건 자동 게시 등록 — 16:30",
             "status": "done",
             "who": "blog",
-            "at": "17:11"
+            "at": "16:30"
           },
           {
-            "title": "미리캔버스 심사 결과 확인",
+            "title": "리뷰노트 배송형 10건 응모 — 경쟁률 0.1:1~9.3:1",
+            "status": "done",
+            "who": "reviews",
+            "at": "12/7 15:20"
+          },
+          {
+            "title": "디자인허브 심사 결과 확인 (12/8 10:00)",
             "status": "action",
             "who": "gemini",
-            "at": "12/8 10:00"
+            "at": "10:00"
           }
         ]
       },
@@ -1017,34 +962,10 @@
         "label": "개발·앱",
         "items": [
           {
-            "title": "미니앱 — 관제판 삭제 버튼",
+            "title": "가족 대시보드 DB 복구 + 3일 주기 keepalive 등록",
             "status": "done",
-            "who": "apps",
-            "at": "11:16"
-          },
-          {
-            "title": "미니앱 — 현황판 수익·적립금 탭",
-            "status": "done",
-            "who": "apps",
-            "at": "12:05"
-          },
-          {
-            "title": "세컨 브레인 3D 구형 천체 개편",
-            "status": "done",
-            "who": "apps",
-            "at": "14:21"
-          },
-          {
-            "title": "출석·설문 3곳 가입 + headless 세팅",
-            "status": "done",
-            "who": "runner",
-            "at": "13:56"
-          },
-          {
-            "title": "Grok for Builders 신청 제출",
-            "status": "done",
-            "who": "lemon",
-            "at": "10:44"
+            "who": "pipelines",
+            "at": "12/7 07:58"
           }
         ]
       },
@@ -1053,22 +974,16 @@
         "label": "회사·강의·자격증",
         "items": [
           {
-            "title": "12/7~9 현장 품질진단 — 오늘 출발",
-            "status": "action",
+            "title": "발전소 현장 품질진단 2일차 (12/7~8)",
+            "status": "progress",
             "who": "qa",
             "at": "07:30"
           },
           {
-            "title": "12/8 10:30 품질목표 회신 초안",
+            "title": "품질목표 회신 (12/8 10:30)",
             "status": "action",
             "who": "qa",
-            "at": "07:30"
-          },
-          {
-            "title": "국제기술사 36차 신청 — 12/21 마감",
-            "status": "action",
-            "who": "qa",
-            "at": "07:30"
+            "at": "10:30"
           }
         ]
       },
@@ -1077,28 +992,34 @@
         "label": "체험단·리뷰·생활",
         "items": [
           {
-            "title": "카톡 체험단 50건 완료 — 누적 68건",
+            "title": "PayPal 재개설 · 카드 연결 · 엔화 통화 추가 — 이모티콘 정산 재연결",
+            "status": "done",
+            "who": "lemon",
+            "at": "12/7 10:04"
+          },
+          {
+            "title": "주거비 세액공제 알림 → 12/9 09:00으로 이동",
+            "status": "updated",
+            "who": "lemon",
+            "at": "12/9 09:00"
+          },
+          {
+            "title": "엠브레인 설문 자동 참여 일시중지",
             "status": "done",
             "who": "reviews",
-            "at": "16:47"
+            "at": "12/7 15:20"
           },
           {
-            "title": "엠브레인 두 건 +100원 — 10,610원",
+            "title": "태블릿 슈퍼멤버스 설치 · 맥 크롬 확장 2종 개발자 로드",
             "status": "done",
-            "who": "lemon",
-            "at": "05:59"
+            "who": "runner",
+            "at": "12/7 17:23"
           },
           {
-            "title": "PayPal 휴면 제한 해제 채팅",
+            "title": "체험단 발표 확인 — 오늘 19건",
             "status": "action",
-            "who": "lemon",
-            "at": "09:05"
-          },
-          {
-            "title": "주거비 세액공제 현금영수증 알림",
-            "status": "action",
-            "who": "lemon",
-            "at": "10:00"
+            "who": "reviews",
+            "at": "18:00"
           }
         ]
       }
