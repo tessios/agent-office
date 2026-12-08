@@ -1,7 +1,7 @@
 {
   "meta": {
     "app": "에이전트 사무실",
-    "version": "v3.6.1",
+    "version": "v3.6",
     "floor": "TESSIOS 반투명 2층 건물",
     "updated_at": "2026-12-09T07:26:03+09:00",
     "stale_after_min": 45,
