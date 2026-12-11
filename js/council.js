@@ -519,4 +519,4 @@ function boot() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();
 
-window.__officeCouncil = { open: openCouncil, state: S, resume: resumeRun };
+window.__officeCouncil = { open: openCouncil, state: S, resume: resumeRun, openPat };

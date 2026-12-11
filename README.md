@@ -1,4 +1,4 @@
-# 에이전트 사무실 v3.6 · 카피 데스크 · 교차검증 (TESSIOS 반투명 2층 건물)
+# 에이전트 사무실 v3.7 · 업무 도넛 · 2F 기술실 (TESSIOS 반투명 2층 건물)
 
 AI 에이전트 17명이 **실제로 걸어 다니는 2층 3D 사무실**입니다.
 서버도, 맥 데몬도 없이 **`office-status.json` 한 파일**로 동작합니다.
@@ -7,6 +7,19 @@ AI 에이전트 17명이 **실제로 걸어 다니는 2층 3D 사무실**입니�
 - 주소: https://tessios.github.io/agent-office/
 - 저장소: `tessios/agent-office` (공개)
 - 공개 저장소이므로 **개인정보·실명·연락처·주소·계좌·사내 기밀은 넣지 않습니다.**
+
+## v3.7에서 달라진 것 — 업무 도넛 · 2F 기술실 · 확인 기록
+
+| 항목 | 내용 |
+| --- | --- |
+| 업무 현황 도넛 | 허브(5카드)와 3단 레이아웃 사이에 **업무 현황** 판을 넣었습니다. **상태 도넛**(완료·진행 중·확인 대기)과 **분야 도넛**(품질·개발 / 블로그·수익화 / 공모전 / 생활·체험단)을 나란히 두고, 가운데 숫자는 전체 건수입니다 |
+| 필터 | 도넛 조각이나 범례를 누르면 상태·분야 필터가 켜집니다. 두 축은 **AND**로 함께 걸리고(`상태 완료 × 분야 생활·체험단`), 활성 필터는 칩으로 보이며 [전체 보기]로 풀립니다. 확인 대기 항목은 목록 맨 위에 고정되고, 필터로 가려질 때는 결재 대기함으로 가는 안내 줄이 남습니다 |
+| 확인 → 완료 전이 | `확인`을 누르면 그 안건은 목록에서 사라지지 않고 **완료로 넘어갑니다**(`확인함` 표시). 전체 건수·도넛 합계가 흔들리지 않아 결재 대기함 숫자와 맞습니다 |
+| 2F 기술실 판 | 3D 스테이지 아래에 **품질 검토**(코드 리뷰 · 기술문서 · 표준·시방 · 교차검증) / **개발·자동화**(해커톤 · 웹앱 · 자동화, 진행률) / **검토·배포 기록**(타임라인) 탭을 붙였습니다. 오른쪽에는 **품질 체크**(익명화·콘솔 0·모바일 390·교차검증·토큰 권한)와 마지막 점검 시각 |
+| 2F 연결 | 층 탭에서 **2F 기술실**을 고르면 이 판이 강조되고, 2F 직원의 상세 시트에는 그 직원의 기술실 항목이 함께 나옵니다 |
+| 확인 기록 | `확인`은 이 브라우저(`localStorage`)와 XP에 더해, 기술 토의와 같은 PAT(`Issues Read/Write`)가 등록돼 있으면 `tessios/pickle-mac-control`에 **`[결재확인]` 이슈**로 남깁니다. 토큰이 없으면 로컬에만 저장하고 안내합니다 |
+| 접근성 | 범례는 실제 버튼, 도넛 조각은 `role="button"`·`tabindex`·`aria-pressed`로 키보드(Enter/Space) 조작이 됩니다. 기술실 탭은 `role="tab"`·좌우 화살표 이동을 지원합니다 |
+| 데이터 | `meta.version = v3.7` · `meta.features`에 `donut-board`·`tech-room`·`ack-issue` 추가 · `board`·`tech` 최상위 키 추가 |
 
 ## v3.6에서 달라진 것 — 17번째 멤버 · 카피 데스크
 
@@ -212,8 +225,23 @@ AI 에이전트 17명이 **실제로 걸어 다니는 2층 3D 사무실**입니�
 
 - `deploy`는 2F→1F 배포·검수 라인입니다. `stage`는 `build` · `verify` · `ship` · `accept`(운영 인수), `status`는 `moving` · `blocked` · `returned`. 항목에 `prev_version`·`rollback_ready`가 있으면 레일에 `↩ v2.1` 배지가 붙습니다.
 - `meta.hub`가 허브 카드 숫자를 채웁니다(없으면 안건 수·`—`).
+- `board`(v3.7)는 업무 현황 도넛·목록입니다. `items[].status`는 `done`·`progress`·`wait`, `area`는 `quality`·`content`·`contest`·`life`입니다. `ap`가 있으면 결재함의 같은 안건(`approvals[].id`)과 연결돼 확인 시 함께 처리됩니다.
+- `tech`(v3.7)는 2F 기술실입니다. `quality[]`(group: 코드 리뷰·기술문서·표준·시방·교차검증) · `dev[]`(kind: 해커톤·웹앱·자동화, `pct`) · `log[]` · `checks[]` · `checked_at`.
+
+```jsonc
+"board": { "date": "2026-12-11", "items": [
+  { "id": "B-1a2b3c", "title": "…", "status": "done|progress|wait",
+    "area": "quality|content|contest|life", "who": "qa", "at": "13:07", "note": "…", "ap": "TD-a7ea74" } ] },
+"tech": {
+  "checked_at": "12/11 15:24",
+  "quality": [{ "title": "…", "group": "교차검증", "status": "done", "who": "gemini", "at": "12/11 09:17", "note": "…", "tags": ["WPS·PQR"] }],
+  "dev": [{ "title": "…", "kind": "해커톤", "status": "progress", "pct": 78, "who": "claude", "note": "…", "tags": ["LangChain"] }],
+  "log": [{ "at": "12/11 15:55", "kind": "배포", "title": "…", "who": "release", "note": "…" }],
+  "checks": [{ "label": "콘솔 에러", "value": "0건", "ok": true }]
+}
+```
 - `updated_at`이 `stale_after_min`보다 오래되면 "N시간 전 데이터" 배너가 뜹니다.
-- 확인(✓)은 서버에 저장되지 않고 브라우저 `localStorage`에만 남습니다.
+- 확인(✓)은 기본적으로 브라우저 `localStorage`에 남고, GitHub 토큰이 있으면 `[결재확인]` 이슈로도 기록됩니다(토큰은 그 브라우저에만 저장).
 
 ## 갱신 방법 (레몬)
 
@@ -236,11 +264,23 @@ python3 update_status.py --dir downloads/agent-office \
 python3 update_status.py --dir downloads/agent-office --agent blog --xp 40
 python3 update_status.py --dir downloads/agent-office --close-approval TD-1a2b3c
 
+# 업무 보드(도넛·목록) 한 건 추가·수정
+python3 update_status.py --dir downloads/agent-office --add-board "국가시범도시 최종 제출" \
+  --bstatus done --area contest --who lemon --at 13:07 --bnote "접수 AI26-I-4494"
+python3 update_status.py --dir downloads/agent-office --update-board B-1a2b3c --bstatus done --bnote "배포 완료"
+python3 update_status.py --dir downloads/agent-office --prune-board 7
+
+# 2F 기술실 현황판·품질 체크
+python3 update_status.py --dir downloads/agent-office --add-tech "WPS·PQR 상한 교정" \
+  --tboard quality --tgroup 교차검증 --tstatus done --who qa --tnote "2T 상한" --ttag "WPS·PQR"
+python3 update_status.py --dir downloads/agent-office --tech-check "콘솔 에러" "0건" --ok
+python3 update_status.py --dir downloads/agent-office --set-version v3.7
+
 # 아침 브리핑: 업무 대시보드 '액션 필요' → 결재함 + push
 python3 update_status.py --dir downloads/agent-office --from-tasks --push
 ```
 
-- 쓰기 전에 전화번호·이메일·주민번호·계좌·주소 패턴을 검사하고, 걸리면 **아무것도 쓰지 않고 중단**합니다(`--force`로만 무시). `2026-12-02` 같은 날짜는 계좌번호로 오인하지 않습니다.
+- 쓰기 전에 전화번호·이메일·주민번호·계좌·주소 패턴과 실명·사내명·계정 금지어를 검사하고, 걸리면 **아무것도 쓰지 않고 중단**합니다(`--force`로만 무시). `2026-12-02` 같은 날짜는 계좌번호로 오인하지 않습니다.
 - `meetings`·`level`·`xp`·`xp_next`는 갱신 때마다 그대로 보존되고, 없으면 기본값을 채웁니다.
 - 아침 브리핑(`scheduled-actions/my-day-preparation`)은 **work-dashboard → agent-office(1F+2F) → blog-dashboard** 세 개를 한 번에 밀고, 각 라이브 URL을 캐시 버스팅으로 확인하도록 명시돼 있습니다.
 

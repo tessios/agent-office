@@ -276,16 +276,7 @@ function renderApprovals() {
     </li>`;
   }).join('') : `<li class="empty">대기 중인 결재가 없습니다.<br>레몬이 새 안건을 올리면 여기에 표시됩니다.</li>`;
 
-  $$('#apList [data-ack]').forEach(b => b.addEventListener('click', () => {
-    const ap = (state.data?.approvals || []).find(x => x.id === b.dataset.ack);
-    state.acks[b.dataset.ack] = new Date().toISOString();
-    saveAcks();
-    const r = ap?.from ? awardXp(ap.from, XP_PER_ACK, 'ap:' + b.dataset.ack) : null;
-    renderApprovals();
-    if (r && r.after.lv > r.before.lv) toast(`${r.name} Lv.${r.after.lv} 달성 · 결재 처리 +${XP_PER_ACK} XP`);
-    else if (r) toast(`${r.name} +${XP_PER_ACK} XP · Lv.${r.after.lv}`);
-    else toast('확인 표시를 저장했습니다 · ID를 복사해 레몬에게 전달하세요');
-  }));
+  $$('#apList [data-ack]').forEach(b => b.addEventListener('click', () => ackApproval(b.dataset.ack)));
   $$('#apList [data-copy]').forEach(b => b.addEventListener('click', () => copy(b.dataset.copy)));
 
   const acked = Object.keys(state.acks).filter(id => (state.data?.approvals || []).some(a => a.id === id));
@@ -298,9 +289,12 @@ function renderAcks() {
   const acked = Object.entries(state.acks)
     .map(([id, ts]) => ({ id, ts, item: (state.data?.approvals || []).find(a => a.id === id) }))
     .filter(x => x.item);
-  $('#ackList').innerHTML = acked.map(x => `<li><span>✓</span><s>${esc(x.item.title)}</s><button data-unack="${esc(x.id)}">되돌리기</button></li>`).join('');
+  $('#ackList').innerHTML = acked.map(x => {
+    const gh = ackIssues[x.id];
+    return `<li><span>✓</span><s>${esc(x.item.title)}</s>${gh ? `<a href="${esc(gh.url)}" target="_blank" rel="noopener" title="GitHub 기록">GH #${gh.number}</a>` : ''}<button data-unack="${esc(x.id)}">되돌리기</button></li>`;
+  }).join('');
   $$('#ackList [data-unack]').forEach(b => b.addEventListener('click', () => {
-    delete state.acks[b.dataset.unack]; saveAcks(); renderApprovals(); toast('확인을 되돌렸습니다');
+    delete state.acks[b.dataset.unack]; saveAcks(); renderApprovals(); renderBoard(); toast('확인을 되돌렸습니다');
   }));
 }
 
@@ -451,6 +445,382 @@ function renderHub() {
   $('#hubNoteCount').textContent = meta.notes_indexed ? `${meta.notes_indexed}건` : '—';
   $('#hubAiCount').textContent = `${approvals.length}건`;
   $('#hubAiDesc').textContent = `레몬과 ${agents.length}명(2F ${f2}명) 중 ${working}명 작업 중 · 결재 대기 ${approvals.length}건.`;
+}
+
+/* ============================================================================
+   업무 현황 도넛 대시보드 (v3.7)
+   office-status.json의 board(항목·상태·분야)를 읽어 두 도넛과 목록을 그린다.
+   조각이나 범례를 누르면 상태×분야로 목록이 걸러지고, 확인 대기 항목은
+   결재함과 같은 안건이므로 [확인]을 누르면 도넛에서도 줄어든다.
+============================================================================ */
+const BOARD_STATUS = {
+  done:     { label: '완료',      color: '#3E7D4E' },
+  progress: { label: '진행 중',   color: '#2F62C4' },
+  wait:     { label: '확인 대기', color: '#B9761A' },
+};
+const BOARD_AREA = {
+  quality: { label: '품질·개발',     color: '#5E7A97' },
+  content: { label: '블로그·수익화', color: '#8CA368' },
+  contest: { label: '공모전',        color: '#C08552' },
+  life:    { label: '생활·체험단',   color: '#A98BA8' },
+};
+const AREA_ORDER = ['quality', 'content', 'contest', 'life'];
+const boardFilter = { status: null, area: null };
+
+function boardItems() {
+  const b = state.data?.board || {};
+  const out = [];
+  for (const it of (b.items || [])) {
+    if (!it || !it.title) continue;
+    // 확인한 안건은 사라지지 않고 '완료'로 넘어간다 — 합계와 도넛이 흔들리지 않게
+    const acked = !!(it.ap && state.acks[it.ap]);
+    out.push({
+      ...it,
+      acked,
+      status: acked ? 'done' : (BOARD_STATUS[it.status] ? it.status : 'progress'),
+      area: BOARD_AREA[it.area] ? it.area : 'quality',
+    });
+  }
+  return out;
+}
+
+function donutPaint(svg, segs, key) {
+  const total = segs.reduce((s, x) => s + x.value, 0);
+  const R = 46, C = 2 * Math.PI * R, drawn = segs.filter(s => s.value > 0);
+  const GAP = drawn.length > 1 ? 3 : 0;
+  const usable = C - GAP * drawn.length;
+  let off = 0;
+  const parts = segs.map(s => {
+    if (!s.value) return '';
+    const len = Math.max(0.8, usable * (s.value / total));
+    const on = boardFilter[key] === s.id ? 'true' : 'false';
+    const seg = `<circle class="dseg" role="button" tabindex="0" aria-pressed="${on}" aria-label="${esc(s.label)} ${s.value}건, 필터" data-k="${key}" data-v="${s.id}" cx="60" cy="60" r="${R}" fill="none" stroke="${s.color}" stroke-width="13" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 60 60)"><title>${esc(s.label)} ${s.value}건</title></circle>`;
+    off += len + GAP;
+    return seg;
+  }).join('');
+  svg.setAttribute('aria-label', segs.map(s => `${s.label} ${s.value}건`).join(', ') + ` · 합계 ${total}건`);
+  svg.innerHTML = `<circle cx="60" cy="60" r="${R}" fill="none" stroke="#EFEAE0" stroke-width="13"></circle>${parts}`;
+  return total;
+}
+
+function paintDonut(key, segs) {
+  const svg = $(`#donut${key === 'status' ? 'Status' : 'Area'}`);
+  const mid = $(`#donut${key === 'status' ? 'Status' : 'Area'}Total`);
+  const legend = $(`#legend${key === 'status' ? 'Status' : 'Area'}`);
+  if (!svg || !legend) return;
+  const total = donutPaint(svg, segs, key);
+  if (mid) mid.textContent = total;
+  const active = boardFilter[key];
+  legend.innerHTML = segs.map(s => `<button class="lg" type="button" data-k="${key}" data-v="${s.id}" aria-pressed="${active === s.id ? 'true' : 'false'}"><i style="background:${s.color}"></i><span>${esc(s.label)}</span><b>${s.value}</b></button>`).join('');
+  $$(`#donut${key === 'status' ? 'Status' : 'Area'} .dseg`).forEach(el => {
+    el.classList.toggle('on', active === el.dataset.v);
+    el.classList.toggle('dim', !!active && active !== el.dataset.v);
+  });
+}
+
+function boardSort(a, b) {
+  // 확인 대기만 위에 고정하고, 나머지는 오늘 늦은 시각 순으로 보여 준다
+  const aw = a.status === 'wait' ? 0 : 1, bw = b.status === 'wait' ? 0 : 1;
+  if (aw !== bw) return aw - bw;
+  return String(b.at || '').localeCompare(String(a.at || ''));
+}
+
+function renderBoard() {
+  const box = $('#board');
+  if (!box || !$('#boardList')) return;
+  const b = state.data?.board || {};
+  const items = boardItems();
+  const cnt = { done: 0, progress: 0, wait: 0 };
+  const acnt = { quality: 0, content: 0, contest: 0, life: 0 };
+  items.forEach(it => { cnt[it.status]++; acnt[it.area]++; });
+
+  paintDonut('status', Object.keys(BOARD_STATUS).map(id => ({ id, label: BOARD_STATUS[id].label, color: BOARD_STATUS[id].color, value: cnt[id] })));
+  paintDonut('area', AREA_ORDER.map(id => ({ id, label: BOARD_AREA[id].label, color: BOARD_AREA[id].color, value: acnt[id] })));
+
+  const date = String(b.date || '').slice(5).replace('-', '/');
+  const dt = $('#boardDate');
+  if (dt) dt.textContent = date || '오늘';
+  const sub = $('#boardSub');
+  if (sub) sub.textContent = b.note || `완료 ${cnt.done} · 진행 중 ${cnt.progress} · 확인 대기 ${cnt.wait} — 조각을 누르면 목록이 걸러집니다`;
+
+  const fstat = boardFilter.status, farea = boardFilter.area;
+  const list = items.filter(it => (!fstat || it.status === fstat) && (!farea || it.area === farea)).sort(boardSort);
+  // 두 축은 AND로 함께 걸린다 — 화면에도 그대로 적는다
+  const filterText = [
+    fstat ? `상태 ${BOARD_STATUS[fstat].label}` : '',
+    farea ? `분야 ${BOARD_AREA[farea].label}` : '',
+  ].filter(Boolean).join(' × ');
+  const title = $('#boardListTitle');
+  if (title) title.textContent = filterText || '전체 안건';
+  const lc = $('#boardListCount');
+  if (lc) lc.textContent = `${list.length}건`;
+  const chip = $('#boardFilter');
+  if (chip) {
+    chip.classList.toggle('hidden', !filterText);
+    chip.textContent = filterText ? `필터 · ${filterText}` : '';
+  }
+  const reset = $('#boardReset');
+  if (reset) reset.disabled = !fstat && !farea;
+
+  const hint = (fstat || farea) && cnt.wait > 0
+    ? `<li class="bi bi-hint"><span class="bi-main"><button type="button" id="boardGoWait">확인 대기 ${cnt.wait}건은 필터와 관계없이 결재 대기함에 있습니다</button></span></li>`
+    : '';
+  $('#boardList').innerHTML = list.length ? list.map(it => {
+    const who = byId(it.who);
+    const ap = (!it.acked && it.ap) ? (state.data?.approvals || []).find(a => a.id === it.ap) : null;
+    return `<li class="bi" data-status="${it.status}">
+      <span class="bi-dot" aria-hidden="true"></span>
+      <span class="bi-main">
+        <p class="bi-t">${esc(it.title)}</p>
+        <span class="bi-meta"><span class="bi-area" data-a="${it.area}">${esc(BOARD_AREA[it.area].label)}</span>${who ? `<span>${esc(who.name)}</span>` : ''}${it.at ? `<span>·</span><span>${esc(it.at)}</span>` : ''}${it.acked ? '<span>·</span><span class="bi-done">확인함</span>' : ''}${it.note ? `<span>·</span><span>${esc(it.note)}</span>` : ''}</span>
+      </span>
+      ${ap ? `<button class="mini primary" type="button" data-ack="${esc(ap.id)}">확인</button>` : ''}
+    </li>`;
+  }).join('') + hint : `<li class="board-empty">${items.length ? '이 조건에 맞는 안건이 없습니다.' : '업무 현황이 아직 없습니다.<br>레몬이 board를 갱신하면 여기에 쌓입니다.'}</li>`;
+
+  $$('#boardList [data-ack]').forEach(btn => {
+    btn.addEventListener('click', () => ackApproval(btn.dataset.ack));
+  });
+  $('#boardGoWait')?.addEventListener('click', () => {
+    $('#apList')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('#apList')?.animate([{ background: '#FBF2E2' }, { background: 'transparent' }], { duration: 900 });
+  });
+}
+
+function wireBoard() {
+  const toggle = (k, v) => {
+    boardFilter[k] = boardFilter[k] === v ? null : v;
+    renderBoard();
+  };
+  document.addEventListener('click', e => {
+    const seg = e.target.closest('.dseg');
+    if (seg && seg.closest('#donutStatus, #donutArea')) { toggle(seg.dataset.k, seg.dataset.v); return; }
+    const lg = e.target.closest('.lg[data-k]');
+    if (lg && lg.closest('#legendStatus, #legendArea')) { toggle(lg.dataset.k, lg.dataset.v); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const seg = e.target.closest?.('.dseg');
+    if (!seg) return;
+    e.preventDefault();
+    toggle(seg.dataset.k, seg.dataset.v);
+  });
+  $('#boardReset')?.addEventListener('click', () => {
+    boardFilter.status = null; boardFilter.area = null; renderBoard();
+  });
+}
+
+/* ============================================================================
+   2F 기술실 — 품질 검토 · 개발 현황판 (v3.7)
+============================================================================ */
+const TECH_ST_LABEL = { done: '완료', progress: '진행 중', wait: '확인 대기' };
+const TECH_GROUP_ORDER = ['코드 리뷰', '기술문서', '표준·시방', '교차검증', '기타'];
+let techTab = 'quality';
+
+function techItemHTML(it) {
+  const st = TECH_ST_LABEL[it.status] ? it.status : 'progress';
+  const who = byId(it.who);
+  const pct = it.pct == null ? null : Math.max(0, Math.min(100, Number(it.pct) || 0));
+  return `<li class="ti" data-status="${st}">
+    <span class="ti-st" aria-hidden="true"></span>
+    <span class="ti-main">
+      <p class="ti-t">${esc(it.title)}</p>
+      <span class="ti-meta">${who ? esc(who.name) : ''}${it.at ? `${who ? ' · ' : ''}${esc(it.at)}` : ''}<span>·</span><span>${esc(TECH_ST_LABEL[st])}</span></span>
+      ${pct != null ? `<div class="pbar"><i style="width:${pct}%"></i></div>` : ''}
+      ${it.note ? `<p class="ti-note">${esc(it.note)}</p>` : ''}
+      ${(Array.isArray(it.tags) && it.tags.length) ? `<span class="ti-tags">${it.tags.map(t => `<i>${esc(t)}</i>`).join('')}</span>` : ''}
+    </span>
+    ${pct != null ? `<span class="ti-pct">${pct}%</span>` : ''}
+  </li>`;
+}
+
+function techQualityHTML(items) {
+  if (!items.length) return `<div class="tech-empty">품질 검토 항목이 없습니다.</div>`;
+  const groups = new Map();
+  for (const it of items) {
+    const g = TECH_GROUP_ORDER.includes(it.group) ? it.group : '기타';
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(it);
+  }
+  const order = [...TECH_GROUP_ORDER, ...[...groups.keys()].filter(k => !TECH_GROUP_ORDER.includes(k))];
+  return order.filter(g => groups.has(g)).map(g => {
+    const list = groups.get(g);
+    const done = list.filter(x => x.status === 'done').length;
+    return `<div class="tgroup">
+      <div class="tg-head"><b>${esc(g)}</b><span>${list.length}건 · 완료 ${done}</span></div>
+      <ul class="tlist">${list.map(techItemHTML).join('')}</ul>
+    </div>`;
+  }).join('');
+}
+
+function techDevHTML(items) {
+  if (!items.length) return `<div class="tech-empty">개발 항목이 없습니다.</div>`;
+  const kinds = ['해커톤', '웹앱', '자동화'];
+  const groups = new Map();
+  for (const it of items) {
+    const g = kinds.includes(it.kind) ? it.kind : '기타';
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(it);
+  }
+  return [...kinds, '기타'].filter(g => groups.has(g)).map(g => {
+    const list = groups.get(g);
+    return `<div class="tgroup">
+      <div class="tg-head"><b>${esc(g)}</b><span>${list.length}건</span></div>
+      <ul class="tlist">${list.map(techItemHTML).join('')}</ul>
+    </div>`;
+  }).join('');
+}
+
+function techLogHTML(items) {
+  if (!items.length) return `<div class="tech-empty">검토·배포 기록이 없습니다.</div>`;
+  return `<ul class="tech-log">${items.map(e => {
+    const k = e.kind === '배포' ? 'dep' : (e.kind === '검토' || e.kind === '교차검증') ? 'rev' : '';
+    const who = byId(e.who);
+    const tail = [who?.name || (e.who && !who ? e.who : ''), e.note || ''].filter(Boolean).join(' · ');
+    return `<li class="tlog"><time>${esc(e.at || '')}</time><span class="k ${k}">${esc(e.kind || '기록')}</span><span><b>${esc(e.title || '')}</b>${tail ? `<em>${esc(tail)}</em>` : ''}</span></li>`;
+  }).join('')}</ul>`;
+}
+
+function renderTech() {
+  const main = $('#techMain');
+  if (!main) return;
+  const t = state.data?.tech || {};
+  const q = Array.isArray(t.quality) ? t.quality : [];
+  const v = Array.isArray(t.dev) ? t.dev : [];
+  const log = Array.isArray(t.log) ? t.log : [];
+  const checks = Array.isArray(t.checks) ? t.checks : [];
+  const tq = $('#tqCount'), td = $('#tdCount');
+  if (tq) tq.textContent = q.length;
+  if (td) td.textContent = v.length;
+  const sub = $('#techSub');
+  if (sub) sub.textContent = t.label || '표준·코드 리뷰, 교차검증 결과, 배포 기록을 한 판에';
+  main.innerHTML = techTab === 'dev' ? techDevHTML(v) : techTab === 'log' ? techLogHTML(log) : techQualityHTML(q);
+  const cl = $('#techChecks');
+  if (cl) cl.innerHTML = (checks.length ? checks.map(c => {
+    const warn = c.ok === false;
+    return `<li class="${warn ? 'warn' : ''}"><i aria-hidden="true">${warn ? '!' : '✓'}</i><span>${esc(c.label)}</span><b>${esc(c.value)}</b></li>`;
+  }).join('') : '<li><i>·</i><span>점검 항목 없음</span><b>—</b></li>')
+    + (t.checked_at ? `<li class="qwhen"><span>마지막 점검 ${esc(t.checked_at)}</span></li>` : '');
+  const tech = $('#tech');
+  if (tech) tech.dataset.floor = state.floor === '2f' ? 'on' : '';
+}
+
+function selectTechTab(id) {
+  techTab = id;
+  $$('.tech-tabs button[data-tech]').forEach(x => {
+    const on = x.dataset.tech === techTab;
+    x.classList.toggle('on', on);
+    x.setAttribute('aria-selected', on ? 'true' : 'false');
+    x.tabIndex = on ? 0 : -1;
+  });
+  renderTech();
+}
+function wireTech() {
+  const tabs = $$('.tech-tabs button[data-tech]');
+  tabs.forEach((b, i) => {
+    b.id = `techtab-${b.dataset.tech}`;
+    b.setAttribute('aria-controls', 'techMain');
+    b.tabIndex = i === 0 ? 0 : -1;
+    b.addEventListener('click', () => selectTechTab(b.dataset.tech));
+    b.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus();
+      selectTechTab(next.dataset.tech);
+    });
+  });
+  const main = $('#techMain');
+  if (main) { main.setAttribute('role', 'tabpanel'); }
+}
+
+function agentTechHTML(a) {
+  if (floorOf(a) !== '2f') return '';
+  const t = state.data?.tech || {};
+  const items = [
+    ...(t.quality || []).map(x => ({ ...x, _g: '품질' })),
+    ...(t.dev || []).map(x => ({ ...x, _g: '개발' })),
+  ].filter(x => x.who === a.id);
+  if (!items.length) return '';
+  return `<h5>기술실 업무 <span class="brain-ref">${items.length}건</span></h5><ul class="tlist">${items.map(techItemHTML).join('')}</ul>`;
+}
+
+/* ============================================================================
+   확인 버튼 → GitHub [결재확인] 기록 (기술 토의와 같은 PAT 재사용)
+   - 토큰은 이 브라우저(localStorage)에만 있고, Issues Read/Write 하나만 쓴다.
+   - 이미 기록한 안건은 다시 만들지 않는다(중복 이슈 방지).
+============================================================================ */
+const GH_REPO = 'tessios/pickle-mac-control';
+const PAT_KEY = 'agent_office_council_pat_v1';
+const ACK_ISSUE_KEY = 'agent_office_ack_issue_v1';
+const ackIssues = (() => {
+  try { return JSON.parse(localStorage.getItem(ACK_ISSUE_KEY) || '{}') || {}; } catch (e) { return {}; }
+})();
+function saveAckIssues() { try { localStorage.setItem(ACK_ISSUE_KEY, JSON.stringify(ackIssues)); } catch (e) {} }
+function councilPat() { try { return localStorage.getItem(PAT_KEY) || ''; } catch (e) { return ''; } }
+
+function renderAckSync() {
+  const el = $('#ackSync');
+  if (!el) return;
+  const on = !!councilPat();
+  el.classList.toggle('on', on);
+  el.innerHTML = `<i aria-hidden="true"></i>${on
+    ? 'GitHub 기록 켜짐 — 확인하면 비공개 저장소에 [결재확인]을 남깁니다'
+    : 'GitHub 기록 꺼짐 — 확인은 이 브라우저에만 저장됩니다 · <button type="button" id="ackSyncSet">토큰 넣기</button>'}`;
+  $('#ackSyncSet')?.addEventListener('click', () => {
+    const c = window.__officeCouncil;
+    if (c?.open) { c.open(); setTimeout(() => c.openPat?.(true), 140); }
+  });
+}
+
+async function syncAckIssue(ap) {
+  if (!ap || ackIssues[ap.id]) return;
+  const token = councilPat();
+  if (!token) return;
+  const at = new Date().toISOString();
+  const payload = {
+    kind: 'approval-ack', id: ap.id, title: ap.title, from: ap.from || null,
+    priority: ap.priority ?? null, requested_at: ap.requested_at || null, acked_at: at, client: 'agent-office',
+  };
+  const body = '결재 확인 기록입니다. 에이전트 사무실 화면의 **확인** 버튼이 만들었습니다.\n\n'
+    + `- 안건: ${ap.id}\n- 제목: ${ap.title}\n- 올린 직원: ${ap.from || '-'}\n- 접수: ${ap.requested_at || '-'}\n- 확인 시각: ${at}\n\n`
+    + '```json\n' + JSON.stringify(payload, null, 2) + '\n```\n';
+  try {
+    const res = await fetch(`https://api.github.com/repos/${GH_REPO}/issues`, {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + token,
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ title: `[결재확인] ${String(ap.title || ap.id).slice(0, 90)}`, body }),
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const d = await res.json();
+    ackIssues[ap.id] = { number: d.number, url: d.html_url, at };
+    saveAckIssues();
+    renderAcks();
+    toast(`확인 · GitHub에 [결재확인] #${d.number} 기록`);
+  } catch (e) {
+    toast('확인은 저장됨 · GitHub 기록은 실패(토큰 권한 확인)');
+  }
+}
+
+function ackApproval(id) {
+  const ap = (state.data?.approvals || []).find(x => x.id === id);
+  if (!ap) return;
+  if (state.acks[id]) return;                       // 이미 확인한 안건은 중복 처리하지 않는다
+  state.acks[id] = new Date().toISOString();
+  saveAcks();
+  const r = ap.from ? awardXp(ap.from, XP_PER_ACK, 'ap:' + id) : null;
+  renderApprovals();
+  renderBoard();
+  if (state.sheetId) openSheet(state.sheetId);
+  if (r && r.after.lv > r.before.lv) toast(`${r.name} Lv.${r.after.lv} 달성 · 결재 처리 +${XP_PER_ACK} XP`);
+  else if (r) toast(`${r.name} +${XP_PER_ACK} XP · 확인을 저장했습니다`);
+  else toast('확인 표시를 저장했습니다');
+  syncAckIssue(ap);
 }
 
 const FOCUS_TOTAL = 25 * 60;
@@ -764,7 +1134,7 @@ function updateFloorBadges() {
 function renderAll() {
   [renderCounts, buildLabels, renderApprovals, renderWorklog, renderHub, renderPipeline,
    renderHandoff, renderRules, renderStaffList, renderMeta, renderFloorSummary, updateFloorBadges,
-   renderMeetings]
+   renderMeetings, renderBoard, renderTech, renderAckSync]
     .forEach(fn => { try { fn(); } catch (e) { console.error('[render]', fn.name, e); } });
   applyFloor(state.floor, false);
   applyView(state.view);
@@ -800,7 +1170,7 @@ function applyFloor(f, save = true) {
     b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
   state.office?.setFloor(f);
-  if (state.data) { renderCounts(); renderFloorSummary(); updateFloorBadges(); renderStaffList(); if (state.view === 'floor') requestAnimationFrame(positionLabels); }
+  if (state.data) { renderCounts(); renderFloorSummary(); updateFloorBadges(); renderStaffList(); renderTech(); if (state.view === 'floor') requestAnimationFrame(positionLabels); }
   if (save) {
     try { localStorage.setItem(FLOOR_KEY, f); } catch (e) {}
     try { history.replaceState(null, '', f === 'all' ? '#all' : '#' + f); } catch (e) {}
@@ -838,6 +1208,7 @@ function openSheet(id) {
       <div class="cell"><div class="k">계정</div><div class="v">${esc(a.account_alias || '—')}</div></div>
     </div>
     ${xpBlockHTML(a)}
+    ${agentTechHTML(a)}
     ${(a.log && a.log.length) ? `<h5>최근 기록</h5><ul class="logs">${a.log.map(l => `<li><i></i><span>${esc(l)}</span></li>`).join('')}</ul>` : ''}
     ${a.brain ? `<h5>프로젝트 두뇌${a.brain.ref ? ` <span class="brain-ref">${esc(a.brain.ref)}</span>` : ''}</h5>
       <div class="brain">
@@ -851,14 +1222,7 @@ function openSheet(id) {
       </div>` : ''}
     ${aps.length ? `<h5>이 직원의 결재 대기 ${aps.length}건</h5><div class="sheet-aps">${aps.map(x => `<button data-ack="${esc(x.id)}"><span style="margin:0;color:var(--ink);font-size:11.5px">${esc(x.title)}</span><span>확인</span></button>`).join('')}</div>` : ''}
   `;
-  $$('#sheetBody [data-ack]').forEach(b => b.addEventListener('click', () => {
-    const ap = (state.data?.approvals || []).find(x => x.id === b.dataset.ack);
-    state.acks[b.dataset.ack] = new Date().toISOString(); saveAcks();
-    const r = ap?.from ? awardXp(ap.from, XP_PER_ACK, 'ap:' + b.dataset.ack) : null;
-    renderApprovals(); openSheet(id);
-    if (r && r.after.lv > r.before.lv) toast(`${r.name} Lv.${r.after.lv} 달성 · 결재 처리 +${XP_PER_ACK} XP`);
-    else toast('확인 표시를 저장했습니다');
-  }));
+  $$('#sheetBody [data-ack]').forEach(b => b.addEventListener('click', () => ackApproval(b.dataset.ack)));
   $('#sheetBg').classList.remove('hidden'); $('#sheet').hidden = false;
   requestAnimationFrame(() => { $('#sheetBg').classList.add('open'); $('#sheet').classList.add('open'); });
   if (window.innerWidth > 720) { document.body.style.overflow = 'hidden'; $('#sheetClose').focus({ preventScroll: true }); }
@@ -1005,6 +1369,8 @@ try {
 wireHub();
 wireMeetings();
 wireWeather();
+wireBoard();
+wireTech();
 tickClock();
 loadData();
 boot3D();
