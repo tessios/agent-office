@@ -3,7 +3,7 @@
     "app": "에이전트 사무실",
     "version": "v3.9",
     "floor": "TESSIOS 반투명 2층 건물",
-    "updated_at": "2026-12-11T21:43:12+09:00",
+    "updated_at": "2026-12-11T22:06:23+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지. 프로젝트 두뇌는 숫자·일반 라벨만.",
@@ -80,7 +80,7 @@
       "compactions": 3,
       "model": "Gemini Pro",
       "account_alias": "업무",
-      "last_active": "2026-12-11T21:43:12+09:00",
+      "last_active": "2026-12-11T22:06:23+09:00",
       "log": [
         "v3.9 설계 교차검토",
         "자막 싱크 재교정",
@@ -104,7 +104,7 @@
       "compactions": 4,
       "model": "Lemon Core",
       "account_alias": "기본",
-      "last_active": "2026-12-11T21:43:12+09:00",
+      "last_active": "2026-12-11T22:06:23+09:00",
       "log": [
         "v3.9 4대 본부·24h 로그 구현",
         "캠코 접수 확인",
@@ -257,7 +257,7 @@
       "compactions": 4,
       "model": "App Builder",
       "account_alias": "업무",
-      "last_active": "2026-12-11T21:43:12+09:00",
+      "last_active": "2026-12-11T22:06:23+09:00",
       "log": [
         "4대 본부 카드 구현",
         "24h 자율 로그 구현",
@@ -343,7 +343,7 @@
       "compactions": 2,
       "model": "Shipper",
       "account_alias": "업무",
-      "last_active": "2026-12-11T21:43:12+09:00",
+      "last_active": "2026-12-11T22:06:23+09:00",
       "log": [
         "데스크톱·390px 스크린샷",
         "콘솔 에러 0 확인",
@@ -443,7 +443,7 @@
       "compactions": 1,
       "model": "GPT",
       "account_alias": "개인",
-      "last_active": "2026-12-11T21:43:12+09:00",
+      "last_active": "2026-12-11T22:06:23+09:00",
       "log": [
         "v3.9 정보구조·스키마 설계",
         "품질마블 18미션 일괄 제작",
@@ -466,7 +466,7 @@
       "compactions": 0,
       "model": "vooy 1.5.17 (폐쇄형 앱)",
       "account_alias": "개인",
-      "last_active": "2026-12-11T21:43:12+09:00",
+      "last_active": "2026-12-11T22:06:23+09:00",
       "log": [
         "본인인증 없이 메인 진입",
         "지시 대기",
@@ -506,7 +506,7 @@
       "compactions": 0,
       "model": "키링 1.8.0 (폐쇄형 앱)",
       "account_alias": "개인",
-      "last_active": "2026-12-11T21:43:12+09:00",
+      "last_active": "2026-12-11T22:06:23+09:00",
       "log": [
         "카카오 로그인 완료",
         "지시 대기",
@@ -1352,7 +1352,7 @@
   "board": {
     "date": "2026-12-11",
     "label": "12/11 오후 업무 현황",
-    "note": "12/11 21:43 기준 · 도넛 조각이나 범례를 누르면 아래 목록이 걸러집니다",
+    "note": "12/11 22:06 기준 · 도넛 조각이나 범례를 누르면 아래 목록이 걸러집니다",
     "items": [
       {
         "id": "B-0c9f10",
@@ -2098,7 +2098,7 @@
       "kind": "miniapp",
       "division_id": "tech",
       "engine_id": "apps",
-      "created_at": "2026-12-11T21:43:12+09:00"
+      "created_at": "2026-12-11T22:06:23+09:00"
     },
     {
       "id": "ART-SB",
@@ -2125,7 +2125,7 @@
       "kind": "github",
       "division_id": "tech",
       "engine_id": "apps",
-      "created_at": "2026-12-11T21:43:12+09:00"
+      "created_at": "2026-12-11T22:06:23+09:00"
     }
   ],
   "autonomous_log": [
@@ -2148,7 +2148,7 @@
       "title": "부이·키링 태블릿 로그인 완료",
       "summary": "두 앱 모두 본인인증 없이 메인 화면까지 들어왔습니다. 이제 지시만 남았습니다.",
       "occurred_at": "2026-12-11T20:50:00+09:00",
-      "division_id": "media",
+      "division_id": null,
       "engine_id": null,
       "agent_id": "lemon",
       "artifact_ids": [],
@@ -2474,7 +2474,7 @@
       "name": "비디오·만화",
       "role": "웹툰 · 라인 이모티콘 · Flow 영상 · 클립",
       "metrics": {
-        "handled_today": 5,
+        "handled_today": 4,
         "in_progress": 1,
         "waiting": 1
       },
