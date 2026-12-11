@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>에이전트 사무실 v3.8 · 업무 도넛 · 2F 기술실 · 외부 실행형 2명</title>
-<meta name="description" content="AI 에이전트가 일하는 2층 3D 사무실 — 1F 운영실과 2F 기술실이 이어져 움직입니다. 업무 현황 도넛(완료·진행 중·확인 대기, 분야별 비중)을 누르면 목록이 걸러지고, 2F 기술실에는 품질 검토·개발 현황판과 교차검증·배포 기록이 붙습니다. 기술 토의를 소집하면 맥 러너의 AI들이 차례로 검토합니다.">
+<title>에이전트 사무실 v3.9 · 4대 본부 지휘실 · 24시간 자율 로그</title>
+<meta name="description" content="AI 에이전트가 24시간 돌아가는 2층 3D 사무실 — 4대 본부(기술·공모·비디오·수입)의 오늘 처리·진행·대기와 다음 마감, 5대 AI 엔진의 가동 상태를 한눈에 봅니다. 내가 없는 동안 팀이 해놓은 일은 산출물 링크가 붙은 24시간 자율 로그로 쌓이고, 지시는 네 가지 유형으로 접수됩니다.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob:; font-src 'self' data: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://api.open-meteo.com; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#F6F3EC">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -35,8 +35,8 @@
         <svg width="26" height="26" viewBox="0 0 40 40"><ellipse cx="20" cy="24" rx="12" ry="10.5" fill="#A8C97A"/><ellipse cx="13" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><ellipse cx="27" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><circle cx="16" cy="23" r="1.8" fill="#241F1A"/><circle cx="24" cy="23" r="1.8" fill="#241F1A"/><path d="M18.5 27.5q1.5 1.4 3 0" stroke="#241F1A" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="11" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/><ellipse cx="29" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/></svg>
       </span>
       <div>
-        <h1>에이전트 사무실 <span class="vtag">v3.8</span></h1>
-        <p>TESSIOS 반투명 2층 건물 · 업무 도넛 · 2F 기술실 · 외부 실행형 19명</p>
+        <h1>에이전트 사무실 <span class="vtag">v3.9</span></h1>
+        <p>TESSIOS 반투명 2층 건물 · 4대 본부 지휘실 · 24시간 자율 로그 · 19명</p>
       </div>
     </div>
     <div class="topbar-right">
@@ -50,65 +50,51 @@
 
   <div class="stale hidden" id="staleBanner" role="status"></div>
 
-  <section class="hub" id="hub" aria-label="빠른 허브">
-    <article class="hcard tasks">
-      <div class="hhead"><span class="hicon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.4"/><path d="M9 4.5V3h6v1.5"/><path d="M8.6 10.2l1.5 1.5 2.6-2.7M8.6 15.4l1.5 1.5 2.6-2.7M15 10.6h1.4M15 15.8h1.4"/></svg>
-      </span><h3>Tasks</h3><span class="hcount" id="hubTaskCount">0</span></div>
-      <p class="hdesc">열린 안건과 오늘 할 일을 한눈에.</p>
-      <span class="hill" aria-hidden="true">
-        <svg viewBox="0 0 64 64"><rect x="11" y="14" width="30" height="38" rx="5" fill="#FBF9F1" stroke="#CBD7B5" stroke-width="1.6"/><rect x="19" y="9.5" width="14" height="7.5" rx="3.4" fill="#E3EBCE" stroke="#C4D2A9" stroke-width="1.2"/><path d="M17.5 26l3 3 5.5-6.2M17.5 35.5l3 3 5.5-6.2M17.5 45l3 3 5.5-6.2" stroke="#8CA368" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 27.6h7.5M29 37.1h7.5M29 46.6h5" stroke="#D9D3C4" stroke-width="2.2" stroke-linecap="round"/><path d="M43 48h14l-1.6 8.4a2 2 0 0 1-2 1.6h-6.8a2 2 0 0 1-2-1.6z" fill="#E6C79C"/><ellipse cx="50" cy="41" rx="5.2" ry="7.4" fill="#A8C97A"/><ellipse cx="55.4" cy="45.4" rx="3.4" ry="4.6" fill="#93B96A"/></svg>
-      </span>
-      <a class="hbtn" href="https://tessios.github.io/work-dashboard/" target="_blank" rel="noopener">View Tasks <span aria-hidden="true">→</span></a>
-    </article>
-
-    <article class="hcard focus" id="focusCard">
-      <div class="hhead"><span class="hicon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="13" r="7.2"/><path d="M12 9.6V13l2.3 1.5M9.4 3.2h5.2M12 3.2V5"/></svg>
-      </span><h3>Focus Timer</h3><button class="freset" id="focusReset" title="초기화" aria-label="타이머 초기화" hidden>↺</button></div>
-      <div class="ftime" id="focusTime">25:00</div>
-      <p class="hdesc" id="focusHint">one step at a time.</p>
-      <span class="hill" aria-hidden="true">
-        <svg viewBox="0 0 64 64"><rect x="26" y="10" width="12" height="6" rx="2.6" fill="#EFD39B"/><path d="M32 16v4" stroke="#E4C07C" stroke-width="3.4" stroke-linecap="round"/><circle cx="32" cy="37" r="16.5" fill="#FFF8E9" stroke="#E8C88E" stroke-width="2.2"/><circle cx="32" cy="37" r="1.9" fill="#B9832A"/><path d="M32 37V27.5" stroke="#C08F27" stroke-width="2.6" stroke-linecap="round"/><path d="M32 37l7 4.4" stroke="#C08F27" stroke-width="2.2" stroke-linecap="round"/><path d="M23 28.5a12 12 0 0 1 6-5" stroke="#F2DDB2" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-      </span>
-      <button class="hbtn solid" id="focusBtn">Start Focus <span aria-hidden="true">▸</span></button>
-    </article>
-
-    <article class="hcard notes">
-      <div class="hhead"><span class="hicon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h8.2l3.3 3.3v13.2a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14.5 3.6v3.4h3.4M8.8 11h6.4M8.8 14.4h6.4M8.8 17.8h3.8"/></svg>
-      </span><h3>Notes</h3><span class="hcount" id="hubNoteCount">—</span></div>
-      <p class="hdesc">회의록·녹음이 지식 노트로 쌓입니다.</p>
-      <span class="hill" aria-hidden="true">
-        <svg viewBox="0 0 64 64"><g transform="rotate(-7 28 32)"><rect x="12" y="13" width="29" height="38" rx="4.4" fill="#FCFAF3" stroke="#D3CBEA" stroke-width="1.6"/><path d="M18.5 21.5h16M18.5 28h16M18.5 34.5h10" stroke="#D8CFEC" stroke-width="2.2" stroke-linecap="round"/></g><path d="M41 44.5 51.5 25l5 2.9L46 47.5l-6.4 1.6z" fill="#DCD3F1" stroke="#B0A2CF" stroke-width="1.3" stroke-linejoin="round"/><path d="M45.2 41.5l5 2.9" stroke="#B0A2CF" stroke-width="1.2"/></svg>
-      </span>
-      <a class="hbtn" href="https://tessios.github.io/second-brain/" target="_blank" rel="noopener">Open Notes <span aria-hidden="true">→</span></a>
-    </article>
-
-    <article class="hcard meet" id="meetingCard">
-      <div class="hhead"><span class="hicon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 5.4h15.6v10.1H8.9L4.2 19.6V5.4z"/><path d="M7.8 9.1h8.4M7.8 12.3h5.4M13.6 12.3h2.6"/></svg>
-      </span><h3>Decisions</h3><span class="hcount" id="hubMeetingCount">0</span></div>
-      <p class="hdesc">최근 협업에서 정한 것과 다음 할 일.</p>
-      <span class="hill" aria-hidden="true">
-        <svg viewBox="0 0 64 64"><rect x="10" y="14" width="30" height="38" rx="4" fill="#FAF8F1" stroke="#CFC9B9" stroke-width="1.6"/><path d="M17 22h16M17 28.5h16M17 35h9" stroke="#D6D0C0" stroke-width="2.2" stroke-linecap="round"/><circle cx="41" cy="42" r="7.4" fill="#EDE9DD" stroke="#B9B2A1" stroke-width="1.5"/><path d="M41 38.4V42l2.6 1.7" stroke="#7A7466" stroke-width="1.8" fill="none" stroke-linecap="round"/><rect x="36" y="8.5" width="13" height="9" rx="2" fill="#E7E3D7" stroke="#C2BCAB" stroke-width="1.3"/><path d="M39 11.4h7M39 14.4h4.6" stroke="#A9A291" stroke-width="1.5" stroke-linecap="round"/></svg>
-      </span>
-      <div class="hbtns">
-        <button class="hbtn" id="meetingBtn">회의록 열기 <span aria-hidden="true">→</span></button>
-        <button class="hbtn ghost" id="cxOpen">토의 소집</button>
+  <section class="hq" id="hq" aria-labelledby="hqTitle">
+    <div class="hq-head">
+      <div class="hq-title">
+        <h2 id="hqTitle">지휘실 <em class="fchip">4대 본부</em> <em class="fchip live">24h</em></h2>
+        <p id="hqSub">본부별 오늘 처리·진행·대기 · 다음 마감 · 최근 산출물</p>
       </div>
-    </article>
+      <div class="hq-tools">
+        <button class="btn primary" id="cmdOpen">지시하기 <span aria-hidden="true">＋</span></button>
+      </div>
+    </div>
+    <div class="hq-grid" id="hqGrid"></div>
 
-    <article class="hcard ai">
-      <div class="hhead"><span class="hicon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.4h14a2 2 0 0 1 2 2v7.2a2 2 0 0 1-2 2H9.6L5.6 21v-3.4H5a2 2 0 0 1-2-2V8.4a2 2 0 0 1 2-2z"/><path d="M8.6 11.3h.01M12 11.3h.01M15.4 11.3h.01"/></svg>
-      </span><h3>AI Assistant</h3><span class="hcount" id="hubAiCount">0</span></div>
-      <p class="hdesc" id="hubAiDesc">레몬과 18명의 에이전트가 대기 중.</p>
-      <span class="hill" aria-hidden="true">
-        <svg viewBox="0 0 64 64"><path d="M18 32a14 14 0 0 1 28 0" stroke="#DDA79B" stroke-width="3.2" fill="none" stroke-linecap="round"/><rect x="13.5" y="30.5" width="6" height="10.5" rx="3" fill="#DDA79B"/><rect x="44.5" y="30.5" width="6" height="10.5" rx="3" fill="#DDA79B"/><circle cx="32" cy="35" r="15" fill="#FDECE5" stroke="#EBC4B8" stroke-width="1.7"/><circle cx="26" cy="34" r="2.3" fill="#7A4038"/><circle cx="38" cy="34" r="2.3" fill="#7A4038"/><path d="M27.5 41q4.5 3.4 9 0" stroke="#7A4038" stroke-width="1.9" fill="none" stroke-linecap="round"/><path d="M29 19.5q2.6-5 7.6-4.2" stroke="#9CB86E" stroke-width="2.3" fill="none" stroke-linecap="round"/><ellipse cx="38.6" cy="14.6" rx="2.6" ry="1.5" fill="#A8C97A" transform="rotate(-18 38.6 14.6)"/></svg>
-      </span>
-      <button class="hbtn" id="aiBtn">결재함으로 <span aria-hidden="true">→</span></button>
-    </article>
+    <div class="eng-head">
+      <h3>5대 AI 엔진</h3>
+      <p id="engSub">마지막 활동 기록 기준 · 실행 중 표시가 아닙니다</p>
+    </div>
+    <div class="engines" id="engineStrip" role="list" aria-label="5대 AI 엔진 상태"></div>
+
+    <div class="quick" id="quickBar">
+      <div class="qitem qfocus" id="focusCard">
+        <span class="qk">집중</span><b id="focusTime">25:00</b>
+        <button class="mini primary" id="focusBtn">시작 ▸</button>
+        <button class="mini" id="focusReset" hidden>↺</button>
+        <span class="qhint" id="focusHint">one step at a time.</span>
+      </div>
+      <a class="qitem" href="https://tessios.github.io/work-dashboard/" target="_blank" rel="noopener">업무 대시보드 <i aria-hidden="true">↗</i></a>
+      <a class="qitem" href="https://tessios.github.io/second-brain/" target="_blank" rel="noopener">노트 <i aria-hidden="true">↗</i></a>
+      <button class="qitem" id="meetingBtn">회의록</button>
+      <button class="qitem" id="cxOpen">기술 토의</button>
+    </div>
+  </section>
+
+  <section class="alog" id="alog" aria-labelledby="alogTitle">
+    <div class="alog-head">
+      <div class="alog-title">
+        <h2 id="alogTitle">내가 없는 동안 팀이 해놓은 일 <span class="pill" id="alogCount">0</span></h2>
+        <p id="alogSub">24시간 자율 로그 · 오늘과 어제 · 산출물은 바로 열립니다</p>
+      </div>
+      <div class="alog-tools">
+        <div class="alog-filters" id="alogFilter" role="group" aria-label="엔진·본부 필터"></div>
+        <button class="mini" id="alogMore" aria-expanded="false">모두 보기</button>
+      </div>
+    </div>
+    <ol class="alog-list" id="alogList"></ol>
+    <p class="alog-foot" id="alogFoot">레몬이 office-status.json의 <code>autonomous_log</code>에 남깁니다 · 공개용 일반화 데이터</p>
   </section>
 
   <section class="board" id="board" aria-labelledby="boardTitle">
@@ -300,22 +286,17 @@
   <a href="#top" class="tbtn on" data-nav="home">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.4v-5.4H9.4V20H5a1 1 0 0 1-1-1z"/></svg>
     <span>Home</span>
-  </a>
+  <a class="tbtn" href="#hq" data-nav="hq">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6M4 20h16"/></svg>
+    <span>지휘실</span>
+  <button class="tmid" id="tabLemon" aria-label="레몬 · 결재 대기함"><span class="tlemon">
+    <svg viewBox="0 0 40 40" width="26" height="26"><ellipse cx="20" cy="24" rx="12" ry="10.5" fill="#A8C97A"/><ellipse cx="13" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><ellipse cx="27" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><circle cx="16" cy="23" r="1.8" fill="#241F1A"/><circle cx="24" cy="23" r="1.8" fill="#241F1A"/><path d="M18.5 27.5q1.5 1.4 3 0" stroke="#241F1A" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="11" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/><ellipse cx="29" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/></svg>
   <a href="#stageWrap" class="tbtn" data-nav="office">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V7.5h9V20M13 20v-8.5h7V20M4 20h16"/><path d="M6.8 10.5h1.2M10 10.5h1.2M6.8 13.8h1.2M10 13.8h1.2M15.2 14.5h1.4M15.2 17.2h1.4"/></svg>
     <span>사무실</span>
-  </a>
-  <button class="tmid" id="tabLemon" aria-label="레몬 · 결재 대기함"><span class="tlemon">
-    <svg viewBox="0 0 40 40" width="26" height="26"><ellipse cx="20" cy="24" rx="12" ry="10.5" fill="#A8C97A"/><ellipse cx="13" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><ellipse cx="27" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><circle cx="16" cy="23" r="1.8" fill="#241F1A"/><circle cx="24" cy="23" r="1.8" fill="#241F1A"/><path d="M18.5 27.5q1.5 1.4 3 0" stroke="#241F1A" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="11" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/><ellipse cx="29" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/></svg>
-  </span></button>
-  <a class="tbtn" href="https://tessios.github.io/work-dashboard/" target="_blank" rel="noopener" data-nav="tasks">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="15" rx="2.4"/><path d="M8.8 10.2l1.5 1.5 2.5-2.6M8.8 15.2l1.5 1.5 2.5-2.6M14.6 10.8H16M14.6 15.8H16"/></svg>
-    <span>할 일</span>
-  </a>
-  <a class="tbtn" href="https://tessios.github.io/second-brain/" target="_blank" rel="noopener" data-nav="insights">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19.5V13M10 19.5V8M15 19.5v-4.5M20 19.5V5.5"/></svg>
-    <span>인사이트</span>
-  </a>
+  <button class="tbtn" id="tabLog" data-nav="log">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/><path d="M7 4.5L5 6.5M17 4.5l2 2"/></svg>
+    <span>24h 로그</span>
 </nav>
 
 <div class="sheet-bg hidden" id="sheetBg"></div>
@@ -442,6 +423,110 @@
       <button type="submit" form="cxForm" class="hbtn solid" id="cxRun">토의 소집</button>
       <button type="button" class="hbtn" id="cxCancel">닫기</button>
       <button type="button" class="mini hidden" id="cxNew">새로 소집</button>
+    </footer>
+  </section>
+</div>
+
+
+<div class="cmd-wrap hidden" id="cmdWrap">
+  <div class="cmd-bg" id="cmdBg"></div>
+  <section class="cmd-sheet" id="cmdSheet" role="dialog" aria-modal="true" aria-labelledby="cmdTitle">
+    <header class="cmd-head">
+      <div>
+        <h3 id="cmdTitle">업무 지시</h3>
+        <p>유형을 고르면 필요한 칸만 열립니다. 접수는 비공개 저장소의 이슈로 남고, 실행과 결과 보고는 레몬이 맡습니다.</p>
+      </div>
+      <button class="sheet-close" id="cmdClose" aria-label="닫기">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </header>
+
+    <div class="cmd-tabs" role="tablist" aria-label="지시 유형" id="cmdTabs">
+      <button role="tab" type="button" data-type="council" aria-selected="true">① 기술 토의</button>
+      <button role="tab" type="button" data-type="report" aria-selected="false">② 녹음→보고서</button>
+      <button role="tab" type="button" data-type="device" aria-selected="false">③ 태블릿 실행</button>
+      <button role="tab" type="button" data-type="pipeline" aria-selected="false">④ 공모·수입</button>
+    </div>
+
+    <form id="cmdForm" novalidate>
+      <div class="cmd-pane" data-pane="council">
+        <p class="cmd-note">GPT와 제미나이가 서로 의견을 주고받는 기술 토의는 기존 소집 창에서 주제·보고서·참여 AI를 정합니다. 결과는 회의록에 <b>[교차검증 체크]</b>와 함께 쌓입니다.</p>
+        <button type="button" class="btn primary" id="cmdCouncilGo">기술 토의 소집 창 열기 <span aria-hidden="true">→</span></button>
+      </div>
+
+      <div class="cmd-pane hidden" data-pane="report">
+        <label class="cmd-field"><span class="cmd-lab">전사문 또는 녹음 링크 <em>필수</em></span>
+          <textarea id="cmdReportSrc" rows="5" maxlength="6000" placeholder="전사문을 붙여넣거나, 녹음 파일을 올린 드라이브 링크를 넣어 주세요."></textarea>
+        </label>
+        <div class="cmd-row">
+          <label class="cmd-field"><span class="cmd-lab">보고서 종류</span>
+            <select id="cmdReportKind">
+              <option>검사·시험 보고서</option><option>회의록</option><option>기술 검토서</option><option>요약 노트</option>
+            </select>
+          </label>
+          <label class="cmd-field"><span class="cmd-lab">결과물 형식</span>
+            <select id="cmdReportFormat"><option>초안 문서</option><option>한 장 요약</option><option>슬라이드</option></select>
+          </label>
+        </div>
+        <div class="cmd-row">
+          <label class="cmd-field"><span class="cmd-lab">대상·범위</span>
+            <input id="cmdReportTarget" maxlength="80" placeholder="예: 배관 용접 검사 3건 · 12/10 회의">
+          </label>
+          <label class="cmd-field"><span class="cmd-lab">원하는 때</span>
+            <input id="cmdReportDue" type="date">
+          </label>
+        </div>
+      </div>
+
+      <div class="cmd-pane hidden" data-pane="device">
+        <div class="cmd-row">
+          <label class="cmd-field"><span class="cmd-lab">대상 앱</span>
+            <select id="cmdDevApp"><option value="vooy">부이 — 일상 실행</option><option value="keyring">키링 — 전화·웹 실행</option></select>
+          </label>
+          <label class="cmd-field"><span class="cmd-lab">언제</span>
+            <input id="cmdDevWhen" maxlength="40" placeholder="예: 지금 · 오늘 20:00">
+          </label>
+        </div>
+        <label class="cmd-field"><span class="cmd-lab">시킬 일 <em>필수</em></span>
+          <textarea id="cmdDevTask" rows="4" maxlength="1200" placeholder="예: 송도 저녁 7시 2명 예약 가능한 곳 3곳 찾아줘."></textarea>
+        </label>
+        <label class="cmd-check"><input type="checkbox" id="cmdDevCheck" checked><span><b>결과 확인을 꼭 남깁니다</b><i>앱은 공개 API가 없어, 사무실은 실행 요청과 확인 결과만 기록합니다.</i></span></label>
+      </div>
+
+      <div class="cmd-pane hidden" data-pane="pipeline">
+        <div class="cmd-row">
+          <label class="cmd-field"><span class="cmd-lab">본부</span>
+            <select id="cmdPipeDiv"><option value="contest">공모 응모</option><option value="revenue">수입 파이프라인</option><option value="media">비디오·만화</option><option value="tech">기술</option></select>
+          </label>
+          <label class="cmd-field"><span class="cmd-lab">마감</span><input id="cmdPipeDue" type="date"></label>
+        </div>
+        <label class="cmd-field"><span class="cmd-lab">실행 목표 <em>필수</em></span>
+          <input id="cmdPipeGoal" maxlength="90" placeholder="예: 연말 공모전 1건 더 찾아 1안까지">
+        </label>
+        <div class="cmd-row">
+          <label class="cmd-field"><span class="cmd-lab">참고 링크</span><input id="cmdPipeRef" type="url" maxlength="300" placeholder="https://"></label>
+          <label class="cmd-field"><span class="cmd-lab">원하는 산출물</span><input id="cmdPipeOut" maxlength="80" placeholder="예: 제안서 초안 · 시안 1컷"></label>
+        </div>
+      </div>
+
+      <details class="cmd-pat" id="cmdPat">
+        <summary><span>GitHub 토큰</span><em id="cmdPatState">설정 안 됨</em></summary>
+        <div class="cmd-patbody">
+          <p class="cmd-token">비공개 저장소 <code>pickle-mac-control</code>의 Issues Read/Write 하나만 쓰는 세분화 토큰입니다. 이 브라우저에만 저장하고, 저장소·서버로 보내지 않습니다. 기술 토의와 같은 토큰을 씁니다.</p>
+          <div class="cmd-patrow">
+            <input id="cmdPatInput" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+            <button type="button" class="mini primary" id="cmdPatSave">저장</button>
+            <button type="button" class="mini" id="cmdPatClear">삭제</button>
+          </div>
+        </div>
+      </details>
+      <p class="cmd-msg hidden" id="cmdMsg" role="alert"></p>
+      <p class="cmd-token" id="cmdToken"></p>
+    </form>
+
+    <footer class="cmd-foot">
+      <button type="submit" form="cmdForm" class="btn primary" id="cmdSubmit">접수</button>
+      <button type="button" class="btn" id="cmdCancel">닫기</button>
     </footer>
   </section>
 </div>

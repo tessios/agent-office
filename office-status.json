@@ -1,9 +1,9 @@
 {
   "meta": {
     "app": "에이전트 사무실",
-    "version": "v3.8",
+    "version": "v3.9",
     "floor": "TESSIOS 반투명 2층 건물",
-    "updated_at": "2026-12-11T21:10:00+09:00",
+    "updated_at": "2026-12-11T21:43:12+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지. 프로젝트 두뇌는 숫자·일반 라벨만.",
@@ -23,7 +23,7 @@
         "rooms": "웹앱·검사 플랫폼·파이프라인·자동화·QA·배포·창작 스튜디오·카피"
       }
     ],
-    "schema_version": 4,
+    "schema_version": 5,
     "features": [
       "roundtable",
       "3d-building",
@@ -37,7 +37,12 @@
       "donut-board",
       "tech-room",
       "ack-issue",
-      "external-action"
+      "external-action",
+      "divisions",
+      "engines",
+      "autonomous-log",
+      "command-center",
+      "approval-revision"
     ]
   },
   "agents": [
@@ -57,9 +62,7 @@
       "log": [
         "실모델 Flash-Lite 검증 · 평가셋 85%",
         "결함 6건 수정 · pytest 52/52",
-        "Gumroad 1호 구성 유지",
-        "실모델 Flash-Lite 검증 · 평가셋 85%",
-        "결함 6건 수정 · pytest 52/52"
+        "Gumroad 1호 구성 유지"
       ],
       "level": 13,
       "xp": 33,
@@ -72,16 +75,16 @@
       "room": "미디어·검토실",
       "role": "이미지 · 영상 · 교차 검토",
       "state": "working",
-      "task": "스레드 2건·영문 글 검수 · 교차검증",
-      "ctx_pct": 36,
+      "task": "v3.9 교차검토 · 「같이 앉자」 접수",
+      "ctx_pct": 39,
       "compactions": 3,
       "model": "Gemini Pro",
       "account_alias": "업무",
-      "last_active": "2026-12-11T15:39:55+09:00",
+      "last_active": "2026-12-11T21:43:12+09:00",
       "log": [
-        "WPS 2T·시편 두께 교차검증",
-        "스레드 문안 검수",
-        "영문 호텔 글 검수",
+        "v3.9 설계 교차검토",
+        "자막 싱크 재교정",
+        "라인 6세트 판매 개시",
         "WPS 2T·시편 두께 교차검증",
         "스레드 문안 검수"
       ],
@@ -96,16 +99,16 @@
       "room": "총괄실",
       "role": "조율 · 브리핑 · 결재 상신",
       "state": "working",
-      "task": "국가시범도시 접수 확인 · 강교 시방서 마감 정리",
-      "ctx_pct": 57,
+      "task": "v3.9 지휘실 구현 · 결재함 정리",
+      "ctx_pct": 58,
       "compactions": 4,
       "model": "Lemon Core",
       "account_alias": "기본",
-      "last_active": "2026-12-11T15:39:55+09:00",
+      "last_active": "2026-12-11T21:43:12+09:00",
       "log": [
-        "국가시범도시 최종 제출(AI26-I-4494)",
-        "공공기관 설문 11건 제출",
-        "사무실 v3.7 보드·기술실 검수",
+        "v3.9 4대 본부·24h 로그 구현",
+        "캠코 접수 확인",
+        "지시창 4유형 연결",
         "국가시범도시 최종 제출(AI26-I-4494)",
         "공공기관 설문 11건 제출"
       ],
@@ -127,8 +130,6 @@
       "account_alias": "가족",
       "last_active": "2026-12-11T15:39:55+09:00",
       "log": [
-        "가족 데이터 2GB 지급 유지",
-        "가족 데이터 2GB 지급 유지",
         "가족 데이터 2GB 지급 유지",
         "가족 데이터 2GB 지급·반영 확인",
         "연말 점심 후보 2곳 시간 확인"
@@ -154,9 +155,7 @@
       "log": [
         "계란 글 티스토리 임시저장(seq162)",
         "스레드 2건 게시 완료",
-        "ASME·WPS 임시저장 2편",
-        "계란 글 티스토리 임시저장(seq162)",
-        "스레드 2건 게시 완료"
+        "ASME·WPS 임시저장 2편"
       ],
       "level": 11,
       "xp": 558,
@@ -178,9 +177,7 @@
       "log": [
         "리뷰노트 신규 10건 응모",
         "스노킬·AI 글라스 응모",
-        "무신사 수령 확인·후기 작성",
-        "리뷰노트 신규 10건 응모",
-        "스노킬·AI 글라스 응모"
+        "무신사 수령 확인·후기 작성"
       ],
       "level": 9,
       "xp": 270,
@@ -200,10 +197,6 @@
       "account_alias": "개인",
       "last_active": "2026-12-11T15:39:55+09:00",
       "log": [
-        "12월 녹음 전사 확인 유지",
-        "12월 녹음 전사 확인 유지",
-        "12월 녹음 전사 확인 유지",
-        "12월 녹음 전사 확인 유지",
         "12월 녹음 전사 확인 유지"
       ],
       "level": 10,
@@ -224,10 +217,6 @@
       "account_alias": "업무",
       "last_active": "2026-12-11T15:39:55+09:00",
       "log": [
-        "주간 수집 전환 유지",
-        "주간 수집 전환 유지",
-        "주간 수집 전환 유지",
-        "주간 수집 전환 유지",
         "주간 수집 전환 유지"
       ],
       "level": 8,
@@ -250,9 +239,7 @@
       "log": [
         "러너 순차 실행 유지",
         "탭 10개 이하 유지",
-        "설문 11건 자동화 확인",
-        "러너 순차 실행 유지",
-        "탭 10개 이하 유지"
+        "설문 11건 자동화 확인"
       ],
       "level": 9,
       "xp": 201,
@@ -265,17 +252,17 @@
       "room": "웹앱실",
       "role": "웹앱 · 대시보드 · 정적 배포",
       "state": "working",
-      "task": "사무실 v3.7 배포 완료 · 2F 현황판 정합",
-      "ctx_pct": 58,
-      "compactions": 3,
+      "task": "사무실 v3.9 — 지휘실·24h 로그 배포",
+      "ctx_pct": 62,
+      "compactions": 4,
       "model": "App Builder",
       "account_alias": "업무",
-      "last_active": "2026-12-11T15:48:18+09:00",
+      "last_active": "2026-12-11T21:43:12+09:00",
       "log": [
+        "4대 본부 카드 구현",
+        "24h 자율 로그 구현",
+        "수정 요청 이슈 연결",
         "v3.7 도넛·기술실 배포·검증",
-        "보드·도넛 렌더 구현",
-        "2F 기술실 현황판 구현",
-        "세컨브레인 파일 첨부 배포",
         "보드·도넛 렌더 구현"
       ],
       "level": 11,
@@ -296,10 +283,6 @@
       "account_alias": "개인",
       "last_active": "2026-12-11T15:39:55+09:00",
       "log": [
-        "가족 DB 정상·API 응답 유지",
-        "가족 DB 정상·API 응답 유지",
-        "가족 DB 정상·API 응답 유지",
-        "가족 DB 정상·API 응답 유지",
         "가족 DB 정상·API 응답 유지"
       ],
       "level": 9,
@@ -322,9 +305,7 @@
       "log": [
         "WPS·PQR QW-451.1 교정",
         "ASME B31.3-2026 조항 교정",
-        "익명화 점검 통과",
-        "WPS·PQR QW-451.1 교정",
-        "ASME B31.3-2026 조항 교정"
+        "익명화 점검 통과"
       ],
       "level": 10,
       "xp": 131,
@@ -344,10 +325,6 @@
       "account_alias": "업무",
       "last_active": "2026-12-11T15:39:55+09:00",
       "log": [
-        "세그먼트 개정 보류 유지",
-        "세그먼트 개정 보류 유지",
-        "세그먼트 개정 보류 유지",
-        "세그먼트 개정 보류 유지",
         "세그먼트 개정 보류 유지"
       ],
       "level": 11,
@@ -361,16 +338,16 @@
       "room": "릴리스실",
       "role": "Pages 배포 · 버전·롤백 · 배포 전 권한 감사",
       "state": "working",
-      "task": "사무실 v3.7 실서버 검증 완료",
-      "ctx_pct": 33,
+      "task": "사무실 v3.9 라이브 검증",
+      "ctx_pct": 34,
       "compactions": 2,
       "model": "Shipper",
       "account_alias": "업무",
-      "last_active": "2026-12-11T15:48:18+09:00",
+      "last_active": "2026-12-11T21:43:12+09:00",
       "log": [
+        "데스크톱·390px 스크린샷",
+        "콘솔 에러 0 확인",
         "데스크톱·390px 콘솔 0건",
-        "Pages 반영·캐시 버스팅",
-        "데스크톱·390px 확인",
         "Pages 반영·캐시 버스팅",
         "데스크톱·390px 확인"
       ],
@@ -392,10 +369,6 @@
       "account_alias": "업무",
       "last_active": "2026-12-11T15:39:55+09:00",
       "log": [
-        "1부 수정 대기 유지",
-        "1부 수정 대기 유지",
-        "1부 수정 대기 유지",
-        "1부 수정 대기 유지",
         "1부 수정 대기 유지"
       ],
       "brain": {
@@ -435,8 +408,6 @@
       "log": [
         "뽑시 5화 스레드 게시",
         "먹짱이 1화 4컷 기획",
-        "뽑시 5화 스레드 게시",
-        "먹짱이 1화 4컷 기획",
         "뽑시 8화 3채널 마감"
       ],
       "brain": {
@@ -466,19 +437,18 @@
       "name": "GPT",
       "room": "창작 스튜디오 · 카피 데스크",
       "role": "카피·후킹 문안 · 말맛 다듬기",
-      "state": "idle",
-      "task": "품질마블 오프닝 문안·태그",
-      "ctx_pct": 16,
-      "compactions": 0,
+      "state": "working",
+      "task": "v3.9 설계 · 품질마블 18미션",
+      "ctx_pct": 18,
+      "compactions": 1,
       "model": "GPT",
       "account_alias": "개인",
-      "last_active": "2026-12-11T15:39:55+09:00",
+      "last_active": "2026-12-11T21:43:12+09:00",
       "log": [
+        "v3.9 정보구조·스키마 설계",
+        "품질마블 18미션 일괄 제작",
         "품질마블 오프닝 프롬프트 정리",
-        "클립·핀 문안 검수",
-        "품질마블 오프닝 프롬프트 정리",
-        "클립·핀 문안 검수",
-        "클립 제목·태그 문안"
+        "클립·핀 문안 검수"
       ],
       "level": 1,
       "xp": 35,
@@ -491,20 +461,22 @@
       "room": "생활지원 데스크",
       "role": "일상 실행 대행 · 식당·장보기·약속 준비",
       "state": "idle",
-      "task": "로그인 완료 · 다음 요청 대기",
-      "ctx_pct": 0,
+      "task": "태블릿 로그인 완료 · 첫 지시 대기",
+      "ctx_pct": 4,
       "compactions": 0,
       "model": "vooy 1.5.17 (폐쇄형 앱)",
       "account_alias": "개인",
-      "last_active": "2026-12-11T21:10:00+09:00",
+      "last_active": "2026-12-11T21:43:12+09:00",
       "log": [
+        "본인인증 없이 메인 진입",
+        "지시 대기",
         "태블릿 설치 완료 · 1.5.17",
         "Google 계정 로그인 완료 · 메인 채팅 진입",
         "식당·장보기·약속 요청 대기"
       ],
       "level": 1,
       "xp": 0,
-      "xp_next": 100,
+      "xp_next": 60,
       "externalAgent": {
         "appName": "vooy (부이)",
         "package": "com.vooy.mobile",
@@ -512,12 +484,12 @@
         "device": "태블릿 SM-P610 (ADB 무선 연결)",
         "installedVersion": "1.5.17",
         "installedAt": "2026-12-11T20:14:50+09:00",
-        "lastSyncAt": "2026-12-11T21:10:00+09:00",
+        "lastSyncAt": "2026-12-11T20:50:00+09:00",
         "staleAfterMin": 30,
-        "lastAction": "Google 로그인·메인 화면 확인",
-        "lastActionAt": "2026-12-11T21:10:00+09:00",
+        "lastAction": "태블릿 앱 로그인 확인",
+        "lastActionAt": "2026-12-11T20:50:00+09:00",
         "pendingCount": 0,
-        "executionStatus": "unverified",
+        "executionStatus": "confirmed",
         "confirmationRequired": false,
         "lastResult": null
       }
@@ -529,20 +501,22 @@
       "room": "실행대행 데스크",
       "role": "전화·웹 실행 대행 · 예약·문의·예매·해지",
       "state": "idle",
-      "task": "카카오 로그인 완료 · 실행 요청 대기",
-      "ctx_pct": 0,
+      "task": "태블릿 로그인 완료 · 첫 지시 대기",
+      "ctx_pct": 4,
       "compactions": 0,
       "model": "키링 1.8.0 (폐쇄형 앱)",
       "account_alias": "개인",
-      "last_active": "2026-12-11T21:10:00+09:00",
+      "last_active": "2026-12-11T21:43:12+09:00",
       "log": [
+        "카카오 로그인 완료",
+        "지시 대기",
         "태블릿 설치 완료 · 1.8.0",
         "카카오 로그인 완료 · 메인 화면 진입",
         "결제·해지 전 사용자 승인 원칙 기록"
       ],
       "level": 1,
       "xp": 0,
-      "xp_next": 100,
+      "xp_next": 60,
       "externalAgent": {
         "appName": "키링 (Keyring)",
         "package": "com.ilevit.pmf.pepper",
@@ -550,12 +524,12 @@
         "device": "태블릿 SM-P610 (ADB 무선 연결)",
         "installedVersion": "1.8.0",
         "installedAt": "2026-12-11T20:15:54+09:00",
-        "lastSyncAt": "2026-12-11T21:10:00+09:00",
+        "lastSyncAt": "2026-12-11T20:50:00+09:00",
         "staleAfterMin": 30,
-        "lastAction": "카카오 로그인·메인 화면 확인",
-        "lastActionAt": "2026-12-11T21:10:00+09:00",
+        "lastAction": "태블릿 앱 로그인 확인",
+        "lastActionAt": "2026-12-11T20:50:00+09:00",
         "pendingCount": 0,
-        "executionStatus": "unverified",
+        "executionStatus": "confirmed",
         "confirmationRequired": true,
         "lastResult": null
       }
@@ -1378,7 +1352,7 @@
   "board": {
     "date": "2026-12-11",
     "label": "12/11 오후 업무 현황",
-    "note": "12/11 15:20 기준 · 도넛 조각이나 범례를 누르면 아래 목록이 걸러집니다",
+    "note": "12/11 21:43 기준 · 도넛 조각이나 범례를 누르면 아래 목록이 걸러집니다",
     "items": [
       {
         "id": "B-0c9f10",
@@ -1614,6 +1588,116 @@
         "date": "2026-12-11",
         "note": "사용처 결정",
         "ap": "TD-17073d"
+      },
+      {
+        "id": "B-v39k",
+        "title": "에이전트 사무실 v3.9 — 4대 본부 지휘실·24h 로그 배포",
+        "status": "done",
+        "area": "quality",
+        "who": "apps",
+        "at": "21:30",
+        "date": "2026-12-11",
+        "note": "ChatGPT 설계 · 제미나이 교차검토"
+      },
+      {
+        "id": "B-v39h",
+        "title": "뽑시 8화 3채널 발행",
+        "status": "done",
+        "area": "content",
+        "who": "blog",
+        "at": "20:30",
+        "date": "2026-12-11",
+        "note": "네이버·티스토리·스레드"
+      },
+      {
+        "id": "B-v39g",
+        "title": "제우스 「윤나미」 45 만화 최종 응모",
+        "status": "done",
+        "area": "contest",
+        "who": "webtoon",
+        "at": "20:15",
+        "date": "2026-12-11",
+        "note": "연동 해결 후 재묶음"
+      },
+      {
+        "id": "B-v39f",
+        "title": "라인 이모티콘 6세트 판매 개시",
+        "status": "done",
+        "area": "content",
+        "who": "webtoon",
+        "at": "19:52",
+        "date": "2026-12-11",
+        "note": "스토어 오픈"
+      },
+      {
+        "id": "B-v39i",
+        "title": "무신사 파인 가든 포토후기 완료",
+        "status": "done",
+        "area": "life",
+        "who": "reviews",
+        "at": "19:31",
+        "date": "2026-12-11",
+        "note": "3단 6건은 12/15"
+      },
+      {
+        "id": "B-v39c",
+        "title": "캠코 「다시, 가게」 명칭 공모 제출",
+        "status": "done",
+        "area": "contest",
+        "who": "lemon",
+        "at": "18:47",
+        "date": "2026-12-11",
+        "note": "연말 누적 9건"
+      },
+      {
+        "id": "B-v39a",
+        "title": "티스토리 /400·/403 기술 글 공개",
+        "status": "done",
+        "area": "quality",
+        "who": "qa",
+        "at": "18:45",
+        "date": "2026-12-11",
+        "note": "ASME 개정 · WPS PQR"
+      },
+      {
+        "id": "B-v39e",
+        "title": "「같이 앉자」 1080p 본편·자막 교정·접수",
+        "status": "done",
+        "area": "content",
+        "who": "gemini",
+        "at": "17:46",
+        "date": "2026-12-11",
+        "note": "본편·숏폼 접수"
+      },
+      {
+        "id": "B-v39b",
+        "title": "티스토리 /401 영문·/402 계란 글 공개",
+        "status": "done",
+        "area": "content",
+        "who": "blog",
+        "at": "16:30",
+        "date": "2026-12-11",
+        "note": "영문 기술 + 생활"
+      },
+      {
+        "id": "B-v39d",
+        "title": "경찰청 인권 슬로건 1안 제출",
+        "status": "done",
+        "area": "contest",
+        "who": "lemon",
+        "at": "09:43",
+        "date": "2026-12-11",
+        "note": "근거 문장 포함"
+      },
+      {
+        "id": "B-v39j",
+        "title": "어도비 스톡 7건 수락",
+        "status": "done",
+        "area": "content",
+        "who": "gemini",
+        "at": "09:00",
+        "date": "2026-12-11",
+        "note": "불합격 0"
       }
     ],
     "statuses": [
@@ -1942,5 +2026,551 @@
         "ok": false
       }
     ]
-  }
+  },
+  "artifacts": [
+    {
+      "id": "ART-403",
+      "title": "WPS PQR 검토 체크리스트 — 제작 전 걸러야 할 5가지 함정",
+      "url": "https://engineernest.tistory.com/403",
+      "kind": "blog",
+      "division_id": "tech",
+      "engine_id": "qa",
+      "created_at": "2026-12-11T16:36:00+09:00"
+    },
+    {
+      "id": "ART-402",
+      "title": "계란 콜레스테롤, 하루 몇 개까지 괜찮을까",
+      "url": "https://engineernest.tistory.com/402",
+      "kind": "blog",
+      "division_id": "revenue",
+      "engine_id": "master",
+      "created_at": "2026-12-11T16:30:00+09:00"
+    },
+    {
+      "id": "ART-401",
+      "title": "ASME B31.3-2026 Changes: Ten Clauses an Inspector Checks First",
+      "url": "https://engineernest.tistory.com/401",
+      "kind": "blog",
+      "division_id": "tech",
+      "engine_id": "claude",
+      "created_at": "2026-12-11T16:29:00+09:00"
+    },
+    {
+      "id": "ART-400",
+      "title": "ASME B31.3-2026 개정, 검사원이 먼저 볼 10개 조항",
+      "url": "https://engineernest.tistory.com/400",
+      "kind": "blog",
+      "division_id": "tech",
+      "engine_id": "qa",
+      "created_at": "2026-12-11T15:33:00+09:00"
+    },
+    {
+      "id": "ART-399",
+      "title": "PWHT review checklist: Three Traps That Pass Document Review",
+      "url": "https://engineernest.tistory.com/399",
+      "kind": "blog",
+      "division_id": "tech",
+      "engine_id": "qa",
+      "created_at": "2026-12-10T18:45:00+09:00"
+    },
+    {
+      "id": "ART-397",
+      "title": "중2 딸은 12월에 반바지, 7월에 긴바지",
+      "url": "https://engineernest.tistory.com/397",
+      "kind": "blog",
+      "division_id": "revenue",
+      "engine_id": "blog",
+      "created_at": "2026-12-10T18:25:00+09:00"
+    },
+    {
+      "id": "ART-396",
+      "title": "Hotels Near Songdo Convensia 2026: Six That Walk",
+      "url": "https://engineernest.tistory.com/396",
+      "kind": "blog",
+      "division_id": "revenue",
+      "engine_id": "blog",
+      "created_at": "2026-12-10T10:08:00+09:00"
+    },
+    {
+      "id": "ART-OFFICE",
+      "title": "에이전트 사무실 v3.9",
+      "url": "https://tessios.github.io/agent-office/",
+      "kind": "miniapp",
+      "division_id": "tech",
+      "engine_id": "apps",
+      "created_at": "2026-12-11T21:43:12+09:00"
+    },
+    {
+      "id": "ART-SB",
+      "title": "세컨드 브레인 — 메모·녹음 지식 그래프",
+      "url": "https://tessios.github.io/second-brain/",
+      "kind": "miniapp",
+      "division_id": "tech",
+      "engine_id": "apps",
+      "created_at": "2026-12-11T13:40:00+09:00"
+    },
+    {
+      "id": "ART-WD",
+      "title": "업무 대시보드 — 완료·진행·액션 필요",
+      "url": "https://tessios.github.io/work-dashboard/",
+      "kind": "miniapp",
+      "division_id": "revenue",
+      "engine_id": "apps",
+      "created_at": "2026-12-11T07:30:00+09:00"
+    },
+    {
+      "id": "ART-GH",
+      "title": "GitHub — tessios/agent-office",
+      "url": "https://github.com/tessios/agent-office",
+      "kind": "github",
+      "division_id": "tech",
+      "engine_id": "apps",
+      "created_at": "2026-12-11T21:43:12+09:00"
+    }
+  ],
+  "autonomous_log": [
+    {
+      "id": "LG-1211-19",
+      "title": "에이전트 사무실 v3.9 지휘실 구현",
+      "summary": "4대 본부·5대 엔진·24h 로그·지시창 4유형을 ChatGPT 설계와 제미나이 교차검토로 붙였습니다.",
+      "occurred_at": "2026-12-11T21:10:00+09:00",
+      "division_id": "tech",
+      "engine_id": "gemini",
+      "agent_id": "apps",
+      "artifact_ids": [
+        "ART-OFFICE",
+        "ART-GH"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "LG-1211-18",
+      "title": "부이·키링 태블릿 로그인 완료",
+      "summary": "두 앱 모두 본인인증 없이 메인 화면까지 들어왔습니다. 이제 지시만 남았습니다.",
+      "occurred_at": "2026-12-11T20:50:00+09:00",
+      "division_id": "media",
+      "engine_id": null,
+      "agent_id": "lemon",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1211-17",
+      "title": "뽑시 8화 3채널 발행 완료",
+      "summary": "네이버·티스토리·스레드에 같은 화로 올리고, 첫 댓글에만 링크를 달았습니다.",
+      "occurred_at": "2026-12-11T20:30:00+09:00",
+      "division_id": "media",
+      "engine_id": null,
+      "agent_id": "blog",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1211-16",
+      "title": "제우스 「윤나미」 45 만화 최종 응모",
+      "summary": "연동이 풀린 뒤 4컷을 다시 묶어 응모까지 마쳤습니다.",
+      "occurred_at": "2026-12-11T20:15:00+09:00",
+      "division_id": "media",
+      "engine_id": "gemini",
+      "agent_id": "webtoon",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1211-15",
+      "title": "라인 이모티콘 6세트 판매 개시",
+      "summary": "심사를 통과한 6세트가 스토어에 올라갔습니다. 태국·이모지 쪽 다음 시안도 착수했습니다.",
+      "occurred_at": "2026-12-11T19:52:00+09:00",
+      "division_id": "media",
+      "engine_id": "gemini",
+      "agent_id": "webtoon",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1211-14",
+      "title": "무신사 파인 가든 후기 완료",
+      "summary": "사진·피부정보 조건을 채워 후기를 올렸습니다. 3단 옵션 6건은 12/15로 남았습니다.",
+      "occurred_at": "2026-12-11T19:31:00+09:00",
+      "division_id": "revenue",
+      "engine_id": null,
+      "agent_id": "reviews",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1211-13",
+      "title": "핀터레스트 4핀 발행",
+      "summary": "/400·/403·뽑시 8화로 들어오는 검색 유입을 만들었습니다.",
+      "occurred_at": "2026-12-11T18:52:00+09:00",
+      "division_id": "revenue",
+      "engine_id": null,
+      "agent_id": "blog",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1211-12",
+      "title": "캠코 「다시, 가게」 명칭 공모 제출",
+      "summary": "연말 공모전 누적이 9건이 됐습니다. 접수 확인증을 받아 두었습니다.",
+      "occurred_at": "2026-12-11T18:47:00+09:00",
+      "division_id": "contest",
+      "engine_id": null,
+      "agent_id": "lemon",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1211-11",
+      "title": "티스토리 국문 2편 공개",
+      "summary": "/400 ASME 개정과 /403 WPS PQR 체크리스트를 같은 날 올렸습니다.",
+      "occurred_at": "2026-12-11T18:45:00+09:00",
+      "division_id": "tech",
+      "engine_id": null,
+      "agent_id": "qa",
+      "artifact_ids": [
+        "ART-400",
+        "ART-403"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "LG-1211-09b",
+      "title": "계란 콜레스테롤 글 공개",
+      "summary": "/402 — 한 달 실험 데이터로 정리한 생활 글을 올렸습니다.",
+      "occurred_at": "2026-12-11T16:30:00+09:00",
+      "division_id": "revenue",
+      "engine_id": null,
+      "agent_id": "blog",
+      "artifact_ids": [
+        "ART-402"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "LG-1211-09a",
+      "title": "ASME B31.3-2026 영문판 공개",
+      "summary": "/401 — 국문 /400에 이어 영문으로 같은 개정을 정리했습니다.",
+      "occurred_at": "2026-12-11T16:29:00+09:00",
+      "division_id": "tech",
+      "engine_id": null,
+      "agent_id": "qa",
+      "artifact_ids": [
+        "ART-401"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "LG-1211-10",
+      "title": "「같이 앉자」 1080p 본편·자막 교정·접수",
+      "summary": "자막 싱크를 다시 맞춰 본편과 숏폼을 함께 접수했습니다.",
+      "occurred_at": "2026-12-11T17:46:00+09:00",
+      "division_id": "media",
+      "engine_id": "gemini",
+      "agent_id": "lemon",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1211-08",
+      "title": "에이전트 사무실 v3.7 배포",
+      "summary": "업무 도넛과 2F 기술실 현황판을 라이브에 올렸습니다.",
+      "occurred_at": "2026-12-11T16:02:00+09:00",
+      "division_id": "tech",
+      "engine_id": null,
+      "agent_id": "apps",
+      "artifact_ids": [
+        "ART-OFFICE"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "LG-1211-07",
+      "title": "스레드 2건 게시",
+      "summary": "뽑시와 계란 글로 보내는 2건을 사람 속도로 올렸습니다.",
+      "occurred_at": "2026-12-11T15:06:00+09:00",
+      "division_id": "revenue",
+      "engine_id": null,
+      "agent_id": "blog",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1211-06",
+      "title": "세컨브레인 파일 첨부·메모 연동 배포",
+      "summary": "녹음·메모에 파일을 붙이고 검색에 걸리게 연결했습니다.",
+      "occurred_at": "2026-12-11T13:40:00+09:00",
+      "division_id": "tech",
+      "engine_id": "claude",
+      "agent_id": "apps",
+      "artifact_ids": [
+        "ART-SB"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "LG-1211-05",
+      "title": "국가시범도시 AI 아이디어 최종 제출",
+      "summary": "접수번호 AI26-I-4494로 마감 전에 올렸습니다.",
+      "occurred_at": "2026-12-11T13:07:00+09:00",
+      "division_id": "contest",
+      "engine_id": null,
+      "agent_id": "lemon",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1211-04",
+      "title": "경찰청 인권 슬로건 1안 제출",
+      "summary": "심사용 1안과 근거 문장을 함께 냈습니다.",
+      "occurred_at": "2026-12-11T09:43:00+09:00",
+      "division_id": "contest",
+      "engine_id": null,
+      "agent_id": "lemon",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1211-03",
+      "title": "어도비 스톡 7건 수락",
+      "summary": "불합격 0건. A안 2차 10컷은 다음 몫으로 남겼습니다.",
+      "occurred_at": "2026-12-11T09:00:00+09:00",
+      "division_id": "revenue",
+      "engine_id": "gemini",
+      "agent_id": "runner",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1210-07",
+      "title": "계란·콜레스테롤 글 임시저장",
+      "summary": "다음 날 발행으로 넘기고 초안을 잠가 두었습니다.",
+      "occurred_at": "2026-12-10T23:58:00+09:00",
+      "division_id": "revenue",
+      "engine_id": null,
+      "agent_id": "blog",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1210-06",
+      "title": "쿠팡 이불 포토리뷰 + 동영상 첨부",
+      "summary": "사진과 19.8초 영상을 붙여 12/21 마감을 채웠습니다.",
+      "occurred_at": "2026-12-10T23:07:00+09:00",
+      "division_id": "revenue",
+      "engine_id": null,
+      "agent_id": "reviews",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1210-05",
+      "title": "수익형 네이버 클립 1편 업로드",
+      "summary": "34.6초 세로 클립으로 올렸습니다.",
+      "occurred_at": "2026-12-10T22:22:00+09:00",
+      "division_id": "media",
+      "engine_id": "gemini",
+      "agent_id": "runner",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1210-04",
+      "title": "KDP 접고 블로그·Gumroad로 집중",
+      "summary": "기대값이 낮은 경로를 정리하고 남은 두 갈래에 힘을 모으기로 했습니다.",
+      "occurred_at": "2026-12-10T19:28:00+09:00",
+      "division_id": "revenue",
+      "engine_id": null,
+      "agent_id": "lemon",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1210-03",
+      "title": "PWHT 영문 체크리스트 공개",
+      "summary": "/399로 영문 기술 글을 하나 더 쌓았습니다.",
+      "occurred_at": "2026-12-10T18:45:00+09:00",
+      "division_id": "tech",
+      "engine_id": null,
+      "agent_id": "qa",
+      "artifact_ids": [
+        "ART-399"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "LG-1210-02",
+      "title": "중2 딸 국·영문 공개",
+      "summary": "/397·/398 한 쌍으로 올렸습니다.",
+      "occurred_at": "2026-12-10T18:25:00+09:00",
+      "division_id": "revenue",
+      "engine_id": null,
+      "agent_id": "blog",
+      "artifact_ids": [
+        "ART-397"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "LG-1210-01",
+      "title": "컨벤시아 인근 호텔 영문 글 공개",
+      "summary": "/396 — 걸어서 가는 호텔 6곳을 정리했습니다.",
+      "occurred_at": "2026-12-10T10:08:00+09:00",
+      "division_id": "revenue",
+      "engine_id": null,
+      "agent_id": "blog",
+      "artifact_ids": [
+        "ART-396"
+      ],
+      "status": "done"
+    }
+  ],
+  "divisions": [
+    {
+      "id": "tech",
+      "name": "기술",
+      "role": "기술 검토 · 녹음→보고서 · 기술 블로그 · 「인스펙터」",
+      "metrics": {
+        "handled_today": 5,
+        "in_progress": 2,
+        "waiting": 2
+      },
+      "next_deadline": {
+        "title": "「인스펙터」 1차 구현 제출",
+        "due_at": "2026-12-21T20:00"
+      },
+      "latest_artifact_ids": [
+        "ART-403"
+      ],
+      "agent_ids": [
+        "claude",
+        "gemini",
+        "qa"
+      ]
+    },
+    {
+      "id": "contest",
+      "name": "공모 응모",
+      "role": "공모전 탐색 · 초안·시안 · 제출 대기 · 결과 추적",
+      "metrics": {
+        "handled_today": 3,
+        "in_progress": 1,
+        "waiting": 0
+      },
+      "next_deadline": {
+        "title": "국가시범도시 AI 아이디어 마감",
+        "due_at": "2026-12-14T18:00"
+      },
+      "latest_artifact_ids": [
+        "ART-400"
+      ],
+      "agent_ids": [
+        "lemon",
+        "gpt"
+      ]
+    },
+    {
+      "id": "media",
+      "name": "비디오·만화",
+      "role": "웹툰 · 라인 이모티콘 · Flow 영상 · 클립",
+      "metrics": {
+        "handled_today": 5,
+        "in_progress": 1,
+        "waiting": 1
+      },
+      "next_deadline": {
+        "title": "VIVID AI 영상 공모 「RE:PLAY」 접수",
+        "due_at": "2026-12-13T23:59"
+      },
+      "latest_artifact_ids": [],
+      "agent_ids": [
+        "webtoon",
+        "gemini",
+        "novel"
+      ]
+    },
+    {
+      "id": "revenue",
+      "name": "수입 파이프라인",
+      "role": "크몽 · Gumroad · 애드센스 · 핀터레스트 · 체험단 · 부이/키링",
+      "metrics": {
+        "handled_today": 5,
+        "in_progress": 4,
+        "waiting": 3
+      },
+      "next_deadline": {
+        "title": "크몽 전자책 심사 결과",
+        "due_at": "2026-12-14T18:00"
+      },
+      "latest_artifact_ids": [
+        "ART-402"
+      ],
+      "agent_ids": [
+        "blog",
+        "reviews",
+        "runner",
+        "pipelines"
+      ]
+    }
+  ],
+  "divisions_note": "본부 숫자는 24h 자율 로그의 오늘 완료 건과 업무 보드의 진행·대기 건을 본부로 묶은 값입니다. 같은 건을 두 번 세지 않습니다.",
+  "engines": [
+    {
+      "id": "gpt",
+      "name": "GPT",
+      "role": "24시간 주력 · 카피·후킹 문안",
+      "status": "active",
+      "division_ids": [
+        "media",
+        "revenue"
+      ],
+      "last_activity_at": "2026-12-11T18:59:00+09:00",
+      "last_activity_summary": "품질마블 18미션 문안 일괄 제작"
+    },
+    {
+      "id": "vooy",
+      "name": "부이",
+      "role": "24시간 주력 · 일상 실행(태블릿)",
+      "status": "standby",
+      "division_ids": [],
+      "last_activity_at": "2026-12-11T20:50:00+09:00",
+      "last_activity_summary": "태블릿 로그인 완료 · 첫 지시 대기"
+    },
+    {
+      "id": "claude",
+      "name": "클로드",
+      "role": "기획 · 코딩 · 구조 설계",
+      "status": "active",
+      "division_ids": [
+        "tech"
+      ],
+      "last_activity_at": "2026-12-11T15:39:00+09:00",
+      "last_activity_summary": "「인스펙터」 보완 · 12/21 제출 준비"
+    },
+    {
+      "id": "gemini",
+      "name": "제미나이",
+      "role": "검수 · 이미지 · 교차검토",
+      "status": "active",
+      "division_ids": [
+        "tech",
+        "media"
+      ],
+      "last_activity_at": "2026-12-11T21:05:00+09:00",
+      "last_activity_summary": "v3.9 설계 교차검토 · 「같이 앉자」 자막 교정"
+    },
+    {
+      "id": "master",
+      "name": "마스터비서",
+      "role": "총괄 · 실행 · 접수·발행",
+      "status": "active",
+      "division_ids": [
+        "contest",
+        "revenue"
+      ],
+      "last_activity_at": "2026-12-11T21:10:00+09:00",
+      "last_activity_summary": "v3.9 배포 · 캠코 접수 확인"
+    }
+  ],
+  "engines_note": "상태는 마지막 활동 기록을 기준으로 한 표시이며, 실시간 실행 여부가 아닙니다. 요청을 접수했다는 것과 실제로 실행됐다는 것은 다릅니다."
 }

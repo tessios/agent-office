@@ -190,7 +190,7 @@ function renderCounts() {
   const parts = ['working', 'awaiting', 'handoff', 'idle', 'offline'].filter(k => counts[k])
     .map(k => `<span class="count" data-s="${k}"><i></i>${STATE[k].label} <b>${counts[k]}</b></span>`);
   const f1 = agentsOf('1f').length, f2 = agentsOf('2f').length;
-  const splits = `<span class="count fcount" data-f="1f"><em>1F</em><b>${f1}</b></span><span class="count fcount tech" data-f="2f"><em>2F</em><b>${f2}</b></span>`;
+  const splits = `<span class="count fcount" data-f="1f"><em>1F</em><b>${f1}</b></span><span class="count fcount f2f" data-f="2f"><em>2F</em><b>${f2}</b></span>`;
   $('#counts').innerHTML = (parts.length ? parts.join('') : `<span class="count">직원 없음</span>`) + splits;
   const visible = visibleFloors();
   const active = agents.filter(a => a.state !== 'offline' && visible.includes(floorOf(a))).length;
@@ -313,9 +313,15 @@ function renderApprovals() {
         <span class="wait ${longWait ? 'long' : ''}">${fmtWait(a.requested_at)}</span>
         <span class="ap-actions">
           <button class="mini" data-copy="${esc(a.id)}" title="안건 ID 복사">${esc(a.id)}</button>
+          <button class="mini rev" data-rev="${esc(a.id)}" title="한 줄 수정 지시를 남깁니다">수정 요청</button>
           <button class="mini primary" data-ack="${esc(a.id)}">확인</button>
         </span>
       </div>
+      <div class="rev-box" data-revbox="${esc(a.id)}">
+        <input data-revin="${esc(a.id)}" maxlength="120" placeholder="한 줄로 고칠 점을 적어 주세요" aria-label="수정 요청 내용">
+        <button class="mini primary" data-revsend="${esc(a.id)}">보내기</button>
+      </div>
+      <p class="rev-ok hidden" data-revok="${esc(a.id)}"></p>
     </li>`;
   }).join('') : `<li class="empty">대기 중인 결재가 없습니다.<br>레몬이 새 안건을 올리면 여기에 표시됩니다.</li>`;
 
@@ -334,7 +340,7 @@ function renderAcks() {
     .filter(x => x.item);
   $('#ackList').innerHTML = acked.map(x => {
     const gh = ackIssues[x.id];
-    return `<li><span>✓</span><s>${esc(x.item.title)}</s>${gh ? `<a href="${esc(gh.url)}" target="_blank" rel="noopener" title="GitHub 기록">GH #${gh.number}</a>` : ''}<button data-unack="${esc(x.id)}">되돌리기</button></li>`;
+    return `<li><span>✓</span><s>${esc(x.item.title)}</s>${gh ? `<a href="${esc(gh.url)}" target="_blank" rel="noopener noreferrer" title="GitHub 기록">GH #${gh.number}</a>` : ''}<button data-unack="${esc(x.id)}">되돌리기</button></li>`;
   }).join('');
   $$('#ackList [data-unack]').forEach(b => b.addEventListener('click', () => {
     delete state.acks[b.dataset.unack]; saveAcks(); renderApprovals(); renderBoard(); toast('확인을 되돌렸습니다');
@@ -477,17 +483,518 @@ function renderMeta() {
 
 /* ---------------------------------------------------------------- 빠른 허브 */
 function renderHub() {
+  // v3.9 — 지휘실 헤더 한 줄 요약(옛 5카드 숫자는 본부·엔진 카드가 대신한다)
   const agents = state.data?.agents || [];
-  const approvals = (state.data?.approvals || []).filter(a => !state.acks[a.id]);
-  const meta = state.data?.meta?.hub || {};
+  const sub = $('#hqSub');
+  if (!sub) return;
   const working = agents.filter(a => a.state === 'working').length;
-  const f2 = agentsOf('2f').length;
-  // 결재 대기함은 업무 대시보드의 '액션 필요' 목록을 1:1로 미러링하므로,
-  // 두 값을 더하면 같은 안건이 두 번 세어진다. 중복을 피하려고 큰 쪽 하나만 쓴다.
-  $('#hubTaskCount').textContent = `${Math.max(approvals.length, meta.tasks_open || 0)}건`;
-  $('#hubNoteCount').textContent = meta.notes_indexed ? `${meta.notes_indexed}건` : '—';
-  $('#hubAiCount').textContent = `${approvals.length}건`;
-  $('#hubAiDesc').textContent = `레몬과 ${agents.length}명(2F ${f2}명) 중 ${working}명 작업 중 · 결재 대기 ${approvals.length}건.`;
+  const divs = Array.isArray(state.data?.divisions) ? state.data.divisions : [];
+  const handled = divs.reduce((n, d) => n + (Number(d?.metrics?.handled_today) || 0), 0);
+  const waiting = divs.reduce((n, d) => n + (Number(d?.metrics?.waiting) || 0), 0);
+  const log = Array.isArray(state.data?.autonomous_log) ? state.data.autonomous_log : [];
+  sub.textContent = divs.length
+    ? `${agents.length}명 중 ${working}명 작업 중 · 오늘 처리 ${handled}건 · 대기 ${waiting}건 · 자율 로그 ${log.length}건`
+    : `${agents.length}명 중 ${working}명 작업 중 · 본부 데이터는 다음 갱신에 들어옵니다`;
+}
+
+/* ============================================================================
+   v3.9 지휘실 — 4대 본부 · 5대 엔진 · 24시간 자율 로그
+   office-status.json에 없으면 '데이터 미등록'으로 둔다(0으로 단정하지 않는다).
+============================================================================ */
+const DIV_ORDER = ['tech', 'contest', 'media', 'revenue'];
+const DIV_FALLBACK = {
+  tech: '기술', contest: '공모 응모', media: '비디오·만화', revenue: '수입 파이프라인',
+};
+const DIV_ICON = {
+  tech: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5"/></svg>',
+  contest: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3"/><path d="M12 13v4M9 20h6"/></svg>',
+  media: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="12" height="12" rx="2"/><path d="M15.5 10.5l5-2.5v8l-5-2.5z"/></svg>',
+  revenue: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V9M9.3 18V5M14.7 18v-6M20 18v-9"/></svg>',
+};
+const ENG_STATUS = { active: '가동', standby: '대기', unknown: '미기록' };
+const ALOG_LIMIT = 6;
+const alog = { open: false, engine: null, div: null };
+
+function safeUrl(u) {
+  try {
+    const x = new URL(String(u ?? ''));
+    return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : '';
+  } catch (e) { return ''; }
+}
+function v39data() {
+  const d = state.data || {};
+  const arr = v => (Array.isArray(v) ? v.filter(x => x && typeof x === 'object') : []);
+  return {
+    divisions: arr(d.divisions),
+    engines: arr(d.engines),
+    log: arr(d.autonomous_log).filter(x => x.title && x.occurred_at),
+    artifacts: arr(d.artifacts).filter(x => x.url),
+  };
+}
+function dayKey(v) {
+  const t = new Date(v);
+  if (isNaN(t)) return '';
+  const p = n => String(n).padStart(2, '0');
+  return `${t.getFullYear()}-${p(t.getMonth() + 1)}-${p(t.getDate())}`;
+}
+function dayLabel(key) {
+  const today = dayKey(new Date());
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  if (key === today) return ['오늘', ''];
+  if (key === dayKey(y)) return ['어제', ''];
+  const d = new Date(key + 'T00:00:00');
+  return [`${d.getMonth() + 1}/${d.getDate()}`, DOW[d.getDay()] ? `(${DOW[d.getDay()]})` : ''];
+}
+function clockOf(v) {
+  const t = new Date(v);
+  if (isNaN(t)) return '';
+  return t.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false });
+}
+function dday(iso) {
+  const t = new Date(iso).getTime();
+  if (!Number.isFinite(t)) return '';
+  const d = Math.ceil((t - Date.now()) / 86400000);
+  if (d < 0) return '지남';
+  if (d === 0) return 'D-DAY';
+  return `D-${d}`;
+}
+
+/* ---------------------------------------------------------------- 4대 본부 */
+function renderDivisions() {
+  const grid = $('#hqGrid');
+  if (!grid) return;
+  const { divisions, engines, artifacts } = v39data();
+  if (!divisions.length) {
+    grid.innerHTML = `<div class="hq-empty">4대 본부 데이터가 아직 등록되지 않았습니다.<br>레몬이 다음 상태 갱신 때 본부·엔진·자율 로그를 채웁니다.</div>`;
+    return;
+  }
+  const art = new Map(artifacts.map(a => [a.id, a]));
+  const byId = new Map(divisions.map(d => [d.id, d]));
+  const activeEng = id => engines
+    .filter(e => e.status === 'active' && (e.division_ids || []).includes(id))
+    .map(e => e.name || e.id);
+  const order = DIV_ORDER.filter(id => byId.has(id))
+    .concat(divisions.map(d => d.id).filter(id => !DIV_ORDER.includes(id)));
+  grid.innerHTML = order.map(id => {
+    const dv = byId.get(id);
+    const m = dv.metrics || {};
+    const n = k => (m[k] == null ? '—' : Number(m[k]) || 0);
+    const dl = dv.next_deadline && dv.next_deadline.title ? dv.next_deadline : null;
+    const a = (dv.latest_artifact_ids || []).map(x => art.get(x)).find(Boolean);
+    const href = a ? safeUrl(a.url) : '';
+    const dd = dl && dl.due_at ? dday(dl.due_at) : '';
+    return `<article class="hqc" data-div="${esc(id)}" data-divcard="${esc(id)}">
+      <div class="hqc-top">
+        <span class="hqi" aria-hidden="true">${DIV_ICON[id] || DIV_ICON.tech}</span>
+        <h3>${esc(dv.name || DIV_FALLBACK[id] || id)}</h3>
+        <span class="hq-num">오늘 ${n('handled_today')}</span>
+      </div>
+      <p class="hqr">${esc(dv.role || '')}</p>
+      <div class="hqm" title="24h 자율 로그의 오늘 완료 건 기준">
+        <span><b>${n('handled_today')}</b>처리</span>
+        <span class="hl"><b>${n('in_progress')}</b>진행</span>
+        <span class="hw"><b>${n('waiting')}</b>대기</span>
+      </div>
+      <p class="hqe"><em>가동</em>${activeEng(id).length ? esc(activeEng(id).join(' · ')) : `<span class="dim">${engines.length ? '없음' : '미기록'}</span>`}</p>
+      <p class="hqd">${dl ? `<em>다음 마감</em><b>${esc(dl.title)}</b>${dd ? `<i class="dd ${dd === 'D-DAY' || dd === 'D-1' || dd === 'D-2' ? '' : 'soon'}">${esc(dd)}</i>` : ''}` : '<em>다음 마감</em><b>등록된 마감 없음</b>'}</p>
+      ${a && href ? `<a class="hqa" href="${esc(href)}" target="_blank" rel="noopener noreferrer"><span>${esc(a.title)}</span><i aria-hidden="true">↗</i></a>`
+        : `<p class="hqa" style="color:var(--ink-3)"><span>공개 링크 없음</span></p>`}
+      <button class="hqb" type="button" data-cmd="${esc(id)}">이 본부에 지시</button>
+    </article>`;
+  }).join('');
+}
+
+/* ---------------------------------------------------------------- 5대 엔진 */
+function renderEngines() {
+  const strip = $('#engineStrip');
+  if (!strip) return;
+  const { engines, divisions } = v39data();
+  const sub = $('#engSub');
+  if (!engines.length) {
+    strip.innerHTML = '';
+    if (sub) sub.textContent = '엔진 기록이 없습니다 — 미기록';
+    return;
+  }
+  const dName = new Map(divisions.map(d => [d.id, d.name || DIV_FALLBACK[d.id] || d.id]));
+  if (sub) sub.textContent = '마지막 활동 기록 기준 · 실행 중 표시가 아닙니다 · 눌러서 로그만 보기';
+  strip.innerHTML = engines.map(e => {
+    const st = ['active', 'standby'].includes(e.status) ? e.status : 'unknown';
+    const divs = (e.division_ids || []).map(id => dName.get(id)).filter(Boolean).slice(0, 2);
+    const on = alog.engine === e.id;
+    return `<button class="eng" type="button" data-eng="${esc(e.id)}" aria-pressed="${on ? 'true' : 'false'}" title="${esc(e.last_activity_summary || '')}">
+      <span class="eng-top"><i class="eng-dot ${st}"></i><b>${esc(e.name || e.id)}</b><em>${esc(ENG_STATUS[st])}</em></span>
+      <span class="eng-role">${esc(e.role || '')}</span>
+      <span class="eng-meta">${divs.length ? esc(divs.join(' · ')) : '담당 본부 미지정'}${e.last_activity_at ? `<i></i><span class="eng-time">${esc(clockOf(e.last_activity_at))}</span>` : ''}</span>
+    </button>`;
+  }).join('');
+}
+
+/* ---------------------------------------------------------------- 24h 자율 로그 */
+function alogItems() {
+  const { log } = v39data();
+  return log
+    .filter(x => (!alog.div || x.division_id === alog.div) && (!alog.engine || x.engine_id === alog.engine))
+    .map(x => ({ ...x, _t: new Date(x.occurred_at).getTime() }))
+    .filter(x => Number.isFinite(x._t))
+    .sort((a, b) => b._t - a._t);
+}
+function renderAutonomousLog() {
+  const list = $('#alogList');
+  if (!list) return;
+  const { divisions, engines, artifacts } = v39data();
+  const dName = new Map(divisions.map(d => [d.id, d.name || DIV_FALLBACK[d.id] || d.id]));
+  const eName = new Map(engines.map(e => [e.id, e.name || e.id]));
+  const aName = new Map((state.data?.agents || []).map(a => [a.id, a.name || a.id]));
+  const art = new Map(artifacts.map(a => [a.id, a]));
+
+  // 필터 칩 (본부)
+  const bar = $('#alogFilter');
+  if (bar) {
+    const chips = [`<button type="button" data-adiv="" aria-pressed="${!alog.div ? 'true' : 'false'}">전체</button>`]
+      .concat(DIV_ORDER.filter(id => divisions.some(d => d.id === id)).map(id =>
+        `<button type="button" data-adiv="${esc(id)}" aria-pressed="${alog.div === id ? 'true' : 'false'}">${esc(dName.get(id))}</button>`));
+    bar.innerHTML = chips.join('');
+  }
+
+  const items = alogItems();
+  const cnt = $('#alogCount');
+  if (cnt) cnt.textContent = `${items.length}건`;
+  const sub = $('#alogSub');
+  if (sub) {
+    const parts = [];
+    if (alog.div) parts.push(dName.get(alog.div) || alog.div);
+    if (alog.engine) parts.push(`${eName.get(alog.engine) || alog.engine} 엔진`);
+    sub.textContent = parts.length ? `${parts.join(' · ')}만 보는 중 · 다시 누르면 해제` : '24시간 자율 로그 · 오늘과 어제 · 산출물은 바로 열립니다';
+  }
+
+  if (!items.length) {
+    list.innerHTML = `<li class="alog-empty">${(alog.div || alog.engine)
+      ? '이 조건의 기록이 없습니다. 필터를 풀어 보세요.'
+      : '아직 기록이 없습니다. 레몬이 작업을 마칠 때마다 여기에 한 줄씩 쌓습니다.'}</li>`;
+  } else {
+    const shown = alog.open ? items : items.slice(0, ALOG_LIMIT);
+    let html = '', lastDay = '';
+    for (const it of shown) {
+      const k = dayKey(it.occurred_at);
+      if (k !== lastDay) {
+        const [a, b] = dayLabel(k);
+        html += `<li class="alog-day"><b>${esc(a)}</b><span>${esc(b)}</span><i style="flex:1;height:1px;background:var(--line)"></i></li>`;
+        lastDay = k;
+      }
+      const dv = it.division_id || '';
+      const links = (it.artifact_ids || []).map(id => art.get(id)).filter(Boolean).slice(0, 3);
+      html += `<li class="alog-item">
+        <span class="alog-time">${esc(clockOf(it.occurred_at))}</span>
+        <span class="alog-rail" aria-hidden="true"><i></i></span>
+        <div class="alog-body">
+          <div class="alog-h"><b>${esc(it.title)}</b>
+            ${dv && dName.get(dv) ? `<span class="atag ${esc(dv)}">${esc(dName.get(dv))}</span>` : ''}
+            ${it.engine_id && eName.get(it.engine_id) ? `<span class="atag">${esc(eName.get(it.engine_id))}</span>` : ''}
+            ${it.agent_id && aName.get(it.agent_id) ? `<span class="atag who">${esc(aName.get(it.agent_id))}</span>` : ''}
+          </div>
+          ${it.summary ? `<p class="alog-s">${esc(it.summary)}</p>` : ''}
+          ${links.length ? `<div class="alog-ext">${links.map(a => {
+            const h = safeUrl(a.url);
+            return h ? `<a href="${esc(h)}" target="_blank" rel="noopener noreferrer">${esc(a.title)} ↗</a>` : '';
+          }).join('')}</div>` : ''}
+        </div>
+      </li>`;
+    }
+    list.innerHTML = html;
+  }
+
+  const more = $('#alogMore');
+  if (more) {
+    const extra = items.length - ALOG_LIMIT;
+    more.classList.toggle('hidden', extra <= 0);
+    more.setAttribute('aria-expanded', alog.open ? 'true' : 'false');
+    more.textContent = alog.open ? '접기' : `${extra}건 더 보기`;
+  }
+  const foot = $('#alogFoot');
+  if (foot) {
+    const note = state.data?.divisions_note || '레몬이 office-status.json의 autonomous_log에 남깁니다';
+    foot.innerHTML = `${esc(note)} · 공개용 일반화 데이터`;
+  }
+  renderEngines();
+}
+
+function wireHQ() {
+  $('#hqGrid')?.addEventListener('click', e => {
+    const btn = e.target.closest('[data-cmd]');
+    if (btn) { openCmd(btn.dataset.cmd === 'tech' ? 'council' : 'pipeline', btn.dataset.cmd); return; }
+    const card = e.target.closest('[data-divcard]');
+    if (card) {
+      const id = card.dataset.divcard;
+      alog.div = alog.div === id ? null : id; alog.engine = null;
+      renderAutonomousLog();
+      $('#alog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+  $('#engineStrip')?.addEventListener('click', e => {
+    const b = e.target.closest('[data-eng]');
+    if (!b) return;
+    alog.engine = alog.engine === b.dataset.eng ? null : b.dataset.eng; alog.div = null;
+    renderAutonomousLog();
+    $('#alog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('#alogFilter')?.addEventListener('click', e => {
+    const b = e.target.closest('[data-adiv]');
+    if (!b) return;
+    const id = b.dataset.adiv;
+    alog.div = id && alog.div !== id ? id : null; alog.engine = null;
+    renderAutonomousLog();
+  });
+  $('#alogMore')?.addEventListener('click', () => { alog.open = !alog.open; renderAutonomousLog(); });
+  $('#tabLog')?.addEventListener('click', () => {
+    alog.open = true; renderAutonomousLog();
+    $('#alog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+/* ============================================================================
+   지시창 (v3.9) — 유형 4종 → 비공개 저장소 Issue
+   · 토큰은 Issues Read/Write 하나만. 워크플로를 실행할 권한이 없다.
+   · 이슈 생성 = 접수. 실행 여부와 결과는 레몬이 남긴다.
+============================================================================ */
+const CMD_TYPES = {
+  council: { label: '기술 토의', prefix: '' },
+  report: { label: '녹음→보고서', prefix: '[보고서]' },
+  device: { label: '태블릿 실행', prefix: '[태블릿]' },
+  pipeline: { label: '공모·수입', prefix: '[파이프라인]' },
+};
+const cmd = { type: 'council', open: false, busy: false, opener: null };
+
+function paintCmdToken() {
+  const stateEl = $('#cmdPatState');
+  const on = !!councilPat();
+  if (stateEl) { stateEl.textContent = on ? '설정됨' : '설정 안 됨'; stateEl.dataset.on = on ? '1' : '0'; }
+  const el = $('#cmdToken');
+  if (el) el.innerHTML = on
+    ? 'GitHub 기록 켜짐 — 접수하면 비공개 저장소에 이슈가 남습니다.'
+    : 'GitHub 기록 꺼짐 — 접수하려면 위 <b>GitHub 토큰</b>을 한 번 넣어 주세요.';
+}
+async function postIssue(title, body) {
+  const token = councilPat();
+  if (!token) throw new Error('no-token');
+  const res = await fetch(`https://api.github.com/repos/${GH_REPO}/issues`, {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer ' + token,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ title: String(title).slice(0, 120), body }),
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+function setCmdType(t) {
+  if (!CMD_TYPES[t]) t = 'council';
+  cmd.type = t;
+  $$('#cmdTabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.type === t ? 'true' : 'false'));
+  $$('#cmdForm .cmd-pane').forEach(p => p.classList.toggle('hidden', p.dataset.pane !== t));
+  const msg = $('#cmdMsg'); msg.classList.add('hidden'); msg.textContent = '';
+  $('#cmdSubmit').textContent = t === 'council' ? '토의 창 열기' : '접수';
+}
+function openCmd(type = 'council', div = '') {
+  const wrap = $('#cmdWrap');
+  if (!wrap) return;
+  cmd.opener = document.activeElement;
+  wrap.classList.remove('hidden');
+  cmd.open = true;
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(() => wrap.classList.add('open'));
+  if (div && $('#cmdPipeDiv')) $('#cmdPipeDiv').value = DIV_ORDER.includes(div) ? div : 'contest';
+  setCmdType(type);
+  paintCmdToken();
+  setTimeout(() => ($('#cmdTabs button[aria-selected="true"]') || $('#cmdClose'))?.focus?.({ preventScroll: true }), 60);
+}
+function closeCmd() {
+  const wrap = $('#cmdWrap');
+  if (!wrap) return;
+  wrap.classList.remove('open');
+  cmd.open = false;
+  document.body.style.overflow = '';
+  setTimeout(() => { wrap.classList.add('hidden'); }, 170);
+  try { cmd.opener?.focus?.({ preventScroll: true }); } catch (e) {}
+  cmd.opener = null;
+}
+function cmdError(msg) {
+  const el = $('#cmdMsg');
+  el.textContent = msg; el.className = 'cmd-msg err';
+}
+function cmdOk(html) {
+  const el = $('#cmdMsg');
+  el.innerHTML = html; el.className = 'cmd-msg ok';
+}
+function readCmd() {
+  if (cmd.type === 'report') {
+    return {
+      type: 'report',
+      source: ($('#cmdReportSrc')?.value || '').trim(),
+      report_kind: $('#cmdReportKind')?.value || '',
+      format: $('#cmdReportFormat')?.value || '',
+      target: ($('#cmdReportTarget')?.value || '').trim(),
+      due: $('#cmdReportDue')?.value || '',
+    };
+  }
+  if (cmd.type === 'device') {
+    return {
+      type: 'device',
+      app: $('#cmdDevApp')?.value || 'vooy',
+      task: ($('#cmdDevTask')?.value || '').trim(),
+      when: ($('#cmdDevWhen')?.value || '').trim(),
+      confirm: !!$('#cmdDevCheck')?.checked,
+    };
+  }
+  return {
+    type: 'pipeline',
+    division: $('#cmdPipeDiv')?.value || 'contest',
+    goal: ($('#cmdPipeGoal')?.value || '').trim(),
+    ref: ($('#cmdPipeRef')?.value || '').trim(),
+    due: $('#cmdPipeDue')?.value || '',
+    output: ($('#cmdPipeOut')?.value || '').trim(),
+  };
+}
+function cmdTitle(f) {
+  if (f.type === 'report') return `[보고서] ${(f.target || f.report_kind || '녹음 전사')} 초안`;
+  if (f.type === 'device') return `[태블릿] ${f.app === 'keyring' ? '키링' : '부이'} — ${f.task.slice(0, 50)}`;
+  return `[파이프라인] ${DIV_FALLBACK[f.division] || f.division} — ${f.goal.slice(0, 50)}`;
+}
+function validateCmd(f) {
+  if (f.type === 'report') {
+    if (f.source.length < 10) return '전사문을 붙여넣거나 녹음 링크를 넣어 주세요(10자 이상).';
+    if (f.source.length > 6000) return '전사문은 6,000자까지입니다. 긴 녹음은 드라이브 링크로 주세요.';
+  }
+  if (f.type === 'device' && f.task.length < 4) return '시키실 일을 4자 이상 적어 주세요.';
+  if (f.type === 'pipeline' && f.goal.length < 4) return '실행 목표를 4자 이상 적어 주세요.';
+  return '';
+}
+async function submitCmd() {
+  if (cmd.busy) return;
+  if (cmd.type === 'council') { closeCmd(); window.__officeCouncil?.open?.(); return; }
+  const f = readCmd();
+  const bad = validateCmd(f);
+  if (bad) { cmdError(bad); return; }
+  if (!councilPat()) {
+    cmdError('GitHub 토큰이 필요합니다. 아래 GitHub 토큰을 펼쳐 저장해 주세요.');
+    $('#cmdPat')?.setAttribute('open', '');
+    return;
+  }
+  cmd.busy = true;
+  const btn = $('#cmdSubmit');
+  const label = btn.textContent;
+  btn.disabled = true; btn.textContent = '접수 중…';
+  const at = new Date().toISOString();
+  const payload = { ...f, client: 'agent-office', version: 'v3.9', requested_at: at };
+  const lines = [
+    '에이전트 사무실 v3.9 지시 접수입니다. 아래 JSON은 화면이 만든 값입니다.',
+    '',
+    `- 유형: ${CMD_TYPES[f.type].label}`,
+    `- 접수: ${at}`,
+  ];
+  if (f.type === 'report') lines.push(`- 보고서: ${f.report_kind} / ${f.format}`, `- 대상: ${f.target || '-'}`, `- 희망: ${f.due || '-'}`);
+  if (f.type === 'device') lines.push(`- 앱: ${f.app === 'keyring' ? '키링' : '부이'}`, `- 언제: ${f.when || '-'}`, `- 결과 확인: ${f.confirm ? '필요' : '생략'}`);
+  if (f.type === 'pipeline') lines.push(`- 본부: ${f.division}`, `- 목표: ${f.goal}`, `- 마감: ${f.due || '-'}`, `- 산출물: ${f.output || '-'}`);
+  const body = lines.join('\n') + '\n\n```json\n' + JSON.stringify(payload, null, 2) + '\n```\n';
+  try {
+    const d = await postIssue(cmdTitle(f), body);
+    cmdOk(`접수했습니다 · GitHub <a href="${esc(d.html_url)}" target="_blank" rel="noopener noreferrer">#${d.number}</a> — 실행과 결과는 레몬이 이어서 남깁니다.`);
+    toast(`지시 접수 · GitHub #${d.number}`);
+  } catch (e) {
+    cmdError(e.message === 'no-token' ? 'GitHub 토큰이 필요합니다.' : `접수하지 못했습니다 (${e.message}). 토큰 권한을 확인해 주세요.`);
+  } finally {
+    cmd.busy = false; btn.disabled = false; btn.textContent = label;
+  }
+}
+function wireCmd() {
+  if (!$('#cmdWrap')) return;
+  $('#cmdOpen')?.addEventListener('click', () => openCmd('council'));
+  $('#cmdClose')?.addEventListener('click', closeCmd);
+  $('#cmdCancel')?.addEventListener('click', closeCmd);
+  $('#cmdBg')?.addEventListener('click', closeCmd);
+  $('#cmdTabs')?.addEventListener('click', e => {
+    const b = e.target.closest('button[data-type]');
+    if (b) setCmdType(b.dataset.type);
+  });
+  $('#cmdCouncilGo')?.addEventListener('click', () => { closeCmd(); setTimeout(() => window.__officeCouncil?.open?.(), 120); });
+  $('#cmdForm')?.addEventListener('submit', e => { e.preventDefault(); submitCmd(); });
+  $('#cmdPatSave')?.addEventListener('click', () => {
+    const v = ($('#cmdPatInput')?.value || '').trim();
+    if (!/^github_pat_[A-Za-z0-9_]{20,}$/.test(v)) { cmdError('세분화 토큰(github_pat_…)만 사용합니다.'); return; }
+    try { localStorage.setItem(PAT_KEY, v); } catch (e) {}
+    if ($('#cmdPatInput')) $('#cmdPatInput').value = '';
+    paintCmdToken(); renderAckSync();
+    if ($('#cmdMsg')?.classList.contains('err')) { const el = $('#cmdMsg'); el.classList.add('hidden'); el.textContent = ''; }
+    toast('GitHub 토큰을 저장했습니다');
+  });
+  $('#cmdPatClear')?.addEventListener('click', () => {
+    try { localStorage.removeItem(PAT_KEY); } catch (e) {}
+    paintCmdToken(); renderAckSync(); toast('토큰을 지웠습니다');
+  });
+  document.addEventListener('keydown', e => {
+    if (!cmd.open) return;
+    if (e.key === 'Escape') { e.stopImmediatePropagation(); closeCmd(); }
+  }, true);
+}
+
+/* ---------------------------------------------------------------- 결재 수정 요청 */
+function revSend(id, btn) {
+  const ap = (state.data?.approvals || []).find(x => x.id === id);
+  if (!ap) return;
+  const box = $(`.rev-box[data-revbox="${id}"]`);
+  const input = box?.querySelector('input');
+  const text = (input?.value || '').trim().replace(/\s+/g, ' ');
+  if (text.length < 2) { toast('고칠 점을 한 줄로 적어 주세요'); input?.focus(); return; }
+  if (!councilPat()) {
+    const ok = $(`.rev-ok[data-revok="${id}"]`);
+    if (ok) { ok.classList.remove('hidden'); ok.innerHTML = 'GitHub 기록이 꺼져 있습니다 — <button type="button" class="mini" data-openpat="1">토큰 넣기</button>'; }
+    return;
+  }
+  btn.disabled = true; btn.textContent = '보내는 중';
+  const at = new Date().toISOString();
+  const title = `[수정요청] ${String(ap.title || ap.id)}`.slice(0, 110);
+  const body = '결재 안건 수정 요청입니다. 에이전트 사무실 화면의 **수정 요청** 버튼이 만들었습니다.\n\n'
+    + `- 안건: ${ap.id}\n- 제목: ${ap.title}\n- 요청: ${text}\n- 요청 시각: ${at}\n\n`
+    + '```json\n' + JSON.stringify({ kind: 'approval-revision', id: ap.id, title: ap.title, request: text, requested_at: at, client: 'agent-office', version: 'v3.9' }, null, 2) + '\n```\n';
+  postIssue(title, body).then(d => {
+    box?.classList.remove('open');
+    const ok = $(`.rev-ok[data-revok="${id}"]`);
+    if (ok) { ok.classList.remove('hidden'); ok.innerHTML = `수정 요청 기록됨 · GitHub <a href="${esc(d.html_url)}" target="_blank" rel="noopener noreferrer">#${d.number}</a>`; }
+    toast(`수정 요청 · GitHub #${d.number}`);
+  }).catch(err => {
+    btn.disabled = false; btn.textContent = '보내기';
+    const ok = $(`.rev-ok[data-revok="${id}"]`);
+    if (ok) { ok.classList.remove('hidden'); ok.textContent = `보내지 못했습니다 (${err.message})`; }
+  });
+}
+function wireApprovalRev() {
+  const list = $('#apList');
+  if (!list) return;
+  list.addEventListener('click', e => {
+    const rev = e.target.closest('[data-rev]');
+    if (rev) {
+      const box = $(`.rev-box[data-revbox="${rev.dataset.rev}"]`);
+      if (!box) return;
+      const open = box.classList.toggle('open');
+      if (open) box.querySelector('input')?.focus();
+      return;
+    }
+    const send = e.target.closest('[data-revsend]');
+    if (send) { revSend(send.dataset.revsend, send); return; }
+    const op = e.target.closest('[data-openpat]');
+    if (op) openCmd('council');
+  });
+  list.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    const inp = e.target.closest('[data-revin]');
+    if (!inp) return;
+    e.preventDefault();
+    const id = inp.dataset.revin;
+    const b = $(`.rev-box[data-revbox="${id}"] [data-revsend]`);
+    if (b) revSend(id, b);
+  });
 }
 
 /* ============================================================================
@@ -876,10 +1383,10 @@ function paintFocus() {
   card.classList.toggle('run', focus.running);
   card.classList.toggle('done', focus.left === 0 && !focus.running);
   const btn = $('#focusBtn');
-  if (focus.running) btn.innerHTML = 'Pause <span aria-hidden="true">❚❚</span>';
-  else if (focus.left === 0) btn.innerHTML = 'Again <span aria-hidden="true">↻</span>';
-  else if (focus.left < FOCUS_TOTAL) btn.innerHTML = 'Resume <span aria-hidden="true">▸</span>';
-  else btn.innerHTML = 'Start Focus <span aria-hidden="true">▸</span>';
+  if (focus.running) btn.innerHTML = '멈춤 <span aria-hidden="true">❚❚</span>';
+  else if (focus.left === 0) btn.innerHTML = '다시 <span aria-hidden="true">↻</span>';
+  else if (focus.left < FOCUS_TOTAL) btn.innerHTML = '계속 <span aria-hidden="true">▸</span>';
+  else btn.innerHTML = '시작 <span aria-hidden="true">▸</span>';
   $('#focusReset').hidden = focus.left === FOCUS_TOTAL && !focus.running;
   $('#focusHint').textContent = focus.left === 0 ? '끝났습니다. 잠깐 쉬어 가세요.'
     : focus.running ? '집중 중 · 한 번에 한 가지.'
@@ -905,7 +1412,7 @@ function wireHub() {
     $('#apList')?.animate([{ background: '#FBF2E2' }, { background: 'transparent' }], { duration: 900 });
     toast('레몬 — 결재 대기함에서 확인할 수 있습니다');
   };
-  $('#aiBtn').addEventListener('click', goApprovals);
+  $('#aiBtn')?.addEventListener('click', goApprovals);
   $('#tabLemon').addEventListener('click', goApprovals);
   $$('.tabbar [data-nav]').forEach(el => el.addEventListener('click', () => {
     $$('.tabbar [data-nav]').forEach(x => x.classList.remove('on'));
@@ -1177,7 +1684,8 @@ function updateFloorBadges() {
 function renderAll() {
   [renderCounts, buildLabels, renderApprovals, renderWorklog, renderHub, renderPipeline,
    renderHandoff, renderRules, renderStaffList, renderMeta, renderFloorSummary, updateFloorBadges,
-   renderMeetings, renderBoard, renderTech, renderAckSync]
+   renderMeetings, renderBoard, renderTech, renderAckSync,
+   renderDivisions, renderEngines, renderAutonomousLog]
     .forEach(fn => { try { fn(); } catch (e) { console.error('[render]', fn.name, e); } });
   applyFloor(state.floor, false);
   applyView(state.view);
@@ -1411,6 +1919,9 @@ try {
   if (f === '1f' || f === '2f' || f === 'all') state.floor = f;
 } catch (e) {}
 wireHub();
+wireHQ();
+wireCmd();
+wireApprovalRev();
 wireMeetings();
 wireWeather();
 wireBoard();
