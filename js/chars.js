@@ -23,6 +23,10 @@ const FUR = {
   webtoon:  { fur: '#A98AB8', fur2: '#7A5F8C', belly: '#EADFF0', inner: '#D6C3E0', line: '#3C2F47', accent: '#C9A7D6' },
   /* 2F 창작 스튜디오 · 카피 데스크 */
   gpt:      { fur: '#C79A6B', fur2: '#8C6440', belly: '#F7EBD6', inner: '#EAC9A3', line: '#5A422E', accent: '#BFA277' },
+  /* v3.8 외부 실행형 — 부이(다람쥐) */
+  vooy:     { fur: '#C4854F', fur2: '#8B5528', belly: '#F7EAD6', inner: '#E3A98A', line: '#4A2E1B', accent: '#A9673A' },
+  /* v3.8 외부 실행형 — 키링(앵무새) */
+  keyring:  { fur: '#5FA98C', fur2: '#3D7A63', belly: '#EAF4E7', inner: '#C7DFC6', line: '#2F5B49', accent: '#D9584E' },
 };
 
 function eyes(x1, x2, y, closed) {
@@ -257,6 +261,44 @@ function animalHead(id, st) {
         <ellipse cx="50" cy="53" rx="4.2" ry="3" fill="${f.line}"/>
         <path d="M50 55.8v2.6M50 58.4q-2.6 2.2-4.6.2M50 58.4q2.6 2.2 4.6.2" stroke="${f.line}" stroke-width="1.3" fill="none" stroke-linecap="round"/>
         <ellipse cx="34" cy="52" rx="3.4" ry="2" fill="#E8B6B0" opacity=".5"/><ellipse cx="66" cy="52" rx="3.4" ry="2" fill="#E8B6B0" opacity=".5"/>
+      </g>`;
+    case 'vooy': // 다람쥐
+      return `<g>
+        <path d="M70 78c17-4 26-23 19-40-3-10-14-13-19-5-4 6-1 14 6 17" fill="${f.fur2}"/>
+        <path d="M73 71c12-5 18-19 13-31-2-6-9-8-12-3-2 4-1 9 4 11" fill="${f.fur}"/>
+        <ellipse cx="27" cy="32" rx="6.2" ry="7.4" fill="${f.fur}"/>
+        <ellipse cx="63" cy="31" rx="6.2" ry="7.4" fill="${f.fur}"/>
+        <ellipse cx="27" cy="32.4" rx="2.9" ry="3.5" fill="${f.inner}"/>
+        <ellipse cx="63" cy="31.4" rx="2.9" ry="3.5" fill="${f.inner}"/>
+        <circle cx="46" cy="45" r="22" fill="${f.fur}"/>
+        <ellipse cx="46" cy="56" rx="12" ry="9" fill="${f.belly}"/>
+        <ellipse cx="33" cy="51" rx="5.2" ry="4.2" fill="${f.accent}" opacity=".45"/>
+        <ellipse cx="59" cy="51" rx="5.2" ry="4.2" fill="${f.accent}" opacity=".45"/>
+        ${eyes(38, 54, 43, closed)}
+        <ellipse cx="46" cy="50.6" rx="3.2" ry="2.2" fill="${f.line}"/>
+        <rect x="43.2" y="53.4" width="2.6" height="5" rx="1" fill="#FFFCF4" stroke="#D9CFBB" stroke-width=".5"/>
+        <rect x="46.6" y="53.4" width="2.6" height="5" rx="1" fill="#FFFCF4" stroke="#D9CFBB" stroke-width=".5"/>
+        <path d="M39 57.6q7 3 14 0" stroke="${f.line}" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".5"/>
+      </g>`;
+    case 'keyring': // 앵무새
+      return `<g>
+        <g fill="${f.accent}">
+          <path d="M40 27c0-8 4-13 9-14 0 5 2 7 6 8-3 5-9 8-15 6z"/>
+          <path d="M58 24c3-6 8-9 12-7-1 4 0 7 3 9-5 3-11 2-15-2z" opacity=".85"/>
+        </g>
+        <ellipse cx="24" cy="34" rx="6" ry="7.4" fill="${f.fur2}" transform="rotate(-18 24 34)"/>
+        <ellipse cx="76" cy="34" rx="6" ry="7.4" fill="${f.fur2}" transform="rotate(18 76 34)"/>
+        <circle cx="50" cy="45" r="22" fill="${f.fur}"/>
+        <ellipse cx="50" cy="57" rx="12" ry="8.6" fill="${f.belly}"/>
+        <ellipse cx="41" cy="43" rx="5.8" ry="4.6" fill="${f.belly}" opacity=".75"/>
+        <ellipse cx="59" cy="43" rx="5.8" ry="4.6" fill="${f.belly}" opacity=".75"/>
+        ${eyes(42, 58, 43, closed)}
+        <path d="M50 47.6c4.2 0 6.4 3.2 5.6 6.8-.6 3-3.2 4.8-5.6 4.8 2-2 3-3.4 2.4-5.4-.5-1.7-1.8-2.6-2.4-2.8z" fill="${f.extra}"/>
+        <ellipse cx="33" cy="52" rx="3.2" ry="1.9" fill="#E8B6B0" opacity=".45"/><ellipse cx="67" cy="52" rx="3.2" ry="1.9" fill="#E8B6B0" opacity=".45"/>
+        <g>
+          <rect x="70" y="52" width="6" height="27" rx="3" fill="${f.dark}" transform="rotate(12 73 65)"/>
+          <rect x="77" y="50" width="5" height="23" rx="2.5" fill="${f.accent}" transform="rotate(20 79 61)"/>
+        </g>
       </g>`;
   }
   return '';

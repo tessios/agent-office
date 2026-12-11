@@ -143,6 +143,45 @@ const agentsOf = f => (state.data?.agents || []).filter(a => floorOf(a) === f);
 const agentSvg = (id, st) => (typeof animalSVG === 'function' ? animalSVG(id, st) : '');
 const floorTag = a => FLOORS[floorOf(a)]?.short || '1F';
 
+/* ---------------------------------------------------------------- 외부 실행형(v3.8)
+   부이·키링은 공개 API가 없는 폐쇄형 앱이라 상태 파일이 앱을 읽지 않는다.
+   그래서 state(다른 직원과 같은 5값)와 executionStatus(기록된 실행 상태)를 분리하고,
+   마지막 동기화가 오래되면 '정보 오래됨'으로 낮춰 표시한다. */
+const EXEC_STATE = {
+  requested:  { label: '실행 요청 기록', color: '#C98A3C' },
+  confirmed:  { label: '결과 확인됨', color: '#6E9C63' },
+  failed:     { label: '실행 실패', color: '#C2453C' },
+  unverified: { label: '미확인', color: '#9A968C' },
+};
+const isExternal = a => !!(a && a.externalAgent);
+const extStaleMin = a => {
+  const t = a?.externalAgent?.lastSyncAt ? Date.parse(a.externalAgent.lastSyncAt) : NaN;
+  return isFinite(t) ? Math.round((Date.now() - t) / 60000) : null;
+};
+function extExec(a) {
+  const key = a?.externalAgent?.executionStatus || 'unverified';
+  const st = EXEC_STATE[key] || EXEC_STATE.unverified;
+  const mins = extStaleMin(a);
+  const stale = mins == null || mins > (a?.externalAgent?.staleAfterMin ?? 30);
+  return { key, ...st, stale };
+}
+function externalHTML(a) {
+  const x = a?.externalAgent; if (!x) return '';
+  const st = extExec(a);
+  const mins = extStaleMin(a);
+  const sync = mins == null ? '기록 없음' : mins < 1 ? '방금' : mins < 60 ? `${mins}분 전` : `${Math.floor(mins / 60)}시간 전`;
+  return `<h5>외부 실행 앱 <span class="brain-ref">폐쇄형</span></h5>
+    <div class="extbox">
+      <div class="extrow"><span>앱</span><b>${esc(x.appName || a.name)}</b><em>${esc(x.package || '')}</em></div>
+      <div class="extrow"><span>실행 상태</span><b style="color:${st.color}">${esc(st.label)}${st.stale ? ' · 정보 오래됨' : ''}</b></div>
+      <div class="extrow"><span>요청 대기</span><b>${Number(x.pendingCount ?? 0)}건</b></div>
+      <div class="extrow"><span>마지막 동기화</span><b>${esc(sync)}</b></div>
+      ${x.confirmationRequired ? '<div class="extrow"><span>확인 필요</span><b>결제·해지 전 사용자 승인</b></div>' : ''}
+      ${x.lastResult ? `<div class="extrow"><span>확인된 결과</span><b>${esc(x.lastResult)}</b></div>` : ''}
+    </div>
+    <p class="extnote">앱 상태를 자동으로 읽지 않습니다. 위 값은 office-status.json에 기록된 내용이고, 실행 결과는 앱에서 직접 확인해야 합니다.</p>`;
+}
+
 /* ---------------------------------------------------------------- counts */
 function renderCounts() {
   const agents = state.data?.agents || [];
@@ -191,7 +230,9 @@ function buildLabels() {
     el.dataset.state = a.state;
     el.type = 'button';
     const short = String(a.name || '').replace(/\s*담당$/, '');
-    el.innerHTML = `<i></i><span class="fmini">${floorTag(a)}</span><span class="nm">${esc(short)}</span><span class="ctx">${a.ctx_pct ?? 0}%</span><span class="bub">${STATE[a.state]?.icon || ''}</span>`;
+    const ctxTxt = isExternal(a) ? '외부' : `${a.ctx_pct ?? 0}%`;
+    const xdot = isExternal(a) ? `<span class="xdot" data-x="${extExec(a).key}" title="${esc(extExec(a).label)}"></span>` : '';
+    el.innerHTML = `<i></i>${xdot}<span class="fmini">${floorTag(a)}</span><span class="nm">${esc(short)}</span><span class="ctx">${ctxTxt}</span><span class="bub">${STATE[a.state]?.icon || ''}</span>`;
     el.addEventListener('click', (e) => { e.stopPropagation(); openSheet(a.id); state.office?.select(a.id); });
     root.appendChild(el);
     state.labels.set(a.id, el);
@@ -210,8 +251,10 @@ function updateLabels() {
       el.classList.toggle('off', a.state === 'offline');
     }
     const c = el.querySelector('.ctx');
-    const txt = `${a.ctx_pct ?? 0}%`;
+    const txt = isExternal(a) ? '외부' : `${a.ctx_pct ?? 0}%`;
     if (c.textContent !== txt) c.textContent = txt;
+    const xd = el.querySelector('.xdot');
+    if (xd && xd.dataset.x !== extExec(a).key) xd.dataset.x = extExec(a).key;
     el.classList.toggle('sel', state.sheetId === a.id);
     el.classList.toggle('compact', state.floor === 'all' || (window.innerWidth || 1200) <= 720);
   }
@@ -384,11 +427,11 @@ function staffRow(a) {
   return `<button class="srow" role="listitem" data-state="${a.state}" data-id="${a.id}" data-floor="${floorOf(a)}">
     <span class="ava" aria-hidden="true"><svg viewBox="4 6 92 96">${agentSvg(a.id, a.state)}</svg></span>
     <span style="min-width:0">
-      <h4><i></i>${esc(a.name)}<span class="fchip ${floorOf(a) === '2f' ? 'tech' : ''}">${floorTag(a)}</span>${lvChip(a)}<span class="pill" style="font-weight:600">${esc(a.room || '')}</span></h4>
+      <h4><i></i>${esc(a.name)}<span class="fchip ${floorOf(a) === '2f' ? 'tech' : ''}">${floorTag(a)}</span>${lvChip(a)}${isExternal(a) ? '<span class="pill ext" style="font-weight:600">외부 실행</span>' : ''}<span class="pill" style="font-weight:600">${esc(a.room || '')}</span></h4>
       <p>${esc(a.task || '')}</p>
-      <span class="smeta"><span>${STATE[a.state]?.label || a.state}</span><span>·</span><span>경험치 ${progressOf(a).xp}/${progressOf(a).next}</span><span>·</span><span>${a.ctx_pct ?? 0}%</span><span>·</span><span>압축 ${a.compactions ?? 0}</span><span>·</span><span>${esc(a.model || '')}</span>${a.brain ? `<span>·</span><span>기억 ${a.brain.active_count ?? 0}</span>` : ''}</span>
+      <span class="smeta"><span>${STATE[a.state]?.label || a.state}</span><span>·</span><span>경험치 ${progressOf(a).xp}/${progressOf(a).next}</span><span>·</span><span>${isExternal(a) ? '외부 앱' : `${a.ctx_pct ?? 0}%`}</span><span>·</span><span>압축 ${a.compactions ?? 0}</span><span>·</span><span>${esc(a.model || '')}</span>${a.brain ? `<span>·</span><span>기억 ${a.brain.active_count ?? 0}</span>` : ''}</span>
     </span>
-    <span class="sright"><b>${a.ctx_pct ?? 0}%</b><span class="sact" data-a="${act.cls}" title="${esc(act.title)}">${esc(act.text)}</span></span>
+    <span class="sright"><b>${isExternal(a) ? '외부' : `${a.ctx_pct ?? 0}%`}</b><span class="sact" data-a="${act.cls}" title="${esc(act.title)}">${esc(act.text)}</span></span>
   </button>`;
 }
 function renderStaffList() {
@@ -1208,6 +1251,7 @@ function openSheet(id) {
       <div class="cell"><div class="k">계정</div><div class="v">${esc(a.account_alias || '—')}</div></div>
     </div>
     ${xpBlockHTML(a)}
+    ${externalHTML(a)}
     ${agentTechHTML(a)}
     ${(a.log && a.log.length) ? `<h5>최근 기록</h5><ul class="logs">${a.log.map(l => `<li><i></i><span>${esc(l)}</span></li>`).join('')}</ul>` : ''}
     ${a.brain ? `<h5>프로젝트 두뇌${a.brain.ref ? ` <span class="brain-ref">${esc(a.brain.ref)}</span>` : ''}</h5>

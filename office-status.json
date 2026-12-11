@@ -1,9 +1,9 @@
 {
   "meta": {
     "app": "에이전트 사무실",
-    "version": "v3.7",
+    "version": "v3.8",
     "floor": "TESSIOS 반투명 2층 건물",
-    "updated_at": "2026-12-11T15:48:18+09:00",
+    "updated_at": "2026-12-11T20:22:00+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지. 프로젝트 두뇌는 숫자·일반 라벨만.",
@@ -15,7 +15,7 @@
       {
         "id": "1f",
         "name": "운영실",
-        "rooms": "총괄·기획·검토·콘텐츠·가족·기록"
+        "rooms": "총괄·기획·검토·콘텐츠·가족·기록·실행 대행"
       },
       {
         "id": "2f",
@@ -23,7 +23,7 @@
         "rooms": "웹앱·검사 플랫폼·파이프라인·자동화·QA·배포·창작 스튜디오·카피"
       }
     ],
-    "schema_version": 3,
+    "schema_version": 4,
     "features": [
       "roundtable",
       "3d-building",
@@ -36,7 +36,8 @@
       "copy-desk",
       "donut-board",
       "tech-room",
-      "ack-issue"
+      "ack-issue",
+      "external-action"
     ]
   },
   "agents": [
@@ -482,6 +483,82 @@
       "level": 1,
       "xp": 35,
       "xp_next": 60
+    },
+    {
+      "id": "vooy",
+      "floor": "1f",
+      "name": "부이",
+      "room": "생활지원 데스크",
+      "role": "일상 실행 대행 · 식당·장보기·약속 준비",
+      "state": "awaiting",
+      "task": "계정 로그인 대기 · 첫 대화 준비",
+      "ctx_pct": 0,
+      "compactions": 0,
+      "model": "vooy 1.5.17 (폐쇄형 앱)",
+      "account_alias": "개인",
+      "last_active": "2026-12-11T20:18:00+09:00",
+      "log": [
+        "태블릿 설치 완료 · 1.5.17",
+        "실행 확인 · Google·이메일 로그인 화면",
+        "로그인은 사용자 확인 대기"
+      ],
+      "level": 1,
+      "xp": 0,
+      "xp_next": 100,
+      "externalAgent": {
+        "appName": "vooy (부이)",
+        "package": "com.vooy.mobile",
+        "integration": "closed",
+        "device": "태블릿 SM-P610 (adb 192.168.0.44:5555)",
+        "installedVersion": "1.5.17",
+        "installedAt": "2026-12-11T20:14:50+09:00",
+        "lastSyncAt": "2026-12-11T20:22:00+09:00",
+        "staleAfterMin": 30,
+        "lastAction": "설치·로그인 화면 확인",
+        "lastActionAt": "2026-12-11T20:18:00+09:00",
+        "pendingCount": 0,
+        "executionStatus": "unverified",
+        "confirmationRequired": false,
+        "lastResult": null
+      }
+    },
+    {
+      "id": "keyring",
+      "floor": "1f",
+      "name": "키링",
+      "room": "실행대행 데스크",
+      "role": "전화·웹 실행 대행 · 예약·문의·예매·해지",
+      "state": "awaiting",
+      "task": "카카오·전화번호 로그인 대기 · 실행 전 승인 규칙 확인",
+      "ctx_pct": 0,
+      "compactions": 0,
+      "model": "키링 1.8.0 (폐쇄형 앱)",
+      "account_alias": "개인",
+      "last_active": "2026-12-11T20:18:00+09:00",
+      "log": [
+        "태블릿 설치 완료 · 1.8.0",
+        "실행 확인 · 카카오·전화번호 로그인 화면",
+        "결제·해지 전 사용자 승인 원칙 기록"
+      ],
+      "level": 1,
+      "xp": 0,
+      "xp_next": 100,
+      "externalAgent": {
+        "appName": "키링 (Keyring)",
+        "package": "com.ilevit.pmf.pepper",
+        "integration": "closed",
+        "device": "태블릿 SM-P610 (adb 192.168.0.44:5555)",
+        "installedVersion": "1.8.0",
+        "installedAt": "2026-12-11T20:15:54+09:00",
+        "lastSyncAt": "2026-12-11T20:22:00+09:00",
+        "staleAfterMin": 30,
+        "lastAction": "설치·로그인 화면 확인",
+        "lastActionAt": "2026-12-11T20:18:00+09:00",
+        "pendingCount": 0,
+        "executionStatus": "unverified",
+        "confirmationRequired": true,
+        "lastResult": null
+      }
     }
   ],
   "approvals": [
@@ -956,6 +1033,14 @@
       }
     ],
     "items": [
+      {
+        "id": "D-27",
+        "title": "에이전트 사무실 v3.8 · 외부 실행형 2명(부이·키링)",
+        "stage": "accept",
+        "status": "moving",
+        "since": "2026-12-11T20:22:00+09:00",
+        "by": "레몬"
+      },
       {
         "id": "D-26",
         "title": "에이전트 사무실 v3.7 · 도넛·기술실",

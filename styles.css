@@ -305,6 +305,18 @@ button{font-family:inherit;color:inherit}
 .brain-rules .bt-lesson{background:#DDE5F0;color:#3C5680}
 .brain-rules .bt-canon{background:#EDE6D8;color:#6E6656}
 .brain-note{margin-top:8px;font-size:10px;color:var(--ink-4);line-height:1.45}
+
+/* ---- v3.8 외부 실행형 (부이·키링) ---- */
+.extbox{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:6px}
+.extrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--ink-3)}
+.extrow b{font-size:12px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.extrow em{font-style:normal;font-size:10px;color:var(--ink-4);font-weight:500}
+.extnote{margin-top:7px;font-size:10px;color:var(--ink-4);line-height:1.45}
+.pill.ext{background:#E7F0E9;border-color:#CBDDCF;color:#4B6A55}
+.olabel .xdot{width:6px;height:6px;border-radius:2px;flex:none;background:#B7B2A6}
+.olabel .xdot[data-x="requested"]{background:#C98A3C}
+.olabel .xdot[data-x="confirmed"]{background:#6E9C63}
+.olabel .xdot[data-x="failed"]{background:#C2453C}
 .logs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .logs li{display:flex;gap:8px;font-size:11.5px;color:var(--ink-2);line-height:1.45}
 .logs li i{width:5px;height:5px;border-radius:50%;background:var(--line-2);margin-top:6px;flex:none}

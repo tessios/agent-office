@@ -23,8 +23,11 @@ const DOOR_OPS = { z: 5.0, w: 2.2, h: 2.9 };
 const DESKS_OPS = [
   { x: -0.2, z: -3.2 }, { x: 2.1, z: -3.2 }, { x: 4.4, z: -3.2 }, { x: 6.7, z: -3.2 },
   { x: -0.2, z: 0.7 }, { x: 2.1, z: 0.7 }, { x: 4.4, z: 0.7 }, { x: 6.7, z: 0.7 },
+  /* v3.8 외부 실행형 2자리 — 가족·생활 쪽(z=0.7) 줄 왼쪽 끝.
+     뒤쪽 카페 테이블(z=-3.9)과 결재 데스크(z=2.45) 사이, 책장(x<-8.9)과 겹치지 않는다. */
+  { x: -2.4, z: 0.7 }, { x: -4.6, z: 0.7 },
 ];
-const DESK_OF_OPS = { claude: 0, gemini: 1, family: 2, cloba: 3, lemon: 4, blog: 5, reviews: 6, hemory: 7 };
+const DESK_OF_OPS = { claude: 0, gemini: 1, family: 2, cloba: 3, lemon: 4, blog: 5, reviews: 6, hemory: 7, vooy: 8, keyring: 9 };
 /* 2F 기술실 — 3×2 책상 + 왼쪽 창작 스튜디오 2자리(원고실·컷실) */
 const DESKS_TECH = [
   { x: 1.5, z: -3.2 }, { x: 3.9, z: -3.2 }, { x: 6.3, z: -3.2 },
@@ -96,6 +99,10 @@ const FUR = {
   webtoon:  { fur: '#A98AB8', dark: '#7A5F8C', belly: '#EADFF0', inner: '#D6C3E0', extra: '#3C2F47' },
   /* v3.6 카피 데스크 — 사슴: 밝은 뿔·긴 귀·크림 주둥이로 멀리서도 구분 */
   gpt:      { fur: '#C79A6B', dark: '#8C6440', belly: '#F7EBD6', inner: '#EAC9A3', extra: '#5A422E' },
+  /* v3.8 외부 실행형 — 부이(다람쥐): 밤색 털 + 배로 감기는 부푼 꼬리 */
+  vooy:     { fur: '#C4854F', dark: '#8B5528', belly: '#F7EAD6', inner: '#E3A98A', extra: '#4A2E1B', accent: '#A9673A' },
+  /* v3.8 외부 실행형 — 키링(앵무새): 초록 몸 + 앰버 부리 + 붉은 볏 */
+  keyring:  { fur: '#5FA98C', dark: '#3D7A63', belly: '#EAF4E7', inner: '#C7DFC6', extra: '#E8A33C', accent: '#D9584E' },
 };
 
 /* ---------------------------------------------------------------- 유틸 */
@@ -1392,6 +1399,7 @@ function createFloor(cfg, LEVEL, D) {
     lemon: 'trophy', blog: 'plant', reviews: 'parcel', hemory: 'mic',
     runner: 'robot', apps: 'blocks', pipelines: 'graph', qa: 'loupe', icaps: 'blueprint', release: 'rocket',
     novel: 'quill', webtoon: 'panels', gpt: 'notes',
+    vooy: 'message', keyring: 'handset',
   };
   for (let i = 0; i < DESKS.length; i++) buildDesk(i, DESKS[i], deskProps[Object.keys(DESK_OF).find(k => DESK_OF[k] === i)] || 'plant');
 
@@ -1471,6 +1479,26 @@ function createFloor(cfg, LEVEL, D) {
       B.cone(0.012, 0.03, '#3E4A5C', [px + 0.17, 0.828, pz + 0.02], [0, 0, 1.35], 6);
       B.box(0.09, 0.004, 0.09, '#EBD48A', [px - 0.12, 0.796, pz - 0.08], [0, 0.3, 0]);
       B.box(0.09, 0.004, 0.09, '#C9DCC0', [px - 0.09, 0.80, pz + 0.02], [0, -0.18, 0]);
+    }
+    /* v3.8 외부 실행형 — 역할을 책상 소품으로 알린다 (테두리 포인트 색 포함) */
+    if (prop === 'message') {
+      // 부이 — 메신저 말풍선 보드
+      B.box(0.3, 0.2, 0.014, '#F7F3E8', [px, 0.9, pz], [-0.32, 0.2, 0]);
+      B.cyl(0.01, 0.01, 0.09, C.metalDk, [px + 0.02, 0.82, pz - 0.03], [0.3, 0, 0], 6);
+      for (let k = 0; k < 3; k++) B.box(0.18 - k * 0.04, 0.012, 0.004, '#B9C9BC', [px, 0.958 - k * 0.045, pz + 0.01], [-0.32, 0.2, 0]);
+      B.box(0.07, 0.05, 0.01, '#8FC0A6', [px - 0.09, 0.845, pz + 0.02], [0, 0.2, 0]);
+    }
+    if (prop === 'handset') {
+      // 키링 — 수화기 + 브라우저 창
+      B.box(0.2, 0.015, 0.16, C.dark, [px, 0.795, pz], [0, 0.18, 0]);
+      B.cap(0.026, 0.1, '#E8DCC4', [px - 0.05, 0.828, pz + 0.01], [0.15, 0.2, 0], [1, 1, 1]);
+      B.box(0.22, 0.15, 0.012, '#EAF1F6', [px + 0.02, 0.9, pz - 0.1], [-0.25, -0.28, 0]);
+      for (let k = 0; k < 3; k++) B.box(0.03, 0.012, 0.004, '#9FB6C8', [px - 0.05 + k * 0.06, 0.958, pz - 0.095], [-0.25, -0.28, 0]);
+    }
+    if (prop === 'message' || prop === 'handset') {
+      const accent = prop === 'message' ? '#6FAF93' : '#D99A4E';
+      B.box(1.88, 0.012, 0.055, accent, [x, 0.789, z + 0.465]);
+      B.box(0.055, 0.012, 0.94, accent, [x - 0.945, 0.789, z]);
     }
     // 작은 데스크 스탠드 (따뜻한 빛)
     B.cyl(0.05, 0.06, 0.02, C.metalDk, [x - 0.82, 0.78, z - 0.18], [0, 0, 0], 10);
@@ -2204,6 +2232,38 @@ function createFloor(cfg, LEVEL, D) {
         B.sph(0.05, f.inner, [dx * bodyR * 1.78, 0.13, dz * bodyR * 1.78]);
       }
       B.sph(headR * 0.20, f.inner, [0, hy + headR * 0.72, headR * 0.72], [0, 0, 0], [1.4, 0.9, 0.5]);
+    } else if (kind === 'squirrel') {
+      /* 다람쥐 — 의자 뒤로 솟구치는 부푼 꼬리 + 볼 + 앞니 (토끼·고양이와 실루엣이 갈린다) */
+      for (const s of [-1, 1]) {
+        B.cone(headR * 0.24, headR * 0.4, f.fur, [s * headR * 0.46, hy + headR * 0.78, -headR * 0.02], [0, 0, s * 0.16], 6);
+        B.cone(headR * 0.12, headR * 0.2, f.inner, [s * headR * 0.46, hy + headR * 0.78, headR * 0.08], [0, 0, s * 0.16], 6);
+        B.sph(headR * 0.24, f.belly, [s * headR * 0.58, hy - headR * 0.3, headR * 0.44], [0, 0, 0], [1, 0.86, 0.62]);
+        B.box(headR * 0.12, headR * 0.22, 0.02, '#FBF6E8', [s * headR * 0.075, hy - headR * 0.66, headR * 0.9]);
+      }
+      const tail = [
+        [0.16, bodyY - 0.12, -bodyR * 1.02, 0.24, f.accent],
+        [0.22, bodyY + 0.18, -bodyR * 1.3, 0.27, f.fur],
+        [0.26, bodyY + 0.5, -bodyR * 1.34, 0.24, f.accent],
+        [0.24, bodyY + 0.76, -bodyR * 1.12, 0.17, f.fur],
+      ];
+      for (const [tx, ty, tz, tr, col] of tail) B.sph(tr, col, [tx, ty, tz], [0, 0, 0], [1, 1, 0.92]);
+    } else if (kind === 'parrot') {
+      /* 앵무새 — 갈고리 부리 + 볏 + 접은 날개 + 긴 꼬리깃 (부엉이와 달리 얼굴 원판이 없다) */
+      B.cone(headR * 0.26, headR * 0.52, f.extra, [0, hy - headR * 0.14, headR * 0.92], [Math.PI / 2 + 0.35, 0, 0], 6);
+      B.sph(headR * 0.13, f.extra, [0, hy - headR * 0.34, headR * 0.96], [0, 0, 0], [1, 0.9, 1]);
+      for (let k = 0; k < 3; k++) {
+        const off = Math.abs(k - 1);
+        B.cone(headR * 0.085, headR * (0.5 - off * 0.12), f.accent,
+          [(k - 1) * headR * 0.22, hy + headR * (0.94 + 0.12 * (1 - off)), -headR * 0.14], [-0.42, 0, (k - 1) * 0.34], 5);
+      }
+      for (const s of [-1, 1]) {
+        B.sph(bodyR * 0.94, f.dark, [s * bodyR * 0.92, bodyY + 0.06, -0.02], [0, 0, s * 0.22], [0.38, 1.12, 0.78]);
+        B.sph(headR * 0.13, f.belly, [s * headR * 0.34, hy + headR * 0.08, headR * 0.86], [0, 0, 0], [1.05, 0.95, 0.3]);
+      }
+      for (let k = 0; k < 3; k++) {
+        B.box(headR * 0.12, headR * (1.15 - k * 0.14), 0.02, k === 1 ? f.accent : f.dark,
+          [(k - 1) * headR * 0.1, bodyY - 0.34 - k * 0.02, -bodyR * 0.98], [0.55, 0, (k - 1) * 0.06]);
+      }
     } else if (kind === 'deer') {
       /* 사슴(카피) — 가지 진 뿔 + 옆으로 선 긴 귀 + 눈가·주둥이의 크림 털 */
       for (const s of [-1, 1]) {
@@ -2347,7 +2407,7 @@ function createFloor(cfg, LEVEL, D) {
   function ids_color(id) {
     return ({ lemon: '#E9B44C', claude: '#B5835A', gemini: '#6C8FB8', family: '#E3A79A', blog: '#D8B87E', reviews: '#C98252', hemory: '#9A8FA8', cloba: '#8C9498',
       runner: '#C9922E', apps: '#7E9BB8', pipelines: '#D9873F', qa: '#7C8FA4', icaps: '#A5744C', release: '#5F8C7A',
-      novel: '#7FA36F', webtoon: '#9A76AB', gpt: '#B98A5C' })[id] || '#C2453C';
+      novel: '#7FA36F', webtoon: '#9A76AB', gpt: '#B98A5C', vooy: '#6FAF93', keyring: '#D99A4E' })[id] || '#C2453C';
   }
 
   /* ---------- 책상 클릭 판정 ---------- */
@@ -2897,6 +2957,10 @@ const SPECS = {
   webtoon:   { kind: 'octopus',  desk: 7, headR: 0.37, headY: 0.97, headTopF: 1.34, bodyR: 0.21, wide: 1.0, noMuzzle: true, eyeR: 0.185, shoulderY: 0.62, armLen: 0.08, armR: 0.045, legLen: 0.05, legR: 0.045 }, // 문어(웹툰)
   /* ---- 2F 창작 스튜디오 · 카피 데스크 ---- */
   gpt:       { kind: 'deer',     desk: 8, headR: 0.315, headY: 1.04, headTopF: 2.32, bodyR: 0.25 },  // 사슴(카피)
+
+  /* ---- v3.8 1F 외부 실행형 2자리 ---- */
+  vooy:      { kind: 'squirrel', desk: 8, headR: 0.32, headY: 1.03, headTopF: 2.0, bodyR: 0.25 },   // 다람쥐(생활지원)
+  keyring:   { kind: 'parrot',   desk: 9, headR: 0.33, headY: 1.05, headTopF: 1.62, bodyR: 0.26, wide: 1.04, noMuzzle: true, eyeR: 0.15, shoulderY: 0.74, armLen: 0.16 }, // 앵무새(실행대행)
 };
 
 /* 층별 설정 — app.js가 두 층을 각각 initOffice로 세운다 */
