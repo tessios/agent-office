@@ -563,13 +563,15 @@ function dday(iso) {
 function renderDivisions() {
   const grid = $('#hqGrid');
   if (!grid) return;
-  const { divisions, engines, artifacts } = v39data();
+  const { divisions, engines, artifacts, log } = v39data();
   if (!divisions.length) {
     grid.innerHTML = `<div class="hq-empty">4대 본부 데이터가 아직 등록되지 않았습니다.<br>레몬이 다음 상태 갱신 때 본부·엔진·자율 로그를 채웁니다.</div>`;
     return;
   }
   const art = new Map(artifacts.map(a => [a.id, a]));
   const byId = new Map(divisions.map(d => [d.id, d]));
+  const lastLog = id => log.filter(x => x.division_id === id)
+    .sort((a, b) => new Date(b.occurred_at) - new Date(a.occurred_at))[0];
   const activeEng = id => engines
     .filter(e => e.status === 'active' && (e.division_ids || []).includes(id))
     .map(e => e.name || e.id);
@@ -598,7 +600,8 @@ function renderDivisions() {
       <p class="hqe"><em>가동</em>${activeEng(id).length ? esc(activeEng(id).join(' · ')) : `<span class="dim">${engines.length ? '없음' : '미기록'}</span>`}</p>
       <p class="hqd">${dl ? `<em>다음 마감</em><b>${esc(dl.title)}</b>${dd ? `<i class="dd ${dd === 'D-DAY' || dd === 'D-1' || dd === 'D-2' ? '' : 'soon'}">${esc(dd)}</i>` : ''}` : '<em>다음 마감</em><b>등록된 마감 없음</b>'}</p>
       ${a && href ? `<a class="hqa" href="${esc(href)}" target="_blank" rel="noopener noreferrer"><span>${esc(a.title)}</span><i aria-hidden="true">↗</i></a>`
-        : `<p class="hqa" style="color:var(--ink-3)"><span>공개 링크 없음</span></p>`}
+        : (lastLog(id) ? `<p class="hqa" style="color:var(--ink-3)" title="공개 링크가 없는 최근 작업"><span><b class="hqk">최근</b> ${esc(lastLog(id).title)}</span></p>`
+        : `<p class="hqa" style="color:var(--ink-3)"><span>공개 링크 없음</span></p>`)}
       <button class="hqb" type="button" data-cmd="${esc(id)}">이 본부에 지시</button>
     </article>`;
   }).join('');
@@ -641,7 +644,7 @@ function alogItems() {
 function renderAutonomousLog() {
   const list = $('#alogList');
   if (!list) return;
-  const { divisions, engines, artifacts } = v39data();
+  const { divisions, engines, artifacts, log } = v39data();
   const dName = new Map(divisions.map(d => [d.id, d.name || DIV_FALLBACK[d.id] || d.id]));
   const eName = new Map(engines.map(e => [e.id, e.name || e.id]));
   const aName = new Map((state.data?.agents || []).map(a => [a.id, a.name || a.id]));

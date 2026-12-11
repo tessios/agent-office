@@ -1324,3 +1324,4 @@ button{font-family:inherit;color:inherit}
   .tmid{margin:0 1px 2px;transform:translateY(-10px)}
   .app{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 }
+.hqk{font-weight:800;color:var(--ink-4);margin-right:3px;font-size:9.5px;letter-spacing:.02em}
