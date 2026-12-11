@@ -551,6 +551,46 @@
   ],
   "approvals": [
     {
+      "id": "TD-inspd3",
+      "title": "「인스펙터」 남은 결정 3건 — 마감 12/21",
+      "from": "claude",
+      "priority": 1,
+      "requested_at": "2026-12-12T07:25:00+09:00",
+      "kind": "선택",
+      "note": "D-9 처리 기준 · 저장소 공개 범위 · 데모 검증",
+      "area": "quality"
+    },
+    {
+      "id": "TD-sbdrive",
+      "title": "세컨브레인 'Drive 다시 연결' 1회 승인",
+      "from": "apps",
+      "priority": 2,
+      "requested_at": "2026-12-12T07:25:00+09:00",
+      "kind": "확인",
+      "note": "쓰기 권한 미승인 · 배지 한 번",
+      "area": "quality"
+    },
+    {
+      "id": "TD-novelv5",
+      "title": "웹소설 v5 방향 결정 — 검토 결과 확인",
+      "from": "novel",
+      "priority": 1,
+      "requested_at": "2026-12-12T07:25:00+09:00",
+      "kind": "선택",
+      "note": "조건 3건 · 5화 사이다안 · v5 범위",
+      "area": "content"
+    },
+    {
+      "id": "TD-lift165",
+      "title": "티스토리 Lifting Lug 심화 초안 — 발행 대기",
+      "from": "blog",
+      "priority": 1,
+      "requested_at": "2026-12-12T07:25:00+09:00",
+      "kind": "발행",
+      "note": "seq165 · 9,037자 · 도해 3장",
+      "area": "content"
+    },
+    {
       "id": "TD-befac9",
       "title": "태블릿에 쿠팡·배민·쿠팡이츠 설치",
       "from": "lemon",
@@ -967,11 +1007,11 @@
     ],
     "items": [
       {
-        "id": "P-55",
-        "title": "업무 도넛·2F 기술실",
-        "stage": "accept",
+        "id": "P-56",
+        "title": "웹소설 v5 방향",
+        "stage": "plan",
         "status": "moving",
-        "since": "2026-12-11T22:06:00+09:00"
+        "since": "2026-12-12T00:03:00+09:00"
       },
       {
         "id": "P-54",
@@ -979,6 +1019,13 @@
         "stage": "approve",
         "status": "moving",
         "since": "2026-12-11T21:45:00+09:00"
+      },
+      {
+        "id": "P-55",
+        "title": "업무 도넛·2F 기술실",
+        "stage": "accept",
+        "status": "moving",
+        "since": "2026-12-11T22:06:00+09:00"
       },
       {
         "id": "P-53",
@@ -993,13 +1040,6 @@
         "stage": "approve",
         "status": "moving",
         "since": "2026-12-06T04:58:00+09:00"
-      },
-      {
-        "id": "P-56",
-        "title": "웹소설 v5 방향",
-        "stage": "plan",
-        "status": "moving",
-        "since": "2026-12-12T00:03:00+09:00"
       }
     ]
   },
@@ -1029,6 +1069,22 @@
     ],
     "items": [
       {
+        "id": "D-29",
+        "title": "업무 대시보드 v18 · 12/12 아침 기록",
+        "stage": "accept",
+        "status": "moving",
+        "since": "2026-12-12T07:25:00+09:00",
+        "by": "레몬"
+      },
+      {
+        "id": "D-28",
+        "title": "에이전트 사무실 v3.9 · 24시간 4대 본부 지휘실",
+        "stage": "accept",
+        "status": "moving",
+        "since": "2026-12-11T22:06:00+09:00",
+        "by": "레몬"
+      },
+      {
         "id": "D-27",
         "title": "에이전트 사무실 v3.8 · 외부 실행형 2명(부이·키링)",
         "stage": "accept",
@@ -1049,34 +1105,12 @@
         "stage": "accept",
         "status": "moving",
         "since": "2026-12-11T07:30:00+09:00"
-      },
-      {
-        "id": "D-24",
-        "title": "업무 대시보드 v16 · 사무실 상태",
-        "stage": "accept",
-        "status": "moving",
-        "since": "2026-12-10T07:40:00+09:00"
-      },
-      {
-        "id": "D-23",
-        "title": "업무 대시보드 v15 · 사무실 상태",
-        "stage": "accept",
-        "status": "moving",
-        "since": "2026-12-09T07:26:00+09:00"
-      },
-      {
-        "id": "D-28",
-        "title": "에이전트 사무실 v3.9 · 24시간 4대 본부 지휘실",
-        "stage": "accept",
-        "status": "moving",
-        "since": "2026-12-11T22:06:00+09:00",
-        "by": "레몬"
       }
     ]
   },
   "worklog": {
-    "date": "2026-12-12",
-    "label": "어제 처리한 업무",
+    "date": "2026-12-11",
+    "label": "12/11 처리한 업무",
     "note": "업무 종류별로 묶은 12/11 기록 · 공개용 일반화 데이터",
     "groups": [
       {
@@ -1383,7 +1417,7 @@
     "items": [
       {
         "id": "B-1d6225",
-        "title": "「인스펙터」 남은 결정 3건 — D-9",
+        "title": "「인스펙터」 남은 결정 3건 — 마감 12/21",
         "status": "wait",
         "area": "quality",
         "who": "claude",
