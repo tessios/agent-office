@@ -1825,9 +1825,11 @@ $('#ackToggle').addEventListener('click', () => {
 async function boot3D() {
   let initOffice;
   try {
+    // ?scene=25 — 2.5D 하이브리드(1F 10자리 · 19명). 쿼리가 없으면 v3.9 그대로.
+    const scene25 = new URLSearchParams(location.search).get('scene') === '25';
     const mod = await Promise.race([
-      import('./office3d.js'),
-      new Promise((_, rej) => setTimeout(() => rej(new Error('3D 로딩 시간 초과')), 20000)),
+      import(scene25 ? './scene25.js' : './office3d.js'),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('3D 로딩 시간 초과')), scene25 ? 30000 : 20000)),
     ]);
     initOffice = mod.initOffice;
   } catch (e) {
