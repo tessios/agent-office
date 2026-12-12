@@ -1174,7 +1174,7 @@ function techItemHTML(it) {
   const st = TECH_ST_LABEL[it.status] ? it.status : 'progress';
   const who = byId(it.who);
   const pct = it.pct == null ? null : Math.max(0, Math.min(100, Number(it.pct) || 0));
-  return `<li class="ti" data-status="${st}">
+  return `<li class="ti${it.detail ? ' has-detail' : ''}" data-status="${st}">
     <span class="ti-st" aria-hidden="true"></span>
     <span class="ti-main">
       <p class="ti-t">${esc(it.title)}</p>
@@ -1182,6 +1182,7 @@ function techItemHTML(it) {
       ${pct != null ? `<div class="pbar"><i style="width:${pct}%"></i></div>` : ''}
       ${it.note ? `<p class="ti-note">${esc(it.note)}</p>` : ''}
       ${(Array.isArray(it.tags) && it.tags.length) ? `<span class="ti-tags">${it.tags.map(t => `<i>${esc(t)}</i>`).join('')}</span>` : ''}
+      ${it.detail ? `<button class="ti-open" type="button" data-tdet="${esc(it.id)}">자세히 보기 <span aria-hidden="true">→</span></button>` : ''}
     </span>
     ${pct != null ? `<span class="ti-pct">${pct}%</span>` : ''}
   </li>`;
@@ -1913,7 +1914,100 @@ async function loadData(manual) {
   }
 }
 
+
+/* ============================================================================
+   2F 기술실 — 항목 상세 보기 (detail 펼침 패널)
+   office-status.json 의 tech 항목에 detail 이 있으면 '자세히 보기'로 연다.
+============================================================================ */
+function techDetailItems() {
+  const t = state.data?.tech || {};
+  return [...(t.quality || []), ...(t.dev || [])];
+}
+
+function closeTechDetail() {
+  const el = $('#tdSheet'), bg = $('#tdBg');
+  if (el) el.remove();
+  if (bg) bg.remove();
+  document.body.classList.remove('td-lock');
+  state.tdReturn?.focus?.();
+  state.tdReturn = null;
+}
+
+function openTechDetail(id) {
+  const it = techDetailItems().find(x => x.id === id) || null;
+  if (!it || !it.detail) return;
+  const d = it.detail;
+  const who = byId(it.who);
+  closeTechDetail();
+  state.tdReturn = document.activeElement;
+
+  const secHTML = (Array.isArray(d.sections) ? d.sections : []).map(sec => {
+    const items = (sec.items || []).map(x => `<li>${esc(x)}</li>`).join('');
+    const tb_ = sec.table;
+    const tbl = (tb_ && Array.isArray(tb_.rows) && tb_.rows.length) ? `
+      <div class="td-tblwrap"><table class="td-tbl">
+        <thead><tr>${(tb_.cols || []).map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+        <tbody>${tb_.rows.map(r => `<tr>${(r || []).map((c, i) => `<td${i === 0 ? ' class="k"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table></div>` : '';
+    return `<section class="td-sec">
+      <h4>${esc(sec.h)}</h4>
+      ${items ? `<ul>${items}</ul>` : ''}
+      ${tbl}
+      ${sec.note ? `<p class="td-note">${esc(sec.note)}</p>` : ''}
+    </section>`;
+  }).join('');
+
+  const shots = (Array.isArray(d.slides) ? d.slides : []).map(s => `
+    <figure class="td-shot">
+      <a href="${esc(s.src)}" target="_blank" rel="noopener"><img src="${esc(s.src)}" alt="${esc(s.cap || '')}" loading="lazy"></a>
+      <figcaption>${esc(s.cap || '')}</figcaption>
+    </figure>`).join('');
+
+  const bg = document.createElement('div');
+  bg.className = 'td-bg';
+  bg.id = 'tdBg';
+  bg.addEventListener('click', closeTechDetail);
+
+  const el = document.createElement('section');
+  el.className = 'td-sheet';
+  el.id = 'tdSheet';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-modal', 'true');
+  el.setAttribute('aria-labelledby', 'tdTitle');
+  el.innerHTML = `
+    <div class="td-head">
+      <div class="td-headtxt">
+        <p class="td-kick">2F 기술실 · 품질 검토${it.group ? ' · ' + esc(it.group) : ''}</p>
+        <h3 id="tdTitle">${esc(it.title)}</h3>
+        <p class="td-meta">${who ? esc(who.name) : ''}${it.at ? ` · ${esc(it.at)}` : ''} · ${esc(TECH_ST_LABEL[it.status] || '기록')}</p>
+      </div>
+      <button class="td-close" id="tdClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="td-body">
+      ${d.lead ? `<p class="td-lead">${esc(d.lead)}</p>` : ''}
+      ${secHTML}
+      ${shots ? `<section class="td-sec"><h4>장표 미리보기</h4><div class="td-shots">${shots}</div>
+        <p class="td-note">이미지를 누르면 원본 크기로 열립니다.</p></section>` : ''}
+    </div>`;
+  document.body.appendChild(bg);
+  document.body.appendChild(el);
+  document.body.classList.add('td-lock');
+  $('#tdClose').addEventListener('click', closeTechDetail);
+  $('#tdClose').focus();
+}
+
+function wireTechDetail() {
+  document.addEventListener('click', e => {
+    const btn = e.target.closest?.('[data-tdet]');
+    if (btn) { e.preventDefault(); openTechDetail(btn.dataset.tdet); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && $('#tdSheet')) closeTechDetail();
+  });
+}
+
 /* ---------------------------------------------------------------- boot */
+
 loadAcks();
 try {
   const v = localStorage.getItem(VIEW_KEY);
@@ -1929,6 +2023,7 @@ wireMeetings();
 wireWeather();
 wireBoard();
 wireTech();
+wireTechDetail();
 tickClock();
 loadData();
 boot3D();
