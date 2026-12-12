@@ -3,13 +3,13 @@
     "app": "에이전트 사무실",
     "version": "v3.9",
     "floor": "TESSIOS 반투명 2층 건물",
-    "updated_at": "2026-12-12T11:52:15+09:00",
+    "updated_at": "2026-12-13T07:26:12+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지. 프로젝트 두뇌는 숫자·일반 라벨만.",
     "hub": {
       "tasks_open": 35,
-      "notes_indexed": 476
+      "notes_indexed": 1065
     },
     "floors": [
       {
@@ -53,19 +53,19 @@
       "name": "클로드",
       "room": "기획·개발실",
       "role": "기획 · 코딩 · 구조 설계",
-      "state": "awaiting",
-      "task": "「인스펙터」 총괄검토 완료 · 결정 3건 대기",
-      "ctx_pct": 36,
-      "compactions": 3,
+      "state": "working",
+      "task": "「인스펙터」 데모 영상 · 제출 준비",
+      "ctx_pct": 48,
+      "compactions": 4,
       "model": "Claude Opus",
       "account_alias": "업무",
-      "last_active": "2026-12-11T21:45:00+09:00",
+      "last_active": "2026-12-13T07:20:00+09:00",
       "log": [
+        "공개 저장소 배포 · 남은 데모 영상",
         "실모델 action 20/20 · pytest 72/72",
         "README_SUBMISSION·DEMO_SCRIPT 완성",
         "결정 3건 정리해 올림",
-        "결함 6건 수정 · pytest 52/52",
-        "Gumroad 1호 구성 유지"
+        "결함 6건 수정 · pytest 52/52"
       ],
       "level": 13,
       "xp": 33,
@@ -78,18 +78,18 @@
       "room": "미디어·검토실",
       "role": "이미지 · 영상 · 교차 검토",
       "state": "working",
-      "task": "웹소설 v4 최종 확인 · v3.9 교차검토",
-      "ctx_pct": 42,
+      "task": "웹소설 1~4화 아크 교차검토",
+      "ctx_pct": 44,
       "compactions": 3,
       "model": "Gemini Pro",
       "account_alias": "업무",
-      "last_active": "2026-12-12T00:03:00+09:00",
+      "last_active": "2026-12-13T07:20:00+09:00",
       "log": [
+        "v5 결정 3건 반영 확인",
         "웹소설 최종 확인 — 조건부 승인",
         "v3.9 교차검토 3건 반영",
         "v3.9 설계 교차검토",
-        "자막 싱크 재교정",
-        "라인 6세트 판매 개시"
+        "자막 싱크 재교정"
       ],
       "level": 12,
       "xp": 638,
@@ -102,18 +102,18 @@
       "room": "총괄실",
       "role": "조율 · 브리핑 · 결재 상신",
       "state": "working",
-      "task": "3대 대시보드 갱신 · v3.9 확인",
+      "task": "3대 대시보드 갱신 · v19 배포",
       "ctx_pct": 61,
       "compactions": 4,
       "model": "Lemon Core",
       "account_alias": "기본",
-      "last_active": "2026-12-12T07:25:00+09:00",
+      "last_active": "2026-12-13T07:20:00+09:00",
       "log": [
+        "v19 업무 기록 · 사무실 동기화 배포",
         "대시보드 3곳 12/12 갱신",
         "국가시범도시 접수 확인",
         "v3.9 4대 본부·24h 로그 구현",
-        "캠코 접수 확인",
-        "지시창 4유형 연결"
+        "캠코 접수 확인"
       ],
       "level": 15,
       "xp": 175,
@@ -126,7 +126,7 @@
       "room": "가족·생활 데스크",
       "role": "가족 일정 · 생활 · 커머스 협업",
       "state": "idle",
-      "task": "가족 데이터 유지 · 12/27 점심 대기",
+      "task": "가족 데이터 유지 · 연말 점심 대기",
       "ctx_pct": 19,
       "compactions": 0,
       "model": "Family Desk",
@@ -149,18 +149,18 @@
       "room": "콘텐츠 제작실",
       "role": "원고 · 이미지 배치 · 발행 준비",
       "state": "working",
-      "task": "티스토리 /405까지 공개 · Lifting Lug 초안",
-      "ctx_pct": 60,
+      "task": "티스토리 /410 공개 · 영문판 임시저장",
+      "ctx_pct": 58,
       "compactions": 5,
       "model": "Writer",
       "account_alias": "부계정",
-      "last_active": "2026-12-11T23:58:00+09:00",
+      "last_active": "2026-12-13T07:20:00+09:00",
       "log": [
+        "/410 공개 · 영문판 임시저장",
         "티스토리 6편 공개 (/400~405)",
         "계란 글 16:30 공개",
         "인아티클 5편 /315~311",
-        "계란 글 티스토리 임시저장(seq162)",
-        "스레드 2건 게시 완료"
+        "계란 글 티스토리 임시저장(seq162)"
       ],
       "level": 11,
       "xp": 558,
@@ -172,19 +172,19 @@
       "name": "체험단 담당",
       "room": "리뷰 데스크",
       "role": "체험단 · 리뷰 · 응모",
-      "state": "working",
-      "task": "무신사 포토후기 완료 · 3단 6건 12/15",
-      "ctx_pct": 46,
+      "state": "awaiting",
+      "task": "무신사 24건 응모 완료 · 발표 대기",
+      "ctx_pct": 47,
       "compactions": 3,
       "model": "Scout",
       "account_alias": "부계정",
-      "last_active": "2026-12-11T19:31:00+09:00",
+      "last_active": "2026-12-13T07:20:00+09:00",
       "log": [
+        "카톡 46건 마감 · 무신사 24건",
         "무신사 파인 가든 포토후기 완료",
         "스틱·효소 2건 취소",
         "리뷰노트 신규 10건 응모",
-        "스노킬·AI 글라스 응모",
-        "무신사 수령 확인·후기 작성"
+        "스노킬·AI 글라스 응모"
       ],
       "level": 9,
       "xp": 270,
@@ -218,7 +218,7 @@
       "role": "회의록 수집 · 세컨 브레인",
       "state": "idle",
       "task": "주 1회 일요일 수집 유지",
-      "ctx_pct": 22,
+      "ctx_pct": 23,
       "compactions": 0,
       "model": "Collector",
       "account_alias": "업무",
@@ -237,13 +237,14 @@
       "room": "자동화실",
       "role": "맥 러너 · GitHub Actions · SRE(장애 감지·재시작)",
       "state": "working",
-      "task": "태블릿 체험단 잔여 · 3단 옵션",
-      "ctx_pct": 40,
+      "task": "태블릿 체험단 응모 마감 · 결과 정리",
+      "ctx_pct": 41,
       "compactions": 2,
       "model": "Runner",
       "account_alias": "업무",
-      "last_active": "2026-12-11T19:31:00+09:00",
+      "last_active": "2026-12-13T07:20:00+09:00",
       "log": [
+        "주말 응모 마감 · 결과 정리",
         "러너 순차 실행 유지",
         "탭 10개 이하 유지",
         "설문 11건 자동화 확인"
@@ -259,19 +260,18 @@
       "room": "웹앱실",
       "role": "웹앱 · 대시보드 · 정적 배포",
       "state": "working",
-      "task": "v3.9 배포 · 블로그 진단 미니앱",
-      "ctx_pct": 64,
+      "task": "세컨브레인 1,065건 · 이벤트 현황판 복구",
+      "ctx_pct": 63,
       "compactions": 4,
       "model": "App Builder",
       "account_alias": "업무",
-      "last_active": "2026-12-11T22:06:00+09:00",
+      "last_active": "2026-12-13T07:20:00+09:00",
       "log": [
+        "현황판 복구 · 번들 1,065건",
         "v3.9 지휘실 실서버 배포",
         "블로그 진단 미니앱 배포",
         "세컨브레인 번들 476건",
-        "4대 본부 카드 구현",
-        "24h 자율 로그 구현",
-        "수정 요청 이슈 연결"
+        "4대 본부 카드 구현"
       ],
       "level": 11,
       "xp": 287,
@@ -304,18 +304,18 @@
       "room": "검수실",
       "role": "1차·2차 검증 · 제안·비판·중재 게이트 · 익명화 점검",
       "state": "working",
-      "task": "플랜지 도해 3D 교체 · 강교 회신 확인",
-      "ctx_pct": 44,
+      "task": "고로슬래그 G0 v2 보고서 · 강교 회신 확인",
+      "ctx_pct": 45,
       "compactions": 1,
       "model": "Verifier",
       "account_alias": "업무",
-      "last_active": "2026-12-11T23:58:00+09:00",
+      "last_active": "2026-12-13T07:20:00+09:00",
       "log": [
+        "G0 v2 16장 · 2027 소액 검증",
         "/405 플랜지 도해 3D 교체",
         "PCC-1 표 차이 3건 교정",
         "WPS·PQR QW-451.1 교정",
-        "ASME B31.3-2026 조항 교정",
-        "익명화 점검 통과"
+        "ASME B31.3-2026 조항 교정"
       ],
       "level": 10,
       "xp": 131,
@@ -348,18 +348,18 @@
       "room": "릴리스실",
       "role": "Pages 배포 · 버전·롤백 · 배포 전 권한 감사",
       "state": "working",
-      "task": "v3.9 라이브 검증 · 대시보드 배포",
-      "ctx_pct": 36,
+      "task": "v19 대시보드 배포 · 라이브 검증",
+      "ctx_pct": 37,
       "compactions": 2,
       "model": "Shipper",
       "account_alias": "업무",
-      "last_active": "2026-12-12T07:25:00+09:00",
+      "last_active": "2026-12-13T07:20:00+09:00",
       "log": [
+        "v19 배포 · 라이브 검증",
         "데스크톱·390px 스크린샷",
         "콘솔 에러 0 확인",
         "데스크톱·390px 콘솔 0건",
-        "Pages 반영·캐시 버스팅",
-        "데스크톱·390px 확인"
+        "Pages 반영·캐시 버스팅"
       ],
       "level": 9,
       "xp": 210,
@@ -371,14 +371,15 @@
       "name": "소설 담당",
       "room": "창작 스튜디오 · 원고실",
       "role": "웹소설 기획 · 집필 · 연재 관리",
-      "state": "awaiting",
-      "task": "v4 검토 결과 확인 · v5 방향 결정 대기",
-      "ctx_pct": 18,
+      "state": "working",
+      "task": "웹소설 1화 집필 · 현실 아크 재설계",
+      "ctx_pct": 21,
       "compactions": 1,
       "model": "Novel Desk",
       "account_alias": "업무",
-      "last_active": "2026-12-12T00:03:00+09:00",
+      "last_active": "2026-12-13T07:20:00+09:00",
       "log": [
+        "v5 확정 · 1화 집필 착수",
         "v4 2회 핑퐁 교차검토 종료",
         "조건부 승인 — 조건 3건",
         "v5 범위 선택 대기"
@@ -410,19 +411,19 @@
       "name": "웹툰 담당",
       "room": "창작 스튜디오 · 컷실",
       "role": "웹툰 콘티 · 컷 제작 · 3채널 발행",
-      "state": "working",
-      "task": "라인 6세트 심사 대기 · 먹짱이 1화",
-      "ctx_pct": 33,
+      "state": "awaiting",
+      "task": "뽑시 9화 3채널 게시 완료",
+      "ctx_pct": 34,
       "compactions": 1,
       "model": "Toon Desk",
       "account_alias": "업무",
-      "last_active": "2026-12-11T21:09:00+09:00",
+      "last_active": "2026-12-13T07:20:00+09:00",
       "log": [
+        "뽑시 9화 국·영문 게시",
         "라인 태국·아시아 120컷 제출",
         "6세트 판매 개시",
         "뽑시 5화 스레드 게시",
-        "먹짱이 1화 4컷 기획",
-        "뽑시 8화 3채널 마감"
+        "먹짱이 1화 4컷 기획"
       ],
       "brain": {
         "ref": "p-webtoon",
@@ -452,18 +453,18 @@
       "room": "창작 스튜디오 · 카피 데스크",
       "role": "카피·후킹 문안 · 말맛 다듬기",
       "state": "working",
-      "task": "품질마블 18미션 · 웹소설 1차 검토",
-      "ctx_pct": 24,
+      "task": "웹소설 1화 카피 · 1차 검토",
+      "ctx_pct": 26,
       "compactions": 1,
       "model": "GPT",
       "account_alias": "개인",
-      "last_active": "2026-12-11T18:59:00+09:00",
+      "last_active": "2026-12-13T07:20:00+09:00",
       "log": [
+        "1화 카피 · 1차 검토",
         "품질마블 18미션 112파일",
         "웹소설 v4 1차·통합 검토",
         "v3.9 정보구조·스키마 설계",
-        "품질마블 18미션 일괄 제작",
-        "품질마블 오프닝 프롬프트 정리"
+        "품질마블 18미션 일괄 제작"
       ],
       "level": 1,
       "xp": 35,
@@ -1119,73 +1120,61 @@
     ]
   },
   "worklog": {
-    "date": "2026-12-11",
-    "label": "12/11 처리한 업무",
-    "note": "업무 종류별로 묶은 12/11 기록 · 공개용 일반화 데이터",
+    "date": "2026-12-12",
+    "label": "12/12 처리한 업무",
+    "note": "업무 종류별로 묶은 12/12 기록 · 공개용 일반화 데이터",
     "groups": [
-      {
-        "key": "work",
-        "label": "회사·강의·자격증",
-        "items": [
-          {
-            "title": "WPS 품질마블 18미션 — 112파일 일괄",
-            "status": "done",
-            "who": "gpt",
-            "at": "18:51"
-          },
-          {
-            "title": "강교 도장 시방서 의견회신 — 회신 확인",
-            "status": "action",
-            "who": "qa",
-            "at": "23:59"
-          },
-          {
-            "title": "국제기술사·VI Category 4 첨부 — 12/21",
-            "status": "progress",
-            "who": "lemon",
-            "at": "07:30"
-          }
-        ]
-      },
       {
         "key": "content",
         "label": "블로그·콘텐츠·웹소설",
         "items": [
           {
-            "title": "티스토리 6편 공개 (/400~405)",
+            "title": "티스토리 엔비디아 국문 /406 · 영문 /407",
             "status": "done",
             "who": "blog",
-            "at": "23:58"
+            "at": "13:07"
           },
           {
-            "title": "티스토리 인아티클 5편 (/315~311)",
-            "status": "done",
-            "who": "blog",
-            "at": "18:05"
-          },
-          {
-            "title": "라인 6세트 판매 개시 · 태국·아시아 120컷 심사",
+            "title": "뽑시 9화 국문 /408 · 영문 /409",
             "status": "done",
             "who": "webtoon",
-            "at": "21:09"
+            "at": "15:10"
           },
           {
-            "title": "웹소설 v4 2회 핑퐁 교차검토",
+            "title": "리프팅러그 /410 · 네이버 복붙본 동기화",
+            "status": "done",
+            "who": "blog",
+            "at": "18:03"
+          },
+          {
+            "title": "스레드 2건 게시 · 13:00 고정",
+            "status": "done",
+            "who": "lemon",
+            "at": "13:00"
+          },
+          {
+            "title": "LinkedIn 기술 캐러셀 3편",
+            "status": "done",
+            "who": "lemon",
+            "at": "15:20"
+          },
+          {
+            "title": "웹소설 v5 3대 결정 확정",
             "status": "done",
             "who": "novel",
-            "at": "00:03"
+            "at": "10:34"
           },
           {
-            "title": "Lifting Lug 심화 초안 발행 대기",
-            "status": "action",
-            "who": "blog",
-            "at": "23:59"
-          },
-          {
-            "title": "웹소설 v5 방향 결정",
-            "status": "action",
+            "title": "웹소설 1~4화 현실 아크 재설계",
+            "status": "progress",
             "who": "novel",
-            "at": "00:04"
+            "at": "12:22"
+          },
+          {
+            "title": "주간 색인 일괄 요청 규칙",
+            "status": "done",
+            "who": "lemon",
+            "at": "12:48"
           }
         ]
       },
@@ -1194,34 +1183,58 @@
         "label": "개발·앱",
         "items": [
           {
-            "title": "세컨브레인 파일 첨부·메모 수정 · 번들 476건",
+            "title": "세컨브레인 기술자료 589건 · 총 1,065건",
             "status": "done",
             "who": "apps",
-            "at": "17:11"
+            "at": "11:38"
           },
           {
-            "title": "에이전트 사무실 v3.9 — 4대 본부 지휘실",
+            "title": "「인스펙터」 공개 저장소 배포",
             "status": "done",
-            "who": "apps",
-            "at": "22:06"
-          },
-          {
-            "title": "내 블로그 자체 진단 미니앱",
-            "status": "done",
-            "who": "apps",
-            "at": "21:25"
-          },
-          {
-            "title": "「인스펙터」 실모델 100%·총괄검토",
-            "status": "progress",
             "who": "claude",
-            "at": "21:45"
+            "at": "12:22"
           },
           {
-            "title": "세컨브레인 Drive 다시 연결 승인",
-            "status": "action",
+            "title": "도넛 대시보드 PNG 12장 · 문구 교정",
+            "status": "done",
+            "who": "claude",
+            "at": "12:22"
+          },
+          {
+            "title": "비공개 통합 저장소 master-ai-hub",
+            "status": "done",
             "who": "apps",
-            "at": "13:40"
+            "at": "10:32"
+          },
+          {
+            "title": "사무실 전용 토큰 재발급 · 장면 보류",
+            "status": "done",
+            "who": "apps",
+            "at": "12:14"
+          },
+          {
+            "title": "이벤트 현황판 복구 · 새로고침",
+            "status": "done",
+            "who": "apps",
+            "at": "16:29"
+          }
+        ]
+      },
+      {
+        "key": "work",
+        "label": "회사·강의·자격증",
+        "items": [
+          {
+            "title": "고로슬래그 용접재 3사 교차검토",
+            "status": "done",
+            "who": "qa",
+            "at": "10:40"
+          },
+          {
+            "title": "G0 16장 v2 보고서 · 2027 목표",
+            "status": "done",
+            "who": "qa",
+            "at": "11:52"
           }
         ]
       },
@@ -1230,22 +1243,40 @@
         "label": "체험단·리뷰·생활",
         "items": [
           {
-            "title": "무신사 파인 가든 바디로션 포토후기",
-            "status": "done",
-            "who": "reviews",
-            "at": "19:31"
-          },
-          {
-            "title": "공공기관 기프티콘 설문 11건",
+            "title": "연말 공모전 2건 · 누적 13건",
             "status": "done",
             "who": "lemon",
-            "at": "12:58"
+            "at": "10:27"
           },
           {
-            "title": "무신사 3단 옵션 6건 — 12/15",
-            "status": "action",
+            "title": "Pi Next 해커톤 로드맵 편입",
+            "status": "done",
+            "who": "lemon",
+            "at": "10:20"
+          },
+          {
+            "title": "카톡 선물하기 체험단 46건",
+            "status": "done",
             "who": "reviews",
-            "at": "13:30"
+            "at": "17:00"
+          },
+          {
+            "title": "무신사 24건 응모",
+            "status": "done",
+            "who": "reviews",
+            "at": "18:20"
+          },
+          {
+            "title": "크로크무슈 쿠팡 리뷰 +445점",
+            "status": "done",
+            "who": "reviews",
+            "at": "15:30"
+          },
+          {
+            "title": "설문 패널 우롱티 바코드 13자리",
+            "status": "action",
+            "who": "lemon",
+            "at": "18:00"
           }
         ]
       }
@@ -1421,479 +1452,169 @@
     }
   ],
   "board": {
-    "date": "2026-12-12",
-    "label": "12/12 오전 업무 현황",
-    "note": "12/12 07:25 기준 · 도넛 조각이나 범례를 누르면 아래 목록이 걸러집니다",
+    "date": "2026-12-13",
+    "label": "12/13 오전 업무 현황",
+    "note": "12/13 07:20 기준 · 도넛 조각이나 범례를 누르면 아래 목록이 걸러집니다",
     "items": [
       {
-        "id": "B-b3b0de",
-        "title": "고로슬래그 G0 추진안 v2 — 채취·예산 승인 대기",
+        "id": "B-a0c769",
+        "title": "「인스펙터」 데모 영상 · AIFactory 제출 — 마감 12/21",
+        "status": "wait",
+        "area": "quality",
+        "who": "claude",
+        "at": "07:20",
+        "date": "2026-12-13",
+        "note": "공개 저장소·pytest 97/97 완료, 남은 2건"
+      },
+      {
+        "id": "B-d8c222",
+        "title": "고로슬래그 G0 — 샘플 채취·업체 미팅 승인 대기",
         "status": "wait",
         "area": "quality",
         "who": "qa",
         "at": "11:52",
         "date": "2026-12-12",
-        "note": "A단계 예산·외부 접촉 승인 필요",
-        "ap": "TD-slag01"
+        "note": "2027 소액 검증 · 예산 승인 필요"
       },
       {
-        "id": "B-1d6225",
-        "title": "「인스펙터」 남은 결정 3건 — 마감 12/21",
-        "status": "wait",
-        "area": "quality",
-        "who": "claude",
-        "at": "21:45",
-        "date": "2026-12-12",
-        "note": "기준·공개범위·데모",
-        "ap": "TD-inspd3"
-      },
-      {
-        "id": "B-45739e",
+        "id": "B-ed8403",
         "title": "세컨브레인 'Drive 다시 연결' 1회 승인",
         "status": "wait",
         "area": "quality",
         "who": "apps",
-        "at": "13:40",
+        "at": "11:38",
         "date": "2026-12-12",
-        "note": "쓰기 권한 미승인",
-        "ap": "TD-sbdrive"
+        "note": "쓰기 권한 미승인"
       },
       {
-        "id": "B-d6af72",
-        "title": "웹소설 v5 방향 결정 — 검토 결과 확인",
+        "id": "B-c4693e",
+        "title": "설문 패널 우롱티 — 바코드 13자리 입력",
         "status": "wait",
-        "area": "content",
-        "who": "novel",
-        "at": "00:04",
+        "area": "life",
+        "who": "lemon",
+        "at": "18:00",
         "date": "2026-12-12",
-        "note": "조건 3건·v5 범위",
-        "ap": "TD-novelv5"
+        "note": "영수증 수집 완료 · 바코드 대기"
       },
       {
-        "id": "B-0e1dcc",
-        "title": "Lifting Lug 심화 초안 — 발행 대기",
+        "id": "B-a524a4",
+        "title": "무신사 3단 옵션 6건 재시도 — 12/15",
         "status": "wait",
-        "area": "content",
-        "who": "blog",
+        "area": "life",
+        "who": "reviews",
+        "at": "18:20",
+        "date": "2026-12-12",
+        "note": "색상·사이즈 동시 개방 필요"
+      },
+      {
+        "id": "B-875799",
+        "title": "강교 도장 시방서 의견회신 — 회신 확인",
+        "status": "wait",
+        "area": "quality",
+        "who": "qa",
         "at": "23:59",
-        "date": "2026-12-12",
-        "note": "seq165 · 9,037자",
-        "ap": "TD-lift165"
+        "date": "2026-12-11",
+        "note": "마감 12/11 경과"
       },
       {
-        "id": "B-f3cfd2",
-        "title": "웹소설 v4 바이블 — 2회 핑퐁 교차검토",
-        "status": "done",
+        "id": "B-d353bf",
+        "title": "웹소설 1화 집필 — 현실 아크 재설계",
+        "status": "progress",
         "area": "content",
         "who": "novel",
-        "at": "00:03",
+        "at": "12:22",
         "date": "2026-12-12",
-        "note": "조건부 승인 · P0 9건"
+        "note": "1~4화 일상 먼저 · 본론은 뒤로"
       },
       {
-        "id": "B-5e9c0a",
-        "title": "세컨브레인 번들 476건 — 기술 글 5편 연동",
+        "id": "B-3a44c3",
+        "title": "티스토리 /406~410 — 국·영문 5편",
         "status": "done",
-        "area": "quality",
-        "who": "apps",
-        "at": "17:11",
+        "area": "content",
+        "who": "blog",
+        "at": "18:03",
         "date": "2026-12-12",
-        "note": "v35 드라이브 업로드"
+        "note": "엔비디아·뽑시 9화·리프팅러그"
       },
       {
-        "id": "B-e59f67",
-        "title": "내 블로그 자체 진단 미니앱 배포",
-        "status": "done",
-        "area": "quality",
-        "who": "apps",
-        "at": "21:25",
-        "date": "2026-12-12",
-        "note": "RSS 채점 90·87·64"
-      },
-      {
-        "id": "B-c08ea6",
-        "title": "WPS 품질마블 18미션 — 112파일 일괄",
-        "status": "done",
-        "area": "quality",
-        "who": "gpt",
-        "at": "18:51",
-        "date": "2026-12-12",
-        "note": "12/14 08:30 청취 검수"
-      },
-      {
-        "id": "B-9e7d72",
-        "title": "「인스펙터」 실모델 100%·총괄검토 완료",
-        "status": "done",
-        "area": "quality",
-        "who": "claude",
-        "at": "21:45",
-        "date": "2026-12-12",
-        "note": "Flash-Lite 20/20 · pytest 72/72"
-      },
-      {
-        "id": "B-b9bb13",
-        "title": "라인 태국·아시아 6세트 120컷 심사 제출",
+        "id": "B-5f8850",
+        "title": "뽑시 9화 — 국문 /408 · 영문 /409",
         "status": "done",
         "area": "content",
         "who": "webtoon",
-        "at": "21:09",
-        "date": "2026-12-12",
-        "note": "A1~A3 16컷 · B1~B3 24컷"
-      },
-      {
-        "id": "B-164805",
-        "title": "티스토리 /404·/405 — WPS 영문·플랜지 3D 공개",
-        "status": "done",
-        "area": "content",
-        "who": "blog",
-        "at": "23:58",
-        "date": "2026-12-12",
-        "note": "3D 아이소메트릭 도해 3장 교체"
-      },
-      {
-        "id": "B-0c9f10",
-        "title": "「인스펙터」 실모델 검증 — 평가셋 85%·pytest 52/52",
-        "status": "done",
-        "area": "quality",
-        "who": "claude",
-        "at": "09:04",
-        "date": "2026-12-11",
-        "note": "Flash-Lite · 결함 6건 수정"
-      },
-      {
-        "id": "B-aa7064",
-        "title": "ASME B31.3-2026 개정 10개 조항 — 임시저장",
-        "status": "done",
-        "area": "quality",
-        "who": "qa",
-        "at": "08:48",
-        "date": "2026-12-11",
-        "note": "seq160 · 교차검수 3건 교정"
-      },
-      {
-        "id": "B-9d31d2",
-        "title": "WPS·PQR 체크리스트 — QW-451.1 교정",
-        "status": "done",
-        "area": "quality",
-        "who": "qa",
-        "at": "09:17",
-        "date": "2026-12-11",
-        "note": "seq161 · 2T 상한"
-      },
-      {
-        "id": "B-bd4f57",
-        "title": "세컨브레인 파일 첨부·메모 수정 연동 배포",
-        "status": "done",
-        "area": "quality",
-        "who": "apps",
-        "at": "13:40",
-        "date": "2026-12-11",
-        "note": "드라이브 첨부"
-      },
-      {
-        "id": "B-60f13c",
-        "title": "품질마블 8초 오프닝 → 교안 게임 반영",
-        "status": "done",
-        "area": "quality",
-        "who": "gpt",
-        "at": "12:45",
-        "date": "2026-12-11",
-        "note": "Flow 720p"
-      },
-      {
-        "id": "B-b79f4c",
-        "title": "계란·콜레스테롤 글 티스토리 임시저장",
-        "status": "done",
-        "area": "content",
-        "who": "blog",
-        "at": "14:17",
-        "date": "2026-12-11",
-        "note": "seq162"
-      },
-      {
-        "id": "B-4f9aa8",
-        "title": "스레드 2건 게시 — 뽑시 5화·계란",
-        "status": "done",
-        "area": "content",
-        "who": "blog",
-        "at": "15:06",
-        "date": "2026-12-11",
-        "note": "첫 댓글 링크"
-      },
-      {
-        "id": "B-f22803",
-        "title": "국가시범도시 AI 아이디어 최종 제출",
-        "status": "done",
-        "area": "contest",
-        "who": "lemon",
-        "at": "13:07",
-        "date": "2026-12-11",
-        "note": "접수 AI26-I-4494"
-      },
-      {
-        "id": "B-2e3b09",
-        "title": "공공기관 기프티콘 설문 11건 제출",
-        "status": "done",
-        "area": "life",
-        "who": "lemon",
-        "at": "12:58",
-        "date": "2026-12-11",
-        "note": "로그인 불필요 건"
-      },
-      {
-        "id": "B-68f350",
-        "title": "리뷰노트 신규 10건 응모",
-        "status": "done",
-        "area": "life",
-        "who": "reviews",
-        "at": "10:20",
-        "date": "2026-12-11",
-        "note": "4.0~8.5:1"
-      },
-      {
-        "id": "B-a6654d",
-        "title": "스노킬 코골이 스프레이 응모",
-        "status": "done",
-        "area": "life",
-        "who": "reviews",
-        "at": "11:28",
-        "date": "2026-12-11",
-        "note": "#1590291"
-      },
-      {
-        "id": "B-2d3297",
-        "title": "SKY AI 글라스 응모",
-        "status": "done",
-        "area": "life",
-        "who": "reviews",
-        "at": "11:33",
-        "date": "2026-12-11",
-        "note": "#1590707"
-      },
-      {
-        "id": "B-3202af",
-        "title": "쿠팡 말차 리뷰 잔여 확인",
-        "status": "done",
-        "area": "life",
-        "who": "reviews",
-        "at": "09:00",
-        "date": "2026-12-11",
-        "note": "구매 이력 없음"
-      },
-      {
-        "id": "B-2429d7",
-        "title": "카톡 30건·무신사 16건 응모",
-        "status": "progress",
-        "area": "life",
-        "who": "reviews",
-        "at": "15:05",
-        "date": "2026-12-11",
-        "note": "카톡 16건·무신사 6건 남음"
-      },
-      {
-        "id": "B-15a3f2",
-        "title": "무신사 수령 확인·포토후기 작성",
-        "status": "done",
-        "area": "life",
-        "who": "reviews",
         "at": "15:10",
-        "date": "2026-12-11",
-        "note": "5점·237자·사진 4장"
+        "date": "2026-12-12",
+        "note": "3채널 게시 완료"
       },
       {
-        "id": "B-a4a00c",
-        "title": "연말 공모전 로드맵 — 12/13·12/14 마감",
-        "status": "progress",
-        "area": "contest",
+        "id": "B-6c74b7",
+        "title": "LinkedIn 기술 캐러셀 3편",
+        "status": "done",
+        "area": "content",
         "who": "lemon",
-        "at": "09:05",
-        "date": "2026-12-11",
-        "note": "VIVID RE:PLAY"
+        "at": "15:20",
+        "date": "2026-12-12",
+        "note": "B31.3 · WPS · 데이터센터"
       },
       {
-        "id": "B-c98f63",
-        "title": "에이전트 사무실 v3.7 — 도넛·기술실",
+        "id": "B-e214b5",
+        "title": "「인스펙터」 공개 저장소 배포",
+        "status": "done",
+        "area": "quality",
+        "who": "claude",
+        "at": "12:22",
+        "date": "2026-12-12",
+        "note": "pytest 97/97 · 홀드아웃 C 7/8"
+      },
+      {
+        "id": "B-e3fae3",
+        "title": "세컨브레인 1,065건",
         "status": "done",
         "area": "quality",
         "who": "apps",
-        "at": "16:02",
-        "date": "2026-12-11",
-        "note": "실서버 데스크톱·390px 검증"
+        "at": "11:38",
+        "date": "2026-12-12",
+        "note": "기술자료 589건 추가"
       },
       {
-        "id": "B-478ee8",
-        "title": "티스토리 광고 배치 5편",
-        "status": "done",
-        "area": "content",
-        "who": "blog",
-        "at": "09:35",
-        "date": "2026-12-11",
-        "note": "18:05 · /315~311 완료, 다음 5편 09:30"
-      },
-      {
-        "id": "B-2c4d16",
-        "title": "강교 도장 시방서 개정안 의견 — 마감(12/11) 경과",
-        "status": "wait",
-        "area": "quality",
-        "who": "qa",
-        "at": "07:20",
-        "date": "2026-12-11",
-        "note": "회신 기록 확인 필요",
-        "ap": "TD-a7ea74"
-      },
-      {
-        "id": "B-ae614f",
-        "title": "품질목표 회신 — 발송 확인",
-        "status": "wait",
-        "area": "quality",
-        "who": "lemon",
-        "at": "10:30",
-        "date": "2026-12-11",
-        "note": "마감 경과",
-        "ap": "TD-c447b2"
-      },
-      {
-        "id": "B-cf32f1",
-        "title": "계란 글 티스토리 발행 확인",
-        "status": "done",
-        "area": "content",
-        "who": "blog",
-        "at": "14:17",
-        "date": "2026-12-11",
-        "note": "/402 16:30 공개",
-        "ap": "TD-4884e5"
-      },
-      {
-        "id": "B-e9d659",
-        "title": "무신사 3단 옵션 6건 — 12/15 마감",
-        "status": "wait",
-        "area": "life",
-        "who": "reviews",
-        "at": "13:30",
-        "date": "2026-12-11",
-        "note": "재시도",
-        "ap": "TD-de10c5"
-      },
-      {
-        "id": "B-6487a4",
-        "title": "아시아나 마일리지 — 12/16 23:00 종료",
-        "status": "wait",
-        "area": "life",
-        "who": "lemon",
-        "at": "07:30",
-        "date": "2026-12-11",
-        "note": "사용처 결정",
-        "ap": "TD-17073d"
-      },
-      {
-        "id": "B-v39k",
-        "title": "에이전트 사무실 v3.9 — 4대 본부 지휘실·24h 로그 배포",
-        "status": "done",
-        "area": "quality",
-        "who": "apps",
-        "at": "21:30",
-        "date": "2026-12-11",
-        "note": "ChatGPT 설계 · 제미나이 교차검토"
-      },
-      {
-        "id": "B-v39h",
-        "title": "뽑시 8화 3채널 발행",
-        "status": "done",
-        "area": "content",
-        "who": "blog",
-        "at": "20:30",
-        "date": "2026-12-11",
-        "note": "네이버·티스토리·스레드"
-      },
-      {
-        "id": "B-v39g",
-        "title": "제우스 「윤나미」 45 만화 최종 응모",
-        "status": "done",
-        "area": "contest",
-        "who": "webtoon",
-        "at": "20:15",
-        "date": "2026-12-11",
-        "note": "연동 해결 후 재묶음"
-      },
-      {
-        "id": "B-v39f",
-        "title": "라인 이모티콘 6세트 판매 개시",
-        "status": "done",
-        "area": "content",
-        "who": "webtoon",
-        "at": "19:52",
-        "date": "2026-12-11",
-        "note": "스토어 오픈"
-      },
-      {
-        "id": "B-v39i",
-        "title": "무신사 파인 가든 포토후기 완료",
-        "status": "done",
-        "area": "life",
-        "who": "reviews",
-        "at": "19:31",
-        "date": "2026-12-11",
-        "note": "3단 6건은 12/15"
-      },
-      {
-        "id": "B-v39c",
-        "title": "캠코 「다시, 가게」 명칭 공모 제출",
-        "status": "done",
-        "area": "contest",
-        "who": "lemon",
-        "at": "18:47",
-        "date": "2026-12-11",
-        "note": "연말 누적 9건"
-      },
-      {
-        "id": "B-v39a",
-        "title": "티스토리 /400·/403 기술 글 공개",
+        "id": "B-fb9223",
+        "title": "고로슬래그 G0 추진안 v2 — 16장",
         "status": "done",
         "area": "quality",
         "who": "qa",
-        "at": "18:45",
-        "date": "2026-12-11",
-        "note": "ASME 개정 · WPS PQR"
+        "at": "11:52",
+        "date": "2026-12-12",
+        "note": "채취·성분·의향 3축"
       },
       {
-        "id": "B-v39e",
-        "title": "「같이 앉자」 1080p 본편·자막 교정·접수",
-        "status": "done",
-        "area": "content",
-        "who": "gemini",
-        "at": "17:46",
-        "date": "2026-12-11",
-        "note": "본편·숏폼 접수"
-      },
-      {
-        "id": "B-v39b",
-        "title": "티스토리 /401 영문·/402 계란 글 공개",
-        "status": "done",
-        "area": "content",
-        "who": "blog",
-        "at": "16:30",
-        "date": "2026-12-11",
-        "note": "영문 기술 + 생활"
-      },
-      {
-        "id": "B-v39d",
-        "title": "경찰청 인권 슬로건 1안 제출",
+        "id": "B-04f843",
+        "title": "연말 공모전 2건 — 누적 13건",
         "status": "done",
         "area": "contest",
         "who": "lemon",
-        "at": "09:43",
-        "date": "2026-12-11",
-        "note": "근거 문장 포함"
+        "at": "10:27",
+        "date": "2026-12-12",
+        "note": "축제·학교 1안 제출"
       },
       {
-        "id": "B-v39j",
-        "title": "어도비 스톡 7건 수락",
+        "id": "B-21e5e2",
+        "title": "카톡 46건 · 무신사 24건 응모",
         "status": "done",
-        "area": "content",
-        "who": "gemini",
-        "at": "09:00",
-        "date": "2026-12-11",
-        "note": "불합격 0"
+        "area": "life",
+        "who": "reviews",
+        "at": "18:20",
+        "date": "2026-12-12",
+        "note": "0원 체험단만"
+      },
+      {
+        "id": "B-15b625",
+        "title": "크로크무슈 쿠팡 리뷰 +445점",
+        "status": "done",
+        "area": "life",
+        "who": "reviews",
+        "at": "15:30",
+        "date": "2026-12-12",
+        "note": "사진·문장 조건 충족"
       }
     ],
     "statuses": [
@@ -1931,8 +1652,22 @@
   },
   "tech": {
     "label": "12/12 기준 · 표준·코드 리뷰 · 교차검증 · 배포 기록",
-    "checked_at": "12/12 11:52",
+    "checked_at": "12/13 07:20",
     "quality": [
+      {
+        "id": "Q-5cbc2a",
+        "title": "「인스펙터」 — 공개 저장소·데모 제출 준비",
+        "status": "progress",
+        "who": "claude",
+        "at": "12/12 12:22",
+        "note": "pytest 97/97 · 홀드아웃 C 7/8 · 데모 영상·제출만 남음",
+        "tags": [
+          "해커톤",
+          "공개저장소",
+          "QA"
+        ],
+        "group": "기타"
+      },
       {
         "id": "Q-1c7a22",
         "title": "고로슬래그 용접재 — 2027 G0 조건부 추진(채취·성분·의향)",
@@ -2158,83 +1893,37 @@
           "a11y"
         ],
         "group": "코드 리뷰"
-      },
-      {
-        "id": "Q-5b4f64",
-        "title": "ASME B31.3-2026 개정 — 검사원이 먼저 볼 10개 조항",
-        "status": "done",
-        "who": "qa",
-        "at": "12/11 08:48",
-        "note": "18,012자 · agy·제미나이 교차검수로 조항 표현 3건 교정",
-        "tags": [
-          "ASME B31.3"
-        ],
-        "group": "기술문서"
-      },
-      {
-        "id": "Q-549b09",
-        "title": "WPS·PQR 체크리스트 — QW-451.1 용착금속 상한",
-        "status": "done",
-        "who": "qa",
-        "at": "12/11 09:17",
-        "note": "agy 2회·Gemini API 2회 교차검수로 2T 상한 오류 교정 · 22,003자",
-        "tags": [
-          "WPS·PQR",
-          "ASME IX"
-        ],
-        "group": "기술문서"
-      },
-      {
-        "id": "Q-5cd29b",
-        "title": "강교 도장 시방서 개정안 의견",
-        "status": "wait",
-        "who": "qa",
-        "at": "12/11 15:20",
-        "note": "12/11 마감 · 회신 기록 확인",
-        "tags": [
-          "시방서"
-        ],
-        "group": "표준·시방"
-      },
-      {
-        "id": "Q-ee0e23",
-        "title": "품질목표 회신분 — 문구·첨부 점검",
-        "status": "wait",
-        "who": "lemon",
-        "at": "12/11 10:30",
-        "note": "발송 확인 필요 · 마감 경과",
-        "tags": [
-          "품질목표"
-        ],
-        "group": "표준·시방"
-      },
-      {
-        "id": "Q-ef07e1",
-        "title": "숫자·단위 교차검증 — WPS 2T·시편 두께",
-        "status": "done",
-        "who": "gemini",
-        "at": "12/11 09:17",
-        "note": "2T 상한·시편 두께 표기 불일치 2건 지적, 본문 수정",
-        "tags": [
-          "숫자·단위"
-        ],
-        "group": "교차검증"
-      },
-      {
-        "id": "Q-6e8e17",
-        "title": "보안·익명화 점검 — 공개 저장소",
-        "status": "done",
-        "who": "qa",
-        "at": "12/11 15:22",
-        "note": "실명·사내명·연락처 0건 · 공개 JSON은 숫자·닫힌 라벨만",
-        "tags": [
-          "보안",
-          "익명화"
-        ],
-        "group": "교차검증"
       }
     ],
     "dev": [
+      {
+        "id": "D-71c7ba",
+        "title": "이벤트 현황판 미니앱 — 구문 오류 복구·새로고침",
+        "status": "done",
+        "who": "apps",
+        "at": "12/12 16:29",
+        "note": "목록 1,016행 쉼표 누락 수정 · 저장값 유지",
+        "tags": [
+          "미니앱",
+          "복구"
+        ],
+        "kind": "웹앱",
+        "pct": 100
+      },
+      {
+        "id": "D-d14c02",
+        "title": "비공개 통합 저장소 master-ai-hub",
+        "status": "done",
+        "who": "apps",
+        "at": "12/12 10:32",
+        "note": "작업물 통합 · 공개 저장소와 분리",
+        "tags": [
+          "저장소",
+          "자동화"
+        ],
+        "kind": "자동화",
+        "pct": 100
+      },
       {
         "id": "D-71b96a",
         "title": "에이전트 사무실 v3.9 — 24시간 4대 본부 지휘실",
@@ -2344,28 +2033,43 @@
         ],
         "kind": "자동화",
         "pct": 60
-      },
-      {
-        "id": "D-d40934",
-        "title": "가족 DB keepalive",
-        "status": "done",
-        "who": "pipelines",
-        "at": "12/11 07:00",
-        "note": "3일 주기 정상",
-        "tags": [
-          "Supabase"
-        ],
-        "kind": "자동화",
-        "pct": 100
       }
     ],
     "log": [
       {
-        "at": "12/12 11:52",
-        "kind": "검토",
-        "title": "용접재 G0 추진안 v2 — 4축 개정",
-        "who": "qa",
-        "note": "보류 → 조건부 추진 · 샘플·시험·원소·ESG 장표 신설"
+        "at": "12/12 18:03",
+        "kind": "발행",
+        "title": "티스토리 /406~410 — 국·영문 5편",
+        "who": "blog",
+        "note": "엔비디아·뽑시 9화·리프팅러그"
+      },
+      {
+        "at": "12/12 16:29",
+        "kind": "배포",
+        "title": "이벤트 현황판 구문 오류 복구",
+        "who": "apps",
+        "note": "쉼표 1개 누락 · 새로고침 버튼 추가"
+      },
+      {
+        "at": "12/12 12:22",
+        "kind": "배포",
+        "title": "「인스펙터」 공개 저장소 · PNG 12장",
+        "who": "claude",
+        "note": "pytest 97/97 · 홀드아웃 C 7/8"
+      },
+      {
+        "at": "12/12 11:38",
+        "kind": "배포",
+        "title": "세컨브레인 기술자료 1,065건",
+        "who": "apps",
+        "note": "기술 글 589건 추가"
+      },
+      {
+        "at": "12/12 10:32",
+        "kind": "구축",
+        "title": "비공개 통합 저장소 master-ai-hub",
+        "who": "apps",
+        "note": "공개 저장소와 분리"
       },
       {
         "at": "12/12 10:40",
@@ -2422,55 +2126,6 @@
         "title": "에이전트 사무실 v3.7 — 도넛·기술실",
         "who": "release",
         "note": "실서버 데스크톱·390px 연결"
-      },
-      {
-        "at": "12/11 15:55",
-        "kind": "배포",
-        "title": "에이전트 사무실 v3.7 — 업무 도넛·2F 기술실",
-        "who": "release",
-        "note": "실서버 데스크톱·390px · 콘솔 0건"
-      },
-      {
-        "at": "12/11 13:40",
-        "kind": "배포",
-        "title": "세컨브레인 — 파일 첨부·메모 수정",
-        "who": "apps",
-        "note": "드라이브 첨부 업로드"
-      },
-      {
-        "at": "12/11 12:58",
-        "kind": "검토",
-        "title": "공공기관 설문 11건 — 마감·경품 검수",
-        "who": "qa",
-        "note": "로그인 불필요 건만"
-      },
-      {
-        "at": "12/11 09:17",
-        "kind": "교차검증",
-        "title": "WPS·PQR QW-451.1 — 2T 상한 교정",
-        "who": "gemini",
-        "note": "숫자·단위 2건"
-      },
-      {
-        "at": "12/11 09:04",
-        "kind": "검토",
-        "title": "「인스펙터」 실모델 — 결함 6건 수정",
-        "who": "claude",
-        "note": "pytest 52/52"
-      },
-      {
-        "at": "12/11 08:48",
-        "kind": "검토",
-        "title": "ASME B31.3-2026 — 조항 3건 교정",
-        "who": "qa",
-        "note": "agy·제미나이"
-      },
-      {
-        "at": "12/11 07:30",
-        "kind": "배포",
-        "title": "업무 대시보드 v17",
-        "who": "release",
-        "note": "tasks.json 반영"
       }
     ],
     "checks": [
@@ -2480,8 +2135,8 @@
         "ok": true
       },
       {
-        "label": "논지 정합",
-        "value": "v1 결론 유지",
+        "label": "인스펙터 테스트",
+        "value": "pytest 97/97",
         "ok": true
       },
       {
