@@ -3,7 +3,7 @@
     "app": "에이전트 사무실",
     "version": "v3.9",
     "floor": "TESSIOS 반투명 2층 건물",
-    "updated_at": "2026-12-12T07:25:00+09:00",
+    "updated_at": "2026-12-12T10:40:50+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지. 프로젝트 두뇌는 숫자·일반 라벨만.",
@@ -919,6 +919,15 @@
       "kind": "업무",
       "note": "블로그",
       "area": "content"
+    },
+    {
+      "id": "TD-slag01",
+      "title": "고로슬래그 타당성 — 외부 연락 4건 승인",
+      "from": "qa",
+      "priority": 2,
+      "requested_at": "2026-12-12T10:40:41+09:00",
+      "kind": "승인",
+      "note": "제철소 시료·환경부 질의·시험기관 견적·선급 상담"
     }
   ],
   "rules": [
@@ -1244,6 +1253,19 @@
   "meetings": [
     {
       "date": "2026-12-12",
+      "place": "2F 기술실",
+      "agenda": "고로슬래그 용접재 타당성 보고서 3사 교차검토",
+      "participants": [
+        "gpt",
+        "gemini",
+        "claude",
+        "qa"
+      ],
+      "decision": "3사 모두 보류. SAW 결합형 1순위 근거를 낮추고 루틸계 재현시험을 앞세우며, 저수소계는 고함량 불가·저함량 미검증으로 분리한다. 예산은 단계별 승인표로 바꾼다.",
+      "next": "P0 8건 문서 반영 · 외부 연락 4건 승인 요청"
+    },
+    {
+      "date": "2026-12-12",
       "place": "1F 검토 테이블",
       "agenda": "12/12 아침 — 주간 마감 점검과 3대 대시보드 갱신",
       "participants": [
@@ -1395,19 +1417,6 @@
       ],
       "decision": "공개 저장소의 실명·사내 고유 명칭을 일반화된 표현으로 바꾼다. 앱 기능과 기존 데이터는 그대로 둔다.",
       "next": "저장소별 치환 → 실서버에서 기능·기록 유지 확인"
-    },
-    {
-      "date": "2026-11-30",
-      "place": "1F 검토 테이블",
-      "agenda": "반투명 2층 건물 — 층 구분과 카메라",
-      "participants": [
-        "claude",
-        "gemini",
-        "apps",
-        "qa"
-      ],
-      "decision": "1F·2F를 한 화면에 실제로 적층하고 외벽은 얇은 유리로 둔다. 층 탭은 조금 더 위에서 내려다보는 시점으로 통일한다.",
-      "next": "모바일 이름표 규칙 정리 · 층 전환 그림자 다시 굽기"
     }
   ],
   "board": {
@@ -1415,6 +1424,17 @@
     "label": "12/12 오전 업무 현황",
     "note": "12/12 07:25 기준 · 도넛 조각이나 범례를 누르면 아래 목록이 걸러집니다",
     "items": [
+      {
+        "id": "B-b3b0de",
+        "title": "고로슬래그 타당성 — 3사 검토 완료, P0 8건 반영 대기",
+        "status": "wait",
+        "area": "quality",
+        "who": "qa",
+        "at": "10:35",
+        "date": "2026-12-12",
+        "note": "외부 연락 승인 필요",
+        "ap": "TD-slag01"
+      },
       {
         "id": "B-1d6225",
         "title": "「인스펙터」 남은 결정 3건 — 마감 12/21",
@@ -1913,6 +1933,20 @@
     "checked_at": "12/12 07:25",
     "quality": [
       {
+        "id": "Q-1c7a22",
+        "title": "고로슬래그 용접재 타당성 — 3사 교차검증",
+        "status": "done",
+        "who": "gemini",
+        "at": "12/12 10:35",
+        "note": "GPT·제미나이·클로드 모두 '보류' · P0 8건",
+        "tags": [
+          "교차검증",
+          "용접재",
+          "타당성"
+        ],
+        "group": "교차검증"
+      },
+      {
         "id": "Q-50985d",
         "title": "「인스펙터」 총괄검토 — 라벨 정정·서버 가드",
         "status": "done",
@@ -2180,6 +2214,13 @@
     ],
     "log": [
       {
+        "at": "12/12 10:40",
+        "kind": "교차검증",
+        "title": "용접재 타당성 3사 판정·P0 정리",
+        "who": "qa",
+        "note": "SAW 근거 재배치 · G2-S 관문 · 예산 단계화"
+      },
+      {
         "at": "12/12 00:03",
         "kind": "교차검증",
         "title": "웹소설 v4 — 4라운드 핑퐁 검토",
@@ -2446,6 +2487,17 @@
   ],
   "autonomous_log": [
     {
+      "id": "LG-c2ff25",
+      "title": "고로슬래그 용접재 타당성 3사 교차검증",
+      "summary": "GPT(실사)·제미나이(규격)·클로드(레드팀) 모두 '보류', 공통 지적 6건과 P0 8건을 정리했습니다.",
+      "occurred_at": "2026-12-12T10:35:00+09:00",
+      "division_id": "tech",
+      "engine_id": "gemini",
+      "agent_id": "qa",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
       "id": "LG-1212-09",
       "title": "웹소설 v4 2회 핑퐁 교차검토 종료",
       "summary": "GPT·제미나이 4라운드로 조건부 승인 판정과 P0 9건을 정리했습니다.",
@@ -2481,17 +2533,6 @@
       "status": "done"
     },
     {
-      "id": "LG-1211-23",
-      "title": "라인 태국·아시아 6세트 120컷 제출",
-      "summary": "A안 48컷·B안 72컷을 35 THB 최저 티어로 심사에 올렸습니다.",
-      "occurred_at": "2026-12-11T21:09:00+09:00",
-      "division_id": "media",
-      "engine_id": null,
-      "agent_id": "webtoon",
-      "artifact_ids": [],
-      "status": "done"
-    },
-    {
       "id": "LG-1211-22",
       "title": "내 블로그 자체 진단 미니앱 배포",
       "summary": "발행 리듬·제목 SEO·주제 집중도로 세 곳을 채점하는 앱을 띄웠습니다.",
@@ -2516,6 +2557,17 @@
         "ART-OFFICE",
         "ART-GH"
       ],
+      "status": "done"
+    },
+    {
+      "id": "LG-1211-23",
+      "title": "라인 태국·아시아 6세트 120컷 제출",
+      "summary": "A안 48컷·B안 72컷을 35 THB 최저 티어로 심사에 올렸습니다.",
+      "occurred_at": "2026-12-11T21:09:00+09:00",
+      "division_id": "media",
+      "engine_id": null,
+      "agent_id": "webtoon",
+      "artifact_ids": [],
       "status": "done"
     },
     {
@@ -2610,6 +2662,17 @@
       "status": "done"
     },
     {
+      "id": "LG-1211-10",
+      "title": "「같이 앉자」 1080p 본편·자막 교정·접수",
+      "summary": "자막 싱크를 다시 맞춰 본편과 숏폼을 함께 접수했습니다.",
+      "occurred_at": "2026-12-11T17:46:00+09:00",
+      "division_id": "media",
+      "engine_id": "gemini",
+      "agent_id": "lemon",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
       "id": "LG-1211-09b",
       "title": "계란 콜레스테롤 글 공개",
       "summary": "/402 — 한 달 실험 데이터로 정리한 생활 글을 올렸습니다.",
@@ -2633,17 +2696,6 @@
       "artifact_ids": [
         "ART-401"
       ],
-      "status": "done"
-    },
-    {
-      "id": "LG-1211-10",
-      "title": "「같이 앉자」 1080p 본편·자막 교정·접수",
-      "summary": "자막 싱크를 다시 맞춰 본편과 숏폼을 함께 접수했습니다.",
-      "occurred_at": "2026-12-11T17:46:00+09:00",
-      "division_id": "media",
-      "engine_id": "gemini",
-      "agent_id": "lemon",
-      "artifact_ids": [],
       "status": "done"
     },
     {
@@ -2806,9 +2858,9 @@
       "name": "기술",
       "role": "기술 검토 · 녹음→보고서 · 기술 블로그 · 「인스펙터」",
       "metrics": {
-        "handled_today": 6,
+        "handled_today": 7,
         "in_progress": 2,
-        "waiting": 3
+        "waiting": 4
       },
       "next_deadline": {
         "title": "「인스펙터」 최종 제출",
@@ -2899,11 +2951,11 @@
       "role": "24시간 주력 · 카피·후킹 문안",
       "status": "active",
       "division_ids": [
-        "media",
-        "revenue"
+        "tech",
+        "media"
       ],
-      "last_activity_at": "2026-12-12T00:03:00+09:00",
-      "last_activity_summary": "품질마블 18미션 · 웹소설 v4 1차·통합 검토"
+      "last_activity_at": "2026-12-12T10:35:00+09:00",
+      "last_activity_summary": "용접재 타당성 실사검토(정정 논문·특허 2건·표1 확정)"
     },
     {
       "id": "vooy",
@@ -2922,8 +2974,8 @@
       "division_ids": [
         "tech"
       ],
-      "last_activity_at": "2026-12-11T21:45:00+09:00",
-      "last_activity_summary": "「인스펙터」 총괄검토 — 100%·pytest 72/72"
+      "last_activity_at": "2026-12-12T10:35:00+09:00",
+      "last_activity_summary": "용접재 타당성 레드팀 — 가치명제·관문 스트레스 테스트"
     },
     {
       "id": "gemini",
@@ -2934,8 +2986,8 @@
         "tech",
         "media"
       ],
-      "last_activity_at": "2026-12-12T00:03:00+09:00",
-      "last_activity_summary": "웹소설 v4 최종 확인 · v3.9 교차검토"
+      "last_activity_at": "2026-12-12T10:35:00+09:00",
+      "last_activity_summary": "용접재 규격·인증 검토(판번호·리드타임·시험 규모)"
     },
     {
       "id": "master",
