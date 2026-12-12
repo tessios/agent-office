@@ -605,8 +605,10 @@ export async function initOffice({ canvas, wrap, onSelect }) {
   }
 
   const sorted = [];
-  function render() {
+  function render() { renderTo(null); }
+  function renderTo(target) {
     layout();
+    renderer.setRenderTarget(target || null);
     renderer.setClearColor(0xece7dc, 1);
     renderer.clear();
     renderer.render(bgScene, bgCam);
@@ -621,7 +623,9 @@ export async function initOffice({ canvas, wrap, onSelect }) {
       r.visible = false;
     }
     for (const r of roots) r.visible = r.userData.want !== false;
+    if (target) renderer.setRenderTarget(null);
   }
+  let snapRT = null;
 
   /* ---------- 라벨·클릭 ---------- */
   function toCss(u, v) {
@@ -766,11 +770,14 @@ export async function initOffice({ canvas, wrap, onSelect }) {
     setNight(v) { state.nightTarget = v ? 1 : 0; },
     // QA·공유용: 한 프레임 그린 직후 readPixels로 읽어 PNG data URL로 돌려준다
     snapshot() {
-      layout(); render();
-      const gl = renderer.getContext();
       const w = canvas.width, h = canvas.height;
+      if (!snapRT || snapRT.width !== w || snapRT.height !== h) {
+        if (snapRT) snapRT.dispose();
+        snapRT = new THREE.WebGLRenderTarget(w, h);
+      }
+      renderTo(snapRT);
       const buf = new Uint8Array(w * h * 4);
-      gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+      renderer.readRenderTargetPixels(snapRT, 0, 0, w, h, buf);
       const c = document.createElement('canvas');
       c.width = w; c.height = h;
       const ctx = c.getContext('2d');
