@@ -764,6 +764,21 @@ export async function initOffice({ canvas, wrap, onSelect }) {
     setWeather(w) { state.weather = w; },
     getWeather() { return state.weather; },
     setNight(v) { state.nightTarget = v ? 1 : 0; },
+    // QA·공유용: 한 프레임 그린 직후 readPixels로 읽어 PNG data URL로 돌려준다
+    snapshot() {
+      layout(); render();
+      const gl = renderer.getContext();
+      const w = canvas.width, h = canvas.height;
+      const buf = new Uint8Array(w * h * 4);
+      gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      const img = ctx.createImageData(w, h);
+      for (let y = 0; y < h; y++) img.data.set(buf.subarray((h - 1 - y) * w * 4, (h - y) * w * 4), y * w * 4);
+      ctx.putImageData(img, 0, 0);
+      return c.toDataURL('image/png');
+    },
     setOcclusion(v) { ocU.uOcc.value = v ? 1 : 0; layout(); render(); return !!v; },
     debug: () => [...agents.values()].map((a) => ({
       id: a.id, state: a.state, mode: a.mode, pos: [+a.x.toFixed(2), +a.z.toFixed(2)],
