@@ -3,7 +3,7 @@
     "app": "에이전트 사무실",
     "version": "v3.9",
     "floor": "TESSIOS 반투명 2층 건물",
-    "updated_at": "2026-12-13T07:26:35+09:00",
+    "updated_at": "2026-12-13T07:26:45+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지. 프로젝트 두뇌는 숫자·일반 라벨만.",
@@ -116,7 +116,7 @@
         "캠코 접수 확인"
       ],
       "level": 15,
-      "xp": 175,
+      "xp": 255,
       "xp_next": 1047
     },
     {
@@ -940,26 +940,6 @@
       "kind": "업무",
       "note": "work",
       "area": "quality"
-    },
-    {
-      "id": "TD-539eef",
-      "title": "티스토리 임시저장 1편 — Lifting Lug 심화 발행 대기",
-      "from": "lemon",
-      "priority": 1,
-      "requested_at": "2026-12-12T07:25:00+09:00",
-      "kind": "업무",
-      "note": "content",
-      "area": "quality"
-    },
-    {
-      "id": "TD-6ae282",
-      "title": "웹소설 v5 방향 결정 — 검토 결과 확인",
-      "from": "lemon",
-      "priority": 1,
-      "requested_at": "2026-12-12T07:25:00+09:00",
-      "kind": "업무",
-      "note": "content",
-      "area": "content"
     },
     {
       "id": "TD-17638c",
