@@ -676,7 +676,12 @@ export async function initOffice({ canvas, wrap, onSelect }) {
   let downAt = null, moved = 0;
   canvas.addEventListener('pointerdown', (e) => { downAt = { x: e.clientX, y: e.clientY, cx: state.camTarget.x, cy: state.camTarget.y }; moved = 0; });
   window.addEventListener('pointermove', (e) => {
-    if (!downAt) return;
+    if (!downAt) {                                  // 호버: 캐릭터 위에서는 포인터 커서
+      const r = canvas.getBoundingClientRect();
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      canvas.style.cursor = inside && pick(e.clientX - r.left, e.clientY - r.top) ? 'pointer' : '';
+      return;
+    }
     const dx = e.clientX - downAt.x, dy = e.clientY - downAt.y;
     moved = Math.max(moved, Math.hypot(dx, dy));
     if (moved > 8) {
