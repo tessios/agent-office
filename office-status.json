@@ -3,7 +3,7 @@
     "app": "에이전트 사무실",
     "version": "v3.9",
     "floor": "TESSIOS 반투명 2층 건물",
-    "updated_at": "2026-12-14T07:32:38+09:00",
+    "updated_at": "2026-12-14T07:35:23+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지. 프로젝트 두뇌는 숫자·일반 라벨만.",
@@ -2068,6 +2068,24 @@
   },
   "artifacts": [
     {
+      "id": "ART-412",
+      "title": "2027년 세제·연금 변화, 지금 체크할 3가지",
+      "url": "https://engineernest.tistory.com/412",
+      "kind": "blog",
+      "division_id": "revenue",
+      "engine_id": "master",
+      "created_at": "2026-12-13T22:50:00+09:00"
+    },
+    {
+      "id": "ART-411",
+      "title": "Lifting Lug — Why Calculations Pass and Inspection Fails (EN)",
+      "url": "https://engineernest.tistory.com/411",
+      "kind": "blog",
+      "division_id": "tech",
+      "engine_id": "claude",
+      "created_at": "2026-12-13T18:53:00+09:00"
+    },
+    {
       "id": "ART-403",
       "title": "WPS PQR 검토 체크리스트 — 제작 전 걸러야 할 5가지 함정",
       "url": "https://engineernest.tistory.com/403",
@@ -2195,6 +2213,138 @@
     }
   ],
   "autonomous_log": [
+    {
+      "id": "LG-1214-wd20",
+      "title": "3대 대시보드 v20 갱신·라이브 검증",
+      "summary": "업무 대시보드 220건·액션 37건, 블로그 data.json RSS 실측, 사무실 상태까지 세 곳을 갱신하고 라이브 200을 확인했습니다.",
+      "occurred_at": "2026-12-14T07:25:00+09:00",
+      "division_id": "tech",
+      "engine_id": "master",
+      "agent_id": "lemon",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1214-gptcl",
+      "title": "ChatGPT 프로젝트 임시 대화 3건 정리",
+      "summary": "검토용으로 남은 대화 3건을 삭제했습니다. PDF 1건과 테스트 대화 2건은 지시 범위 밖이라 그대로 두었습니다.",
+      "occurred_at": "2026-12-14T05:33:00+09:00",
+      "division_id": "tech",
+      "engine_id": "gpt",
+      "agent_id": "gpt",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1213-blog",
+      "title": "리프팅러그 네이버·영문 /411 · 티스토리 /412",
+      "summary": "네이버 21:27, 영문 18:53, 세제·연금 변화 글 22:50 공개. 같은 원고의 국·영문 쌍이 이틀 만에 끝났습니다.",
+      "occurred_at": "2026-12-13T22:50:00+09:00",
+      "division_id": "revenue",
+      "engine_id": "master",
+      "agent_id": "blog",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1213-fem",
+      "title": "여성 제품 규칙(55/S) · 추가 13건",
+      "summary": "55호·신발 235mm·0원 필터에 한 글자 사이즈 버그까지 고쳤습니다. 현황판 447건이 됐습니다.",
+      "occurred_at": "2026-12-13T22:30:00+09:00",
+      "division_id": "revenue",
+      "engine_id": "master",
+      "agent_id": "reviews",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1213-novel",
+      "title": "웹소설 1화 v7.1 · 백본 v8",
+      "summary": "제미나이·GPT 교차 검토로 사실 오류 3줄만 고치고 백본을 467줄로 다듬었습니다. 제목·대사 4건이 남았습니다.",
+      "occurred_at": "2026-12-13T21:41:00+09:00",
+      "division_id": "media",
+      "engine_id": "gemini",
+      "agent_id": "novel",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1213-name6",
+      "title": "이름짓기·슬로건 6건 기획안 — 3안씩과 사유",
+      "summary": "6건 모두 3안과 고른 이유를 붙였습니다. 1안은 완주 「누에결」·신안 「노을섬정원」·남해 「노량바다마루」 등입니다.",
+      "occurred_at": "2026-12-13T21:31:00+09:00",
+      "division_id": "contest",
+      "engine_id": "gemini",
+      "agent_id": "lemon",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1213-hub",
+      "title": "「공모전 허브」 미니앱 배포 — 미응모 14건",
+      "summary": "아직 안 한 공모전 14건을 모아 마감일·참여 방식을 카드로 띄우고, 이름 짓기 6건을 맨 위에 두었습니다.",
+      "occurred_at": "2026-12-13T21:20:00+09:00",
+      "division_id": "contest",
+      "engine_id": "gemini",
+      "agent_id": "lemon",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1213-insp",
+      "title": "「인스펙터」 AIFactory 최종 제출",
+      "summary": "8.6MB 패키지(10쪽 PDF·2분 45초 데모·pytest 97건)를 제출했습니다. 채점 뒤 12/24 발표입니다.",
+      "occurred_at": "2026-12-13T20:57:00+09:00",
+      "division_id": "tech",
+      "engine_id": "claude",
+      "agent_id": "claude",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1213-vivid",
+      "title": "VIVID RE:PLAY 「곁에 있는 일」(#1477) 출품",
+      "summary": "5초 6컷 36초·자막 5개로 만들고 마감 23:59 안에 출품했습니다. 결과는 메일 안내 대기입니다.",
+      "occurred_at": "2026-12-13T20:50:00+09:00",
+      "division_id": "contest",
+      "engine_id": "master",
+      "agent_id": "lemon",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1213-rayple",
+      "title": "RAYPLE 「사춘기 뽑시 : 3페이지」 9:16 완성",
+      "summary": "2분 42초 1080×1920, Three.js 40.1% + AI 59.9%, 결제 0원. 가짜 입 합성은 폐기하고 원화를 되살렸습니다.",
+      "occurred_at": "2026-12-13T20:01:00+09:00",
+      "division_id": "media",
+      "engine_id": "claude",
+      "agent_id": "claude",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1213-tablet",
+      "title": "태블릿 자동응모 첫 무인 가동 45건",
+      "summary": "카톡 41건·무신사 4건을 2시간 25분에 무인 완주하고 현황판을 434건으로 올렸습니다.",
+      "occurred_at": "2026-12-13T16:08:00+09:00",
+      "division_id": "revenue",
+      "engine_id": "master",
+      "agent_id": "reviews",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1213-seonbom",
+      "title": "선봄 AI 박람회 — 에이전트 사무실 부스 제출",
+      "summary": "10:27 접수 완료. 부스 예정 주소와 관리 링크, 확인 메일을 받았습니다.",
+      "occurred_at": "2026-12-13T10:27:00+09:00",
+      "division_id": "contest",
+      "engine_id": "master",
+      "agent_id": "lemon",
+      "artifact_ids": [],
+      "status": "done"
+    },
     {
       "id": "LG-slagv2",
       "title": "고로슬래그 용접재 G0 추진안 v2 — 4축 개정",
@@ -2520,56 +2670,6 @@
       "agent_id": "runner",
       "artifact_ids": [],
       "status": "done"
-    },
-    {
-      "id": "LG-1210-04",
-      "title": "KDP 접고 블로그·Gumroad로 집중",
-      "summary": "기대값이 낮은 경로를 정리하고 남은 두 갈래에 힘을 모으기로 했습니다.",
-      "occurred_at": "2026-12-10T19:28:00+09:00",
-      "division_id": "revenue",
-      "engine_id": null,
-      "agent_id": "lemon",
-      "artifact_ids": [],
-      "status": "done"
-    },
-    {
-      "id": "LG-1210-03",
-      "title": "PWHT 영문 체크리스트 공개",
-      "summary": "/399로 영문 기술 글을 하나 더 쌓았습니다.",
-      "occurred_at": "2026-12-10T18:45:00+09:00",
-      "division_id": "tech",
-      "engine_id": null,
-      "agent_id": "qa",
-      "artifact_ids": [
-        "ART-399"
-      ],
-      "status": "done"
-    },
-    {
-      "id": "LG-1210-02",
-      "title": "중2 딸 국·영문 공개",
-      "summary": "/397·/398 한 쌍으로 올렸습니다.",
-      "occurred_at": "2026-12-10T18:25:00+09:00",
-      "division_id": "revenue",
-      "engine_id": null,
-      "agent_id": "blog",
-      "artifact_ids": [
-        "ART-397"
-      ],
-      "status": "done"
-    },
-    {
-      "id": "LG-1210-01",
-      "title": "컨벤시아 인근 호텔 영문 글 공개",
-      "summary": "/396 — 걸어서 가는 호텔 6곳을 정리했습니다.",
-      "occurred_at": "2026-12-10T10:08:00+09:00",
-      "division_id": "revenue",
-      "engine_id": null,
-      "agent_id": "blog",
-      "artifact_ids": [
-        "ART-396"
-      ],
-      "status": "done"
     }
   ],
   "divisions": [
@@ -2578,17 +2678,17 @@
       "name": "기술",
       "role": "기술 검토 · 녹음→보고서 · 기술 블로그 · 「인스펙터」",
       "metrics": {
-        "handled_today": 7,
-        "in_progress": 2,
+        "handled_today": 3,
+        "in_progress": 0,
         "waiting": 4
       },
       "next_deadline": {
-        "title": "「인스펙터」 최종 제출",
-        "due_at": "2026-12-21T20:00"
+        "title": "「인스펙터」 채점·발표",
+        "due_at": "2026-12-24T00:00"
       },
       "latest_artifact_ids": [
-        "ART-403",
-        "ART-405"
+        "ART-411",
+        "ART-403"
       ],
       "agent_ids": [
         "claude",
@@ -2601,9 +2701,9 @@
       "name": "공모 응모",
       "role": "공모전 탐색 · 초안·시안 · 제출 대기 · 결과 추적",
       "metrics": {
-        "handled_today": 3,
+        "handled_today": 4,
         "in_progress": 1,
-        "waiting": 0
+        "waiting": 2
       },
       "next_deadline": {
         "title": "국가시범도시 수정 마감",
@@ -2622,13 +2722,13 @@
       "name": "비디오·만화",
       "role": "웹툰 · 라인 이모티콘 · Flow 영상 · 클립",
       "metrics": {
-        "handled_today": 5,
+        "handled_today": 2,
         "in_progress": 1,
-        "waiting": 1
+        "waiting": 0
       },
       "next_deadline": {
-        "title": "VIVID AI 영상 공모 「RE:PLAY」 접수",
-        "due_at": "2026-12-13T23:59"
+        "title": "RAYPLE 제출 마감",
+        "due_at": "2026-12-15T23:59"
       },
       "latest_artifact_ids": [
         "ART-OFFICE"
@@ -2644,8 +2744,8 @@
       "name": "수입 파이프라인",
       "role": "크몽 · Gumroad · 애드센스 · 핀터레스트 · 체험단 · 부이/키링",
       "metrics": {
-        "handled_today": 6,
-        "in_progress": 3,
+        "handled_today": 3,
+        "in_progress": 1,
         "waiting": 3
       },
       "next_deadline": {
@@ -2653,6 +2753,7 @@
         "due_at": "2026-12-14T18:00"
       },
       "latest_artifact_ids": [
+        "ART-412",
         "ART-402"
       ],
       "agent_ids": [
