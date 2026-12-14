@@ -1,14 +1,14 @@
 {
   "meta": {
     "app": "에이전트 사무실",
-    "version": "v3.9",
+    "version": "v4.0",
     "floor": "TESSIOS 반투명 2층 건물",
-    "updated_at": "2026-12-14T07:35:23+09:00",
+    "updated_at": "2026-12-15T07:28:38+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지. 프로젝트 두뇌는 숫자·일반 라벨만.",
     "hub": {
-      "tasks_open": 37,
+      "tasks_open": 40,
       "notes_indexed": 1065
     },
     "floors": [
@@ -43,7 +43,8 @@
       "roundtable",
       "tech-council",
       "tech-detail",
-      "tech-room"
+      "tech-room",
+      "bulk-queue"
     ]
   },
   "agents": [
@@ -53,17 +54,17 @@
       "name": "클로드",
       "room": "기획·개발실",
       "role": "기획 · 코딩 · 구조 설계",
-      "state": "working",
-      "task": "「인스펙터」 제출 완료 · RAYPLE 9:16 완성",
-      "ctx_pct": 52,
-      "compactions": 4,
+      "state": "awaiting",
+      "task": "「인스펙터」 채점·발표 12/24 대기",
+      "ctx_pct": 48,
+      "compactions": 1,
       "model": "Claude Opus",
       "account_alias": "업무",
-      "last_active": "2026-12-14T07:25:00+09:00",
+      "last_active": "2026-12-15T07:25:00+09:00",
       "log": [
-        "인스펙터 ZIP 8.6MB 제출",
-        "RAYPLE 2분 42초 9:16 완성",
-        "가짜 입 합성 폐기·원화 복구",
+        "제출 패키지 유지 · 발표 대기",
+        "pos ITC 3.37은 사용자가 직접 진행",
+        "카드뉴스 도해 문구 검수",
         "인스펙터 ZIP 8.6MB 제출",
         "RAYPLE 2분 42초 9:16 완성"
       ],
@@ -78,16 +79,16 @@
       "room": "미디어·검토실",
       "role": "이미지 · 영상 · 교차 검토",
       "state": "working",
-      "task": "웹소설 v7.1·백본 v8 교차검토",
-      "ctx_pct": 46,
-      "compactions": 3,
+      "task": "남산 국문·영문·클립 3단 교차 검수",
+      "ctx_pct": 44,
+      "compactions": 2,
       "model": "Gemini Pro",
       "account_alias": "업무",
-      "last_active": "2026-12-14T07:25:00+09:00",
+      "last_active": "2026-12-15T07:25:00+09:00",
       "log": [
-        "사실 오류 3줄 교차검증",
-        "v7.1·백본 v8 완료",
-        "3D 카드뉴스 문구 검토",
+        "국문 4,402자 검수",
+        "영문 /413 사실 확인",
+        "클립 대본·자막 검수",
         "사실 오류 3줄 교차검증",
         "v7.1·백본 v8 완료"
       ],
@@ -102,16 +103,16 @@
       "room": "총괄실",
       "role": "조율 · 브리핑 · 결재 상신",
       "state": "working",
-      "task": "3대 대시보드 v20 갱신 · 공모전 3건 승인 대기",
-      "ctx_pct": 64,
-      "compactions": 4,
+      "task": "3대 대시보드 v21 · 오늘 승인 6건 정리",
+      "ctx_pct": 61,
+      "compactions": 2,
       "model": "Lemon Core",
       "account_alias": "기본",
-      "last_active": "2026-12-14T07:25:00+09:00",
+      "last_active": "2026-12-15T07:25:00+09:00",
       "log": [
-        "v20 업무 기록 · 사무실 동기화",
-        "VIVID #1477·인스펙터 제출 확인",
-        "완주·남해 폼·신안 서명 대기",
+        "v21 업무 기록 · 사무실 동기화",
+        "크몽 승인·판매 개시 확인",
+        "티스토리 4편 발행만 남음",
         "v20 업무 기록 · 사무실 동기화",
         "VIVID #1477·인스펙터 제출 확인"
       ],
@@ -126,18 +127,18 @@
       "room": "가족·생활 데스크",
       "role": "가족 일정 · 생활 · 커머스 협업",
       "state": "idle",
-      "task": "가족 데이터 유지 · 연말 점심 대기",
-      "ctx_pct": 19,
+      "task": "가족 대시보드 정리 완료 · 연말 일정 대기",
+      "ctx_pct": 18,
       "compactions": 0,
       "model": "Family Desk",
       "account_alias": "가족",
-      "last_active": "2026-12-14T07:25:00+09:00",
+      "last_active": "2026-12-15T07:25:00+09:00",
       "log": [
+        "저장소 삭제·keepalive 해제 확인",
+        "가족 데이터 백업 유지",
         "가족 데이터 2GB 지급 유지",
         "가족 데이터 2GB 지급 유지",
-        "가족 데이터 2GB 지급 유지",
-        "가족 데이터 2GB 지급 유지",
-        "가족 데이터 2GB 지급·반영 확인"
+        "가족 데이터 2GB 지급 유지"
       ],
       "side": true,
       "level": 8,
@@ -151,16 +152,16 @@
       "room": "콘텐츠 제작실",
       "role": "원고 · 이미지 배치 · 발행 준비",
       "state": "working",
-      "task": "티스토리 /411·/412 · 네이버 리프팅러그",
-      "ctx_pct": 59,
-      "compactions": 5,
+      "task": "남산 국문 22:37 · 영문 /413 · 4편 링크 교체 대기",
+      "ctx_pct": 57,
+      "compactions": 4,
       "model": "Writer",
       "account_alias": "부계정",
-      "last_active": "2026-12-14T07:25:00+09:00",
+      "last_active": "2026-12-15T07:25:00+09:00",
       "log": [
-        "/412 세제·연금 22:50",
-        "/411 영문 18:53",
-        "네이버 리프팅러그 21:27",
+        "남산 국문 22:37 공개",
+        "영문 /413 13:22",
+        "WPS 4편 교체문 입력 완료",
         "/412 세제·연금 22:50",
         "/411 영문 18:53"
       ],
@@ -175,16 +176,16 @@
       "room": "리뷰 데스크",
       "role": "체험단 · 리뷰 · 응모",
       "state": "working",
-      "task": "카톡 48건·무신사 10건 · 현황판 447건",
-      "ctx_pct": 49,
+      "task": "무신사·카톡 17건 결과 · 현황판 504건",
+      "ctx_pct": 47,
       "compactions": 3,
       "model": "Scout",
       "account_alias": "부계정",
-      "last_active": "2026-12-14T07:25:00+09:00",
+      "last_active": "2026-12-15T07:25:00+09:00",
       "log": [
-        "여성 규칙 55/S · 추가 13건",
-        "현황판 447건 갱신",
-        "무인 원샷 45건 완주",
+        "무신사 223건 카드 대조",
+        "카톡 302건 카드 스캔",
+        "현황판 504건 배포",
         "여성 규칙 55/S · 추가 13건",
         "현황판 447건 갱신"
       ],
@@ -200,12 +201,13 @@
       "role": "녹음 · 전사 · 요약",
       "state": "idle",
       "task": "v1.9.4 안정 · 12월 전사 확인",
-      "ctx_pct": 33,
+      "ctx_pct": 31,
       "compactions": 0,
       "model": "Transcriber",
       "account_alias": "개인",
-      "last_active": "2026-12-14T07:25:00+09:00",
+      "last_active": "2026-12-15T07:25:00+09:00",
       "log": [
+        "주간 요약 33건 전달 유지",
         "12월 녹음 전사 확인 유지",
         "12월 녹음 전사 확인 유지",
         "12월 녹음 전사 확인 유지",
@@ -223,17 +225,17 @@
       "role": "회의록 수집 · 세컨 브레인",
       "state": "idle",
       "task": "주간 수집 6건 완료 · 누적 247건",
-      "ctx_pct": 26,
+      "ctx_pct": 25,
       "compactions": 0,
       "model": "Collector",
       "account_alias": "업무",
-      "last_active": "2026-12-14T07:25:00+09:00",
+      "last_active": "2026-12-15T07:25:00+09:00",
       "log": [
+        "드라이브 번들 943건 유지",
         "계정 불일치(401) 정리 후 재수집",
         "주간 신규 6건 · 누적 247건",
         "계정 불일치(401) 정리 후 재수집",
-        "주간 신규 6건 · 누적 247건",
-        "계정 불일치(401) 정리 후 재수집"
+        "주간 신규 6건 · 누적 247건"
       ],
       "level": 8,
       "xp": 215,
@@ -246,15 +248,15 @@
       "room": "자동화실",
       "role": "맥 러너 · GitHub Actions · SRE(장애 감지·재시작)",
       "state": "working",
-      "task": "태블릿 무인 원샷 · 맥 러너 순차 실행",
-      "ctx_pct": 43,
+      "task": "클립 남산 영상 렌더 · 태블릿 회차",
+      "ctx_pct": 45,
       "compactions": 2,
       "model": "Runner",
       "account_alias": "업무",
-      "last_active": "2026-12-14T07:25:00+09:00",
+      "last_active": "2026-12-15T07:25:00+09:00",
       "log": [
-        "13:30 첫 무인 45건",
-        "RAYLE 9:16 렌더·검수",
+        "맥 러너 단일 슬롯 순차 실행",
+        "태블릿 13:30 회차",
         "탭 10개 이하 유지",
         "13:30 첫 무인 45건",
         "RAYLE 9:16 렌더·검수"
@@ -270,16 +272,16 @@
       "room": "웹앱실",
       "role": "웹앱 · 대시보드 · 정적 배포",
       "state": "working",
-      "task": "공모전 허브 미니앱 · 현황판 447건",
-      "ctx_pct": 64,
-      "compactions": 3,
+      "task": "사무실 v4.0 · 이벤트 현황판 504건",
+      "ctx_pct": 62,
+      "compactions": 2,
       "model": "App Builder",
       "account_alias": "업무",
-      "last_active": "2026-12-14T07:25:00+09:00",
+      "last_active": "2026-12-15T07:25:00+09:00",
       "log": [
-        "공모전 허브 14건 배포",
-        "이벤트 현황판 447건",
-        "업무 대시보드 v20",
+        "v4.0 일괄 대기열 배포",
+        "현황판 504건",
+        "공모전 허브 19건+신규 9건",
         "공모전 허브 14건 배포",
         "이벤트 현황판 447건"
       ],
@@ -294,14 +296,15 @@
       "room": "데이터실",
       "role": "전사 · 성문 색인 · 제안·비판·중재 토의",
       "state": "idle",
-      "task": "가족 DB keepalive 유지 · 3일 주기",
-      "ctx_pct": 22,
+      "task": "가족 DB keepalive 해제 · 정지 유지",
+      "ctx_pct": 20,
       "compactions": 1,
       "model": "Pipeline",
       "account_alias": "개인",
-      "last_active": "2026-12-14T07:25:00+09:00",
+      "last_active": "2026-12-15T07:25:00+09:00",
       "log": [
-        "가족 DB 정상·API 응답 유지",
+        "3일 주기 keepalive 내림",
+        "DB 일시정지 유지·비용 0",
         "가족 DB 정상·API 응답 유지",
         "가족 DB 정상·API 응답 유지",
         "가족 DB 정상·API 응답 유지"
@@ -317,16 +320,16 @@
       "room": "검수실",
       "role": "1차·2차 검증 · 제안·비판·중재 게이트 · 익명화 점검",
       "state": "working",
-      "task": "인스펙터 제출 패키지 검수 · 카드뉴스 수치 대조",
-      "ctx_pct": 46,
+      "task": "고로슬래그 3사 교차검토 · 남산 수치 대조",
+      "ctx_pct": 43,
       "compactions": 1,
       "model": "Verifier",
       "account_alias": "업무",
-      "last_active": "2026-12-14T07:25:00+09:00",
+      "last_active": "2026-12-15T07:25:00+09:00",
       "log": [
-        "pytest 97건·제출 요건 확인",
-        "카드뉴스 수치 5항목 대조",
-        "리프팅러그 도해 4장 확인",
+        "보류 기준선 12~18개월 정리",
+        "자물쇠 82톤·휴관 1~3월 확인",
+        "메뉴·가격 12항목 확인",
         "pytest 97건·제출 요건 확인",
         "카드뉴스 수치 5항목 대조"
       ],
@@ -341,14 +344,15 @@
       "room": "설계실",
       "role": "검사 플랫폼 · 용접 교안 앱",
       "state": "idle",
-      "task": "검사 플랫폼 개정 보류 유지",
+      "task": "pos ITC 3.37 — 사용자 직접 진행",
       "ctx_pct": 16,
       "compactions": 0,
       "model": "Platform",
       "account_alias": "업무",
-      "last_active": "2026-12-14T07:25:00+09:00",
+      "last_active": "2026-12-15T07:25:00+09:00",
       "log": [
-        "세그먼트 개정 보류 유지",
+        "39개 화면 정리본 인계",
+        "개정은 보류 유지",
         "세그먼트 개정 보류 유지",
         "세그먼트 개정 보류 유지",
         "세그먼트 개정 보류 유지"
@@ -364,16 +368,16 @@
       "room": "릴리스실",
       "role": "Pages 배포 · 버전·롤백 · 배포 전 권한 감사",
       "state": "working",
-      "task": "3곳 v20 배포 · 라이브 200 검증",
-      "ctx_pct": 38,
+      "task": "업무 v21 · 블로그 data.json · 사무실 12/15",
+      "ctx_pct": 39,
       "compactions": 2,
       "model": "Shipper",
       "account_alias": "업무",
-      "last_active": "2026-12-14T07:25:00+09:00",
+      "last_active": "2026-12-15T07:25:00+09:00",
       "log": [
-        "업무 대시보드 v20 push",
-        "블로그 data.json 갱신",
-        "사무실 상태 동기화",
+        "업무 대시보드 v21 push",
+        "블로그 data.json 실측",
+        "라이브 200 검증",
         "업무 대시보드 v20 push",
         "블로그 data.json 갱신"
       ],
@@ -387,16 +391,16 @@
       "name": "소설 담당",
       "room": "창작 스튜디오 · 원고실",
       "role": "웹소설 기획 · 집필 · 연재 관리",
-      "state": "working",
-      "task": "1화 v7.1·백본 v8 완료 · 제목·대사 대기",
-      "ctx_pct": 24,
+      "state": "awaiting",
+      "task": "1화 v7.1·백본 v8 메일 · 결정 4건",
+      "ctx_pct": 23,
       "compactions": 0,
       "model": "Novel Desk",
       "account_alias": "업무",
-      "last_active": "2026-12-14T07:25:00+09:00",
+      "last_active": "2026-12-15T07:25:00+09:00",
       "log": [
-        "사실 오류 3줄 수정",
-        "백본 467줄 v8",
+        "검토 메일 발송",
+        "백본 v8 467줄",
         "제목·대사 4건 대기",
         "사실 오류 3줄 수정",
         "백본 467줄 v8"
@@ -429,18 +433,18 @@
       "room": "창작 스튜디오 · 컷실",
       "role": "웹툰 콘티 · 컷 제작 · 3채널 발행",
       "state": "awaiting",
-      "task": "뽑시 7화 스레드 게시 · 먹짱이 1화 대기",
-      "ctx_pct": 35,
+      "task": "뽑시 8화 3채널 · 먹짱이 1화 대기",
+      "ctx_pct": 34,
       "compactions": 1,
       "model": "Toon Desk",
       "account_alias": "업무",
-      "last_active": "2026-12-14T07:25:00+09:00",
+      "last_active": "2026-12-15T07:25:00+09:00",
       "log": [
-        "뽑시 7화 스레드 21:38",
-        "뽑시 9화 3채널 유지",
+        "뽑시 8화 스레드 게시",
         "먹짱이 1화 4컷 대기",
         "뽑시 7화 스레드 21:38",
-        "뽑시 9화 3채널 유지"
+        "뽑시 9화 3채널 유지",
+        "먹짱이 1화 4컷 대기"
       ],
       "brain": {
         "ref": "p-webtoon",
@@ -470,16 +474,16 @@
       "room": "창작 스튜디오 · 카피 데스크",
       "role": "카피·후킹 문안 · 말맛 다듬기",
       "state": "working",
-      "task": "카드뉴스 카피 · ChatGPT 임시 대화 정리",
-      "ctx_pct": 22,
+      "task": "크몽 홍보 카피 · pos ITC 검토 인계",
+      "ctx_pct": 24,
       "compactions": 0,
       "model": "GPT",
       "account_alias": "개인",
-      "last_active": "2026-12-14T07:25:00+09:00",
+      "last_active": "2026-12-15T07:25:00+09:00",
       "log": [
-        "임시 대화 3건 정리",
-        "표지 문구 후보 검토",
-        "1화 카피 검토",
+        "크몽 홍보 카피 정리",
+        "pos ITC 3.37 인계",
+        "고로슬래그 보고서 문구",
         "임시 대화 3건 정리",
         "표지 문구 후보 검토"
       ],
@@ -499,13 +503,13 @@
       "compactions": 0,
       "model": "vooy 1.5.17 (폐쇄형 앱)",
       "account_alias": "개인",
-      "last_active": "2026-12-14T07:25:00+09:00",
+      "last_active": "2026-12-15T07:25:00+09:00",
       "log": [
-        "본인인증 없이 메인 진입",
         "지시 대기",
         "본인인증 없이 메인 진입",
         "지시 대기",
-        "본인인증 없이 메인 진입"
+        "본인인증 없이 메인 진입",
+        "지시 대기"
       ],
       "level": 1,
       "xp": 0,
@@ -539,13 +543,13 @@
       "compactions": 0,
       "model": "키링 1.8.0 (폐쇄형 앱)",
       "account_alias": "개인",
-      "last_active": "2026-12-14T07:25:00+09:00",
+      "last_active": "2026-12-15T07:25:00+09:00",
       "log": [
-        "카카오 로그인 완료",
         "지시 대기",
         "카카오 로그인 완료",
         "지시 대기",
-        "카카오 로그인 완료"
+        "카카오 로그인 완료",
+        "지시 대기"
       ],
       "level": 1,
       "xp": 0,
@@ -890,54 +894,84 @@
       "area": "quality"
     },
     {
-      "id": "TD-f2ff73",
-      "title": "완주·남해 폼 제출 승인 · 신안 제안서 서명",
+      "id": "TD-98043b",
+      "title": "티스토리 4편 — 크몽 링크 교체문 공개 발행 (맥 크롬 4탭)",
       "from": "lemon",
       "priority": 1,
-      "requested_at": "2026-12-14T07:25:00+09:00",
+      "requested_at": "2026-12-15T07:25:00+09:00",
       "kind": "업무",
-      "note": "공모전",
-      "area": "contest"
+      "note": "수익화",
+      "area": "content"
     },
     {
-      "id": "TD-c79c73",
-      "title": "RAYPLE 로그인·제출 — 마감 12/15",
+      "id": "TD-5f407c",
+      "title": "양목장 1274-2 — 네이버 임시저장 확인 후 발행",
       "from": "lemon",
       "priority": 1,
-      "requested_at": "2026-12-14T07:25:00+09:00",
-      "kind": "업무",
-      "note": "공모전",
-      "area": "contest"
-    },
-    {
-      "id": "TD-6b7bae",
-      "title": "3D 카드뉴스 4장 LinkedIn 게시 승인",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-14T07:25:00+09:00",
+      "requested_at": "2026-12-15T07:25:00+09:00",
       "kind": "업무",
       "note": "블로그",
       "area": "content"
     },
     {
-      "id": "TD-9c8851",
-      "title": "오늘 08:30 — WPS 품질마블 18미션 청취 검수",
+      "id": "TD-ec9697",
+      "title": "크몽 가격·제목 결정 — 15,000원 유지 vs 10,000원 런칭가",
       "from": "lemon",
       "priority": 1,
-      "requested_at": "2026-12-14T07:25:00+09:00",
+      "requested_at": "2026-12-15T07:25:00+09:00",
       "kind": "업무",
-      "note": "강의",
+      "note": "전자책",
       "area": "quality"
     },
     {
-      "id": "TD-41a1a0",
-      "title": "오늘 09:50 — 네이버 예약 50% 할인쿠폰 수령",
+      "id": "TD-34b0bb",
+      "title": "고로슬래그 외부 연락 — 4건으로 갈지 5건으로 묶을지",
       "from": "lemon",
-      "priority": 3,
-      "requested_at": "2026-12-14T07:25:00+09:00",
+      "priority": 1,
+      "requested_at": "2026-12-15T07:25:00+09:00",
+      "kind": "업무",
+      "note": "품질",
+      "area": "quality"
+    },
+    {
+      "id": "TD-d8b9fa",
+      "title": "웹소설 — 제목·대사 4건 결정",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-15T07:25:00+09:00",
+      "kind": "업무",
+      "note": "웹소설",
+      "area": "content"
+    },
+    {
+      "id": "TD-59283b",
+      "title": "가족 대시보드 DB — 최종 삭제 여부",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-15T07:25:00+09:00",
+      "kind": "업무",
+      "note": "개발",
+      "area": "quality"
+    },
+    {
+      "id": "TD-161c47",
+      "title": "12/17(목) 10:00 — 네이버 예약 50% 쿠폰 재시도",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-15T07:25:00+09:00",
       "kind": "업무",
       "note": "생활",
       "area": "life"
+    },
+    {
+      "id": "TD-395aa8",
+      "title": "오늘 20:00 — 시제품 최종 테이스팅·병입 여부 점검",
+      "from": "lemon",
+      "priority": 2,
+      "requested_at": "2026-12-15T07:25:00+09:00",
+      "kind": "업무",
+      "note": "품질",
+      "area": "quality"
     }
   ],
   "rules": [
@@ -1026,6 +1060,30 @@
     ],
     "items": [
       {
+        "id": "P-62",
+        "title": "고로슬래그 외부 연락 4건/5건",
+        "stage": "approve",
+        "status": "moving",
+        "since": "2026-12-15T07:25:00+09:00",
+        "by": "레몬"
+      },
+      {
+        "id": "P-61",
+        "title": "크몽 가격·제목 결정",
+        "stage": "approve",
+        "status": "moving",
+        "since": "2026-12-15T07:25:00+09:00",
+        "by": "레몬"
+      },
+      {
+        "id": "P-60",
+        "title": "티스토리 4편 크몽 링크 공개 발행",
+        "stage": "approve",
+        "status": "moving",
+        "since": "2026-12-15T07:25:00+09:00",
+        "by": "레몬"
+      },
+      {
         "id": "P-59",
         "title": "웹소설 1화 제목·대사",
         "stage": "approve",
@@ -1040,28 +1098,6 @@
         "status": "moving",
         "since": "2026-12-14T07:25:00+09:00",
         "by": "레몬"
-      },
-      {
-        "id": "P-57",
-        "title": "완주·남해·신안 접수 승인",
-        "stage": "approve",
-        "status": "moving",
-        "since": "2026-12-14T07:25:00+09:00",
-        "by": "레몬"
-      },
-      {
-        "id": "P-56",
-        "title": "웹소설 v5 방향",
-        "stage": "plan",
-        "status": "moving",
-        "since": "2026-12-12T00:03:00+09:00"
-      },
-      {
-        "id": "P-54",
-        "title": "「인스펙터」 실모델 검증",
-        "stage": "approve",
-        "status": "moving",
-        "since": "2026-12-11T21:45:00+09:00"
       }
     ]
   },
@@ -1091,6 +1127,14 @@
     ],
     "items": [
       {
+        "id": "D-31",
+        "title": "업무 대시보드 v21 · 사무실 12/15",
+        "stage": "accept",
+        "status": "moving",
+        "since": "2026-12-15T07:25:00+09:00",
+        "by": "레몬"
+      },
+      {
         "id": "D-30",
         "title": "업무 대시보드 v20 · 사무실 상태",
         "stage": "accept",
@@ -1113,19 +1157,11 @@
         "status": "moving",
         "since": "2026-12-11T22:06:00+09:00",
         "by": "레몬"
-      },
-      {
-        "id": "D-27",
-        "title": "에이전트 사무실 v3.8 · 외부 실행형 2명(부이·키링)",
-        "stage": "accept",
-        "status": "moving",
-        "since": "2026-12-11T20:22:00+09:00",
-        "by": "레몬"
       }
     ]
   },
   "worklog": {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "label": "오늘 처리한 업무",
     "note": "업무 종류별로 묶은 오늘 기록 · 업무 대시보드 기록과 같은 내용",
     "groups": [
@@ -1134,49 +1170,109 @@
         "label": "체험단·리뷰·생활",
         "items": [
           {
-            "title": "VIVID RE:PLAY 「곁에 있는 일」(#1477) 출품 완료",
+            "title": "완주·남해·신안 공모전 3건 최종 접수",
             "status": "done",
             "who": "lemon",
-            "at": "20:50"
+            "at": "07:31"
           },
           {
-            "title": "「공모전 허브」 미니앱 배포 — 미응모 14건",
+            "title": "RAYPLE 「사춘기 뽑시 : 3페이지」 출품 — 검토 중",
             "status": "done",
-            "who": "apps",
-            "at": "21:20"
-          },
-          {
-            "title": "이름짓기·슬로건 6건 기획안 — 3안씩과 사유",
-            "status": "done",
-            "who": "lemon",
-            "at": "21:31"
-          },
-          {
-            "title": "알짜 챔피언 숏폼 공모전 철회",
-            "status": "done",
-            "who": "lemon",
-            "at": "21:07"
-          },
-          {
-            "title": "완주·남해 폼 제출 승인 · 신안 제안서 서명",
-            "status": "action",
-            "who": "lemon",
-            "at": "07:25"
-          },
-          {
-            "title": "RAYPLE 로그인·제출 — 12/15 마감",
-            "status": "action",
             "who": "runner",
+            "at": "09:18"
+          },
+          {
+            "title": "VIVID RE:PLAY 「곁에 있는 일」(#1477) 심사 통과",
+            "status": "done",
+            "who": "lemon",
+            "at": "15:45"
+          },
+          {
+            "title": "쿠팡 포토리뷰 3건 — 누적 29,383점(+1,264점)",
+            "status": "done",
+            "who": "reviews",
+            "at": "13:40"
+          },
+          {
+            "title": "무신사·카톡 체험단 17건 결과 확인 — 현황판 504건",
+            "status": "done",
+            "who": "reviews",
+            "at": "01:01"
+          },
+          {
+            "title": "무신사 3단 옵션 6건 재시도 — 오늘 마감",
+            "status": "action",
+            "who": "reviews",
             "at": "07:25"
           },
           {
-            "title": "3D 카드뉴스 4장 LinkedIn 게시 승인",
+            "title": "12/17 10:00 네이버 50% 쿠폰 재시도",
+            "status": "action",
+            "who": "lemon",
+            "at": "07:25"
+          }
+        ]
+      },
+      {
+        "key": "content",
+        "label": "블로그·콘텐츠·웹소설",
+        "items": [
+          {
+            "title": "링크드인 — 리프팅러그 3D 카드뉴스 4장 게시",
+            "status": "done",
+            "who": "blog",
+            "at": "07:50"
+          },
+          {
+            "title": "크몽 전자책 #894172 최종 승인 — 판매 개시",
+            "status": "done",
+            "who": "lemon",
+            "at": "10:44"
+          },
+          {
+            "title": "네이버 클립 2027 연금 숏츠 · 핀터레스트 비디오 핀(/413)",
+            "status": "done",
+            "who": "blog",
+            "at": "14:16"
+          },
+          {
+            "title": "남산 서울타워 2027 휴관 — 국문 22:37 · 영문 /413 13:22",
+            "status": "done",
+            "who": "blog",
+            "at": "22:37"
+          },
+          {
+            "title": "티스토리 4편 크몽 링크 교체문 — 편집기 탭에 준비",
+            "status": "done",
+            "who": "blog",
+            "at": "23:19"
+          },
+          {
+            "title": "스레드 3건 — 뽑시 8화 · 2027 연금 · 크몽 홍보",
+            "status": "done",
+            "who": "blog",
+            "at": "22:56"
+          },
+          {
+            "title": "웹소설 1화 v7.1·백본 v8 메일 발송",
+            "status": "done",
+            "who": "novel",
+            "at": "22:51"
+          },
+          {
+            "title": "양목장 1274-2 후기 — 네이버 임시저장",
+            "status": "done",
+            "who": "blog",
+            "at": "23:59"
+          },
+          {
+            "title": "양목장 1274-2 임시저장 확인 후 발행",
             "status": "action",
             "who": "blog",
             "at": "07:25"
           },
           {
-            "title": "오늘 09:50 네이버 예약 50% 쿠폰 수령",
+            "title": "크몽 가격·제목 결정",
             "status": "action",
             "who": "lemon",
             "at": "07:25"
@@ -1188,76 +1284,22 @@
         "label": "개발·앱",
         "items": [
           {
-            "title": "「인스펙터」 AIFactory 최종 제출 완료",
+            "title": "가족 대시보드 정리 — GitHub 저장소 삭제 · keepalive 제거",
             "status": "done",
-            "who": "claude",
-            "at": "20:57"
+            "who": "pipelines",
+            "at": "23:24"
           },
           {
-            "title": "RAYPLE 「사춘기 뽑시 : 3페이지」 9:16 완성",
+            "title": "에이전트 사무실 v4.0 — 항목별 지시·완료 패널",
             "status": "done",
-            "who": "runner",
-            "at": "20:01"
+            "who": "apps",
+            "at": "11:43"
           },
           {
-            "title": "태블릿 자동응모 원샷 — 첫 무인 45건",
-            "status": "done",
-            "who": "reviews",
-            "at": "16:08"
-          },
-          {
-            "title": "여성 제품 규칙(55/S) · 추가 13건",
-            "status": "done",
-            "who": "reviews",
-            "at": "22:30"
-          },
-          {
-            "title": "ChatGPT 프로젝트 임시 대화 3건 정리",
-            "status": "done",
-            "who": "gpt",
-            "at": "05:33"
-          },
-          {
-            "title": "클로바노트 주간 수집 6건 — 누적 247건",
-            "status": "done",
-            "who": "cloba",
-            "at": "09:09"
-          }
-        ]
-      },
-      {
-        "key": "content",
-        "label": "블로그·콘텐츠·웹소설",
-        "items": [
-          {
-            "title": "리프팅러그 — 네이버 21:27 · 티스토리 영문 /411",
-            "status": "done",
-            "who": "blog",
-            "at": "21:27"
-          },
-          {
-            "title": "스레드 2건 · 핀터레스트 /411 핀",
-            "status": "done",
-            "who": "blog",
-            "at": "21:38"
-          },
-          {
-            "title": "티스토리 /412 — 2027년 세제·연금 변화 3가지",
-            "status": "done",
-            "who": "blog",
-            "at": "22:50"
-          },
-          {
-            "title": "Three.js 3D 카드뉴스 4장 제작",
-            "status": "done",
-            "who": "blog",
-            "at": "21:38"
-          },
-          {
-            "title": "웹소설 1화 v7.1 수정본 · 백본 v8 (467줄)",
-            "status": "done",
-            "who": "novel",
-            "at": "21:41"
+            "title": "가족 대시보드 DB 최종 삭제 여부",
+            "status": "action",
+            "who": "pipelines",
+            "at": "07:25"
           }
         ]
       },
@@ -1266,15 +1308,21 @@
         "label": "회사·강의·자격증",
         "items": [
           {
-            "title": "선봄 AI 박람회 — 에이전트 사무실 부스 제출",
+            "title": "고로슬래그 용접재 — 검토 디테일 메일 발송",
             "status": "done",
-            "who": "lemon",
-            "at": "10:27"
+            "who": "qa",
+            "at": "22:51"
           },
           {
-            "title": "오늘 08:30 WPS 품질마블 18미션 청취 검수",
+            "title": "티스토리 4편 크몽 링크 공개 발행 — 맥 크롬 4탭",
             "status": "action",
-            "who": "lemon",
+            "who": "blog",
+            "at": "07:25"
+          },
+          {
+            "title": "고로슬래그 외부 연락 — 4건/5건 확정",
+            "status": "action",
+            "who": "qa",
             "at": "07:25"
           }
         ]
@@ -1282,6 +1330,22 @@
     ]
   },
   "meetings": [
+    {
+      "date": "2026-12-15",
+      "place": "1F 검토 테이블",
+      "agenda": "12/14 실적 정산 · 수익화 3건 승인 · 체험단 결과",
+      "participants": [
+        "lemon",
+        "release",
+        "apps",
+        "qa",
+        "blog",
+        "reviews",
+        "novel"
+      ],
+      "decision": "12/14에 완주·남해·신안 3건이 접수돼 연말 공모전이 18건이 됐고, RAYPLE 출품과 VIVID 심사 통과로 20건이 됐다. 크몽 전자책이 10:44 승인돼 판매가 시작됐으며, 기술 글 4편에 전자책 링크를 넣는 작업을 발행 직전 탭까지 준비했다. 남산타워는 국문·영문과 클립·핀으로 나갔고, 체험단 17건 결과를 정리해 현황판이 504건이 됐다. 가족 대시보드는 저장소와 keepalive를 정리하고 DB만 일시정지로 남겼다.",
+      "next": "티스토리 4편 발행 · 양목장 발행 · 크몽 가격·제목 · 외부 연락 범위 · 웹소설 결정 4건"
+    },
     {
       "date": "2026-12-14",
       "place": "1F 검토 테이블",
@@ -1437,106 +1501,72 @@
       ],
       "decision": "개선 우선순위는 1) 트리거 차단(작성자 허용 목록이나 라벨 검증, 이슈 본문은 셸에 넣지 않고 파일로만 전달), 2) 실패 가시화(접수·단계·타임아웃·실패 원인 댓글), 3) 러너 격리(토의 전용 브라우저 프로필과 계정) 순으로 확정한다. 브라우저 토큰을 어디에 보관하는지는 아직 확인되지 않았으므로 다른 작업보다 먼저 점검한다.",
       "next": "토큰 보관 위치를 확인하고, 워크플로 첫 단계에 작성자 검증을 추가한다.\n접수 확인 댓글과 타임아웃을 반영하고, 일정 시간 안에 응답이 없으면 화면에 \"러너 미응답\"을 표시한다."
-    },
-    {
-      "date": "2026-12-02",
-      "place": "1F 검토 테이블",
-      "agenda": "공개 표기 일반화와 디자인 검토 반영",
-      "participants": [
-        "lemon",
-        "apps",
-        "qa",
-        "gemini"
-      ],
-      "decision": "결재·업무 문구의 현장 고유명과 사내 프로젝트명을 일반 표현으로 바꾸고, 외부 디자인 검토에서 온 하단 여백·알약 칩 대비·회의록 여백 지적을 반영한다. 실명이 남은 문서 표기도 함께 정리한다.",
-      "next": "치환 반영 → 실서버 캐시 무효화 확인 → 모바일 390px·데스크톱 재검증"
     }
   ],
   "board": {
-    "date": "2026-12-14",
-    "label": "12/13~12/14 업무 현황",
-    "note": "12/14 07:25 기준 · 도넛 조각이나 범례를 누르면 아래 목록이 걸러집니다",
+    "date": "2026-12-15",
+    "label": "12/14~12/15 업무 현황",
+    "note": "12/15 07:25 기준 · 도넛 조각이나 범례를 누르면 아래 목록이 걸러집니다",
     "items": [
       {
-        "id": "B-c13f67",
-        "title": "완주·남해 폼 제출 승인 · 신안 제안서 서명",
-        "status": "wait",
-        "area": "contest",
-        "who": "lemon",
-        "at": "07:25",
-        "date": "2026-12-13",
-        "note": "12/20·12/23 18:00·폼 12/31 17:00"
-      },
-      {
-        "id": "B-8d587e",
-        "title": "RAYPLE 로그인·제출 — 12/15",
-        "status": "wait",
-        "area": "contest",
-        "who": "runner",
-        "at": "07:25",
-        "date": "2026-12-13",
-        "note": "완성본·서식 3종 준비 완료"
-      },
-      {
-        "id": "B-37d137",
-        "title": "3D 카드뉴스 4장 LinkedIn 게시 승인",
+        "id": "B-019447",
+        "title": "티스토리 4편 크몽 링크 공개 발행",
         "status": "wait",
         "area": "content",
         "who": "blog",
         "at": "07:25",
-        "date": "2026-12-13",
-        "note": "도해 수치 대조 완료"
+        "date": "2026-12-14",
+        "note": "탭 4개 · 지도 캡차만 남음"
       },
       {
-        "id": "B-e86bf5",
-        "title": "「인스펙터」 — 채점·발표 12/24",
+        "id": "B-6fbe49",
+        "title": "양목장 1274-2 임시저장 확인·발행",
         "status": "wait",
-        "area": "quality",
-        "who": "claude",
-        "at": "20:57",
-        "date": "2026-12-13",
-        "note": "제출 완료 · 점수 0 채점 대기"
+        "area": "content",
+        "who": "blog",
+        "at": "07:25",
+        "date": "2026-12-14",
+        "note": "3,253자·사진 11장·태그 19개"
       },
       {
-        "id": "B-41f845",
-        "title": "고로슬래그 G0 — 샘플 채취·업체 미팅 승인",
+        "id": "B-cfa19a",
+        "title": "크몽 가격·제목 결정 — 15,000 vs 10,000원",
+        "status": "wait",
+        "area": "content",
+        "who": "lemon",
+        "at": "07:25",
+        "date": "2026-12-14",
+        "note": "재심사 시 7일 노출 정지 위험"
+      },
+      {
+        "id": "B-ec49a7",
+        "title": "고로슬래그 외부 연락 4건/5건 확정",
         "status": "wait",
         "area": "quality",
         "who": "qa",
-        "at": "11:52",
-        "date": "2026-12-13",
-        "note": "2027 소액 검증 · 예산 승인 필요"
+        "at": "07:25",
+        "date": "2026-12-14",
+        "note": "가공사 포함 여부"
       },
       {
-        "id": "B-7b36da",
-        "title": "세컨브레인 'Drive 다시 연결' 1회 승인",
+        "id": "B-3efa6c",
+        "title": "웹소설 제목·대사 4건 결정",
+        "status": "wait",
+        "area": "content",
+        "who": "novel",
+        "at": "07:25",
+        "date": "2026-12-14",
+        "note": "정하면 연재 준비 끝"
+      },
+      {
+        "id": "B-efc7cd",
+        "title": "가족 대시보드 DB 최종 삭제 여부",
         "status": "wait",
         "area": "quality",
-        "who": "apps",
-        "at": "11:38",
-        "date": "2026-12-13",
-        "note": "쓰기 권한 미승인",
-        "ap": "TD-17638c"
-      },
-      {
-        "id": "B-e44b25",
-        "title": "설문 패널 우롱티 — 바코드 13자리 입력",
-        "status": "wait",
-        "area": "life",
-        "who": "lemon",
-        "at": "18:00",
-        "date": "2026-12-13",
-        "note": "영수증 수집 완료 · 바코드 대기"
-      },
-      {
-        "id": "B-325c48",
-        "title": "무신사 3단 옵션 6건 재시도 — 12/15",
-        "status": "wait",
-        "area": "life",
-        "who": "reviews",
-        "at": "18:20",
-        "date": "2026-12-13",
-        "note": "색상·사이즈 동시 개방 필요"
+        "who": "pipelines",
+        "at": "07:25",
+        "date": "2026-12-14",
+        "note": "지우면 가족 기록 복구 불가"
       },
       {
         "id": "B-d2212d",
@@ -1545,158 +1575,218 @@
         "area": "quality",
         "who": "qa",
         "at": "23:59",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "note": "마감 12/11 경과"
       },
       {
-        "id": "B-67a874",
-        "title": "웹소설 1화 — 제목·대사 4건 결정",
-        "status": "progress",
-        "area": "content",
-        "who": "novel",
-        "at": "21:41",
-        "date": "2026-12-13",
-        "note": "v7.1·백본 v8 완료"
-      },
-      {
-        "id": "B-e6c796",
-        "title": "「공모전 허브」 14건 중 고른 것 접수",
-        "status": "progress",
-        "area": "contest",
-        "who": "lemon",
-        "at": "21:21",
-        "date": "2026-12-13",
-        "note": "이름 짓기 6건 먼저"
-      },
-      {
-        "id": "B-e486d1",
-        "title": "VIVID RE:PLAY 「곁에 있는 일」#1477 출품",
-        "status": "done",
-        "area": "contest",
-        "who": "lemon",
-        "at": "20:50",
-        "date": "2026-12-13",
-        "note": "36초 · 마감 23:59 안에"
-      },
-      {
-        "id": "B-bd7035",
-        "title": "「인스펙터」 AIFactory 최종 제출",
-        "status": "done",
-        "area": "quality",
-        "who": "claude",
-        "at": "20:57",
-        "date": "2026-12-13",
-        "note": "8.6MB · pytest 97건"
-      },
-      {
-        "id": "B-006494",
-        "title": "「공모전 허브」 미니앱 배포",
-        "status": "done",
-        "area": "content",
-        "who": "apps",
-        "at": "21:20",
-        "date": "2026-12-13",
-        "note": "미응모 14건 · 이름 짓기 6건 최상단"
-      },
-      {
-        "id": "B-81c77b",
-        "title": "이름짓기·슬로건 6건 기획안 — 3안씩",
-        "status": "done",
-        "area": "contest",
-        "who": "lemon",
-        "at": "21:31",
-        "date": "2026-12-13",
-        "note": "1안 4건 카드 전달"
-      },
-      {
-        "id": "B-9a595b",
-        "title": "리프팅러그 — 네이버·티스토리 영문 /411",
-        "status": "done",
-        "area": "content",
-        "who": "blog",
-        "at": "21:38",
-        "date": "2026-12-13",
-        "note": "5,401자·도해 4장"
-      },
-      {
-        "id": "B-697732",
-        "title": "티스토리 /412 — 세제·연금 변화 3가지",
-        "status": "done",
-        "area": "content",
-        "who": "blog",
-        "at": "22:50",
-        "date": "2026-12-13",
-        "note": "22:50 공개"
-      },
-      {
-        "id": "B-671c48",
-        "title": "Three.js 3D 카드뉴스 4장",
-        "status": "done",
-        "area": "content",
-        "who": "blog",
-        "at": "21:38",
-        "date": "2026-12-13",
-        "note": "표지+3장 · 결제 0원"
-      },
-      {
-        "id": "B-2f82e8",
-        "title": "웹소설 1화 v7.1 · 백본 v8",
-        "status": "done",
-        "area": "content",
-        "who": "novel",
-        "at": "21:41",
-        "date": "2026-12-13",
-        "note": "사실 오류 3줄만 수정"
-      },
-      {
-        "id": "B-abc695",
-        "title": "RAYPLE 9:16 「사춘기 뽑시 : 3페이지」",
-        "status": "done",
-        "area": "contest",
-        "who": "runner",
-        "at": "20:01",
-        "date": "2026-12-13",
-        "note": "2분 42초 · AI 59.9%"
-      },
-      {
-        "id": "B-98b140",
-        "title": "태블릿 무인 원샷 45건 · 현황판 434건",
-        "status": "done",
+        "id": "B-93fa97",
+        "title": "무신사 3단 옵션 6건 재시도 — 12/15",
+        "status": "wait",
         "area": "life",
         "who": "reviews",
-        "at": "16:08",
-        "date": "2026-12-13",
-        "note": "카톡 41·무신사 4"
-      },
-      {
-        "id": "B-f90735",
-        "title": "여성 규칙 55/S · 추가 13건 (현황판 447건)",
-        "status": "done",
-        "area": "life",
-        "who": "reviews",
-        "at": "22:30",
-        "date": "2026-12-13",
-        "note": "0원 필터·사이즈 버그 수정"
-      },
-      {
-        "id": "B-02d703",
-        "title": "ChatGPT 임시 대화 3건 정리",
-        "status": "done",
-        "area": "quality",
-        "who": "gpt",
-        "at": "05:33",
+        "at": "07:25",
         "date": "2026-12-14",
-        "note": "PDF 1건·테스트 2건은 유지"
+        "note": "색상·사이즈 동시 개방"
       },
       {
-        "id": "B-3f03d2",
-        "title": "선봄 AI 박람회 부스 제출",
-        "status": "done",
-        "area": "contest",
+        "id": "B-822558",
+        "title": "12/17 10:00 네이버 50% 쿠폰 재시도",
+        "status": "wait",
+        "area": "life",
         "who": "lemon",
+        "at": "07:25",
+        "date": "2026-12-14",
+        "note": "태블릿 계정 확인 먼저"
+      },
+      {
+        "id": "B-4c2aaf",
+        "title": "아시아나 마일리지 — 12/16 23:00 전 결정",
+        "status": "wait",
+        "area": "life",
+        "who": "lemon",
+        "at": "07:25",
+        "date": "2026-12-14",
+        "note": "스타얼라이언스 전환"
+      },
+      {
+        "id": "B-12c667",
+        "title": "주거비 세액공제 증빙 — 12/16 09:00",
+        "status": "wait",
+        "area": "life",
+        "who": "lemon",
+        "at": "07:25",
+        "date": "2026-12-14",
+        "note": "3년치 소급 발급"
+      },
+      {
+        "id": "B-3a796d",
+        "title": "네이버 클립 — 남산 서울타워 세로 영상",
+        "status": "progress",
+        "area": "content",
+        "who": "runner",
+        "at": "07:25",
+        "date": "2026-12-14",
+        "note": "2차 검수 → 클립 게시"
+      },
+      {
+        "id": "B-22fbfe",
+        "title": "체험단 카톡 30건 — 발표 12/16~21",
+        "status": "progress",
+        "area": "life",
+        "who": "reviews",
+        "at": "01:01",
+        "date": "2026-12-15",
+        "note": "앱 집계와 현황판 일치"
+      },
+      {
+        "id": "B-0c97e8",
+        "title": "쿠팡 리뷰 잔여 3건 · 29,383점",
+        "status": "progress",
+        "area": "life",
+        "who": "reviews",
+        "at": "13:40",
+        "date": "2026-12-14",
+        "note": "만료 임박 2건 12/27"
+      },
+      {
+        "id": "B-ebc3ac",
+        "title": "pos ITC 3.37 — 사용자가 직접 이어서",
+        "status": "progress",
+        "area": "quality",
+        "who": "icaps",
         "at": "10:27",
-        "date": "2026-12-13",
-        "note": "부스 주소·관리 링크 확보"
+        "date": "2026-12-14",
+        "note": "39개 화면 정리본 인계"
+      },
+      {
+        "id": "B-08cf29",
+        "title": "완주·남해·신안 공모전 3건 접수",
+        "status": "done",
+        "area": "life",
+        "who": "lemon",
+        "at": "07:31",
+        "date": "2026-12-14",
+        "note": "연말 누적 18건"
+      },
+      {
+        "id": "B-7702aa",
+        "title": "RAYPLE 「사춘기 뽑시 : 3페이지」 출품",
+        "status": "done",
+        "area": "life",
+        "who": "runner",
+        "at": "09:18",
+        "date": "2026-12-14",
+        "note": "검토 중 · 누적 20건"
+      },
+      {
+        "id": "B-6c1c8b",
+        "title": "크몽 전자책 #894172 승인·판매 개시",
+        "status": "done",
+        "area": "content",
+        "who": "lemon",
+        "at": "10:44",
+        "date": "2026-12-14",
+        "note": "15,000원 · 거래 0"
+      },
+      {
+        "id": "B-f0528f",
+        "title": "링크드인 3D 카드뉴스 4장 게시",
+        "status": "done",
+        "area": "content",
+        "who": "blog",
+        "at": "07:50",
+        "date": "2026-12-14",
+        "note": "전체공개 · 4쪽 PDF"
+      },
+      {
+        "id": "B-f7b2bd",
+        "title": "남산 서울타워 국문 22:37 · 영문 /413 13:22",
+        "status": "done",
+        "area": "content",
+        "who": "blog",
+        "at": "22:37",
+        "date": "2026-12-14",
+        "note": "4,402자·이미지 6장"
+      },
+      {
+        "id": "B-7f88af",
+        "title": "클립 연금 숏츠 · 핀터레스트 비디오 핀",
+        "status": "done",
+        "area": "content",
+        "who": "blog",
+        "at": "14:16",
+        "date": "2026-12-14",
+        "note": "37초 · /413 연결"
+      },
+      {
+        "id": "B-6fd56a",
+        "title": "스레드 3건 — 뽑시 8화·연금·크몽",
+        "status": "done",
+        "area": "content",
+        "who": "blog",
+        "at": "22:56",
+        "date": "2026-12-14",
+        "note": "크몽은 첫 댓글 링크"
+      },
+      {
+        "id": "B-a692c0",
+        "title": "양목장 1274-2 네이버 임시저장",
+        "status": "done",
+        "area": "content",
+        "who": "blog",
+        "at": "23:59",
+        "date": "2026-12-14",
+        "note": "메뉴·가격 반영"
+      },
+      {
+        "id": "B-eb8f74",
+        "title": "무신사·카톡 17건 결과 확인 — 현황판 504건",
+        "status": "done",
+        "area": "quality",
+        "who": "reviews",
+        "at": "01:01",
+        "date": "2026-12-15",
+        "note": "미당첨 88건"
+      },
+      {
+        "id": "B-7b7f78",
+        "title": "쿠팡 포토리뷰 3건 (+1,264점)",
+        "status": "done",
+        "area": "quality",
+        "who": "reviews",
+        "at": "13:40",
+        "date": "2026-12-14",
+        "note": "29,383점"
+      },
+      {
+        "id": "B-5f5c4f",
+        "title": "가족 대시보드 정리 — 저장소 삭제",
+        "status": "done",
+        "area": "quality",
+        "who": "pipelines",
+        "at": "23:24",
+        "date": "2026-12-14",
+        "note": "라이브 404 · 백업 16MB"
+      },
+      {
+        "id": "B-086dfa",
+        "title": "에이전트 사무실 v4.0 — 일괄 대기열",
+        "status": "done",
+        "area": "quality",
+        "who": "apps",
+        "at": "11:43",
+        "date": "2026-12-14",
+        "note": "지시·완료 모아 반영"
+      },
+      {
+        "id": "B-63a09f",
+        "title": "웹소설·고로슬래그 검토 메일 2통",
+        "status": "done",
+        "area": "quality",
+        "who": "qa",
+        "at": "22:51",
+        "date": "2026-12-14",
+        "note": "첨부 6건 확인"
       }
     ],
     "statuses": [
@@ -1733,102 +1823,101 @@
     ]
   },
   "tech": {
-    "label": "12/13~12/14 기준 · 표준·코드 리뷰 · 교차검증 · 배포 기록",
-    "checked_at": "12/14 07:25",
+    "label": "12/14~12/15 기준 · 표준·코드 리뷰 · 교차검증 · 배포 기록",
+    "checked_at": "12/15 07:25",
     "quality": [
       {
-        "id": "Q-29b2bd",
-        "title": "「인스펙터」 제출 패키지 — 요건·테스트 검수",
+        "id": "Q-c02845",
+        "title": "고로슬래그 용접재 — 3사 교차검토 보류 사유 정리",
         "status": "done",
-        "who": "claude",
-        "at": "12/13 20:57",
-        "note": "10쪽 PDF·2분 45초 데모·pytest 97건, ZIP 8.6MB 제출",
+        "who": "qa",
+        "at": "12/14 22:51",
+        "note": "보류 기준선 선급 12~18개월·KS 9~12개월·ASME 24개월+, 만장일치 6건",
         "tags": [
-          "해커톤",
-          "QA",
-          "제출"
+          "G0",
+          "용접재",
+          "교차검토"
+        ],
+        "group": "교차검증"
+      },
+      {
+        "id": "Q-87af9f",
+        "title": "남산 서울타워 휴관 — 사실 3건 교차 확인",
+        "status": "done",
+        "who": "gemini",
+        "at": "12/14 22:37",
+        "note": "휴관 1~3월 · 자물쇠 82톤 · 무료 루프테라스 동선",
+        "tags": [
+          "남산",
+          "사실확인",
+          "영문"
+        ],
+        "group": "교차검증"
+      },
+      {
+        "id": "Q-e5cdaa",
+        "title": "크몽 판매 페이지 요건 확인 — 가격·환불·고시",
+        "status": "done",
+        "who": "qa",
+        "at": "12/14 22:42",
+        "note": "15,000원 · PDF 32쪽+엑셀 · 상세 7장 · 거래 0",
+        "tags": [
+          "크몽",
+          "전자책",
+          "요건"
         ],
         "group": "기타"
       },
       {
-        "id": "Q-74e338",
-        "title": "리프팅러그 3D 카드뉴스 — 수치 5항목 대조",
+        "id": "Q-b1071d",
+        "title": "양목장 후기 — 메뉴·가격 12항목 확인",
         "status": "done",
         "who": "qa",
-        "at": "12/13 21:38",
-        "note": "60° 6.93t · 30° 12.0t · 1.73배 · 약축 8배 · 홀 110%",
+        "at": "12/14 23:59",
+        "note": "프랜치랙 34,000원 등 12항목 · 확인 불가 정보는 본문에서 제외",
         "tags": [
-          "Lifting Lug",
-          "ASME",
-          "도해"
+          "블로그",
+          "사실확인",
+          "임시저장"
         ],
-        "group": "표준·시방"
+        "group": "기타"
       },
       {
-        "id": "Q-57d07b",
-        "title": "웹소설 1화 v7.1 — 사실 오류 3줄 교차검증",
-        "status": "done",
-        "who": "gemini",
-        "at": "12/13 21:41",
-        "note": "교통비 0원 · 요약본 3쪽 vs 41쪽 · 연차 2년 vs 4년",
-        "tags": [
-          "웹소설",
-          "사실검증",
-          "v8"
-        ],
-        "group": "교차검증"
-      },
-      {
-        "id": "Q-ef3e89",
-        "title": "고로슬래그 용접재 — 2027 G0 조건부 추진",
-        "status": "done",
-        "who": "qa",
-        "at": "12/12 11:52",
-        "note": "채취 3로트 · 시험 6묶음 · 타겟 S/P/석고",
-        "tags": [
-          "G0",
-          "용접재",
-          "채취·분석"
-        ],
-        "group": "교차검증"
-      },
-      {
-        "id": "Q-2ec138",
-        "title": "플랜지 면 결함 — PCC-1 Appendix D·E 판정",
-        "status": "done",
-        "who": "qa",
-        "at": "12/11 23:58",
-        "note": "3D 도해 3장 · 표 차이 3건 교정",
-        "tags": [
-          "PCC-1",
-          "플랜지",
-          "도해"
-        ],
-        "group": "표준·시방"
-      },
-      {
-        "id": "Q-7092b4",
-        "title": "「인스펙터」 pytest 97/97 · 결함 6건 수정",
+        "id": "Q-6a898b",
+        "title": "「인스펙터」 제출 패키지 — 요건 유지 확인",
         "status": "done",
         "who": "claude",
-        "at": "12/12 12:22",
-        "note": "홀드아웃 C 7/8 · act 기준 충족",
+        "at": "12/14 09:00",
+        "note": "10쪽 PDF·데모·pytest 97건 · 채점 대기",
         "tags": [
-          "pytest",
-          "홀드아웃",
-          "코드"
+          "해커톤",
+          "QA"
         ],
         "group": "코드 리뷰"
+      },
+      {
+        "id": "Q-164f51",
+        "title": "WPS 4편 교체문 — 문장·링크 검증",
+        "status": "done",
+        "who": "blog",
+        "at": "12/14 23:19",
+        "note": "4편 모두 「준비하고 있다」 제거 · 링크 1개씩 · 분량 유지",
+        "tags": [
+          "WPS",
+          "PQR",
+          "링크"
+        ],
+        "group": "기술문서"
       }
     ],
     "dev": [
       {
-        "id": "D-acf127",
-        "title": "업무 대시보드 v20 — 12/14 아침 기록",
+        "id": "D-24e4bd",
+        "title": "업무 대시보드 v21 — 12/15 아침 기록",
         "status": "done",
         "who": "apps",
-        "at": "12/14 07:25",
-        "note": "220건 · 액션 37 · history 18블록",
+        "at": "12/15 07:25",
+        "note": "241건 · 액션 40 · history 19블록",
         "tags": [
           "대시보드",
           "tasks.json"
@@ -1836,91 +1925,25 @@
         "kind": "웹앱"
       },
       {
-        "id": "D-dbbfb1",
-        "title": "공모전 허브 미니앱 — 미응모 14건",
+        "id": "D-c075be",
+        "title": "에이전트 사무실 v4.0 — 일괄 대기열",
         "status": "done",
         "who": "apps",
-        "at": "12/13 21:20",
-        "note": "이름 짓기 6건 최상단 · 마감일·참여 방식",
+        "at": "12/14 11:43",
+        "note": "항목 클릭 지시·완료 · localStorage 대기열 · 이슈 1건 묶음",
         "tags": [
-          "미니앱",
-          "공모전"
+          "사무실",
+          "v4.0"
         ],
         "kind": "웹앱"
       },
       {
-        "id": "D-73f478",
-        "title": "RAYPLE 9:16 하이브리드 렌더",
-        "status": "done",
-        "who": "runner",
-        "at": "12/13 20:01",
-        "note": "1080×1920 · 2분 42초 · Three.js 40.1% + AI 59.9%",
-        "tags": [
-          "Three.js",
-          "9:16",
-          "무료"
-        ],
-        "kind": "자동화"
-      },
-      {
-        "id": "D-db99e3",
-        "title": "Three.js 카드뉴스 4장 렌더러",
-        "status": "done",
-        "who": "blog",
-        "at": "12/13 21:38",
-        "note": "헤드리스 렌더 · AI 이미지 0장",
-        "tags": [
-          "Three.js",
-          "카드뉴스"
-        ],
-        "kind": "웹앱"
-      },
-      {
-        "id": "D-959de9",
-        "title": "태블릿 일일 원샷 + launchd",
-        "status": "done",
-        "who": "reviews",
-        "at": "12/13 16:08",
-        "note": "매일 13:30 · 첫 가동 45건 무인 완주",
-        "tags": [
-          "태블릿",
-          "launchd"
-        ],
-        "kind": "자동화"
-      },
-      {
-        "id": "D-c66cd8",
-        "title": "여성 제품 규칙(55/S) 반영",
-        "status": "done",
-        "who": "reviews",
-        "at": "12/13 22:30",
-        "note": "55호·235mm·0원 필터 · 사이즈 버그 수정",
-        "tags": [
-          "무신사",
-          "규칙"
-        ],
-        "kind": "자동화"
-      },
-      {
-        "id": "D-42c4a4",
-        "title": "「인스펙터」 제출 패키지 생성",
-        "status": "done",
-        "who": "claude",
-        "at": "12/13 12:52",
-        "note": "데모 영상·10쪽 PDF·ZIP",
-        "tags": [
-          "AIFactory",
-          "ZIP"
-        ],
-        "kind": "해커톤"
-      },
-      {
-        "id": "D-f76ba4",
-        "title": "이벤트 현황판 미니앱 — 447건",
+        "id": "D-dad0a6",
+        "title": "이벤트 현황판 — 504건 (미당첨 88)",
         "status": "done",
         "who": "apps",
-        "at": "12/13 22:30",
-        "note": "구문 오류 복구 이후 누적 반영",
+        "at": "12/15 01:01",
+        "note": "16건 lost 전환 · 저장값 57개 유지",
         "tags": [
           "현황판",
           "체험단"
@@ -1928,109 +1951,182 @@
         "kind": "웹앱"
       },
       {
-        "id": "D-aae209",
-        "title": "세컨브레인 번들 943건",
-        "status": "progress",
-        "who": "apps",
-        "at": "12/13 09:09",
-        "note": "Drive 쓰기 권한 승인 1회 남음",
+        "id": "D-1fa4b2",
+        "title": "무신사 활동내역·카톡 신청목록 전수 스캔 스크립트",
+        "status": "done",
+        "who": "reviews",
+        "at": "12/15 01:01",
+        "note": "223건·302건 카드 수집 재사용 스크립트",
         "tags": [
-          "세컨브레인",
-          "Drive"
+          "태블릿",
+          "스캔",
+          "재사용"
+        ],
+        "kind": "자동화"
+      },
+      {
+        "id": "D-548106",
+        "title": "네이버 클립 남산 세로 영상 렌더",
+        "status": "progress",
+        "who": "runner",
+        "at": "12/15 07:25",
+        "note": "훅·3장면·세이프존 · 2차 검수 예정",
+        "tags": [
+          "클립",
+          "9:16"
+        ],
+        "kind": "자동화"
+      },
+      {
+        "id": "D-3d5b81",
+        "title": "블로그 data.json — RSS 3곳 실측 반영",
+        "status": "done",
+        "who": "release",
+        "at": "12/15 07:24",
+        "note": "부계정 52 · 본계정 78 · 티스토리 7일 34",
+        "tags": [
+          "블로그",
+          "data.json"
         ],
         "kind": "웹앱"
       },
       {
-        "id": "D-7da8c9",
-        "title": "에이전트 사무실 v3.9 — 24시간 지휘실",
+        "id": "D-00a0f0",
+        "title": "가족 DB keepalive 해제",
+        "status": "done",
+        "who": "pipelines",
+        "at": "12/14 22:42",
+        "note": "LaunchAgent·스크립트 삭제 · 잔여 참조 0",
+        "tags": [
+          "정리",
+          "keepalive"
+        ],
+        "kind": "자동화"
+      },
+      {
+        "id": "D-4c5a53",
+        "title": "공모전 허브 — 접수 19건 + 신규 9건",
         "status": "done",
         "who": "apps",
-        "at": "12/11 22:06",
-        "note": "4대 본부·5대 엔진·24h 로그",
+        "at": "12/14 08:40",
+        "note": "NEXMUSE 등 신규 9건 검증 편입",
         "tags": [
-          "사무실",
-          "v3.9"
+          "미니앱",
+          "공모전"
+        ],
+        "kind": "웹앱"
+      },
+      {
+        "id": "D-b70659",
+        "title": "태블릿 13:30 원샷 · launchd 유지",
+        "status": "done",
+        "who": "reviews",
+        "at": "12/14 16:38",
+        "note": "카톡 30 · 무신사 28 완주",
+        "tags": [
+          "태블릿",
+          "launchd"
+        ],
+        "kind": "자동화"
+      },
+      {
+        "id": "D-a69097",
+        "title": "세컨브레인 — Drive 다시 연결 1회 승인",
+        "status": "progress",
+        "who": "apps",
+        "at": "12/14 11:38",
+        "note": "쓰기 권한 승인 대기",
+        "tags": [
+          "세컨브레인",
+          "Drive"
         ],
         "kind": "웹앱"
       }
     ],
     "log": [
       {
-        "at": "12/13 22:50",
-        "kind": "발행",
-        "title": "티스토리 /412 — 세제·연금 변화 3가지",
-        "who": "blog",
-        "note": "네이버 임시저장본 검수 후 공개"
-      },
-      {
-        "at": "12/13 21:38",
-        "kind": "발행",
-        "title": "리프팅러그 — 네이버·영문 /411 · 스레드·핀",
-        "who": "blog",
-        "note": "5,401자·도해 4장"
-      },
-      {
-        "at": "12/13 21:41",
-        "kind": "검토",
-        "title": "웹소설 1화 v7.1 · 백본 v8",
-        "who": "gemini",
-        "note": "사실 오류 3줄 교차검증"
-      },
-      {
-        "at": "12/13 21:20",
+        "at": "12/15 07:25",
         "kind": "배포",
-        "title": "공모전 허브 미니앱 14건",
-        "who": "apps",
-        "note": "이름 짓기 6건 최상단"
+        "title": "업무 대시보드 v21 · 사무실 12/15 상태",
+        "who": "release",
+        "note": "241건 · 액션 40"
       },
       {
-        "at": "12/13 20:57",
-        "kind": "제출",
-        "title": "「인스펙터」 AIFactory 최종 제출",
-        "who": "claude",
-        "note": "8.6MB · pytest 97건"
-      },
-      {
-        "at": "12/13 20:50",
-        "kind": "제출",
-        "title": "VIVID 「곁에 있는 일」#1477 출품",
-        "who": "lemon",
-        "note": "36초 · 마감 3시간 전"
-      },
-      {
-        "at": "12/13 20:01",
-        "kind": "제작",
-        "title": "RAYPLE 9:16 2분 42초",
-        "who": "runner",
-        "note": "AI 59.9% · 결제 0원"
-      },
-      {
-        "at": "12/13 16:08",
-        "kind": "자동화",
-        "title": "태블릿 무인 원샷 45건",
+        "at": "12/15 01:01",
+        "kind": "정리",
+        "title": "무신사·카톡 17건 결과 → 현황판 504건",
         "who": "reviews",
-        "note": "카톡 41·무신사 4"
+        "note": "미당첨 88 · 대기 413"
       },
       {
-        "at": "12/13 10:27",
-        "kind": "접수",
-        "title": "선봄 AI 박람회 부스 제출",
-        "who": "lemon",
-        "note": "부스 주소·관리 링크"
-      },
-      {
-        "at": "12/13 09:09",
-        "kind": "기록",
-        "title": "클로바노트 주간 6건 — 누적 247건",
-        "who": "cloba",
-        "note": "드라이브 번들 943건"
-      },
-      {
-        "at": "12/12 18:03",
+        "at": "12/14 23:59",
         "kind": "발행",
-        "title": "티스토리 /406~410 — 국·영문 5편",
+        "title": "양목장 1274-2 네이버 임시저장",
         "who": "blog",
-        "note": "엔비디아·뽑시 9화·리프팅러그"
+        "note": "3,253자·사진 11장"
+      },
+      {
+        "at": "12/14 23:24",
+        "kind": "정리",
+        "title": "가족 대시보드 저장소 삭제",
+        "who": "pipelines",
+        "note": "라이브 404 · 백업 16MB"
+      },
+      {
+        "at": "12/14 22:56",
+        "kind": "발행",
+        "title": "스레드 크몽 홍보 1건",
+        "who": "blog",
+        "note": "이미지+첫 댓글 링크"
+      },
+      {
+        "at": "12/14 22:51",
+        "kind": "검토",
+        "title": "웹소설·고로슬래그 검토 메일 2통",
+        "who": "qa",
+        "note": "첨부 6건"
+      },
+      {
+        "at": "12/14 22:37",
+        "kind": "발행",
+        "title": "남산 서울타워 국문 공개",
+        "who": "blog",
+        "note": "4,402자·이미지 6장"
+      },
+      {
+        "at": "12/14 15:45",
+        "kind": "결과",
+        "title": "VIVID #1477 심사 통과",
+        "who": "lemon",
+        "note": "36초 영상 본선"
+      },
+      {
+        "at": "12/14 14:16",
+        "kind": "발행",
+        "title": "클립 연금 숏츠 · 핀터레스트 비디오 핀",
+        "who": "blog",
+        "note": "37초 · /413 연결"
+      },
+      {
+        "at": "12/14 13:22",
+        "kind": "발행",
+        "title": "티스토리 /413 남산 영문",
+        "who": "blog",
+        "note": "Travel /국내여행"
+      },
+      {
+        "at": "12/14 11:43",
+        "kind": "배포",
+        "title": "에이전트 사무실 v4.0",
+        "who": "apps",
+        "note": "일괄 대기열"
+      },
+      {
+        "at": "12/14 10:44",
+        "kind": "승인",
+        "title": "크몽 전자책 #894172 최종 승인",
+        "who": "lemon",
+        "note": "15,000원 판매 개시"
       }
     ],
     "checks": [
@@ -2050,23 +2146,41 @@
         "ok": true
       },
       {
-        "label": "pytest",
-        "value": "97 passed",
-        "ok": true
-      },
-      {
-        "label": "제출 요건",
-        "value": "PDF·영상·ZIP",
+        "label": "RSS 실측",
+        "value": "52·78·34",
         "ok": true
       },
       {
         "label": "현황판",
-        "value": "447건",
+        "value": "504건",
+        "ok": true
+      },
+      {
+        "label": "pytest",
+        "value": "97 passed",
         "ok": true
       }
     ]
   },
   "artifacts": [
+    {
+      "id": "ART-KMONG",
+      "title": "크몽 전자책 — WPS·PQR 검토 실무 32쪽",
+      "url": "https://kmong.com/gig/894172",
+      "kind": "other",
+      "division_id": "revenue",
+      "engine_id": "master",
+      "created_at": "2026-12-14T10:44:00+09:00"
+    },
+    {
+      "id": "ART-413",
+      "title": "N Seoul Tower Closing 2027 — Love Locks Removal (EN)",
+      "url": "https://engineernest.tistory.com/413",
+      "kind": "blog",
+      "division_id": "revenue",
+      "engine_id": "master",
+      "created_at": "2026-12-14T13:22:00+09:00"
+    },
     {
       "id": "ART-412",
       "title": "2027년 세제·연금 변화, 지금 체크할 3가지",
@@ -2213,6 +2327,160 @@
     }
   ],
   "autonomous_log": [
+    {
+      "id": "LG-1215-wd21",
+      "title": "3대 대시보드 v21 갱신·라이브 검증",
+      "summary": "업무 대시보드 241건·액션 40건, 블로그 data.json RSS 실측(52·78·34), 사무실 상태까지 세 곳을 갱신하고 라이브 200을 확인했습니다.",
+      "occurred_at": "2026-12-15T07:25:00+09:00",
+      "division_id": "tech",
+      "engine_id": "master",
+      "agent_id": "release",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1214-trial",
+      "title": "무신사·카톡 체험단 17건 결과 확인 — 현황판 504건",
+      "summary": "무신사 223건·카톡 302건 카드를 전수 대조해 16건을 미당첨으로 정리하고 현황판을 배포했습니다.",
+      "occurred_at": "2026-12-15T01:01:00+09:00",
+      "division_id": "revenue",
+      "engine_id": "master",
+      "agent_id": "reviews",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1214-yang",
+      "title": "양목장 1274-2 후기 — 네이버 임시저장",
+      "summary": "23:59 저장. 3,253자·사진 11장·대문 GIF·태그 19개, 메뉴·가격 12항목 반영.",
+      "occurred_at": "2026-12-14T23:59:00+09:00",
+      "division_id": "revenue",
+      "engine_id": "master",
+      "agent_id": "blog",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1214-family",
+      "title": "가족 대시보드 정리 — 저장소 삭제 · keepalive 해제",
+      "summary": "23:24 저장소 삭제(라이브 404), 22:42 3일 주기 keepalive 해제. 가족 기록이 있는 DB는 비용 0인 일시정지로 남겼습니다.",
+      "occurred_at": "2026-12-14T23:24:00+09:00",
+      "division_id": "tech",
+      "engine_id": "master",
+      "agent_id": "pipelines",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1214-kmong4",
+      "title": "티스토리 4편 크몽 링크 교체 — 발행 직전까지",
+      "summary": "/403·/404·/399·/400의 마지막 문장을 전자책 링크로 바꿔 탭에 입력·검증했습니다. 공개 발행은 지도 캡차라 사람 손이 필요합니다.",
+      "occurred_at": "2026-12-14T23:19:00+09:00",
+      "division_id": "revenue",
+      "engine_id": "master",
+      "agent_id": "blog",
+      "artifact_ids": [],
+      "status": "wait"
+    },
+    {
+      "id": "LG-1214-mails",
+      "title": "웹소설·고로슬래그 검토 메일 2통",
+      "summary": "웹소설 1화 v7.1·백본 v8과 고로슬래그 3사 교차검토 상세를 첨부 6건과 함께 보냈습니다.",
+      "occurred_at": "2026-12-14T22:51:00+09:00",
+      "division_id": "tech",
+      "engine_id": "gpt",
+      "agent_id": "qa",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1214-namsan",
+      "title": "남산 서울타워 2027 휴관 — 국문 22:37 · 영문 /413 13:22",
+      "summary": "국문 4,402자·이미지 6장, 영문은 인포그래픽 1장. 자물쇠 82톤 철거와 휴관 전 방문법을 정리했습니다.",
+      "occurred_at": "2026-12-14T22:37:00+09:00",
+      "division_id": "revenue",
+      "engine_id": "master",
+      "agent_id": "blog",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1214-vivid",
+      "title": "VIVID RE:PLAY 「곁에 있는 일」(#1477) 심사 통과",
+      "summary": "15:45 통과 메일. 36초 영상이 본선으로 올라갔습니다.",
+      "occurred_at": "2026-12-14T15:45:00+09:00",
+      "division_id": "contest",
+      "engine_id": "master",
+      "agent_id": "lemon",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1214-clip",
+      "title": "클립 연금 숏츠 · 핀터레스트 비디오 핀(/413)",
+      "summary": "37초 세로 영상(경제·재테크, AI 활용 표시)과 남산 영문 글을 건 비디오 핀을 함께 공개했습니다.",
+      "occurred_at": "2026-12-14T14:16:00+09:00",
+      "division_id": "media",
+      "engine_id": "claude",
+      "agent_id": "blog",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1214-coupang",
+      "title": "쿠팡 포토리뷰 3건 — 29,383점(+1,264점)",
+      "summary": "빵·그릭요거트·베이컨 3건을 실사진과 함께 등록해 28,119점에서 29,383점이 됐습니다.",
+      "occurred_at": "2026-12-14T13:40:00+09:00",
+      "division_id": "revenue",
+      "engine_id": "master",
+      "agent_id": "reviews",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1214-office40",
+      "title": "에이전트 사무실 v4.0 — 항목별 지시·완료 패널",
+      "summary": "항목을 눌러 지시·완료·추가 업무지시를 대기열에 모아 한 번에 반영하는 패널을 라이브에 올렸습니다.",
+      "occurred_at": "2026-12-14T11:43:00+09:00",
+      "division_id": "tech",
+      "engine_id": "gemini",
+      "agent_id": "apps",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1214-kmong",
+      "title": "크몽 전자책 #894172 승인 — 판매 개시",
+      "summary": "10:44 승인 메일, 15,000원 판매 페이지 정상 노출. 거래 0·리뷰 0에서 시작하고 「용접」 검색 발견성은 낮아 외부 유입이 관건입니다.",
+      "occurred_at": "2026-12-14T10:44:00+09:00",
+      "division_id": "revenue",
+      "engine_id": "master",
+      "agent_id": "lemon",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1214-rayple",
+      "title": "RAYPLE 「사춘기 뽑시 : 3페이지」 출품 — 검토 중",
+      "summary": "09:10 접수, 09:18 마이페이지 「검토 중」. 상업적 이용 동의까지 확인해 공모전 누적 20건이 됐습니다.",
+      "occurred_at": "2026-12-14T09:18:00+09:00",
+      "division_id": "contest",
+      "engine_id": "claude",
+      "agent_id": "runner",
+      "artifact_ids": [],
+      "status": "done"
+    },
+    {
+      "id": "LG-1214-naming3",
+      "title": "완주·남해·신안 공모전 3건 접수",
+      "summary": "완주(누에결)·남해(노량바다마루) 폼을 07:31에, 신안(노을섬정원)은 정자 서명본을 07:37 메일로 보냈습니다. 연말 누적 18건.",
+      "occurred_at": "2026-12-14T07:37:00+09:00",
+      "division_id": "contest",
+      "engine_id": "master",
+      "agent_id": "lemon",
+      "artifact_ids": [],
+      "status": "done"
+    },
     {
       "id": "LG-1214-wd20",
       "title": "3대 대시보드 v20 갱신·라이브 검증",
@@ -2505,171 +2773,6 @@
       "agent_id": "blog",
       "artifact_ids": [],
       "status": "done"
-    },
-    {
-      "id": "LG-1211-12",
-      "title": "캠코 「다시, 가게」 명칭 공모 제출",
-      "summary": "연말 공모전 누적이 9건이 됐습니다. 접수 확인증을 받아 두었습니다.",
-      "occurred_at": "2026-12-11T18:47:00+09:00",
-      "division_id": "contest",
-      "engine_id": null,
-      "agent_id": "lemon",
-      "artifact_ids": [],
-      "status": "done"
-    },
-    {
-      "id": "LG-1211-11",
-      "title": "티스토리 국문 2편 공개",
-      "summary": "/400 ASME 개정과 /403 WPS PQR 체크리스트를 같은 날 올렸습니다.",
-      "occurred_at": "2026-12-11T18:45:00+09:00",
-      "division_id": "tech",
-      "engine_id": null,
-      "agent_id": "qa",
-      "artifact_ids": [
-        "ART-400",
-        "ART-403"
-      ],
-      "status": "done"
-    },
-    {
-      "id": "LG-1211-10",
-      "title": "「같이 앉자」 1080p 본편·자막 교정·접수",
-      "summary": "자막 싱크를 다시 맞춰 본편과 숏폼을 함께 접수했습니다.",
-      "occurred_at": "2026-12-11T17:46:00+09:00",
-      "division_id": "media",
-      "engine_id": "gemini",
-      "agent_id": "lemon",
-      "artifact_ids": [],
-      "status": "done"
-    },
-    {
-      "id": "LG-1211-09b",
-      "title": "계란 콜레스테롤 글 공개",
-      "summary": "/402 — 한 달 실험 데이터로 정리한 생활 글을 올렸습니다.",
-      "occurred_at": "2026-12-11T16:30:00+09:00",
-      "division_id": "revenue",
-      "engine_id": null,
-      "agent_id": "blog",
-      "artifact_ids": [
-        "ART-402"
-      ],
-      "status": "done"
-    },
-    {
-      "id": "LG-1211-09a",
-      "title": "ASME B31.3-2026 영문판 공개",
-      "summary": "/401 — 국문 /400에 이어 영문으로 같은 개정을 정리했습니다.",
-      "occurred_at": "2026-12-11T16:29:00+09:00",
-      "division_id": "tech",
-      "engine_id": null,
-      "agent_id": "qa",
-      "artifact_ids": [
-        "ART-401"
-      ],
-      "status": "done"
-    },
-    {
-      "id": "LG-1211-08",
-      "title": "에이전트 사무실 v3.7 배포",
-      "summary": "업무 도넛과 2F 기술실 현황판을 라이브에 올렸습니다.",
-      "occurred_at": "2026-12-11T16:02:00+09:00",
-      "division_id": "tech",
-      "engine_id": null,
-      "agent_id": "apps",
-      "artifact_ids": [
-        "ART-OFFICE"
-      ],
-      "status": "done"
-    },
-    {
-      "id": "LG-1211-07",
-      "title": "스레드 2건 게시",
-      "summary": "뽑시와 계란 글로 보내는 2건을 사람 속도로 올렸습니다.",
-      "occurred_at": "2026-12-11T15:06:00+09:00",
-      "division_id": "revenue",
-      "engine_id": null,
-      "agent_id": "blog",
-      "artifact_ids": [],
-      "status": "done"
-    },
-    {
-      "id": "LG-1211-06",
-      "title": "세컨브레인 파일 첨부·메모 연동 배포",
-      "summary": "녹음·메모에 파일을 붙이고 검색에 걸리게 연결했습니다.",
-      "occurred_at": "2026-12-11T13:40:00+09:00",
-      "division_id": "tech",
-      "engine_id": "claude",
-      "agent_id": "apps",
-      "artifact_ids": [
-        "ART-SB"
-      ],
-      "status": "done"
-    },
-    {
-      "id": "LG-1211-05",
-      "title": "국가시범도시 AI 아이디어 최종 제출",
-      "summary": "접수번호 AI26-I-4494로 마감 전에 올렸습니다.",
-      "occurred_at": "2026-12-11T13:07:00+09:00",
-      "division_id": "contest",
-      "engine_id": null,
-      "agent_id": "lemon",
-      "artifact_ids": [],
-      "status": "done"
-    },
-    {
-      "id": "LG-1211-04",
-      "title": "경찰청 인권 슬로건 1안 제출",
-      "summary": "심사용 1안과 근거 문장을 함께 냈습니다.",
-      "occurred_at": "2026-12-11T09:43:00+09:00",
-      "division_id": "contest",
-      "engine_id": null,
-      "agent_id": "lemon",
-      "artifact_ids": [],
-      "status": "done"
-    },
-    {
-      "id": "LG-1211-03",
-      "title": "어도비 스톡 7건 수락",
-      "summary": "불합격 0건. A안 2차 10컷은 다음 몫으로 남겼습니다.",
-      "occurred_at": "2026-12-11T09:00:00+09:00",
-      "division_id": "revenue",
-      "engine_id": "gemini",
-      "agent_id": "runner",
-      "artifact_ids": [],
-      "status": "done"
-    },
-    {
-      "id": "LG-1210-07",
-      "title": "계란·콜레스테롤 글 임시저장",
-      "summary": "다음 날 발행으로 넘기고 초안을 잠가 두었습니다.",
-      "occurred_at": "2026-12-10T23:58:00+09:00",
-      "division_id": "revenue",
-      "engine_id": null,
-      "agent_id": "blog",
-      "artifact_ids": [],
-      "status": "done"
-    },
-    {
-      "id": "LG-1210-06",
-      "title": "쿠팡 이불 포토리뷰 + 동영상 첨부",
-      "summary": "사진과 19.8초 영상을 붙여 12/21 마감을 채웠습니다.",
-      "occurred_at": "2026-12-10T23:07:00+09:00",
-      "division_id": "revenue",
-      "engine_id": null,
-      "agent_id": "reviews",
-      "artifact_ids": [],
-      "status": "done"
-    },
-    {
-      "id": "LG-1210-05",
-      "title": "수익형 네이버 클립 1편 업로드",
-      "summary": "34.6초 세로 클립으로 올렸습니다.",
-      "occurred_at": "2026-12-10T22:22:00+09:00",
-      "division_id": "media",
-      "engine_id": "gemini",
-      "agent_id": "runner",
-      "artifact_ids": [],
-      "status": "done"
     }
   ],
   "divisions": [
@@ -2678,17 +2781,17 @@
       "name": "기술",
       "role": "기술 검토 · 녹음→보고서 · 기술 블로그 · 「인스펙터」",
       "metrics": {
-        "handled_today": 3,
-        "in_progress": 0,
-        "waiting": 4
+        "handled_today": 2,
+        "in_progress": 1,
+        "waiting": 2
       },
       "next_deadline": {
         "title": "「인스펙터」 채점·발표",
         "due_at": "2026-12-24T00:00"
       },
       "latest_artifact_ids": [
-        "ART-411",
-        "ART-403"
+        "ART-413",
+        "ART-411"
       ],
       "agent_ids": [
         "claude",
@@ -2701,13 +2804,13 @@
       "name": "공모 응모",
       "role": "공모전 탐색 · 초안·시안 · 제출 대기 · 결과 추적",
       "metrics": {
-        "handled_today": 4,
-        "in_progress": 1,
-        "waiting": 2
+        "handled_today": 3,
+        "in_progress": 0,
+        "waiting": 0
       },
       "next_deadline": {
-        "title": "국가시범도시 수정 마감",
-        "due_at": "2026-12-14T18:00"
+        "title": "국가시범도시 발표 (12월 말)",
+        "due_at": "2026-12-31T00:00"
       },
       "latest_artifact_ids": [
         "ART-400"
@@ -2722,12 +2825,12 @@
       "name": "비디오·만화",
       "role": "웹툰 · 라인 이모티콘 · Flow 영상 · 클립",
       "metrics": {
-        "handled_today": 2,
+        "handled_today": 1,
         "in_progress": 1,
         "waiting": 0
       },
       "next_deadline": {
-        "title": "RAYPLE 제출 마감",
+        "title": "클립 남산 세로 영상 게시",
         "due_at": "2026-12-15T23:59"
       },
       "latest_artifact_ids": [
@@ -2744,17 +2847,17 @@
       "name": "수입 파이프라인",
       "role": "크몽 · Gumroad · 애드센스 · 핀터레스트 · 체험단 · 부이/키링",
       "metrics": {
-        "handled_today": 3,
+        "handled_today": 4,
         "in_progress": 1,
-        "waiting": 3
+        "waiting": 2
       },
       "next_deadline": {
-        "title": "크몽 전자책 심사 결과",
-        "due_at": "2026-12-14T18:00"
+        "title": "티스토리 4편 공개 발행",
+        "due_at": "2026-12-15T23:59"
       },
       "latest_artifact_ids": [
-        "ART-412",
-        "ART-402"
+        "ART-KMONG",
+        "ART-413"
       ],
       "agent_ids": [
         "blog",
@@ -2775,8 +2878,8 @@
         "tech",
         "media"
       ],
-      "last_activity_at": "2026-12-12T10:35:00+09:00",
-      "last_activity_summary": "용접재 타당성 실사검토(정정 논문·특허 2건·표1 확정)"
+      "last_activity_at": "2026-12-14T09:30:00+09:00",
+      "last_activity_summary": "크몽 홍보 카피 · pos ITC 3.37 검토 인계"
     },
     {
       "id": "vooy",
@@ -2795,8 +2898,8 @@
       "division_ids": [
         "tech"
       ],
-      "last_activity_at": "2026-12-12T11:52:00+09:00",
-      "last_activity_summary": "용접재 G0 추진안 v2 — 4축 구조·16장 개정"
+      "last_activity_at": "2026-12-14T14:16:00+09:00",
+      "last_activity_summary": "클립 연금 숏츠 렌더·검수"
     },
     {
       "id": "gemini",
@@ -2807,8 +2910,8 @@
         "tech",
         "media"
       ],
-      "last_activity_at": "2026-12-12T10:35:00+09:00",
-      "last_activity_summary": "용접재 규격·인증 검토(판번호·리드타임·시험 규모)"
+      "last_activity_at": "2026-12-14T22:30:00+09:00",
+      "last_activity_summary": "남산 국문·영문·클립 3단 교차 검수"
     },
     {
       "id": "master",
@@ -2819,8 +2922,8 @@
         "contest",
         "revenue"
       ],
-      "last_activity_at": "2026-12-11T23:58:00+09:00",
-      "last_activity_summary": "티스토리 6편 공개 · 3대 대시보드 갱신"
+      "last_activity_at": "2026-12-15T07:25:00+09:00",
+      "last_activity_summary": "3대 대시보드 v21 · 오늘 승인 6건"
     }
   ],
   "engines_note": "상태는 마지막 활동 기록을 기준으로 한 표시이며, 실시간 실행 여부가 아닙니다. 요청을 접수했다는 것과 실제로 실행됐다는 것은 다릅니다."
