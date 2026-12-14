@@ -782,6 +782,13 @@ function boot() {
   moWb = new MutationObserver(() => decorateSoon());
   observeAll();
   decorateSoon();
+  // 다른 탭에서 대기열을 고치면 여기에도 그대로 보여 준다
+  window.addEventListener('storage', e => {
+    if (e.key !== QKEY) return;
+    const v = loadQ();
+    Q.items = v.items; Q.sent = v.sent; Q.lastSent = v.lastSent;
+    renderBar(); renderPanel(); decorateSoon(); refreshSheetQueue();
+  });
   // 앱이 데이터를 다시 그릴 때마다 배지를 다시 계산한다
   setInterval(() => { if (document.visibilityState === 'visible') renderBar(); }, 60000);
 }
