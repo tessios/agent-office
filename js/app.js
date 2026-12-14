@@ -304,7 +304,7 @@ function renderApprovals() {
     const from = byId(a.from);
     const longWait = (Date.now() - new Date(a.requested_at)) > 12 * 3600 * 1000;
     const fl = from ? floorTag(from) : (a.floor === '2f' ? '2F' : '1F');
-    return `<li class="ap" data-p="${a.priority ?? 3}">
+    return `<li class="ap" data-p="${a.priority ?? 3}" data-apid="${esc(a.id)}">
       <div class="ap-top"><span class="prio">P${a.priority ?? 3}</span><span class="ap-floor ${fl === '2F' ? 'tech' : ''}">${fl}</span><span class="ap-kind">${esc(a.kind || '확인')}</span></div>
       <p class="ap-title">${esc(a.title)}</p>
       <div class="ap-meta"><span class="dot"></span>${esc(from?.name || '—')}<span>·</span><span>${fmtAgo(a.requested_at)} 접수</span></div>
@@ -350,7 +350,7 @@ function renderAcks() {
 /* ---------------------------------------------------------------- pipelines */
 const arrow = `<div class="pl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14M14 7l5 5-5 5"/></svg></div>`;
 
-function railHTML(p) {
+function railHTML(p, kind = 'pipeline') {
   const stages = p?.stages || [];
   const items = p?.items || [];
   if (!stages.length) return `<div class="empty">라인 정보가 없습니다.</div>`;
@@ -359,18 +359,18 @@ function railHTML(p) {
     const agent = byId(s.agent);
     return `<div class="stage">
       <div class="stage-name">${esc(s.name)} <em>${esc(agent?.name || '')}</em><b>${mine.length}</b></div>
-      <ul>${mine.length ? mine.map(it => `<li class="${it.status}"><i></i><span class="pl-t">${esc(it.title)}</span>${it.rollback_ready ? `<em class="rb" title="직전 버전으로 되돌릴 준비됨">↩ ${esc(it.prev_version || '')}</em>` : ''}</li>`).join('') : `<li><span class="none">비어 있음</span></li>`}</ul>
+      <ul>${mine.length ? mine.map(it => `<li class="${it.status}"${it.id ? ` data-plid="${esc(it.id)}" data-rail="${esc(kind)}"` : ''}><i></i><span class="pl-t">${esc(it.title)}</span>${it.rollback_ready ? `<em class="rb" title="직전 버전으로 되돌릴 준비됨">↩ ${esc(it.prev_version || '')}</em>` : ''}</li>`).join('') : `<li><span class="none">비어 있음</span></li>`}</ul>
     </div>` + (i < stages.length - 1 ? arrow : '');
   }).join('');
 }
 function renderPipeline() {
   const p = state.data?.pipeline;
-  $('#plRail').innerHTML = railHTML(p);
+  $('#plRail').innerHTML = railHTML(p, 'pipeline');
   const stages = p?.stages || [], items = p?.items || [];
   $('#plSummary').textContent = stages.length ? stages.map(s => `${s.name} ${items.filter(it => it.stage === s.id).length}`).join(' → ') : '';
 
   const d = state.data?.deploy;
-  $('#dpRail').innerHTML = railHTML(d);
+  $('#dpRail').innerHTML = railHTML(d, 'deploy');
   const ds = d?.stages || [], di = d?.items || [];
   $('#dpSummary').textContent = ds.length ? ds.map(s => `${s.name} ${di.filter(it => it.stage === s.id).length}`).join(' → ') : '';
 }
@@ -420,7 +420,7 @@ function renderWorklog() {
     const done = items.filter(i => i.status === 'done').length;
     return `<div class="wl-grp">
       <div class="wl-gh"><b>${esc(g.label || '기타')}</b><span>${items.length}건 · 완료 ${done}</span></div>
-      <ul>${items.map(i => `<li class="wl-i ${esc(i.status || '')}" title="${esc(i.title || '')} · ${esc(LBL[i.status] || i.status || '')}">
+      <ul>${items.map((i, ix) => `<li class="wl-i ${esc(i.status || '')}" data-wid="${esc(g.key || 'etc')}:${ix}" title="${esc(i.title || '')} · ${esc(LBL[i.status] || i.status || '')}">
         <span class="wl-dot"></span><span class="wl-t">${esc(i.title || '')}</span><span class="wl-at">${esc(i.at || '')}</span>
       </li>`).join('')}</ul>
     </div>`;
@@ -728,6 +728,8 @@ function wireHQ() {
     const card = e.target.closest('[data-divcard]');
     if (card) {
       const id = card.dataset.divcard;
+      // v4.0 — 카드를 누르면 조치 패널이 열린다(완료·지시·로그 보기).
+      if (window.__officeWorkbench?.openDivision) { window.__officeWorkbench.openDivision(id); return; }
       alog.div = alog.div === id ? null : id; alog.engine = null;
       renderAutonomousLog();
       $('#alog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -773,8 +775,8 @@ function paintCmdToken() {
   if (stateEl) { stateEl.textContent = on ? '설정됨' : '설정 안 됨'; stateEl.dataset.on = on ? '1' : '0'; }
   const el = $('#cmdToken');
   if (el) el.innerHTML = on
-    ? 'GitHub 기록 켜짐 — 접수하면 비공개 저장소에 이슈가 남습니다.'
-    : 'GitHub 기록 꺼짐 — 접수하려면 위 <b>GitHub 토큰</b>을 한 번 넣어 주세요.';
+    ? 'GitHub 기록 켜짐 — <b>한 번에 반영</b>을 누르면 대기열 전체가 비공개 저장소에 이슈 1건으로 나갑니다.'
+    : 'GitHub 기록 꺼짐 — <b>한 번에 반영</b>하려면 위 <b>GitHub 토큰</b>을 한 번 넣어 주세요. 대기열은 이 브라우저에 쌓입니다.';
 }
 async function postIssue(title, body) {
   const token = councilPat();
@@ -798,7 +800,7 @@ function setCmdType(t) {
   $$('#cmdTabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.type === t ? 'true' : 'false'));
   $$('#cmdForm .cmd-pane').forEach(p => p.classList.toggle('hidden', p.dataset.pane !== t));
   const msg = $('#cmdMsg'); msg.classList.add('hidden'); msg.textContent = '';
-  $('#cmdSubmit').textContent = t === 'council' ? '토의 창 열기' : '접수';
+  $('#cmdSubmit').textContent = t === 'council' ? '토의 창 열기' : '대기열에 담기';
 }
 function openCmd(type = 'council', div = '') {
   const wrap = $('#cmdWrap');
@@ -874,12 +876,27 @@ function validateCmd(f) {
   if (f.type === 'pipeline' && f.goal.length < 4) return '실행 목표를 4자 이상 적어 주세요.';
   return '';
 }
-async function submitCmd() {
+async function submitCmd(immediate = false) {
   if (cmd.busy) return;
   if (cmd.type === 'council') { closeCmd(); window.__officeCouncil?.open?.(); return; }
   const f = readCmd();
   const bad = validateCmd(f);
   if (bad) { cmdError(bad); return; }
+  const at = new Date().toISOString();
+  const payload = { ...f, client: 'agent-office', version: 'v4.0', requested_at: at };
+  // v4.0 — 기본은 대기열에 담기(토큰·API 호출 없음). '바로 보내기'만 즉시 접수한다.
+  if (!immediate && window.__officeQueue?.enqueueTask) {
+    const summary = f.type === 'report' ? [f.report_kind, f.format, f.target].filter(Boolean).join(' · ')
+      : f.type === 'device' ? f.task
+      : f.goal;
+    window.__officeQueue.enqueueTask({
+      title: cmdTitle(f), summary,
+      payload, division: f.type === 'pipeline' ? f.division : '',
+    });
+    cmdOk('대기열에 담았습니다 — 위 <b>한 번에 반영</b>을 누르면 다른 변경과 함께 이슈 <b>1건</b>으로 나갑니다. 급하면 아래 <b>바로 보내기</b>.');
+    toast('추가 업무지시를 대기열에 담았습니다');
+    return;
+  }
   if (!councilPat()) {
     cmdError('GitHub 토큰이 필요합니다. 아래 GitHub 토큰을 펼쳐 저장해 주세요.');
     $('#cmdPat')?.setAttribute('open', '');
@@ -889,10 +906,8 @@ async function submitCmd() {
   const btn = $('#cmdSubmit');
   const label = btn.textContent;
   btn.disabled = true; btn.textContent = '접수 중…';
-  const at = new Date().toISOString();
-  const payload = { ...f, client: 'agent-office', version: 'v3.9', requested_at: at };
   const lines = [
-    '에이전트 사무실 v3.9 지시 접수입니다. 아래 JSON은 화면이 만든 값입니다.',
+    '에이전트 사무실 v4.0 지시 접수입니다. 아래 JSON은 화면이 만든 값입니다.',
     '',
     `- 유형: ${CMD_TYPES[f.type].label}`,
     `- 접수: ${at}`,
@@ -923,6 +938,7 @@ function wireCmd() {
   });
   $('#cmdCouncilGo')?.addEventListener('click', () => { closeCmd(); setTimeout(() => window.__officeCouncil?.open?.(), 120); });
   $('#cmdForm')?.addEventListener('submit', e => { e.preventDefault(); submitCmd(); });
+  $('#cmdSendNow')?.addEventListener('click', () => submitCmd(true));
   $('#cmdPatSave')?.addEventListener('click', () => {
     const v = ($('#cmdPatInput')?.value || '').trim();
     if (!/^github_pat_[A-Za-z0-9_]{20,}$/.test(v)) { cmdError('세분화 토큰(github_pat_…)만 사용합니다.'); return; }
@@ -1121,7 +1137,7 @@ function renderBoard() {
   $('#boardList').innerHTML = list.length ? list.map(it => {
     const who = byId(it.who);
     const ap = (!it.acked && it.ap) ? (state.data?.approvals || []).find(a => a.id === it.ap) : null;
-    return `<li class="bi" data-status="${it.status}">
+    return `<li class="bi" data-status="${it.status}"${it.id ? ` data-bid="${esc(it.id)}"` : ''}>
       <span class="bi-dot" aria-hidden="true"></span>
       <span class="bi-main">
         <p class="bi-t">${esc(it.title)}</p>
@@ -1174,7 +1190,7 @@ function techItemHTML(it) {
   const st = TECH_ST_LABEL[it.status] ? it.status : 'progress';
   const who = byId(it.who);
   const pct = it.pct == null ? null : Math.max(0, Math.min(100, Number(it.pct) || 0));
-  return `<li class="ti${it.detail ? ' has-detail' : ''}" data-status="${st}">
+  return `<li class="ti${it.detail ? ' has-detail' : ''}" data-status="${st}"${it.id ? ` data-tid="${esc(it.id)}"` : ''}>
     <span class="ti-st" aria-hidden="true"></span>
     <span class="ti-main">
       <p class="ti-t">${esc(it.title)}</p>
@@ -2036,6 +2052,15 @@ setInterval(() => { if (document.visibilityState === 'visible') bootWeather(true
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadData(false); });
 window.__officeApp = state;
 window.__officeReload = loadData;   // 기술 토의 결과 반영 뒤 화면을 새로 고친다
+window.__officeCmd = openCmd;       // v4.0 대기열 — 추가 업무지시 창(4유형)
+window.__officeToast = toast;
+window.__officeRender = renderAll;
+window.__officeLogFilter = (div) => {
+  alog.div = div || null; alog.engine = null;
+  renderAutonomousLog();
+  document.getElementById('alog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  toast(div ? `${DIV_FALLBACK[div] || div} 로그만 보는 중` : '전체 로그');
+};
 window.__officeFocus = focus;
 window.__officeWeather = () => state.weather;
 window.__officeMeetings = openMeetings;

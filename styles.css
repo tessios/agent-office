@@ -1375,3 +1375,196 @@ body.td-lock{overflow:hidden}
   .td-shots{grid-template-columns:1fr}
   .td-sec li{font-size:11px}
 }
+
+/* ============================================================================
+   v4.0 — 일괄 지시·완료 대기열 (workbench)
+   항목을 누르면 조치 패널, 모은 변경은 아래 바에서 한 번에 반영한다.
+============================================================================ */
+
+/* ---------- 목록 항목이 눌린다는 표시 ---------- */
+.ap[data-apid], .bi[data-bid], .ti[data-tid], .hqc[data-divcard],
+.pl-rail li[data-plid], .wl-i[data-wid]{cursor:pointer}
+.ap[data-apid]:hover, .bi[data-bid]:hover, .hqc[data-divcard]:hover{border-color:#C9D3B8}
+.ti[data-tid]:hover{background:#FBFAF5}
+.pl-rail li[data-plid]:hover .pl-t, .wl-i[data-wid]:hover .wl-t{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- 배지 ---------- */
+.wb-badge{display:inline-flex;align-items:center;gap:3px;height:17px;padding:0 6px;border-radius:5px;
+  font-size:9.5px;font-weight:800;letter-spacing:.01em;white-space:nowrap;flex:none}
+.wb-badge.done{background:#E8F0DC;border:1px solid #CFDFB8;color:#3E6B2E}
+.wb-badge.note{background:#FBF2E2;border:1px solid #EBD9BC;color:#7A5420}
+.wb-badge.sent{background:#EDF0F6;border:1px solid #D5DDEB;color:#3A5179}
+.wb-badge.mini{height:14px;font-size:8.5px;padding:0 4px;margin-left:4px;vertical-align:middle}
+.wb-done .ap-title, .wb-done .bi-t, .wb-done .ti-t, .wb-done .pl-t, .wb-done .wl-t{
+  text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--ink-3)}
+.wb-done{background:#FAFCF6}
+.wb-sent .ap-title, .wb-sent .bi-t, .wb-sent .ti-t{opacity:.62}
+.wb-hasnote{border-left:3px solid #E0C79A}
+.ap.wb-hasnote{border-left-width:3px}
+
+/* ---------- 하단 대기열 바 ---------- */
+.wb-bar{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  z-index:46;display:flex;align-items:stretch;gap:0;background:var(--card);border:1px solid var(--line-2);
+  border-radius:999px;box-shadow:var(--shadow-lift);overflow:hidden;max-width:calc(100vw - 24px);
+  animation:wbUp .22s ease-out}
+@keyframes wbUp{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.wb-bar-btn{display:flex;align-items:center;gap:9px;border:0;background:none;padding:8px 14px 8px 11px;cursor:pointer;
+  font-family:inherit;text-align:left;min-width:0}
+.wb-bar-btn:hover{background:var(--paper-2)}
+.wb-bar-n{display:grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;
+  background:#3A362F;color:#FFFDF7;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;flex:none}
+.wb-bar-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.wb-bar-txt b{font-size:12px;font-weight:750;color:var(--ink);white-space:nowrap}
+.wb-bar-txt i{font-style:normal;font-size:10px;color:var(--ink-3);white-space:nowrap}
+.wb-bar-send{border:0;border-left:1px solid var(--line);background:#E8F0DC;color:#3E6B2E;padding:0 16px;
+  font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.wb-bar-send:hover{background:#DEEACB}
+.wb-bar-send:active{transform:scale(.985)}
+
+/* ---------- 조치 패널 / 대기열 패널 공통 ---------- */
+.wb-wrap{position:fixed;inset:0;z-index:92}
+.wb-bg{position:absolute;inset:0;background:rgba(24,22,19,.4);opacity:0;transition:opacity .18s}
+.wb-sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.99);
+  width:min(560px,calc(100vw - 28px));max-height:88vh;overflow:auto;background:var(--card);
+  border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lift);padding:16px 17px 15px;
+  opacity:0;transition:opacity .18s,transform .18s;display:flex;flex-direction:column;gap:0}
+.wb-wrap.open .wb-bg{opacity:1}
+.wb-wrap.open .wb-sheet{opacity:1;transform:translate(-50%,-50%)}
+.wb-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.wb-headtxt{min-width:0}
+.wb-kick{margin:0 0 5px;font-size:10.5px;font-weight:800;color:var(--ink-3);letter-spacing:.02em}
+.wb-head h3{margin:0;font-size:16.5px;font-weight:780;letter-spacing:-.01em;line-height:1.35;word-break:keep-all}
+.wb-meta{margin:5px 0 0;font-size:11px;color:var(--ink-3);line-height:1.5}
+.wb-close{width:30px;height:30px;flex:none;border-radius:9px;border:1px solid var(--line);background:var(--card);
+  cursor:pointer;font-size:12px;color:var(--ink-3);display:grid;place-items:center}
+.wb-close:hover{background:var(--paper)}
+.wb-body{padding-top:12px}
+.wb-note{margin:0 0 11px;padding:9px 11px;border-radius:10px;background:var(--paper-2);border:1px solid var(--line);
+  font-size:11.5px;color:var(--ink-2);line-height:1.55}
+
+/* ---------- 세 가지 조치 ---------- */
+.wb-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wb-act{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;padding:11px 11px 10px;
+  border:1px solid var(--line-2);border-radius:12px;background:var(--paper-2);cursor:pointer;font-family:inherit;
+  transition:border-color .14s,background .14s,transform .12s}
+.wb-act:hover{background:var(--card);border-color:#C9D3B8}
+.wb-act:active{transform:scale(.985)}
+.wb-act b{font-size:12.5px;font-weight:750;color:var(--ink)}
+.wb-act i{font-style:normal;font-size:10px;color:var(--ink-3);line-height:1.4}
+.wb-act[data-wbact="done"]{background:#F2F7EA;border-color:#D9E6C4}
+.wb-act[data-wbact="done"] b{color:#3E6B2E}
+.wb-act[data-wbact="note"]{background:#FCF7EC;border-color:#EBDCC0}
+.wb-act[data-wbact="note"] b{color:#7A5420}
+.wb-act.on{background:#E8F0DC;border-color:#B9CFA0}
+.wb-act:disabled{cursor:default;opacity:.75}
+
+/* ---------- 지시 입력 ---------- */
+.wb-form{margin-top:10px;padding:12px;border-radius:12px;background:var(--paper-2);border:1px solid var(--line)}
+.wb-lab{display:block;font-size:10.5px;font-weight:800;color:var(--ink-3);margin-bottom:6px}
+.wb-form textarea{width:100%;border:1px solid var(--line-2);border-radius:9px;background:var(--card);
+  padding:9px 10px;font-size:12.5px;font-family:inherit;color:var(--ink);line-height:1.55;resize:vertical;min-height:76px}
+.wb-form textarea:focus{outline:2px solid #D8E3C6;outline-offset:1px;border-color:#B9C9A6}
+.wb-formrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
+.wb-count{font-size:10px;color:var(--ink-4);font-variant-numeric:tabular-nums}
+.wb-formbtns{display:flex;gap:6px;margin-left:auto}
+.wb-btn{height:32px;padding:0 13px;border-radius:9px;border:1px solid var(--line-2);background:var(--card);
+  font-family:inherit;font-size:12px;font-weight:650;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.wb-btn:hover{background:var(--paper)}
+.wb-btn.primary{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:750}
+.wb-btn.primary:hover{background:#000}
+.wb-btn:disabled{opacity:.45;cursor:default}
+
+/* ---------- 이 항목에 담긴 것 ---------- */
+.wb-sub{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line)}
+.wb-sublab{margin:0 0 7px;font-size:10px;font-weight:800;color:var(--ink-3);letter-spacing:.02em}
+.wb-qlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.wb-qrow{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:9px;background:var(--paper-2);
+  border:1px solid var(--line);font-size:11.5px;color:var(--ink-2)}
+.wb-qrow.sent{background:#F3F5F9;border-color:#DDE3EE}
+.wb-qt{flex:1;min-width:0;line-height:1.45;word-break:break-word}
+.wb-qt a{color:#3A5179;text-decoration:underline}
+.wb-chip{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:5px;flex:none;
+  font-size:9.5px;font-weight:800;letter-spacing:.01em}
+.wb-chip.done{background:#E8F0DC;border:1px solid #CFDFB8;color:#3E6B2E}
+.wb-chip.note{background:#FBF2E2;border:1px solid #EBD9BC;color:#7A5420}
+.wb-chip.task{background:#EFE8F5;border:1px solid #DCCFE9;color:#5C4276}
+.wb-chip.sent{background:#EDF0F6;border:1px solid #D5DDEB;color:#3A5179}
+.wb-chip.log{background:var(--paper);border:1px solid var(--line-2);color:var(--ink-3)}
+.wb-del{width:22px;height:22px;flex:none;border-radius:6px;border:1px solid var(--line-2);background:var(--card);
+  color:var(--ink-3);font-size:10px;cursor:pointer;line-height:1}
+.wb-del:hover{background:#FBEEEB;border-color:#EBCFC8;color:#8C2F27}
+.wb-link{border:0;background:none;padding:0;font-family:inherit;font-size:11.5px;color:#3E6B2E;
+  text-decoration:underline;cursor:pointer}
+.wb-hint{margin:12px 0 0;font-size:10.5px;color:var(--ink-3);line-height:1.55}
+
+/* ---------- 대기열 패널 ---------- */
+.wb-panel{width:min(620px,calc(100vw - 28px))}
+.wb-plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;max-height:46vh;overflow:auto}
+.wb-item{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border-radius:10px;
+  background:var(--paper-2);border:1px solid var(--line)}
+.wb-item .wb-chip{margin-top:2px}
+.wb-itxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.wb-itxt b{font-size:12px;font-weight:700;color:var(--ink);line-height:1.4;word-break:break-word}
+.wb-itxt i{font-style:normal;font-size:10px;color:var(--ink-3)}
+.wb-itxt p{margin:2px 0 0;font-size:11.5px;color:var(--ink-2);line-height:1.5;word-break:break-word}
+.wb-itxt em{font-style:normal;font-size:9.5px;color:var(--ink-4)}
+.wb-empty{padding:20px 8px;text-align:center;font-size:11.5px;color:var(--ink-3);line-height:1.6}
+.wb-footer{display:flex;gap:7px;justify-content:flex-end;margin-top:13px;padding-top:11px;
+  border-top:1px dashed var(--line);flex-wrap:wrap}
+.wb-footer .wb-btn.primary{margin-left:auto}
+.wb-msg{margin:11px 0 0;font-size:11.5px;border-radius:9px;padding:8px 10px;line-height:1.5}
+.wb-msg.ok{background:#F1F6E9;border:1px solid #D5E2C2;color:#3E6B2E}
+.wb-msg.err{background:#FBEEEB;border:1px solid #EBCFC8;color:#8C2F27}
+.wb-msg a{color:inherit;text-decoration:underline}
+.wb-last{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+.wb-lastlab{margin:0 0 5px;font-size:10px;font-weight:800;color:var(--ink-3)}
+.wb-lastrow{margin:0;display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--ink-3)}
+.wb-lastrow a{color:#3A5179;font-weight:750;text-decoration:underline}
+.wb-pat{margin-top:11px;padding:10px 11px;border-radius:10px;background:#FCF7EC;border:1px solid #EBDCC0}
+.wb-patlab{margin:0 0 7px;font-size:10.5px;font-weight:800;color:#7A5420;display:flex;gap:6px;align-items:center}
+.wb-patlab em{font-style:normal;color:var(--ink-3);font-weight:700}
+.wb-patlab em[data-on="1"]{color:#3E7D4E}
+.wb-patrow{display:flex;gap:6px}
+.wb-patrow input{flex:1;min-width:0;height:32px;border:1px solid var(--line-2);border-radius:8px;
+  background:var(--card);padding:0 9px;font-size:11.5px;font-family:inherit}
+.wb-patnote{margin:7px 0 0;font-size:10px;color:var(--ink-3);line-height:1.5}
+.wb-patnote code{font-size:9.5px;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+
+.wb-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);
+  opacity:0;z-index:93;background:var(--ink);color:#fff;padding:9px 15px;border-radius:999px;font-size:12px;
+  box-shadow:var(--shadow-lift);transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);text-align:center}
+.wb-toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:720px){
+  .wb-bar{bottom:calc(84px + env(safe-area-inset-bottom,0px));left:12px;right:12px;transform:none;
+    width:auto;max-width:none;border-radius:14px}
+  @keyframes wbUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .wb-bar-btn{padding:8px 10px;flex:1}
+  .wb-bar-txt b{font-size:11.5px}
+  .wb-bar-send{padding:0 13px;font-size:11.5px}
+  .wb-sheet{left:0;right:0;bottom:0;top:auto;transform:none;width:100%;max-height:92vh;
+    border-radius:18px 18px 0 0;padding:14px 14px calc(13px + env(safe-area-inset-bottom,0px))}
+  .wb-wrap.open .wb-sheet{transform:none}
+  .wb-head h3{font-size:15px}
+  .wb-acts{grid-template-columns:1fr;gap:6px}
+  .wb-act{flex-direction:row;align-items:baseline;gap:8px;padding:9px 11px}
+  .wb-act b{flex:none}
+  .wb-act i{font-size:9.5px}
+  .wb-plist{max-height:52vh}
+  .wb-footer .wb-btn{flex:1}
+  .wb-footer .wb-btn.primary{margin-left:0;flex-basis:100%}
+  .wb-badge{height:16px;font-size:9px}
+  .wb-toast{bottom:calc(150px + env(safe-area-inset-bottom,0px));font-size:11.5px}
+}
+
+/* 대기열 바가 떠 있을 때는 앱 토스트를 바 위로 올린다 */
+body.wb-hasbar .toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+@media (max-width:720px){
+  body.wb-hasbar .toast{bottom:calc(146px + env(safe-area-inset-bottom,0px))}
+}
+
+/* 결재 카드 하단 버튼이 좁은 패널에서 찌그러지지 않게 (v4.0 손질) */
+.ap-wait{flex-wrap:wrap}
+.ap-actions{flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+.ap-actions .mini{white-space:nowrap;flex:none;max-width:100%}
+.ap-actions .mini[data-copy]{font-variant-numeric:tabular-nums;letter-spacing:0}
