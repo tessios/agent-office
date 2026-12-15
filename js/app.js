@@ -1710,7 +1710,7 @@ function renderAll() {
   applyFloor(state.floor, false);
   applyView(state.view);
   if (state.office) {
-    state.office.setPending(pendingByAgent());
+    state.office.setPending?.(pendingByAgent());
     state.office.setData(state.data?.agents || []);
   }
 }
@@ -1766,7 +1766,7 @@ function applyFloor(f, save = true) {
   }
 }
 $$('.fseg button[data-floor]').forEach(b => b.addEventListener('click', () => {
-  state.office?.stopTour();
+  state.office?.stopTour?.();
   setZoneChip(null);
   applyFloor(b.dataset.floor);
   toast(b.dataset.floor === 'all' ? '건물 전체 — 1F·2F를 함께 봅니다' : `${FLOORS[b.dataset.floor].tag}으로 카메라를 옮깁니다`);
@@ -1889,7 +1889,7 @@ async function boot3D() {
     if (new URLSearchParams(location.search).has('debug')) window.__office = office;
     if (state.weather) office.setWeather(state.weather);
     office.setFrameHandler(() => positionLabels());
-    office.setPending(pendingByAgent());
+    office.setPending?.(pendingByAgent());
     office.setData(state.data?.agents || []);
     office.setFloor(state.floor, true);
     office.onTour?.(renderTourUI);
@@ -1917,10 +1917,10 @@ function showFallback(msg) {
 }
 
 $('#fallbackList').addEventListener('click', () => applyView('list'));
-$('#zoomIn').addEventListener('click', () => { state.office?.stopTour(); state.office?.zoomBy(1.18); });
-$('#zoomOut').addEventListener('click', () => { state.office?.stopTour(); state.office?.zoomBy(0.85); });
-$('#resetView').addEventListener('click', () => { state.office?.stopTour(); setZoneChip(null); state.office?.resetView(); });
-$('#officeCanvas')?.addEventListener('dblclick', () => { state.office?.stopTour(); setZoneChip(null); state.office?.resetView(); });
+$('#zoomIn').addEventListener('click', () => { state.office?.stopTour?.(); state.office?.zoomBy(1.18); });
+$('#zoomOut').addEventListener('click', () => { state.office?.stopTour?.(); state.office?.zoomBy(0.85); });
+$('#resetView').addEventListener('click', () => { state.office?.stopTour?.(); setZoneChip(null); state.office?.resetView(); });
+$('#officeCanvas')?.addEventListener('dblclick', () => { state.office?.stopTour?.(); setZoneChip(null); state.office?.resetView(); });
 
 /* ---------------------------------------------------------------- 구역 줌인 · 오피스 투어 */
 const ZONE_LABEL = { ops: '1F 운영실', tech: '2F 기술실', studio: '창작 스튜디오', all: '전체 뷰' };
@@ -1930,8 +1930,8 @@ function setZoneChip(key) {
 $('#zoneBar')?.addEventListener('click', e => {
   const b = e.target.closest('[data-zone]');
   if (!b) return;
-  state.office?.stopTour();
-  state.office?.setZone(b.dataset.zone);
+  state.office?.stopTour?.();
+  state.office?.setZone?.(b.dataset.zone);
   setZoneChip(b.dataset.zone);
   toast(`${ZONE_LABEL[b.dataset.zone] || '해당'} 구역으로 줌인합니다`);
 });
@@ -1951,10 +1951,10 @@ function renderTourUI(st) {
 $('#tourBtn')?.addEventListener('click', () => {
   const off = state.office;
   if (!off) { toast('3D 사무실을 아직 불러오는 중입니다'); return; }
-  if (!off.tourActive) { setZoneChip(null); off.startTour(); toast('오피스 투어 — 1F 운영실부터 순서대로 둘러봅니다'); }
-  else off.tourPause();
+  if (!off.tourActive) { setZoneChip(null); off.startTour?.(); toast('오피스 투어 — 1F 운영실부터 순서대로 둘러봅니다'); }
+  else off.tourPause?.();
 });
-$('#tourStop')?.addEventListener('click', () => { state.office?.stopTour(); setZoneChip(null); });
+$('#tourStop')?.addEventListener('click', () => { state.office?.stopTour?.(); setZoneChip(null); });
 new ResizeObserver(() => { resizeVisible(); positionLabels(); }).observe($('#stageWrap'));
 
 /* ---------------------------------------------------------------- load */
