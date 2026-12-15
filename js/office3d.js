@@ -16,6 +16,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 /* ---------------------------------------------------------------- 기본 값 */
 const ROOM_OPS = { x0: -9.5, x1: 9.5, z0: -6.5, z1: 6.5, h: 3.6 };
@@ -40,6 +41,37 @@ const DESKS_TECH = [
 const DESK_OF_TECH = { runner: 0, apps: 1, pipelines: 2, qa: 3, icaps: 4, release: 5, novel: 6, webtoon: 7, gpt: 8 };
 const SEAT_DZ = 0.86, STAND_DZ = 1.5;
 const CH_SCALE = 1.34;
+
+/* ------------------------------------------------------------------ GLB
+   v4.1 — 대표 캐릭터 '레몬'만 Blender로 만든 모델(assets/models/lemon.glb)로 그린다.
+   나머지 18명은 지금까지의 절차적 메쉬 그대로다.
+   · GLB는 비압축(240KB)이라 DRACOLoader·wasm 없이 GLTFLoader만으로 읽는다(CSP connect-src 'self').
+   · 받는 동안·실패하면 절차적 토끼가 그대로 남는다(폴백). 화면은 GLB를 기다리지 않는다.
+   · 모델 원점은 발밑(y=0), 키 1.55, 정면 +Z — 절차적 캐릭터와 같은 좌표계다. */
+const GLB_MEMBERS = {
+  lemon: { url: 'assets/models/lemon.glb', scale: 1.06 },
+};
+const glbCache = new Map();
+function loadGLB(url) {
+  if (!glbCache.has(url)) {
+    glbCache.set(url, new Promise((res, rej) => {
+      new GLTFLoader().load(url, gltf => {
+        gltf.scene.traverse(o => {
+          if (!o.isMesh) return;
+          o.castShadow = false; o.receiveShadow = false;
+          const mats = Array.isArray(o.material) ? o.material : [o.material];
+          for (const m of mats) {
+            if (!m) continue;
+            if ('metalness' in m) m.metalness = 0;
+            if ('roughness' in m) m.roughness = 0.82;
+          }
+        });
+        res(gltf.scene);
+      }, undefined, rej);
+    }));
+  }
+  return glbCache.get(url);
+}
 
 const C_OPS = {
   floorA: '#C9A170', floorB: '#BE9665', floorEdge: '#8F6C46', floorSeam: '#9C784C',
@@ -329,6 +361,8 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
   controls.maxAzimuthAngle = 1.45;
   controls.screenSpacePanning = false;
   controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_ROTATE };
+  /* 사용자가 직접 화면을 만지면 투어는 조용히 멈춘다 */
+  controls.addEventListener('start', () => { if (tour) stopTour(); });
 
   const BASE_ZOOM = isSmall() ? 1.0 : 1.0;
   let baseHalfH = 10, baseHalfW = 12;
@@ -1029,11 +1063,20 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
   /* 층을 고르면 조금 더 위에서 내려다봐 바닥 면이 크게 보이게 한다 */
   const DIR_ALL = VIEW_DIR.clone();
   const DIR_FLOOR = V3(0.82, 1.5, 0.98).normalize();
+  /* 프리셋 하나 = 카메라 시점 하나. 층 탭(all·1f·2f)과 구역 줌(ops·tech·studio)이 같은 표를 쓴다.
+     points는 '이 상자가 화면에 다 들어오게' zoom을 계산하는 데만 쓴다. */
   const PRESETS = {
-    'all': { target: V3(0.3, 3.25, -0.3), dir: DIR_ALL, points: boxPoints(-12.0, 11.8, -0.4, 8.2, -7.8, 7.8) },
-    '1f': { target: V3(0.35, 1.8, -0.35), dir: DIR_FLOOR, points: boxPoints(-9.8, 9.8, 0.0, 3.8, -6.8, 6.8) },
-    '2f': { target: V3(0.35, 5.75, -0.35), dir: DIR_FLOOR, points: boxPoints(-9.8, 9.8, 3.95, 7.7, -6.8, 6.8) },
+    'all': { label: '건물 전체', floor: 'all', target: V3(0.3, 3.25, -0.3), dir: DIR_ALL, points: boxPoints(-12.0, 11.8, -0.4, 8.2, -7.8, 7.8) },
+    '1f': { label: '1F 운영실', floor: '1f', target: V3(0.35, 1.8, -0.35), dir: DIR_FLOOR, points: boxPoints(-9.8, 9.8, 0.0, 3.8, -6.8, 6.8) },
+    '2f': { label: '2F 기술실', floor: '2f', target: V3(0.35, 5.75, -0.35), dir: DIR_FLOOR, points: boxPoints(-9.8, 9.8, 3.95, 7.7, -6.8, 6.8) },
+    /* 구역 줌 — 1F 운영실(총괄·블로그·가족 쪽) · 2F 기술실(오른쪽 6자리) · 창작 스튜디오(왼쪽 3자리) */
+    'ops': { label: '1F 운영실', floor: '1f', target: V3(2.6, 1.75, -0.5), dir: DIR_FLOOR, points: boxPoints(-6.6, 8.4, 0.0, 3.7, -4.7, 2.4) },
+    'tech': { label: '2F 기술실', floor: '2f', target: V3(4.0, 5.55, -1.05), dir: DIR_FLOOR, points: boxPoints(0.3, 7.8, 4.1, 7.1, -4.7, 2.3) },
+    'studio': { label: '창작 스튜디오', floor: '2f', target: V3(-3.9, 5.45, -1.1), dir: DIR_FLOOR, points: boxPoints(-7.6, -0.3, 4.1, 7.1, -4.9, 2.3) },
   };
+  /* 구역 버튼·오피스 투어 순서 — 1F 운영실 → 2F 기술실 → 창작 스튜디오 → 전체 뷰 */
+  const ZONES = ['ops', 'tech', 'studio', 'all'];
+  let currentZone = '1f';
   let camAnim = null;
   let currentFloor = 'all';
 
@@ -1081,13 +1124,63 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
     } else {
       camAnim = { t: 0, dur: 0.95, start: performance.now(), fromT, toT: target, fromD, toD, fromZ: camera.zoom, toZ: zoom };
     }
-    // 1F 보기에서는 2층 부재를 잠시 감춰 1층이 가려지지 않게 한다
-    const hide2 = key === '1f';
+    // 1F 보기·1F 구역 줌에서는 2층 부재를 잠시 감춰 1층이 가려지지 않게 한다
+    const base = p.floor || 'all';
+    const hide2 = base === '1f';
     floors['2f'].root.visible = !hide2;
     arch2.visible = !hide2;
     renderer.shadowMap.needsUpdate = true;
   }
   setFloor('all', true);
+
+  /* ---------- 구역 줌 · 오피스 투어 ---------- */
+  let onZone = null;                 // (zone) => void
+  let tour = null;                   // { i, t, paused }
+  let onTour = null;                 // (state) => void
+  function setZone(key) {
+    if (!PRESETS[key]) key = 'all';
+    currentZone = key;
+    setFloor(key, false);
+    if (onZone) onZone(key);
+  }
+  function tourState() {
+    return tour
+      ? { active: true, paused: tour.paused, i: tour.i, key: ZONES[tour.i], label: PRESETS[ZONES[tour.i]].label, count: ZONES.length }
+      : { active: false, paused: false, i: 0, key: null, label: '', count: ZONES.length };
+  }
+  function emitTour() { if (onTour) onTour(tourState()); }
+  function startTour() {
+    tour = { i: 0, t: 0, paused: false };
+    const key = ZONES[0];
+    setFloor(key, false);
+    currentZone = key;
+    if (onZone) onZone(key);
+    emitTour();
+  }
+  function stopTour() {
+    if (!tour) return;
+    tour = null;
+    emitTour();
+  }
+  function tourPause(v) {
+    if (!tour) return;
+    tour.paused = v == null ? !tour.paused : !!v;
+    emitTour();
+  }
+  function stepTour(dt) {
+    if (!tour || tour.paused) return;
+    tour.t += dt;
+    const hold = 3.6 + 0.95;          // 이동 0.95초 + 머무름 3.6초
+    if (tour.t >= hold) {
+      tour.t = 0;
+      tour.i = (tour.i + 1) % ZONES.length;
+      const key = ZONES[tour.i];
+      currentZone = key;
+      setFloor(key, false);
+      if (onZone) onZone(key);
+      emitTour();
+    }
+  }
 
   function stepCamera(dt) {
     if (!camAnim) return;
@@ -1107,10 +1200,17 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
     camera.updateProjectionMatrix();
   }
   function focus(id) {
+    if (!id) return;
     const f = ownerFloor(id);
     if (!f) return;
     const fl = floorOf.get(id) || '1f';
-    setFloor(fl, false);
+    const a = f.agents.get(id);
+    /* 그 사람이 있는 구역으로 함께 줌인한다 (1F 운영실 · 2F 기술실 · 창작 스튜디오) */
+    const zone = fl === '2f' ? (a && a.pos.x < 0.2 ? 'studio' : 'tech') : 'ops';
+    stopTour();
+    currentZone = zone;
+    setFloor(zone, false);
+    if (onZone) onZone(zone);
     select(id);
   }
 
@@ -1130,6 +1230,10 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
       byFloor[fl].push(rec);
     }
     for (const [fl, arr] of Object.entries(byFloor)) floors[fl].setData(arr);
+  }
+  /* 결재함 기준 대기 건수 — app.js가 확인하지 않은 안건을 담당별로 세어 넣는다 */
+  function setPending(obj) {
+    for (const f of Object.values(floors)) f.setPending(obj);
   }
 
   /* ---------- 크기 ---------- */
@@ -1160,6 +1264,7 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
 
   function step(dt) {
     dt = Math.min(dt, 0.1);
+    stepTour(dt);
     stepCamera(dt);
     controls.update();
     camera.updateMatrixWorld();
@@ -1209,8 +1314,14 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
   const all = () => [...Object.values(floors).flatMap(f => [...f.agents.values()])];
 
   return {
-    setData, project, select, clearSelect, focus, resetView, zoomBy, resize, setPaused, setDeployActive, refreshLabels,
+    setData, setPending, project, select, clearSelect, focus, resetView, zoomBy, resize, setPaused, setDeployActive, refreshLabels,
     setFloor, get floor() { return currentFloor; },
+    setZone, get zone() { return currentZone; },
+    startTour, stopTour, tourPause,
+    get tourActive() { return !!tour; },
+    get tourPaused() { return !!tour && tour.paused; },
+    onTour: fn => { onTour = fn; },
+    onZone: fn => { onZone = fn; },
     setFrameHandler, renderer, scene, camera, controls, step, renderFrame, advance,
     setWeather, getWeather,
     floors,
@@ -1912,6 +2023,12 @@ function createFloor(cfg, LEVEL, D) {
   const agents = new Map();
   const pickables = [];
   let selectedId = null;
+  /* 결재 대기 건수 (에이전트 id → 건수). app.js가 결재함 기준으로 넣어 준다. */
+  const pendingBy = new Map();
+  function setPending(obj) {
+    pendingBy.clear();
+    for (const [k, v] of Object.entries(obj || {})) if (v > 0) pendingBy.set(canonAgent(k), v);
+  }
   const highlight = new THREE.Mesh(
     new THREE.RingGeometry(0.42, 0.56, 28),
     new THREE.MeshBasicMaterial({ color: '#2F62C4', transparent: true, opacity: 0.75, side: THREE.DoubleSide, depthWrite: false })
@@ -1941,6 +2058,8 @@ function createFloor(cfg, LEVEL, D) {
   function stateColor(st) {
     return ({ working: '#2F62C4', awaiting: '#D08A1E', idle: '#3E7D4E', handoff: '#C2453C', offline: '#A8A49B' })[st] || '#A8A49B';
   }
+  /* 머리 위 높이 — GLB는 귀 끝까지 실측값을 쓴다 */
+  const topLocal = ch => (ch.glb?.ready ? ch.glb.top : ch.headTop);
 
   /* ---------- 종별 텍스처 (줄무늬·점무늬) ---------- */
   let _seed = 20261130;
@@ -2044,6 +2163,71 @@ function createFloor(cfg, LEVEL, D) {
     await: new THREE.SpriteMaterial({ map: bubbleTexture('#C4780C', '#FFFCF2', '#E0A02E'), transparent: true, depthWrite: false, depthTest: false }),
     handoff: new THREE.SpriteMaterial({ map: bubbleTexture('#B03A30', '#FFFBF7', '#C2453C'), transparent: true, depthWrite: false, depthTest: false }),
   };
+
+  /* ---------- 결재 대기 배지 (손 들기 표식) ----------
+     캐릭터 머리 위에 뜨는 알약 모양 배지. 왼쪽에 손 모양을 직접 그린다(이모지 대신 path). */
+  const badgeCache = new Map();
+  function badgeMaterial(n) {
+    const key = Math.min(99, n);
+    if (badgeCache.has(key)) return badgeCache.get(key);
+    const W = 256, H = 128;
+    const tex = canvasTex(W, H, (g) => {
+      g.clearRect(0, 0, W, H);
+      const pad = 8, r = (H - pad * 2) / 2;
+      // 알약 바탕
+      g.beginPath();
+      g.moveTo(pad + r, pad);
+      g.lineTo(W - pad - r, pad);
+      g.arc(W - pad - r, H / 2, r, -Math.PI / 2, Math.PI / 2);
+      g.lineTo(pad + r, H - pad);
+      g.arc(pad + r, H / 2, r, Math.PI / 2, Math.PI * 1.5);
+      g.closePath();
+      g.fillStyle = 'rgba(255,251,240,0.96)'; g.fill();
+      g.lineWidth = 6; g.strokeStyle = '#D08A1E'; g.stroke();
+      // 손 들기 아이콘
+      handGlyph(g, pad + r * 0.62, H * 0.2, r * 0.82, '#D08A1E');
+      // 건수
+      g.fillStyle = '#3A3020';
+      g.font = '700 62px system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif';
+      g.textAlign = 'left'; g.textBaseline = 'middle';
+      g.fillText(key >= 99 ? '99+' : String(key), pad + r * 1.44 + 10, H / 2 + 2);
+    });
+    tex.anisotropy = 2;
+    const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false });
+    badgeCache.set(key, mat);
+    return mat;
+  }
+  function handGlyph(g, x, y, s, color) {
+    g.save();
+    g.fillStyle = color;
+    g.strokeStyle = color;
+    g.lineWidth = s * 0.34;
+    g.lineCap = 'round';
+    // 손바닥
+    g.beginPath();
+    g.moveTo(x - s * 0.62, y + s * 1.5);
+    g.lineTo(x - s * 0.62, y + s * 0.42);
+    g.quadraticCurveTo(x - s * 0.62, y + s * 0.1, x - s * 0.3, y + s * 0.1);
+    g.lineTo(x + s * 0.5, y + s * 0.1);
+    g.quadraticCurveTo(x + s * 0.78, y + s * 0.1, x + s * 0.78, y + s * 0.42);
+    g.lineTo(x + s * 0.78, y + s * 1.5);
+    g.closePath(); g.fill();
+    // 손가락 네 개
+    for (let i = 0; i < 4; i++) {
+      const fx = x - s * 0.44 + i * s * 0.34;
+      const h = [1.05, 1.35, 1.3, 0.95][i];
+      g.beginPath();
+      g.moveTo(fx, y + s * 0.2);
+      g.lineTo(fx, y - s * h);
+      g.stroke();
+    }
+    // 엄지
+    g.beginPath();
+    g.moveTo(x - s * 0.66, y + s * 0.75);
+    g.quadraticCurveTo(x - s * 1.15, y + s * 1.0, x - s * 1.05, y + s * 1.45);
+    g.stroke();
+    g.restore();
+  }
 
   function makeCharacter(id) {
     const cid = canonAgent(id);
@@ -2377,6 +2561,55 @@ function createFloor(cfg, LEVEL, D) {
     bubble.visible = false;
     scene.add(bubble);                                     // 머리 위 월드 좌표에 매 프레임 배치
 
+    /* 결재 대기 배지 — 머리 위에 뜨는 '손 들기 + 건수' 표식 */
+    const badge = new THREE.Sprite(badgeMaterial(1).clone());
+    badge.scale.set(0.98, 0.49, 1);
+    badge.renderOrder = 12;
+    badge.visible = false;
+    scene.add(badge);
+
+    /* ---- GLB 대표 캐릭터 (레몬) ---- */
+    const glbCfg = GLB_MEMBERS[cid] || null;
+    let glb = null;
+    if (glbCfg) {
+      const wrap = new THREE.Group();                 // GLB 본체 — rig와 같은 자리에 겹쳐 둔다
+      wrap.visible = false;
+      root.add(wrap);
+      /* GLB는 몸이 한 메쉬라 팔을 따로 못 움직인다 → 결재 대기 때 어깨에서 올라오는 손을 따로 붙인다 */
+      const paw = new THREE.Group();
+      const pawM = new THREE.MeshLambertMaterial({ color: f.fur });
+      const pawArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.062, 0.4, 3, 8), pawM);
+      pawArm.position.y = -0.21;
+      const pawBall = new THREE.Mesh(new THREE.SphereGeometry(0.105, 12, 10), pawM);
+      pawBall.position.set(0, -0.48, 0.01);
+      pawBall.scale.set(1, 1.06, 0.92);
+      paw.add(pawArm, pawBall);
+      paw.position.set(0.3, 0.92, 0.03);
+      paw.visible = false;
+      root.add(paw);
+      glb = { wrap, paw, ready: false, cfg: glbCfg, top: 0 };
+      loadGLB(glbCfg.url).then(src => {
+        const m = src.clone(true);
+        m.scale.setScalar(glbCfg.scale);
+        wrap.add(m);
+        /* 절차적 몸을 끄고 GLB로 교체 — 실패하면 이 코드에 닿지 않으므로 종전 토끼가 남는다 */
+        rig.visible = false; eyes.visible = false;
+        armL.visible = false; armR.visible = false; legL.visible = false; legR.visible = false;
+        wrap.visible = true;
+        /* 실측 키(귀 끝)로 배지·이름표·클릭 박스를 다시 맞춘다 */
+        const bb = new THREE.Box3().setFromObject(m);
+        glb.top = Math.max(headTop, bb.max.y / glbCfg.scale);
+        glb.ready = true;
+        if (glb.ch) glb.ch.labelH = Math.max(2.2, glb.top * CH_SCALE + 0.74);
+        if (glb.top > headTop) {
+          hit.scale.y = glb.top / headTop;
+          hit.position.y = hitH * hit.scale.y / 2;
+        }
+      }).catch(err => {
+        console.warn('[office3d] lemon.glb 폴백 —', err?.message || err);
+      });
+    }
+
     /* 블롭 그림자 */
     const blob = new THREE.Mesh(blobGeo, blobM);
     blob.rotation.x = -Math.PI / 2;
@@ -2396,12 +2629,14 @@ function createFloor(cfg, LEVEL, D) {
 
     root.position.set(0, 0, 0);
     scene.add(root);
-    return {
-      id, root, rig, bodyMesh, eyes, armL, armR, legL, legR, flag, mug, steam, blob, hit, bubble,
+    const ch = {
+      id, root, rig, bodyMesh, eyes, armL, armR, legL, legR, flag, mug, steam, blob, hit, bubble, badge, glb,
       headTop, labelH: Math.max(2.2, headTop * CH_SCALE + 0.74),
       fur: f, kind, spec,
       pose: { legL: 0, legR: 0, armL: 0, armR: 0, y: 0, tilt: 0, roll: 0, sit: 0, eye: 1 },
     };
+    if (glb) glb.ch = ch;          // GLB가 늦게 도착하면 이름표 높이를 그때 고친다
+    return ch;
   }
 
   function ids_color(id) {
@@ -2659,6 +2894,17 @@ function createFloor(cfg, LEVEL, D) {
         tArmL = 0; tArmR = 0;
       }
 
+      /* ---- 결재 대기 = 손 들기 ----
+         결재함에 내 안건이 남아 있는 캐릭터는 상태(작업·대기·휴식)와 상관없이
+         오른팔을 높이 들고 천천히 흔든다. 머리 위 배지는 건수를 보여 준다. */
+      const pend = pendingBy.get(this.id) || 0;
+      const signal = pend > 0 && this.alpha > 0.3 && this.state !== 'offline' && !moving;
+      if (signal) {
+        const wave = Math.sin((this.t + this.waitPhase) * 5.6);
+        tArmR = Math.min(tArmR, -2.42 + wave * 0.13);
+        if (atDesk) { tTilt = Math.min(tTilt, -0.09); tRoll += wave * 0.012; }
+      }
+
       // 부드럽게 섞기
       p.legL = damp(p.legL, tLegL, 12, dt);
       p.legR = damp(p.legR, tLegR, 12, dt);
@@ -2675,10 +2921,21 @@ function createFloor(cfg, LEVEL, D) {
       ch.armR.rotation.x = p.armR;
       ch.rig.rotation.x = p.tilt;
       ch.rig.rotation.z = p.roll;
+      /* GLB는 몸이 한 덩어리 — 기울기·갸우뚱은 GLB 묶음에 그대로 옮긴다 */
+      if (ch.glb?.ready) {
+        ch.glb.wrap.rotation.x = p.tilt;
+        ch.glb.wrap.rotation.z = p.roll * 1.6;
+        ch.glb.wrap.position.y = 0;
+        const showPaw = signal;
+        ch.glb.paw.visible = showPaw;
+        if (showPaw) {
+          ch.glb.paw.rotation.set(0, Math.sin((this.t + this.waitPhase) * 2.4) * 0.22, 2.52 + Math.sin((this.t + this.waitPhase) * 5.6) * 0.13);
+        }
+      }
 
-      // 앉기: 엉덩이를 의자 높이로
+      // 앉기: 엉덩이를 의자 높이로 (GLB는 관절이 없어 선 자세로 둔다)
       const seatY = this.spot ? this.spot.seatY : 0.52;
-      const baseY = p.sit * (seatY - 0.5 * CH_SCALE);
+      const baseY = ch.glb?.ready ? 0 : p.sit * (seatY - 0.5 * CH_SCALE);
       let scaleY = 1;
       if (atStand && (this.state === 'awaiting' || this.state === 'handoff') && p.y > 0.02) {
         scaleY = 1 - p.y * 0.35;
@@ -2727,9 +2984,27 @@ function createFloor(cfg, LEVEL, D) {
         const wob = Math.sin(this.t * 2.1 + this.waitPhase) * 0.012;
         ch.bubble.position.set(
           this.pos.x + camRight.x * 0.58,
-          ch.root.position.y + ch.headTop * ch.root.scale.y + 0.03 + wob,
+          ch.root.position.y + topLocal(ch) * ch.root.scale.y + 0.03 + wob,
           this.pos.z + camRight.z * 0.58);
         ch.bubble.material = this.state === 'handoff' ? bubbleM.handoff : bubbleM.await;
+      }
+      /* 결재 대기 배지 — 머리 위에 떠서 천천히 뜨고 내려앉는다 (손 들기와 한 쌍) */
+      const pendNow = pendingBy.get(this.id) || 0;
+      const badgeOn = pendNow > 0 && this.alpha > 0.3 && this.state !== 'offline';
+      ch.badge.visible = badgeOn;
+      if (badgeOn) {
+        if (ch.badge._n !== pendNow) {
+          ch.badge.material.map = badgeMaterial(pendNow).map;   // 재질은 캐릭터별 복제본 — 투명도가 서로 안 엮인다
+          ch.badge.material.needsUpdate = true;
+          ch.badge._n = pendNow;
+        }
+        camRight.setFromMatrixColumn(camera.matrixWorld, 0);
+        const bob = Math.sin((this.t + this.waitPhase) * 2.6) * 0.05;
+        const lift = topLocal(ch) * ch.root.scale.y + 0.30 + bob;
+        ch.badge.position.set(this.pos.x, ch.root.position.y + lift, this.pos.z);
+        const pulse = 1 + Math.sin((this.t + this.waitPhase) * 3.4) * 0.03;
+        ch.badge.scale.set(0.98 * pulse, 0.49 * pulse, 1);
+        ch.badge.material.opacity = 0.72 + Math.sin((this.t + this.waitPhase) * 3.4) * 0.16;
       }
       const restSit = atRest && this.spot && (this.spot.kind === 'sofa' || this.spot.kind === 'cafe');
       ch.mug.visible = !!restSit;
@@ -2930,7 +3205,7 @@ function createFloor(cfg, LEVEL, D) {
     if (!deployActive && deployPod) { deployPod.visible = false; deployT = 0; }
   }
 
-  return { cfg: FLOOR, floor: FLOOR, root, agents, pickables, setData, project, select, clearSelect, step, setDeployActive, nav };
+  return { cfg: FLOOR, floor: FLOOR, root, agents, pickables, setData, setPending, project, select, clearSelect, step, setDeployActive, nav };
 }
 
 /* ---------------------------------------------------------------- 캐릭터 명세 */

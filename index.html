@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>에이전트 사무실 v4.0 · 일괄 지시 대기열 · 4대 본부 지휘실</title>
-<meta name="description" content="AI 에이전트가 24시간 돌아가는 2층 3D 사무실 — 4대 본부(기술·공모·비디오·수입)의 오늘 처리·진행·대기와 다음 마감, 5대 AI 엔진의 가동 상태를 한눈에 봅니다. 내가 없는 동안 팀이 해놓은 일은 산출물 링크가 붙은 24시간 자율 로그로 쌓이고, 지시는 네 가지 유형으로 접수됩니다.">
+<title>에이전트 사무실 v4.1 · 레몬 GLB · 손 들기 · 구역 줌 · 오피스 투어</title>
+<meta name="description" content="AI 에이전트가 24시간 돌아가는 2층 3D 사무실 — 대표 캐릭터 레몬은 Blender GLB 모델, 결재를 기다리는 담당은 손을 들고 건수 배지를 띄웁니다. 1F 운영실·2F 기술실·창작 스튜디오 구역 줌인과 오피스 투어, 4대 본부·5대 AI 엔진·24시간 자율 로그를 한눈에 봅니다.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob:; font-src 'self' data: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://api.open-meteo.com; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#F6F3EC">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -35,8 +35,8 @@
         <svg width="26" height="26" viewBox="0 0 40 40"><ellipse cx="20" cy="24" rx="12" ry="10.5" fill="#A8C97A"/><ellipse cx="13" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><ellipse cx="27" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><circle cx="16" cy="23" r="1.8" fill="#241F1A"/><circle cx="24" cy="23" r="1.8" fill="#241F1A"/><path d="M18.5 27.5q1.5 1.4 3 0" stroke="#241F1A" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="11" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/><ellipse cx="29" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/></svg>
       </span>
       <div>
-        <h1>에이전트 사무실 <span class="vtag">v4.0</span></h1>
-        <p>TESSIOS 반투명 2층 건물 · 항목을 눌러 완료·지시 · 한 번에 반영 · 19명</p>
+        <h1>에이전트 사무실 <span class="vtag">v4.1</span></h1>
+        <p>TESSIOS 반투명 2층 건물 · 레몬 GLB · 결재 대기 손 들기 · 구역 줌인 · 오피스 투어 · 19명</p>
       </div>
     </div>
     <div class="topbar-right">
@@ -193,7 +193,7 @@
           <div class="wpop hidden" id="weatherPop" role="status"></div>
 
           <div class="stage-ui">
-            <div class="hint" id="hint">드래그 회전 · 휠/핀치 확대 · 캐릭터를 눌러 상세 · 회의 테이블을 눌러 회의록</div>
+            <div class="hint" id="hint">드래그 회전 · 휠/핀치 확대 · 구역 칩으로 줌인 · 캐릭터를 눌러 상세</div>
             <div class="stage-btns">
               <button class="sbtn" id="zoomOut" aria-label="축소" title="축소">−</button>
               <button class="sbtn" id="zoomIn" aria-label="확대" title="확대">＋</button>
@@ -203,8 +203,19 @@
             </div>
           </div>
 
+          <div class="zones" id="zoneBar" role="group" aria-label="구역 줌인 · 오피스 투어">
+            <button class="zchip" type="button" data-zone="ops"><b>1F</b> 운영실</button>
+            <button class="zchip" type="button" data-zone="tech"><b>2F</b> 기술실</button>
+            <button class="zchip" type="button" data-zone="studio"><b>창작</b> 스튜디오</button>
+            <button class="zchip" type="button" data-zone="all"><b>전체</b> 건물</button>
+            <span class="zsep" aria-hidden="true"></span>
+            <button class="zchip tour" type="button" id="tourBtn" aria-pressed="false" aria-label="오피스 투어 시작"><span id="tourIco" aria-hidden="true">▶</span><span id="tourTx">오피스 투어</span></button>
+            <button class="zchip tstop" type="button" id="tourStop" hidden aria-label="투어 끝내기">✕</button>
+            <span class="tnow" id="tourNow" hidden aria-live="polite"></span>
+          </div>
+
           <div class="stage-load" id="stageLoad">
-            <div><div class="spin-ring"></div><b>반투명 2층 건물을 짓는 중…</b><span>1F 운영실 · 2F 기술실 · 회의록 · 레벨업 · 창밖 날씨</span></div>
+            <div><div class="spin-ring"></div><b>레몬을 그리는 중…</b><span>1F 운영실 · 2F 기술실 · 창작 스튜디오 · 결재 대기 손 들기 · 오피스 투어</span></div>
           </div>
           <div class="fallback hidden" id="fallback">
             <div class="fb-card">

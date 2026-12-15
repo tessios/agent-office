@@ -233,7 +233,7 @@ function buildLabels() {
     const ctxTxt = isExternal(a) ? '외부' : `${a.ctx_pct ?? 0}%`;
     const xdot = isExternal(a) ? `<span class="xdot" data-x="${extExec(a).key}" title="${esc(extExec(a).label)}"></span>` : '';
     el.innerHTML = `<i></i>${xdot}<span class="fmini">${floorTag(a)}</span><span class="nm">${esc(short)}</span><span class="ctx">${ctxTxt}</span><span class="bub">${STATE[a.state]?.icon || ''}</span>`;
-    el.addEventListener('click', (e) => { e.stopPropagation(); openSheet(a.id); state.office?.select(a.id); });
+    el.addEventListener('click', (e) => { e.stopPropagation(); state.office?.focus?.(a.id); openSheet(a.id); });
     root.appendChild(el);
     state.labels.set(a.id, el);
   }
@@ -1709,7 +1709,22 @@ function renderAll() {
     .forEach(fn => { try { fn(); } catch (e) { console.error('[render]', fn.name, e); } });
   applyFloor(state.floor, false);
   applyView(state.view);
-  if (state.office) state.office.setData(state.data?.agents || []);
+  if (state.office) {
+    state.office.setPending(pendingByAgent());
+    state.office.setData(state.data?.agents || []);
+  }
+}
+
+/* 결재함에 남은 안건을 담당별로 센다 — 3D에서 손 들기·대기 배지로 보인다 */
+function pendingByAgent() {
+  const out = {};
+  for (const a of (state.data?.approvals || [])) {
+    if (!a || state.acks[a.id]) continue;
+    const id = a.from;
+    if (!id) continue;
+    out[id] = (out[id] || 0) + 1;
+  }
+  return out;
 }
 
 /* ---------------------------------------------------------------- view */
@@ -1735,12 +1750,15 @@ function resizeVisible() {
   state.office?.resize();
 }
 function applyFloor(f, save = true) {
+  const changed = state.floor !== f;
   state.floor = f;
   $$('.fseg button[data-floor]').forEach(b => {
     const on = b.dataset.floor === f;
     b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
-  state.office?.setFloor(f);
+  /* 같은 층을 다시 적용할 때는 카메라를 건드리지 않는다
+     (60초마다 상태를 다시 그릴 때 구역 줌·투어 시점이 풀리지 않게) */
+  if (changed || save) state.office?.setFloor(f);
   if (state.data) { renderCounts(); renderFloorSummary(); updateFloorBadges(); renderStaffList(); renderTech(); if (state.view === 'floor') requestAnimationFrame(positionLabels); }
   if (save) {
     try { localStorage.setItem(FLOOR_KEY, f); } catch (e) {}
@@ -1748,6 +1766,8 @@ function applyFloor(f, save = true) {
   }
 }
 $$('.fseg button[data-floor]').forEach(b => b.addEventListener('click', () => {
+  state.office?.stopTour();
+  setZoneChip(null);
   applyFloor(b.dataset.floor);
   toast(b.dataset.floor === 'all' ? '건물 전체 — 1F·2F를 함께 봅니다' : `${FLOORS[b.dataset.floor].tag}으로 카메라를 옮깁니다`);
 }));
@@ -1856,7 +1876,7 @@ async function boot3D() {
     const office = await initOffice({
       canvas: $('#officeCanvas'),
       wrap: $('#buildingStage'),
-      onSelect: (aid) => openSheet(aid),
+      onSelect: (aid) => { state.office?.focus?.(aid); openSheet(aid); },
       onMeeting: () => openMeetings(),
       onApproveDesk: () => {
         document.querySelector('.col-left')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1867,8 +1887,12 @@ async function boot3D() {
     state.office = office;
     if (state.weather) office.setWeather(state.weather);
     office.setFrameHandler(() => positionLabels());
+    office.setPending(pendingByAgent());
     office.setData(state.data?.agents || []);
     office.setFloor(state.floor, true);
+    office.onTour?.(renderTourUI);
+    office.onZone?.(key => setZoneChip(key));
+    renderTourUI({ active: false, i: 0, count: 4, label: '' });
     office.setDeployActive(hasDeploying());
     if (state.view === 'list') office.setPaused(true);
   } catch (e) {
@@ -1891,10 +1915,44 @@ function showFallback(msg) {
 }
 
 $('#fallbackList').addEventListener('click', () => applyView('list'));
-$('#zoomIn').addEventListener('click', () => state.office?.zoomBy(1.18));
-$('#zoomOut').addEventListener('click', () => state.office?.zoomBy(0.85));
-$('#resetView').addEventListener('click', () => state.office?.resetView());
-$('#officeCanvas')?.addEventListener('dblclick', () => state.office?.resetView());
+$('#zoomIn').addEventListener('click', () => { state.office?.stopTour(); state.office?.zoomBy(1.18); });
+$('#zoomOut').addEventListener('click', () => { state.office?.stopTour(); state.office?.zoomBy(0.85); });
+$('#resetView').addEventListener('click', () => { state.office?.stopTour(); setZoneChip(null); state.office?.resetView(); });
+$('#officeCanvas')?.addEventListener('dblclick', () => { state.office?.stopTour(); setZoneChip(null); state.office?.resetView(); });
+
+/* ---------------------------------------------------------------- 구역 줌인 · 오피스 투어 */
+const ZONE_LABEL = { ops: '1F 운영실', tech: '2F 기술실', studio: '창작 스튜디오', all: '전체 뷰' };
+function setZoneChip(key) {
+  $$('#zoneBar [data-zone]').forEach(b => b.classList.toggle('on', b.dataset.zone === key));
+}
+$('#zoneBar')?.addEventListener('click', e => {
+  const b = e.target.closest('[data-zone]');
+  if (!b) return;
+  state.office?.stopTour();
+  state.office?.setZone(b.dataset.zone);
+  setZoneChip(b.dataset.zone);
+  toast(`${ZONE_LABEL[b.dataset.zone] || '구역'}으로 줌인합니다`);
+});
+
+function renderTourUI(st) {
+  const on = !!st?.active;
+  const btn = $('#tourBtn'), tx = $('#tourTx'), ico = $('#tourIco'), now = $('#tourNow'), stop = $('#tourStop');
+  if (!btn) return;
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  btn.classList.toggle('on', on);
+  ico.textContent = on ? (st.paused ? '▶' : '❚❚') : '▶';
+  tx.textContent = on ? (st.paused ? '재생' : '일시정지') : '오피스 투어';
+  if (now) { now.hidden = !on; if (on) now.textContent = `${st.label || ''} · ${st.i + 1}/${st.count}`; }
+  if (stop) stop.hidden = !on;
+  btn.setAttribute('aria-label', on ? `오피스 투어 ${st.paused ? '재생' : '일시정지'} — 지금 ${st.label}` : '오피스 투어 시작');
+}
+$('#tourBtn')?.addEventListener('click', () => {
+  const off = state.office;
+  if (!off) { toast('3D 사무실을 아직 불러오는 중입니다'); return; }
+  if (!off.tourActive) { setZoneChip(null); off.startTour(); toast('오피스 투어 — 1F 운영실부터 순서대로 둘러봅니다'); }
+  else off.tourPause();
+});
+$('#tourStop')?.addEventListener('click', () => { state.office?.stopTour(); setZoneChip(null); });
 new ResizeObserver(() => { resizeVisible(); positionLabels(); }).observe($('#stageWrap'));
 
 /* ---------------------------------------------------------------- load */
