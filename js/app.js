@@ -1885,6 +1885,8 @@ async function boot3D() {
       },
     });
     state.office = office;
+    // ?debug — 콘솔에서 카메라·에이전트를 직접 확인할 때만 연다(화면 동작은 같다)
+    if (new URLSearchParams(location.search).has('debug')) window.__office = office;
     if (state.weather) office.setWeather(state.weather);
     office.setFrameHandler(() => positionLabels());
     office.setPending(pendingByAgent());
