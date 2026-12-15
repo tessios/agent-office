@@ -1933,7 +1933,7 @@ $('#zoneBar')?.addEventListener('click', e => {
   state.office?.stopTour();
   state.office?.setZone(b.dataset.zone);
   setZoneChip(b.dataset.zone);
-  toast(`${ZONE_LABEL[b.dataset.zone] || '구역'}으로 줌인합니다`);
+  toast(`${ZONE_LABEL[b.dataset.zone] || '해당'} 구역으로 줌인합니다`);
 });
 
 function renderTourUI(st) {
