@@ -2591,13 +2591,14 @@ function createFloor(cfg, LEVEL, D) {
       loadGLB(glbCfg.url).then(src => {
         const m = src.clone(true);
         m.scale.setScalar(glbCfg.scale);
+        /* 붙이기 전에 재면 월드 배율(루트 1.34배·알파)이 섮이지 않는 순수 로컬 키가 나온다 */
+        const bb = new THREE.Box3().setFromObject(m);
         wrap.add(m);
         /* 절차적 몸을 끄고 GLB로 교체 — 실패하면 이 코드에 닿지 않으므로 종전 토끼가 남는다 */
         rig.visible = false; eyes.visible = false;
         armL.visible = false; armR.visible = false; legL.visible = false; legR.visible = false;
         wrap.visible = true;
         /* 실측 키(귀 끝)로 배지·이름표·클릭 박스를 다시 맞춘다 */
-        const bb = new THREE.Box3().setFromObject(m);
         glb.top = Math.max(headTop, bb.max.y / glbCfg.scale);
         glb.ready = true;
         if (glb.ch) glb.ch.labelH = Math.max(2.2, glb.top * CH_SCALE + 0.74);
@@ -2988,7 +2989,7 @@ function createFloor(cfg, LEVEL, D) {
           this.pos.z + camRight.z * 0.58);
         ch.bubble.material = this.state === 'handoff' ? bubbleM.handoff : bubbleM.await;
       }
-      /* 결재 대기 배지 — 머리 위에 떠서 천천히 뜨고 내려앉는다 (손 들기와 한 쌍) */
+      /* 결재 대기 배지 — 머리 오른쪽에 떠서 천천히 뜨고 내려앉는다 (이름표와 겹치지 않게 beside) */
       const pendNow = pendingBy.get(this.id) || 0;
       const badgeOn = pendNow > 0 && this.alpha > 0.3 && this.state !== 'offline';
       ch.badge.visible = badgeOn;
@@ -3000,8 +3001,10 @@ function createFloor(cfg, LEVEL, D) {
         }
         camRight.setFromMatrixColumn(camera.matrixWorld, 0);
         const bob = Math.sin((this.t + this.waitPhase) * 2.6) * 0.05;
-        const lift = topLocal(ch) * ch.root.scale.y + 0.30 + bob;
-        ch.badge.position.set(this.pos.x, ch.root.position.y + lift, this.pos.z);
+        ch.badge.position.set(
+          this.pos.x + camRight.x * 0.5,
+          ch.root.position.y + topLocal(ch) * ch.root.scale.y * 0.94 + 0.12 + bob,
+          this.pos.z + camRight.z * 0.5);
         const pulse = 1 + Math.sin((this.t + this.waitPhase) * 3.4) * 0.03;
         ch.badge.scale.set(0.98 * pulse, 0.49 * pulse, 1);
         ch.badge.material.opacity = 0.72 + Math.sin((this.t + this.waitPhase) * 3.4) * 0.16;
