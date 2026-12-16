@@ -341,10 +341,25 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
   scene.background = new THREE.Color('#EADFC9');
   scene.fog = new THREE.Fog('#EADFC9', 62, 118);
 
-  /* ---------- 카메라 · 조작 ---------- */
-  const camera = new THREE.OrthographicCamera(-12, 12, 9, -9, 0.1, 220);
+  /* ---------- 카메라 · 조작 ----------
+     기본 = 직교 투영 미니어처(OrbitControls)
+     워크스루(v4.2) = 원근 투영 · 사람 눈높이 — 필요할 때만 두 대를 바꿔 끼운다. */
   const VIEW_DIR = V3(0.9, 0.8, 1.0).normalize();
-  const controls = new OrbitControls(camera, canvas);
+  const WALK_FOV = 62;
+  const walkCam = new THREE.PerspectiveCamera(WALK_FOV, 1, 0.05, 260);
+  const orthoCam = new THREE.OrthographicCamera(-12, 12, 9, -9, 0.1, 220);
+  let camera = orthoCam;               // 지금 렌더에 쓰는 카메라 (미니어처 ↔ 워크스루)
+  /* 층 코드가 잡고 있는 '카메라' 자리 — 모드가 바뀌면 같이 따라간다(레이블·빌보드용) */
+  const camView = {
+    get matrixWorld() { return camera.matrixWorld; },
+    get matrixWorldInverse() { return camera.matrixWorldInverse; },
+    get projectionMatrix() { return camera.projectionMatrix; },
+    get quaternion() { return camera.quaternion; },
+    get position() { return camera.position; },
+    project: v => camera.project(v),
+  };
+  const controls = new OrbitControls(orthoCam, canvas);
+  let walk = null;                     // 워크스루 상태(아래에서 채운다) — 초기화 전 호출 가드용
   controls.target.set(0.2, 3.5, -0.2);
   camera.position.copy(controls.target).addScaledVector(VIEW_DIR, 56);
   camera.lookAt(controls.target);
@@ -409,7 +424,7 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
   scene.add(sunFill);
 
   /* ---------- 두 층 ---------- */
-  const ctxCommon = { scene, camera, canvas, wrap, isSmall };
+  const ctxCommon = { scene, camera, cam: camView, canvas, wrap, isSmall };
   const floors = {
     '2f': createFloor(FLOOR_CFG['2f'], LEVEL2, ctxCommon),
     '1f': createFloor(FLOOR_CFG['1f'], 0, ctxCommon),
@@ -914,6 +929,8 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
     sunFill.intensity = wLight.fill;
     hemi.intensity = wLight.hemi;
     amb.intensity = wLight.amb;
+    /* 워크스루에서는 1F 천장(2F 슬래브) 그늘이 너무 어두워 실내가 묻힌다 — 안에 있을 때만 조금 밝힌다 */
+    if (walk && walk.active) { hemi.intensity *= 1.55; amb.intensity += 0.22; }
     renderer.toneMappingExposure = wLight.exp;
     lampLow.intensity = wLight.lamp * 13;
     lampHigh.intensity = wLight.lamp * 10;
@@ -1099,6 +1116,7 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
 
   const _dirTmp = new THREE.Vector3();
   function setFloor(key, instant = false) {
+    if (walk && walk.active) return;   // 워크스루 중에는 미니어처 시점을 건드리지 않는다
     currentFloor = key;
     const p = PRESETS[key] || PRESETS.all;
     const target = p.target.clone();
@@ -1138,6 +1156,7 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
   let tour = null;                   // { i, t, paused }
   let onTour = null;                 // (state) => void
   function setZone(key) {
+    if (walk.active) exitWalk();
     if (!PRESETS[key]) key = 'all';
     currentZone = key;
     setFloor(key, false);
@@ -1150,6 +1169,7 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
   }
   function emitTour() { if (onTour) onTour(tourState()); }
   function startTour() {
+    if (walk.active) exitWalk();
     tour = { i: 0, t: 0, paused: false };
     const key = ZONES[0];
     setFloor(key, false);
@@ -1194,8 +1214,9 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
     camera.updateProjectionMatrix();
     if (camAnim.t >= 1) camAnim = null;
   }
-  function resetView() { setFloor(currentFloor, false); }
+  function resetView() { if (walk.active) exitWalk(); setFloor(currentFloor, false); }
   function zoomBy(f) {
+    if (walk.active) return;
     camera.zoom = clamp(camera.zoom * f, controls.minZoom, controls.maxZoom);
     camera.updateProjectionMatrix();
   }
@@ -1203,6 +1224,8 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
     if (!id) return;
     const f = ownerFloor(id);
     if (!f) return;
+    /* 워크스루 중에는 시점을 빼앗지 않는다 — 누가 어디 있는지만 표시 */
+    if (walk.active) { select(id); return; }
     const fl = floorOf.get(id) || '1f';
     const a = f.agents.get(id);
     /* 그 사람이 있는 구역으로 함께 줌인한다 (1F 운영실 · 2F 기술실 · 창작 스튜디오) */
@@ -1213,6 +1236,355 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
     if (onZone) onZone(zone);
     select(id);
   }
+
+  /* ================================================================ 워크스루 (v4.2)
+     [🚶 안으로 들어가기] — 현관 문 앞에서 사람 눈높이(1.7m)로
+     1F 현관 → 복도·레몬 데스크 → 결재 데스크 → 회의·검토 테이블 → 계단 →
+     2F 기술실 → 창작 스튜디오까지 걸어 들어간다.
+     · 미니어처(직교) 카메라는 그대로 두고 원근 카메라를 하나 더 쓴다. 두 화면은 짧은 디졸브로 잇는다.
+     · 화면 끌기 = 시선 / 휠·핀치 = 앞뒤 / 두 손가락·WASD = 옆걸음(자유 둘러보기)
+     · 바닥 높이는 지점마다 정해져 있고(1F 1.7m · 2F 5.65m), 자유 이동은 그 층 안에서만 움직인다. */
+  const EYE1 = 1.7, EYE2 = LEVEL2 + 1.7;
+  const WALK_SPEED = 2.15;            // m/s — 사람이 사무실을 가로지르는 정도
+  /* 현관 포치 안(x -11.3~-9.5)에서 문을 바라본 자리 — 더 밖으로 나가면 포치 벽에 가린다 */
+  const WDoorEye = V3(-11.05, 1.72, 5.0);
+  const WDoorAim = V3(-9.45, 1.72, 5.0);                    // 바라보는 곳 = 출입문
+  const WDoorDir = WDoorAim.clone().sub(WDoorEye).normalize();
+  const WDoorYaw = Math.atan2(-WDoorDir.x, -WDoorDir.z);
+  /* 미니어처 → 워크스루 디졸브용 막 (짧게 덮었다가 걷는다) */
+  const diveVeil = document.createElement('div');
+  diveVeil.className = 'dive-veil';
+  diveVeil.setAttribute('aria-hidden', 'true');
+  wrap.appendChild(diveVeil);
+  let veilOn = false;
+  const veilAlpha = v => {
+    const a = Math.max(0, Math.min(1, v));
+    if (!veilOn && a <= 0) return;             // 이미 걷힌 막은 다시 쓰지 않는다
+    diveVeil.style.opacity = String(a);
+    veilOn = a > 0.001;
+    /* 다 걷히면 DOM에서도 치운다 — 남은 반투명 레이어가 화면을 덮지 않도록 */
+    diveVeil.style.display = veilOn ? 'block' : 'none';
+  };
+  /* 한 지점 = { key, label, hint, pos, look, via, dwell }. via는 '직전 지점 → 여기'로 걸어갈 때 지나는 길목. */
+  const WSTOPS = [
+    { key: 'gate', label: '1F 현관', hint: '현관 앞 — 문이 열려 있습니다',
+      pos: [-9.1, EYE1, 4.95], look: [-6.4, 1.5, 3.6], dwell: 3.2 },
+    { key: 'lemon', label: '1F 복도 · 레몬 데스크', hint: '레몬 정면 — 결재 대기 손이 보입니다',
+      pos: [-1.25, EYE1, -2.05], look: [-0.2, 1.2, 1.5], dwell: 4.4,
+      via: [[-7.6, EYE1, 4.3], [-5.5, EYE1, 3.1], [-5.45, EYE1, 1.9], [-5.95, EYE1, 1.1], [-5.95, EYE1, -1.25], [-2.6, EYE1, -1.25]] },
+    { key: 'approval', label: '1F 결재 데스크', hint: '결재함 — 오늘 안건이 쌓여 있습니다',
+      pos: [-6.35, EYE1, 3.95], look: [-6.95, 1.55, 2.45], dwell: 3.6,
+      via: [[-2.8, EYE1, -1.25], [-5.6, EYE1, -1.25], [-5.9, EYE1, -0.2], [-5.45, EYE1, 1.7], [-5.4, EYE1, 2.9]] },
+    { key: 'meeting', label: '1F 회의·검토 테이블', hint: '회의록 — 검토 자리',
+      pos: [1.9, EYE1, 2.8], look: [4.3, 1.25, 4.15], dwell: 3.4,
+      via: [[-4.2, EYE1, 3.1], [0.4, EYE1, 3.05]] },
+    { key: 'stairs', label: '계단 · 2F 진입', hint: '바깥 계단으로 2층에 올라갑니다',
+      pos: [10.85, EYE1, 6.15], look: [10.85, 2.3, 4.2], dwell: 2.6,
+      via: [[5.4, EYE1, 2.95], [7.4, EYE1, 2.6], [8.9, EYE1, 2.9], [9.35, EYE1, 3.7], [9.95, EYE1, 4.7], [10.4, EYE1, 5.5]] },
+    { key: 'tech', label: '2F 기술실', hint: '개발·품질 데스크',
+      pos: [7.0, EYE2, -1.25], look: [2.6, 4.95, 1.5], dwell: 4.2,
+      via: [[10.85, 2.8, 4.6], [10.85, 3.9, 3.05], [10.85, 5.2, 1.5], [10.85, EYE2, 0.3], [9.55, EYE2, 0.05], [8.2, EYE2, -0.25], [8.15, EYE2, -1.25]] },
+    { key: 'studio', label: '2F 창작 스튜디오', hint: '웹툰 · 소설 · 카피 데스크',
+      pos: [-1.6, EYE2, -1.25], look: [-4.6, 5.0, 1.4], dwell: 4.2,
+      via: [[3.6, EYE2, -1.25], [0.2, EYE2, -1.25]] },
+  ];
+  walk = {
+    active: false, phase: 'idle', paused: false, free: false,
+    i: 0, t: 0, dwell: 0, seg: null, swapped: false,
+    pos: new THREE.Vector3(), yaw: 0, pitch: 0,
+    prevFloor: 'all', level: 1,
+  };
+  const REVEAL_IN = 0.16, REVEAL_OUT = 0.34;   // 디졸브 시간(초)
+  let onWalk = null;
+  function walkState() {
+    const s = WSTOPS[walk.i] || WSTOPS[0];
+    return {
+      active: walk.active, phase: walk.phase, free: walk.free, paused: walk.paused,
+      i: walk.i, count: WSTOPS.length, label: s.label, hint: s.hint || '',
+      level: walk.level, zone: walk.active ? null : currentZone,
+    };
+  }
+  function emitWalk() { if (onWalk) onWalk(walkState()); }
+
+  const _wLook = new THREE.Vector3();
+  function yawPitchOf(pos, look) {
+    const dx = look.x - pos.x, dy = look.y - pos.y, dz = look.z - pos.z;
+    const len = Math.hypot(dx, dy, dz) || 1;
+    return [Math.atan2(-dx / len, -dz / len), Math.asin(clamp(dy / len, -1, 1))];
+  }
+  function lookPointOf(pos, yaw, pitch, dist = 6) {
+    const cp = Math.cos(pitch);
+    return V3(pos.x - Math.sin(yaw) * cp * dist, pos.y + Math.sin(pitch) * dist, pos.z - Math.cos(yaw) * cp * dist);
+  }
+  /* 길목(via)을 지나는 한 구간. 시선(yaw·pitch)도 길목마다 미리 계산해 두고 같이 보간한다. */
+  function buildSeg(fromPos, toPos, via, fromLook, toLook) {
+    const pts = [fromPos.clone(), ...(via || []).map(p => V3(p[0], p[1], p[2])), toPos.clone()];
+    const lens = [0];
+    let total = 0;
+    for (let i = 1; i < pts.length; i++) { total += pts[i].distanceTo(pts[i - 1]); lens.push(total); }
+    const yaws = [], pitches = [];
+    let prev = walk.yaw;
+    for (let i = 0; i < pts.length; i++) {
+      const f = total > 1e-4 ? lens[i] / total : 1;
+      _wLook.copy(fromLook).lerp(toLook, f);
+      const [y, p] = yawPitchOf(pts[i], _wLook);
+      let yy = y;
+      while (yy - prev > Math.PI) yy -= Math.PI * 2;
+      while (yy - prev < -Math.PI) yy += Math.PI * 2;
+      yaws.push(yy); pitches.push(p); prev = yy;
+    }
+    return { pts, lens, total, dur: clamp(total / WALK_SPEED, 0.55, 9), t: 0, yaws, pitches };
+  }
+  function segPoint(seg, k) {
+    const d = seg.total * clamp(k, 0, 1);
+    let i = 1;
+    while (i < seg.lens.length - 1 && seg.lens[i] < d) i++;
+    const span = Math.max(1e-5, seg.lens[i] - seg.lens[i - 1]);
+    const f = clamp((d - seg.lens[i - 1]) / span, 0, 1);
+    return seg.pts[i - 1].clone().lerp(seg.pts[i], f);
+  }
+  function arrAt(arr, k) {
+    const n = arr.length - 1;
+    const x = clamp(k, 0, 1) * n;
+    const i = Math.min(n - 1, Math.floor(x));
+    return lerp(arr[i], arr[i + 1], x - i);
+  }
+  /* 좁은 화면(세로)에서는 조금 넓게 — 실내에서 목이 잘리지 않게 */
+  function fitWalkLens() {
+    const asp = Math.max(0.2, wrap.clientWidth / Math.max(1, wrap.clientHeight));
+    walkCam.aspect = asp;
+    walkCam.fov = asp < 1.15 ? 74 : WALK_FOV;
+    walkCam.updateProjectionMatrix();
+  }
+  function applyWalkCam(bob = 0) {
+    walkCam.position.set(walk.pos.x, walk.pos.y + bob, walk.pos.z);
+    walkCam.rotation.order = 'YXZ';
+    walkCam.rotation.set(walk.pitch, walk.yaw, 0);
+    walkCam.updateMatrixWorld(true);
+  }
+  function clampWalkPos(p) {
+    p.z = clamp(p.z, -6.25, 6.25);
+    if (p.y > 2.9) {                       // 2F — 층 안에서만
+      p.y = EYE2;
+      p.x = clamp(p.x, -9.3, 9.3);
+    } else {                               // 1F — 현관으로만 밖에 나갈 수 있다
+      p.y = EYE1;
+      p.x = clamp(p.x, -14.6, 11.3);
+      if (p.x < -9.4 && (p.z < 3.85 || p.z > 6.15)) p.x = -9.4;
+    }
+    return p;
+  }
+  function enterWalk() {
+    if (walk.active) return;
+    walk.active = true; walk.free = false; walk.paused = false;
+    walk.i = 0; walk.seg = null; walk.t = 0;
+    walk.prevFloor = currentFloor;
+    walk.level = 1;
+    stopTour();
+    camAnim = null;
+    controls.enabled = false;
+    clearSelect();
+    floors['2f'].root.visible = true;
+    arch2.visible = true;
+    currentFloor = 'all';
+    fitWalkLens();
+    walk.pos.copy(WDoorEye);
+    walk.yaw = WDoorYaw; walk.pitch = 0;
+    walk.swapped = false;
+    applyWalkCam(0);
+    /* 짧은 디졸브: 막을 덮고 → 그 사이에 원근 카메라로 바꿔 끼우고 → 막을 걷는다 */
+    walk.phase = 'reveal';
+    walk.t = 0;
+    veilAlpha(0);
+    /* 화면이 백그라운드로 가 step이 멈춰도 막이 남지 않게 안전장치 */
+    setTimeout(() => veilAlpha(0), 900);
+    emitWalk();
+  }
+  function beginWalkAt(i, first) {
+    const s = WSTOPS[i];
+    if (!s) return;
+    walk.i = i;
+    walk.level = s.pos[1] > 2.9 ? 2 : 1;
+    const toPos = V3(s.pos[0], s.pos[1], s.pos[2]);
+    const toLook = V3(s.look[0], s.look[1], s.look[2]);
+    let fromPos, fromLook;
+    if (first) {
+      walk.pos.copy(WDoorEye);
+      const [y, p] = yawPitchOf(walk.pos, lookPointOf(walk.pos, WDoorYaw, 0));
+      walk.yaw = y; walk.pitch = p;
+      fromPos = walk.pos.clone();
+      fromLook = lookPointOf(walk.pos, walk.yaw, walk.pitch);
+    } else {
+      fromPos = walk.pos.clone();
+      fromLook = lookPointOf(walk.pos, walk.yaw, walk.pitch);
+    }
+    walk.seg = buildSeg(fromPos, toPos, s.via, fromLook, toLook);
+    walk.phase = 'go';
+    walk.t = 0;
+    emitWalk();
+  }
+  function takeOver() {
+    if (!walk.active || walk.free) return;
+    walk.free = true;
+    walk.phase = 'free';
+    walk.seg = null;
+    emitWalk();
+  }
+  function exitWalk() {
+    if (!walk.active) return;
+    walk.active = false; walk.phase = 'idle'; walk.free = false; walk.paused = false;
+    walk.seg = null; walk.swapped = false;
+    veilAlpha(0);
+    camera = orthoCam;
+    controls.enabled = true;
+    camera.left = -baseHalfW; camera.right = baseHalfW;
+    camera.top = baseHalfH; camera.bottom = -baseHalfH;
+    currentFloor = walk.prevFloor || 'all';
+    /* 현관 문 앞에 서 있던 시선을 이어받아 미니어처 뷰로 뒤로 물러난다 */
+    controls.target.copy(WDoorAim);
+    camera.position.copy(controls.target).addScaledVector(WDoorDir, 56);
+    camera.zoom = 3.2;
+    camera.lookAt(controls.target);
+    camera.updateMatrixWorld();
+    camera.updateProjectionMatrix();
+    setFloor(currentFloor, false);
+    emitWalk();
+  }
+  function walkPause(v) {
+    if (!walk.active) return;
+    if (walk.free) { beginWalkAt(walk.i, false); return; }
+    walk.paused = v == null ? !walk.paused : !!v;
+    emitWalk();
+  }
+  function walkNext() {
+    if (!walk.active) return;
+    walk.free = false; walk.paused = false;
+    beginWalkAt(Math.min(WSTOPS.length - 1, walk.i + 1), false);
+  }
+  function walkPrev() {
+    if (!walk.active) return;
+    walk.free = false; walk.paused = false;
+    beginWalkAt(Math.max(0, walk.i - 1), false);
+  }
+  function walkLookBy(dx, dy) {
+    takeOver();
+    walk.yaw -= dx * 0.0026;
+    walk.pitch = clamp(walk.pitch - dy * 0.0022, -1.05, 0.95);
+    applyWalkCam(0);
+  }
+  function walkMoveBy(dist) {
+    takeOver();
+    const cp = Math.cos(walk.pitch);
+    walk.pos.x += -Math.sin(walk.yaw) * cp * dist;
+    walk.pos.z += -Math.cos(walk.yaw) * cp * dist;
+    clampWalkPos(walk.pos);
+    applyWalkCam(0);
+  }
+  function walkStrafeBy(dist) {
+    takeOver();
+    walk.pos.x += Math.cos(walk.yaw) * dist;
+    walk.pos.z += -Math.sin(walk.yaw) * dist;
+    clampWalkPos(walk.pos);
+    applyWalkCam(0);
+  }
+  function stepWalk(dt) {
+    if (!walk.active) { veilAlpha(0); return; }
+    if (walk.phase !== 'reveal') veilAlpha(0);   // 디졸브 중이 아니면 막은 걷어 둔다
+    if (walk.phase === 'reveal') {
+      walk.t += dt;
+      if (walk.t < REVEAL_IN) {
+        veilAlpha(walk.t / REVEAL_IN);
+      } else {
+        if (!walk.swapped) {                 // 막이 다 덮인 순간에 원근 카메라로 교체
+          walk.swapped = true;
+          camera = walkCam;
+          walk.pos.copy(WDoorEye);
+          walk.yaw = WDoorYaw; walk.pitch = 0;
+          fitWalkLens();
+          applyWalkCam(0);
+        }
+        veilAlpha(1 - (walk.t - REVEAL_IN) / REVEAL_OUT);
+      }
+      if (walk.t >= REVEAL_IN + REVEAL_OUT) { veilAlpha(0); beginWalkAt(0, true); }
+      return;
+    }
+    if (walk.phase === 'go' && walk.seg) {
+      if (walk.paused) { applyWalkCam(0); return; }
+      const seg = walk.seg;
+      seg.t = Math.min(1, seg.t + dt / seg.dur);
+      const k = ease(seg.t);
+      walk.pos.copy(segPoint(seg, k));
+      walk.yaw = arrAt(seg.yaws, k);
+      walk.pitch = arrAt(seg.pitches, k);
+      const bob = Math.sin(seg.total * seg.t * 7.6) * 0.016 * Math.sin(Math.PI * seg.t);
+      applyWalkCam(bob);
+      if (seg.t >= 1) {
+        walk.phase = 'dwell';
+        walk.dwell = WSTOPS[walk.i].dwell || 3.6;
+        walk.t = 0;
+        emitWalk();
+      }
+      return;
+    }
+    if (walk.phase === 'dwell') {
+      applyWalkCam(0);
+      if (walk.paused) return;
+      walk.t += dt;
+      if (walk.t >= walk.dwell) {
+        if (walk.i >= WSTOPS.length - 1) takeOver();   // 마지막 지점 → 자유 둘러보기
+        else beginWalkAt(walk.i + 1, false);
+      }
+      return;
+    }
+    applyWalkCam(0);
+  }
+
+  /* 워크스루 조작 — 그 모드일 때만 돈다(미니어처에서는 OrbitControls가 그대로) */
+  const wPt = new Map();
+  let wDrag = null, wPinch = 0;
+  canvas.addEventListener('pointerdown', e => {
+    if (!walk.active) return;
+    wPt.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (wPt.size === 1) wDrag = { x: e.clientX, y: e.clientY };
+    if (wPt.size === 2) { const [a, b] = [...wPt.values()]; wPinch = Math.hypot(a.x - b.x, a.y - b.y); wDrag = null; }
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!walk.active || !wPt.has(e.pointerId)) return;
+    const prev = wPt.get(e.pointerId);
+    wPt.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (wPt.size >= 2) {
+      const [a, b] = [...wPt.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (wPinch) walkMoveBy((d - wPinch) * 0.014);
+      wPinch = d;
+      return;
+    }
+    if (!wDrag) return;
+    const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+    if (Math.abs(dx) + Math.abs(dy) > 0.4) walkLookBy(dx, dy);
+  });
+  const walkEndPointer = e => {
+    wPt.delete(e.pointerId);
+    if (wPt.size < 2) wPinch = 0;
+    if (!wPt.size) wDrag = null;
+  };
+  window.addEventListener('pointerup', walkEndPointer);
+  window.addEventListener('pointercancel', walkEndPointer);
+  canvas.addEventListener('wheel', e => {
+    if (!walk.active) return;
+    e.preventDefault();
+    walkMoveBy(-e.deltaY * 0.0016);
+  }, { passive: false });
+  window.addEventListener('keydown', e => {
+    if (!walk.active) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+    const m = e.shiftKey ? 0.9 : 0.34;
+    if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { walkMoveBy(m); e.preventDefault(); }
+    else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') { walkMoveBy(-m); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { walkStrafeBy(-m); e.preventDefault(); }
+    else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { walkStrafeBy(m); e.preventDefault(); }
+  });
 
   /* ---------- 레이블 투영 ---------- */
   function project(id) {
@@ -1244,6 +1616,10 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
     const cap = isSmall() ? 1.35 : 1.55;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, cap));
     renderer.setSize(w, h, false);
+    if (walk.active) {                       // 워크스루 중에는 원근 카메라 렌즈만 맞춘다
+      fitWalkLens();
+      return;
+    }
     fitCamera();
     const p = PRESETS[currentFloor] || PRESETS.all;
     camera.position.copy(controls.target).addScaledVector(p.dir, 56);
@@ -1264,9 +1640,9 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
 
   function step(dt) {
     dt = Math.min(dt, 0.1);
-    stepTour(dt);
-    stepCamera(dt);
-    controls.update();
+    if (!walk.active) { stepTour(dt); stepCamera(dt); }
+    stepWalk(dt);
+    if (!walk.active) controls.update();
     camera.updateMatrixWorld();
     updateWeather(dt);
     for (const f of Object.values(floors)) if (f.root.visible) f.step(dt);
@@ -1318,11 +1694,20 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
     setFloor, get floor() { return currentFloor; },
     setZone, get zone() { return currentZone; },
     startTour, stopTour, tourPause,
+    enterWalk, exitWalk, walkPause, walkNext, walkPrev,
+    get walkActive() { return walk.active; },
+    get walkState() { return walkState(); },
+    get walkInfo() {
+      return { active: walk.active, phase: walk.phase, free: walk.free, paused: walk.paused, i: walk.i, level: walk.level,
+        pos: [+walk.pos.x.toFixed(2), +walk.pos.y.toFixed(2), +walk.pos.z.toFixed(2)],
+        yaw: +walk.yaw.toFixed(3), pitch: +walk.pitch.toFixed(3), cam: camera === walkCam ? 'perspective' : 'ortho' };
+    },
+    onWalk: fn => { onWalk = fn; },
     get tourActive() { return !!tour; },
     get tourPaused() { return !!tour && tour.paused; },
     onTour: fn => { onTour = fn; },
     onZone: fn => { onZone = fn; },
-    setFrameHandler, renderer, scene, camera, controls, step, renderFrame, advance,
+    setFrameHandler, renderer, scene, get camera() { return camera; }, controls, step, renderFrame, advance,
     setWeather, getWeather,
     floors,
     debug: () => all().map(a => ({
@@ -1352,7 +1737,7 @@ function createFloor(cfg, LEVEL, D) {
 
   /* 이 층의 모든 지오메트리는 root(층 그룹) 안에서 로컬 좌표로 만든다 */
   const scene = root;
-  const camera = D.camera;
+  const camera = D.cam || D.camera;     // 모드를 따라가는 카메라 자리(직교 ↔ 원근)
   const wrap = D.wrap;
   const isSmall = D.isSmall;
   const GROUP_LEVEL = LEVEL;
@@ -3070,15 +3455,18 @@ function createFloor(cfg, LEVEL, D) {
 
   /* ---------- 레이블 ---------- */
   const labelPos = new THREE.Vector3();
+  const labelWorld = new THREE.Vector3();
   function project(id) {
     const a = agents.get(id);
     if (!a) return null;
     const ch = a.ch;
-    labelPos.set(a.pos.x, GROUP_LEVEL + ch.labelH + ch.pose.y * CH_SCALE, a.pos.z);
-    labelPos.project(camera);
+    labelWorld.set(a.pos.x, GROUP_LEVEL + ch.labelH + ch.pose.y * CH_SCALE, a.pos.z);
+    const dist = camera.position.distanceTo(labelWorld);   // 워크스루에서 가까운 사람만 이름표를 띄우는 데 쓴다
+    labelPos.copy(labelWorld).project(camera);
     return {
       x: (labelPos.x * 0.5 + 0.5) * wrap.clientWidth,
       y: (-labelPos.y * 0.5 + 0.5) * wrap.clientHeight,
+      dist,
       visible: labelPos.z < 1 && labelPos.x > -1.4 && labelPos.x < 1.4 && labelPos.y > -1.2 && labelPos.y < 1.3,
     };
   }

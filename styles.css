@@ -212,12 +212,40 @@ button{font-family:inherit;color:inherit}
 .zchip.tour{background:rgba(246,240,228,.95);border-color:#D9CBB0;color:#6B5433}
 .zchip.tour.on{background:#D08A1E;border-color:#D08A1E;color:#fff}
 .zchip.tstop{padding:0 7px;color:#8A5145;border-color:#DCC0B8;background:rgba(253,247,244,.94)}
+/* v4.2 — 숨김 처리(show/hide)가 display:flex 에 먹히지 않게 */
+.zones[hidden],.zchip[hidden]{display:none}
+/* v4.2 — 미니어처 ↔ 워크스루 디졸브 막 (office3d.js가 wrap에 붙인다) */
+.dive-veil{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 55%,#FBF3E2 0%,#E8DAC0 65%,#D9C8A9 100%)}
+/* v4.2 워크스루 — [🚶 안으로 들어가기] */
+.zchip.walk{background:rgba(236,245,238,.95);border-color:#A9C6B2;color:#2F6A42;font-weight:750}
+.zchip.walk:hover{background:#fff;border-color:#8FB49B}
+.zchip.walk.on{background:#3E7D4E;border-color:#3E7D4E;color:#fff}
+.zones.walkbar{background:rgba(47,43,36,.74);border:1px solid rgba(255,255,255,.16);border-radius:14px;
+  padding:4px 6px;gap:5px;backdrop-filter:blur(5px)}
+.walkbar .zchip{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#F7F1E3}
+.walkbar .zchip:hover{background:rgba(255,255,255,.22)}
+.walkbar .zchip:active{transform:scale(.97)}
+.walkbar .wnow{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.2);color:#FBF6E8;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.walkbar .wret{background:#F3EAD6;border-color:#E4D6BA;color:#5A4626;font-weight:750}
+.walkbar .wret:hover{background:#fff}
+/* 워크스루 중에는 확대·축소·초기화 버튼을 감춘다(워크스루에서는 쓰이지 않는다) */
+.stage-wrap.walking .stage-btns{display:none}
 .zsep{width:1px;height:16px;background:rgba(150,138,116,.4);margin:0 2px}
 .tnow{font-size:10px;font-weight:700;color:#5C5648;background:rgba(255,252,244,.86);border:1px solid rgba(190,178,156,.6);
   border-radius:999px;padding:3px 8px;backdrop-filter:blur(3px);font-variant-numeric:tabular-nums}
 @media (max-width:720px){
-  .zones{bottom:6px;left:8px;right:8px;gap:4px}
-  .zchip{height:24px;font-size:9.5px;padding:0 7px}
+  /* v4.2 — 칩이 늘어나도 한 줄을 넘치지 않게: 가로 스크롤 · 줌 버튼과 겹치지 않게 위로 */
+  .zones{bottom:6px;left:8px;right:8px;gap:4px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;pointer-events:auto;padding-bottom:1px}
+  .zones::-webkit-scrollbar{display:none}
+  .zchip{height:24px;font-size:9.5px;padding:0 7px;flex:none}
+  .zchip.walk{order:-1}
+  .zsep{display:none}
+  .stage-ui{bottom:40px;justify-content:flex-end}
+  .zones.walkbar{left:6px;right:6px;padding:3px 4px;border-radius:12px}
+  .walkbar .wnow{display:inline-flex;font-size:9.5px;padding:2px 6px}
   .tnow{display:none}
 }
 

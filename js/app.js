@@ -266,9 +266,15 @@ function positionLabels() {
   if (!off || !root) return;
   const placed = [];
   const items = [];
+  /* 워크스루(안으로 들어가기) 중에는 같은 층·가까운 사람 이름표만 — 눈앞이 이름표로 덮이지 않게 */
+  const wi = off.walkActive ? (off.walkInfo || null) : null;
+  const walkFloor = wi ? (wi.level === 2 ? '2f' : '1f') : null;
   for (const a of (state.data?.agents || [])) {
     const el = state.labels.get(a.id);
     if (!el) continue;
+    if (wi) {
+      if (floorOf(a) !== walkFloor) { el.style.display = 'none'; continue; }
+    }
     const narrow = (window.innerWidth || 1200) <= 720;
     if (state.floor === 'all' && narrow) { el.style.display = 'none'; continue; }
     // 좁은 화면: 사람이 적은 층은 전부, 많은 층은 움직이는 사람·결재 대기만 이름표를 띄운다
@@ -276,6 +282,7 @@ function positionLabels() {
     if (state.floor !== 'all' && floorOf(a) !== state.floor) { el.style.display = 'none'; continue; }
     const p = off.project(a.id);
     if (!p || !p.visible) { el.style.display = 'none'; continue; }
+    if (wi && p.dist > 11) { el.style.display = 'none'; continue; }
     el.style.display = '';
     const W = el.offsetWidth || 70, H = el.offsetHeight || 20;
     const x = Math.min(Math.max(p.x, W / 2 + 6), (root.clientWidth || 400) - W / 2 - 6);
@@ -1894,6 +1901,7 @@ async function boot3D() {
     office.setFloor(state.floor, true);
     office.onTour?.(renderTourUI);
     office.onZone?.(key => setZoneChip(key));
+    office.onWalk?.(renderWalkUI);
     renderTourUI({ active: false, i: 0, count: 4, label: '' });
     office.setDeployActive(hasDeploying());
     if (state.view === 'list') office.setPaused(true);
@@ -1955,6 +1963,35 @@ $('#tourBtn')?.addEventListener('click', () => {
   else off.tourPause?.();
 });
 $('#tourStop')?.addEventListener('click', () => { state.office?.stopTour?.(); setZoneChip(null); });
+
+/* ---------------------------------------------------------------- 워크스루 (v4.2 안으로 들어가기) */
+function renderWalkUI(st) {
+  const on = !!st?.active;
+  const bar = $('#walkBar'), zbar = $('#zoneBar'), btn = $('#walkBtn');
+  if (bar) bar.hidden = !on;
+  if (zbar) zbar.hidden = on;
+  const stage = $('#stageWrap');
+  if (stage) stage.classList.toggle('walking', on);
+  if (btn) { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  if (!on) { setZoneChip(st?.zone || null); return; }
+  const ico = $('#walkPauseIco'), tx = $('#walkPauseTx'), now = $('#walkNow'), pause = $('#walkPause');
+  if (ico) ico.textContent = st.free ? '🧭' : (st.paused ? '▶' : '❚❚');
+  if (tx) tx.textContent = st.free ? '자유 둘러보기' : (st.paused ? '재생' : '일시정지');
+  if (now) now.textContent = `📍 ${st.label} · ${st.i + 1}/${st.count}`;
+  if (pause) pause.setAttribute('aria-label', st.free ? '투어 다시 시작' : (st.paused ? '투어 재생' : '투어 일시정지'));
+  const hint = $('#hint');
+  if (hint) hint.textContent = '끌어서 둘러보기 · 휠/핀치로 앞뒤 · WASD 옆걸음 · 🏠 미니어처 뷰로';
+}
+$('#walkBtn')?.addEventListener('click', () => {
+  const off = state.office;
+  if (!off) { toast('3D 사무실을 아직 불러오는 중입니다'); return; }
+  if (!off.walkActive) { setZoneChip(null); off.enterWalk?.(); toast('건물 안으로 들어갑니다 — 눈높이 워크스루'); }
+  else off.exitWalk?.();
+});
+$('#walkPause')?.addEventListener('click', () => state.office?.walkPause?.());
+$('#walkNext')?.addEventListener('click', () => state.office?.walkNext?.());
+$('#walkPrev')?.addEventListener('click', () => state.office?.walkPrev?.());
+$('#walkExit')?.addEventListener('click', () => state.office?.exitWalk?.());
 new ResizeObserver(() => { resizeVisible(); positionLabels(); }).observe($('#stageWrap'));
 
 /* ---------------------------------------------------------------- load */
