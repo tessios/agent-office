@@ -1980,7 +1980,7 @@ function renderWalkUI(st) {
   if (now) now.textContent = `📍 ${st.label} · ${st.i + 1}/${st.count}`;
   if (pause) pause.setAttribute('aria-label', st.free ? '투어 다시 시작' : (st.paused ? '투어 재생' : '투어 일시정지'));
   const hint = $('#hint');
-  if (hint) hint.textContent = '끌어서 둘러보기 · 휠/핀치로 앞뒤 · WASD 옆걸음 · 🏠 미니어처 뷰로';
+  if (hint) hint.textContent = '끌어서 둘러보기 · 휠/핀치 앞뒤 · WASD 이동 · 🏠 미니어처 뷰로';
 }
 $('#walkBtn')?.addEventListener('click', () => {
   const off = state.office;
