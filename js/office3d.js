@@ -1729,10 +1729,14 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
     setFrameHandler, renderer, scene, get camera() { return camera; }, controls, step, renderFrame, advance,
     setWeather, getWeather,
     floors,
+    /* v4.3 — GLB 로드 현황(검증용). 총원과 받아서 그려진 인원 */
+    get glbReady() { return all().filter(a => a.ch.glb?.ready).length; },
+    get glbTotal() { return all().filter(a => !!a.ch.glb).length; },
     debug: () => all().map(a => ({
       id: a.id, floor: floorOf.get(a.id), state: a.state, mode: a.mode, path: a.path.length, wp: a.wp,
       pos: [+a.pos.x.toFixed(2), +a.pos.z.toFixed(2)], sit: +a.ch.pose.sit.toFixed(2),
       y: +a.ch.root.position.y.toFixed(2), goal: a.goalKey, spot: a.spot?.key || null,
+      glb: !!a.ch.glb?.ready,
     })),
     isReady: true,
   };
