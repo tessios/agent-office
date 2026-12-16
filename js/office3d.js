@@ -3344,7 +3344,9 @@ function createFloor(cfg, LEVEL, D) {
 
       // 앉기: 엉덩이를 의자 높이로 (GLB는 관절이 없어 선 자세로 둔다)
       const seatY = this.spot ? this.spot.seatY : 0.52;
-      const baseY = ch.glb?.ready ? 0 : p.sit * (seatY - 0.5 * CH_SCALE);
+      /* 앉기 — 절차적 캐릭터는 엉덩이를 의자 높이로 내린다.
+         GLB는 관절이 없어 대신 몸을 0.30 내려 책상에 앉은 실루엣을 만든다(다리는 책상에 가린다). */
+      const baseY = ch.glb?.ready ? -p.sit * 0.30 : p.sit * (seatY - 0.5 * CH_SCALE);
       let scaleY = 1;
       if (atStand && (this.state === 'awaiting' || this.state === 'handoff') && p.y > 0.02) {
         scaleY = 1 - p.y * 0.35;
