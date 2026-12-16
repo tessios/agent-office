@@ -43,13 +43,32 @@ const SEAT_DZ = 0.86, STAND_DZ = 1.5;
 const CH_SCALE = 1.34;
 
 /* ------------------------------------------------------------------ GLB
-   v4.1 — 대표 캐릭터 '레몬'만 Blender로 만든 모델(assets/models/lemon.glb)로 그린다.
-   나머지 18명은 지금까지의 절차적 메쉬 그대로다.
-   · GLB는 비압축(240KB)이라 DRACOLoader·wasm 없이 GLTFLoader만으로 읽는다(CSP connect-src 'self').
-   · 받는 동안·실패하면 절차적 토끼가 그대로 남는다(폴백). 화면은 GLB를 기다리지 않는다.
-   · 모델 원점은 발밑(y=0), 키 1.55, 정면 +Z — 절차적 캐릭터와 같은 좌표계다. */
+   v4.3 — 19명 전부 Blender로 만든 모델(assets/models/*.glb)로 그린다.
+   · 각 55~95KB·비압축 GLB(합 1.4MB 안팩) — DRACOLoader·wasm 없이 GLTFLoader만으로 읽는다(CSP connect-src 'self').
+   · 받는 동안·실패하면 그 자리의 절차적 캐릭터가 그대로 남는다(폴백). 화면은 GLB를 기다리지 않는다.
+   · 모델 원점은 발밑(y=0), 키 1.55, 정면 +Z — 절차적 캐릭터와 같은 좌표계다.
+   · 몸이 한 메쉬라 다리 관절은 없다: 걷기·앉기는 몸통 흔들림으로만 표현하고,
+     결재 대기 때는 어깨에서 올라오는 손(paw)을 따로 붙인다. */
 const GLB_MEMBERS = {
-  lemon: { url: 'assets/models/lemon.glb', scale: 1.06 },
+  lemon: { url: 'assets/models/lemon.glb', scale: 1.0 },
+  claude: { url: 'assets/models/claude.glb', scale: 1.0 },
+  gemini: { url: 'assets/models/gemini.glb', scale: 1.0 },
+  family: { url: 'assets/models/family.glb', scale: 1.0 },
+  blog: { url: 'assets/models/blog.glb', scale: 1.0 },
+  reviews: { url: 'assets/models/reviews.glb', scale: 1.0 },
+  hemory: { url: 'assets/models/hemory.glb', scale: 1.0 },
+  cloba: { url: 'assets/models/cloba.glb', scale: 1.0 },
+  runner: { url: 'assets/models/runner.glb', scale: 1.0 },
+  apps: { url: 'assets/models/apps.glb', scale: 1.0 },
+  pipelines: { url: 'assets/models/pipelines.glb', scale: 1.0 },
+  qa: { url: 'assets/models/qa.glb', scale: 1.0 },
+  icaps: { url: 'assets/models/icaps.glb', scale: 1.0 },
+  release: { url: 'assets/models/release.glb', scale: 1.0 },
+  novel: { url: 'assets/models/novel.glb', scale: 1.0 },
+  webtoon: { url: 'assets/models/webtoon.glb', scale: 1.0 },
+  gpt: { url: 'assets/models/gpt.glb', scale: 1.0 },
+  vooy: { url: 'assets/models/vooy.glb', scale: 1.0 },
+  keyring: { url: 'assets/models/keyring.glb', scale: 1.0 },
 };
 const glbCache = new Map();
 function loadGLB(url) {
@@ -2992,7 +3011,7 @@ function createFloor(cfg, LEVEL, D) {
           hit.position.y = hitH * hit.scale.y / 2;
         }
       }).catch(err => {
-        console.warn('[office3d] lemon.glb 폴백 —', err?.message || err);
+        console.warn('[office3d] ' + cid + '.glb 폴백 —', err?.message || err);
       });
     }
 
