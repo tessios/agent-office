@@ -3,13 +3,13 @@
     "app": "에이전트 사무실",
     "version": "v4.3",
     "floor": "TESSIOS 반투명 2층 건물",
-    "updated_at": "2026-12-18T07:26:46+09:00",
+    "updated_at": "2026-12-19T07:23:08+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지. 프로젝트 두뇌는 숫자·일반 라벨만.",
     "hub": {
-      "tasks_open": 37,
-      "notes_indexed": 1065
+      "tasks_open": 36,
+      "notes_indexed": 1090
     },
     "floors": [
       {
@@ -56,11 +56,11 @@
       "role": "기획 · 코딩 · 구조 설계",
       "state": "awaiting",
       "task": "「인스펙터」 채점·발표 12/24 대기",
-      "ctx_pct": 47,
+      "ctx_pct": 48,
       "compactions": 1,
       "model": "Claude Opus",
       "account_alias": "업무",
-      "last_active": "2026-12-18T07:25:00+09:00",
+      "last_active": "2026-12-19T07:25:00+09:00",
       "log": [
         "제출 패키지 유지 · 발표 대기",
         "카드뉴스 문구 검수 대기",
@@ -79,18 +79,18 @@
       "room": "미디어·검토실",
       "role": "이미지 · 영상 · 교차 검토",
       "state": "working",
-      "task": "mac_queue v4.2 · Toonflow 무료키 연결",
-      "ctx_pct": 45,
+      "task": "교차검수 — AI 불씨 Track 2 v2 · 제목 SEO",
+      "ctx_pct": 47,
       "compactions": 2,
       "model": "Gemini Pro",
       "account_alias": "업무",
-      "last_active": "2026-12-18T07:25:00+09:00",
+      "last_active": "2026-12-19T07:25:00+09:00",
       "log": [
+        "Track 2 v2 agy 5차 통과",
+        "제목 SEO 개편 agy 검수",
+        "Proofstamp 코드 리뷰",
         "v2 병합 · 클로바노트·크롬 제어 추가",
-        "Toonflow 무료 Gemini 키 저장",
-        "드라이브 mac_queue 최신본 업로드",
-        "무료 티어 쿼터 소진 확인",
-        "검수는 맥 agy에서 실행"
+        "Toonflow 무료 Gemini 키 저장"
       ],
       "level": 12,
       "xp": 638,
@@ -103,18 +103,18 @@
       "room": "총괄실",
       "role": "조율 · 브리핑 · 결재 상신",
       "state": "working",
-      "task": "3대 대시보드 v24 · 12/18 아침 브리핑",
-      "ctx_pct": 58,
+      "task": "3대 대시보드 v25 · 12/19 아침 브리핑",
+      "ctx_pct": 60,
       "compactions": 2,
       "model": "Lemon Core",
       "account_alias": "기본",
-      "last_active": "2026-12-18T07:25:00+09:00",
+      "last_active": "2026-12-19T07:25:00+09:00",
       "log": [
+        "제주어 AI 음악 접수(26건)",
+        "세종사이버대 유튜버 숏폼 메일(25건)",
+        "AI 불씨 Track 1 접수(27건)·Track 2 v2",
         "경기도한의사회 제출(24건)",
-        "하나투어 Tally 3건 제출",
-        "12/18 아침 브리핑·대시보드 v24",
-        "12/16 아침 브리핑·대시보드 v22",
-        "YBM 부스터 AI영상 최종 제출(23건)"
+        "하나투어 Tally 3건 제출"
       ],
       "level": 15,
       "xp": 255,
@@ -128,17 +128,17 @@
       "role": "가족 일정 · 생활 · 커머스 협업",
       "state": "idle",
       "task": "가족 대시보드 DB 삭제 완료",
-      "ctx_pct": 17,
+      "ctx_pct": 18,
       "compactions": 0,
       "model": "Family Desk",
       "account_alias": "가족",
-      "last_active": "2026-12-18T07:25:00+09:00",
+      "last_active": "2026-12-19T07:25:00+09:00",
       "log": [
         "데이터베이스 영구 삭제 완료",
-        "로컬 백업 16MB 삭제 여부 대기",
+        "로컬 백업 삭제 여부 대기",
         "데이터베이스 영구 삭제 완료",
         "로컬 백업 16MB 삭제 여부 대기",
-        "저장소 삭제·keepalive 해제 유지"
+        "데이터베이스 영구 삭제 완료"
       ],
       "side": true,
       "level": 8,
@@ -152,18 +152,18 @@
       "room": "콘텐츠 제작실",
       "role": "원고 · 이미지 배치 · 발행 준비",
       "state": "working",
-      "task": "하나투어 3편·양목장 클립·뽑시 10화 티스토리 공개",
-      "ctx_pct": 60,
+      "task": "먹짱이 1화·혼땀 캐리어·닥터나우 후기 공개 · 제목 SEO",
+      "ctx_pct": 62,
       "compactions": 4,
       "model": "Writer",
       "account_alias": "부계정",
-      "last_active": "2026-12-18T07:25:00+09:00",
+      "last_active": "2026-12-19T07:25:00+09:00",
       "log": [
-        "하나투어 현지투어 3편 발행",
-        "양목장 클립 23:44 공개",
-        "닥터나우 후기 임시저장",
-        "뽑시 10화 티스토리 /418·/419",
-        "양목장 영문 /417 22:10 공개"
+        "하나투어 캐리어 글 12:17 발행",
+        "먹짱이 1화 네이버 12:43 · 티스토리 국·영문",
+        "닥터나우 후기 20:02 공개",
+        "제목 SEO 원칙 확립",
+        "하나투어 현지투어 3편 발행"
       ],
       "level": 11,
       "xp": 558,
@@ -176,18 +176,18 @@
       "room": "리뷰 데스크",
       "role": "체험단 · 리뷰 · 응모",
       "state": "working",
-      "task": "체험단 51건·설문 19건 현황판 반영",
-      "ctx_pct": 48,
+      "task": "체험단 — 12/18 10건 미선정 반영 · 신규 6건 응모",
+      "ctx_pct": 50,
       "compactions": 3,
       "model": "Scout",
       "account_alias": "부계정",
-      "last_active": "2026-12-18T07:25:00+09:00",
+      "last_active": "2026-12-19T07:25:00+09:00",
       "log": [
+        "리뷰노트 14건 미선정 동기화",
+        "신규 6건 응모(0원·블로그 단독)",
+        "레뷰 정기 탐색·응모 제외",
         "카톡 30 + 무신사 21 응모",
-        "신규 무과금 설문 19건",
-        "카톡 30건 발표 12/16~21",
-        "리뷰노트 배송형 10건 · 현황판 67건",
-        "카톡 30건 발표 12/16~21"
+        "신규 무과금 설문 19건"
       ],
       "level": 9,
       "xp": 270,
@@ -200,12 +200,12 @@
       "room": "음성기록실",
       "role": "녹음 · 전사 · 요약",
       "state": "idle",
-      "task": "v1.9.4 안정 · 새 녹음 8건",
-      "ctx_pct": 30,
+      "task": "주간 번들 1,090건 · 새 녹음 17건",
+      "ctx_pct": 31,
       "compactions": 0,
       "model": "Transcriber",
       "account_alias": "개인",
-      "last_active": "2026-12-18T07:25:00+09:00",
+      "last_active": "2026-12-19T07:25:00+09:00",
       "log": [
         "주간 요약 유지",
         "주간 요약 유지",
@@ -224,14 +224,14 @@
       "room": "지식수집실",
       "role": "회의록 수집 · 세컨 브레인",
       "state": "idle",
-      "task": "주간 수집 251건 유지",
+      "task": "주간 수집 252건 유지",
       "ctx_pct": 24,
       "compactions": 0,
       "model": "Collector",
       "account_alias": "업무",
-      "last_active": "2026-12-18T07:25:00+09:00",
+      "last_active": "2026-12-19T07:25:00+09:00",
       "log": [
-        "드라이브 번들 945건 유지",
+        "드라이브 번들 1,090건",
         "드라이브 번들 945건 유지",
         "드라이브 번들 945건 유지",
         "드라이브 번들 945건 유지",
@@ -248,18 +248,18 @@
       "room": "자동화실",
       "role": "맥 러너 · GitHub Actions · SRE(장애 감지·재시작)",
       "state": "working",
-      "task": "맥 러너 — 먹짱이 1화 임시저장 · 크롬 9탭",
-      "ctx_pct": 46,
+      "task": "맥 러너 — Proofstamp 배포 · AI 불씨 Track 2 녹화",
+      "ctx_pct": 48,
       "compactions": 2,
       "model": "Runner",
       "account_alias": "업무",
-      "last_active": "2026-12-18T07:25:00+09:00",
+      "last_active": "2026-12-19T07:25:00+09:00",
       "log": [
+        "Proofstamp Cloudflare 배포",
+        "AI 불씨 Track 2 실제 화면 녹화",
+        "크롬 탭 8개 유지",
         "Toonflow 설치·MCP 자동연결",
-        "mac_queue v4.2 배포",
-        "먹짱이 1화 임시저장 디스패치",
-        "탭 10개 이하 유지",
-        "순차 실행 유지"
+        "mac_queue v4.2 배포"
       ],
       "level": 9,
       "xp": 201,
@@ -272,18 +272,18 @@
       "room": "웹앱실",
       "role": "웹앱 · 대시보드 · 정적 배포",
       "state": "working",
-      "task": "사무실 v4.3 · 3대 대시보드 v24",
-      "ctx_pct": 62,
+      "task": "공모전 허브 정렬 개편 · 3대 대시보드 v25",
+      "ctx_pct": 63,
       "compactions": 3,
       "model": "App Builder",
       "account_alias": "업무",
-      "last_active": "2026-12-18T07:25:00+09:00",
+      "last_active": "2026-12-19T07:25:00+09:00",
       "log": [
-        "공모전 허브 12/18 갱신",
-        "업무 대시보드 v24 기록",
+        "공모전 허브 D-day 정렬 개편",
+        "업무 대시보드 v25 기록",
         "사무실 19명 상태 갱신",
-        "v4.2 안으로 들어가기 워크스루 배포",
-        "v4.3 19명 GLB 배포(19/19)"
+        "공모전 허브 12/18 갱신",
+        "업무 대시보드 v24 기록"
       ],
       "level": 11,
       "xp": 287,
@@ -295,19 +295,19 @@
       "name": "파이프라인 담당",
       "room": "데이터실",
       "role": "전사 · 성문 색인 · 제안·비판·중재 토의",
-      "state": "idle",
-      "task": "가족 대시보드 DB 삭제 완료",
-      "ctx_pct": 19,
+      "state": "working",
+      "task": "수입 파이프라인 — 미리캔버스 20컷·MotionElements 48건",
+      "ctx_pct": 21,
       "compactions": 1,
       "model": "Pipeline",
       "account_alias": "개인",
-      "last_active": "2026-12-18T07:25:00+09:00",
+      "last_active": "2026-12-19T07:25:00+09:00",
       "log": [
+        "미리캔버스 20컷 제출",
+        "MotionElements 48건 준비·기고자 지원",
+        "세컨 브레인 1,090건 갱신",
         "API·DNS 3중 확인",
-        "로컬 백업 16MB 유지",
-        "API·DNS 3중 확인",
-        "로컬 백업 16MB 유지",
-        "3일 주기 keepalive 내림"
+        "로컬 백업 16MB 유지"
       ],
       "level": 9,
       "xp": 384,
@@ -320,18 +320,18 @@
       "room": "검수실",
       "role": "1차·2차 검증 · 제안·비판·중재 게이트 · 익명화 점검",
       "state": "working",
-      "task": "하나투어 발행 조건·사진 마스킹 검증",
-      "ctx_pct": 44,
+      "task": "Proofstamp 49/49 테스트 · 하나투어 캐리어 검증",
+      "ctx_pct": 46,
       "compactions": 1,
       "model": "Verifier",
       "account_alias": "업무",
-      "last_active": "2026-12-18T07:25:00+09:00",
+      "last_active": "2026-12-19T07:25:00+09:00",
       "log": [
+        "Proofstamp 테스트 49/49 통과",
+        "하나투어 캐리어 글 조건 전부 통과",
+        "국제기술사 요건 증빙 대기",
         "3편 조건 전부 통과 확인",
-        "발리 CDN 5장 모자이크 재검증",
-        "국제기술사 요건 증빙 확인 대기",
-        "YBM 제출 서류·UI 증빙 확인",
-        "H형강 의견회신 확인 대기"
+        "발리 CDN 5장 모자이크 재검증"
       ],
       "level": 10,
       "xp": 131,
@@ -344,12 +344,12 @@
       "room": "설계실",
       "role": "검사 플랫폼 · 용접 교안 앱",
       "state": "idle",
-      "task": "pos ITC 3.37 — 사용자 직접 진행",
+      "task": "검사 플랫폼 3.37 — 사용자 직접 진행",
       "ctx_pct": 16,
       "compactions": 0,
       "model": "Platform",
       "account_alias": "업무",
-      "last_active": "2026-12-18T07:25:00+09:00",
+      "last_active": "2026-12-19T07:25:00+09:00",
       "log": [
         "39개 화면 정리본 인계",
         "개정은 보류 유지",
@@ -368,17 +368,17 @@
       "room": "릴리스실",
       "role": "Pages 배포 · 버전·롤백 · 배포 전 권한 감사",
       "state": "working",
-      "task": "업무 v24 · 사무실 12/18 · 블로그 data.json",
-      "ctx_pct": 40,
+      "task": "업무 v25 · 사무실 12/19 · 블로그 data.json",
+      "ctx_pct": 41,
       "compactions": 2,
       "model": "Shipper",
       "account_alias": "업무",
-      "last_active": "2026-12-18T07:25:00+09:00",
+      "last_active": "2026-12-19T07:25:00+09:00",
       "log": [
-        "업무 대시보드 v24 push",
+        "업무 대시보드 v25 push",
         "사무실 19명 상태 반영",
         "라이브 캐시버스트 검증",
-        "업무 대시보드 v23 push",
+        "업무 대시보드 v24 push",
         "사무실 19명 상태 반영"
       ],
       "level": 9,
@@ -397,7 +397,7 @@
       "compactions": 0,
       "model": "Novel Desk",
       "account_alias": "업무",
-      "last_active": "2026-12-18T07:25:00+09:00",
+      "last_active": "2026-12-19T07:25:00+09:00",
       "log": [
         "검토 메일 발송 완료",
         "제목·대사 4건 대기",
@@ -433,18 +433,18 @@
       "room": "창작 스튜디오 · 컷실",
       "role": "웹툰 콘티 · 컷 제작 · 3채널 발행",
       "state": "working",
-      "task": "먹짱이 1화 v2 시안 · 대문 GIF·임시저장",
-      "ctx_pct": 38,
+      "task": "먹짱이 1화 3채널 공개 · 뽑시 11화 대기",
+      "ctx_pct": 40,
       "compactions": 1,
       "model": "Toon Desk",
       "account_alias": "업무",
-      "last_active": "2026-12-18T07:25:00+09:00",
+      "last_active": "2026-12-19T07:25:00+09:00",
       "log": [
+        "먹짱이 1화 티스토리 국·영문 임시저장",
+        "먹짱이 1화 /421·/422 공개",
+        "제목 SEO 개편(영문)",
         "뽑시 등장·체형 교정 v2 시안",
-        "뽑시 10화 티스토리 /418·/419",
-        "대문 GIF·임시저장 진행 중",
-        "1컷 벼락치기 수정 · 대문 GIF",
-        "네이버 22:09 공개"
+        "뽑시 10화 티스토리 /418·/419"
       ],
       "brain": {
         "ref": "p-webtoon",
@@ -479,13 +479,13 @@
       "compactions": 0,
       "model": "GPT",
       "account_alias": "개인",
-      "last_active": "2026-12-18T07:25:00+09:00",
+      "last_active": "2026-12-19T07:25:00+09:00",
       "log": [
         "스레드·핀 문안 정리",
         "체험단 후기 문안 대기",
         "스레드·핀 문안 정리",
         "체험단 후기 문안 대기",
-        "공모 출품 문안 정리"
+        "스레드·핀 문안 정리"
       ],
       "level": 1,
       "xp": 35,
@@ -503,7 +503,7 @@
       "compactions": 0,
       "model": "vooy 1.5.17 (폐쇄형 앱)",
       "account_alias": "개인",
-      "last_active": "2026-12-18T07:25:00+09:00",
+      "last_active": "2026-12-19T07:25:00+09:00",
       "log": [
         "지시 대기",
         "지시 대기",
@@ -543,7 +543,7 @@
       "compactions": 0,
       "model": "키링 1.8.0 (폐쇄형 앱)",
       "account_alias": "개인",
-      "last_active": "2026-12-18T07:25:00+09:00",
+      "last_active": "2026-12-19T07:25:00+09:00",
       "log": [
         "지시 대기",
         "지시 대기",
@@ -932,16 +932,6 @@
       "kind": "업무",
       "note": "생활",
       "area": "life"
-    },
-    {
-      "id": "TD-00aaba",
-      "title": "닥터나우 비대면 진료 후기 — 특정 정보 마스킹 후 임시저장 (발행 대기)",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-18T07:25:00+09:00",
-      "kind": "업무",
-      "note": "블로그",
-      "area": "content"
     }
   ],
   "rules": [
@@ -1030,6 +1020,30 @@
     ],
     "items": [
       {
+        "id": "P-74",
+        "title": "Pi Next Proofstamp — Mainnet 앱·Validation Key",
+        "stage": "review",
+        "status": "moving",
+        "since": "2026-12-19T07:25:00+09:00",
+        "by": "실행 담당"
+      },
+      {
+        "id": "P-73",
+        "title": "하나투어 상위노출 원고료 신청 — 12/19 12:20",
+        "stage": "approve",
+        "status": "moving",
+        "since": "2026-12-19T07:25:00+09:00",
+        "by": "블로그 담당"
+      },
+      {
+        "id": "P-72",
+        "title": "AI 불씨 Track 2 v2 제출 확인 — 12/20 24:00",
+        "stage": "approve",
+        "status": "moving",
+        "since": "2026-12-19T07:25:00+09:00",
+        "by": "웹툰 담당"
+      },
+      {
         "id": "P-71",
         "title": "국제기술사·VI Cat4 첨부 — 12/21 마감",
         "stage": "approve",
@@ -1038,36 +1052,12 @@
         "by": "QA 담당"
       },
       {
-        "id": "P-70",
-        "title": "닥터나우 비대면 진료 후기 — 임시저장 발행",
-        "stage": "approve",
-        "status": "moving",
-        "since": "2026-12-18T07:25:00+09:00",
-        "by": "블로그 담당"
-      },
-      {
-        "id": "P-69",
-        "title": "먹짱이 1화 대문 GIF·네이버 임시저장 확인",
-        "stage": "approve",
-        "status": "moving",
-        "since": "2026-12-18T07:25:00+09:00",
-        "by": "웹툰 담당"
-      },
-      {
         "id": "P-68",
         "title": "H형강 시방서 의견회신 확인",
         "stage": "approve",
         "status": "moving",
         "since": "2026-12-17T07:30:00+09:00",
         "by": "QA 담당"
-      },
-      {
-        "id": "P-67",
-        "title": "키즈카페 영문 seq 177 — 발행 대기",
-        "stage": "approve",
-        "status": "moving",
-        "since": "2026-12-17T07:30:00+09:00",
-        "by": "블로그 담당"
       }
     ]
   },
@@ -1097,6 +1087,14 @@
     ],
     "items": [
       {
+        "id": "D-35",
+        "title": "업무 대시보드 v25 · 사무실 12/19",
+        "stage": "accept",
+        "status": "moving",
+        "since": "2026-12-19T07:25:00+09:00",
+        "by": "레몬"
+      },
+      {
         "id": "D-34",
         "title": "업무 대시보드 v24 · 사무실 12/18",
         "stage": "accept",
@@ -1119,19 +1117,11 @@
         "status": "moving",
         "since": "2026-12-16T07:25:00+09:00",
         "by": "레몬"
-      },
-      {
-        "id": "D-31",
-        "title": "업무 대시보드 v21 · 사무실 12/15",
-        "stage": "accept",
-        "status": "moving",
-        "since": "2026-12-15T07:25:00+09:00",
-        "by": "레몬"
       }
     ]
   },
   "worklog": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "label": "오늘 처리한 업무",
     "note": "업무 종류별로 묶은 오늘 기록 · 업무 대시보드 기록과 같은 내용",
     "groups": [
@@ -1140,82 +1130,28 @@
         "label": "체험단·리뷰·생활",
         "items": [
           {
-            "title": "경기도한의사회 한의약 콘텐츠 제출 — 연말 누적 24건",
+            "title": "제주어 AI 음악 「할망의 치마폭」 — 유튜브 공개 + 접수 (JEJU2026-1949)",
             "status": "done",
             "who": "lemon",
-            "at": "11:40"
+            "at": "16:13"
           },
           {
-            "title": "체험단 51건 응모 · 신규 무과금 설문 19건 현황판 반영",
+            "title": "세종사이버대 유튜버학과 AI 숏폼 — 유튜브 공개 + 메일 접수",
+            "status": "done",
+            "who": "lemon",
+            "at": "11:09"
+          },
+          {
+            "title": "세종사이버대 AI 불씨 Track 1 접수 + Track 2 v2 완성 — 누적 27건",
+            "status": "done",
+            "who": "lemon",
+            "at": "16:46"
+          },
+          {
+            "title": "체험단 — 12/18 발표 10건·이전 4건 미선정 · 신규 6건 응모",
             "status": "done",
             "who": "reviews",
-            "at": "23:37"
-          },
-          {
-            "title": "세시간전 가입 — 하나투어 12월 원고료 프로모션",
-            "status": "done",
-            "who": "blog",
-            "at": "15:36"
-          }
-        ]
-      },
-      {
-        "key": "content",
-        "label": "블로그·콘텐츠·웹소설",
-        "items": [
-          {
-            "title": "하나투어 현지투어 3편 발행 — 나트랑·세부·발리",
-            "status": "done",
-            "who": "blog",
-            "at": "07:13"
-          },
-          {
-            "title": "세시간전 Tally 일반원고 3건 제출",
-            "status": "done",
-            "who": "blog",
-            "at": "07:20"
-          },
-          {
-            "title": "양목장 1274-2 네이버 클립 공개 — 36.17초",
-            "status": "done",
-            "who": "blog",
-            "at": "23:44"
-          },
-          {
-            "title": "뽑시 10화 티스토리 국·영문 /418·/419 · 키즈카페 영문 /420 공개",
-            "status": "done",
-            "who": "webtoon",
-            "at": "21:52"
-          },
-          {
-            "title": "스레드 2건 — 뽑시 10화·양목장 영문",
-            "status": "done",
-            "who": "blog",
-            "at": "23:45"
-          },
-          {
-            "title": "닥터나우 비대면 진료 후기 — 특정 정보 마스킹 후 임시저장",
-            "status": "action",
-            "who": "blog",
-            "at": "00:44"
-          },
-          {
-            "title": "먹짱이 1화 v2 시안 완료 — 뽑시 등장·체형 교정",
-            "status": "done",
-            "who": "webtoon",
-            "at": "23:36"
-          },
-          {
-            "title": "먹짱이 1화 대문 GIF·네이버 임시저장 진행 중",
-            "status": "progress",
-            "who": "webtoon",
-            "at": "07:22"
-          },
-          {
-            "title": "발리 임시저장 모자이크 복구 — 5블록 재교체",
-            "status": "done",
-            "who": "blog",
-            "at": "23:23"
+            "at": "10:29"
           }
         ]
       },
@@ -1224,22 +1160,94 @@
         "label": "개발·앱",
         "items": [
           {
-            "title": "mac_queue v4.2 — 클로바노트 읽기전용·크롬 제어 5종",
-            "status": "done",
+            "title": "Pi Next 「Proofstamp」 — Cloudflare 배포 · mainnet 전환",
+            "status": "progress",
             "who": "runner",
-            "at": "18:07"
+            "at": "13:46"
           },
           {
-            "title": "Toonflow 설치·MCP 자동연결 — 3D 프리비즈 원샷",
+            "title": "세컨 브레인 주간 업데이트 — 1,090건 (+25) · 녹음 144건 복구",
             "status": "done",
-            "who": "runner",
-            "at": "18:00"
+            "who": "pipelines",
+            "at": "17:10"
+          },
+          {
+            "title": "공모전 허브 — 전체 보기 기본 탭 · D-day 정렬 개편",
+            "status": "done",
+            "who": "apps",
+            "at": "07:45"
+          }
+        ]
+      },
+      {
+        "key": "content",
+        "label": "블로그·콘텐츠·웹소설",
+        "items": [
+          {
+            "title": "하나투어 혼땀 캐리어 글 발행 — 상위노출 원고료 신청 예약",
+            "status": "done",
+            "who": "blog",
+            "at": "12:17"
+          },
+          {
+            "title": "먹짱이 1화 — 네이버 12:43 · 티스토리 국·영문 /421·/422 공개",
+            "status": "done",
+            "who": "webtoon",
+            "at": "12:43"
+          },
+          {
+            "title": "닥터나우 비대면 진료 후기 — 제목 SEO 개편 후 20:02 공개",
+            "status": "done",
+            "who": "blog",
+            "at": "20:02"
+          },
+          {
+            "title": "스레드 2건 — 먹짱이 1화 · 나트랑 캐리어 배송",
+            "status": "done",
+            "who": "blog",
+            "at": "13:16"
+          },
+          {
+            "title": "블로그 제목 SEO 원칙 확립 — 임시저장 2건 제목 개편",
+            "status": "done",
+            "who": "blog",
+            "at": "16:40"
+          },
+          {
+            "title": "수입 파이프라인 — 미리캔버스 20컷 제출 · MotionElements 48건 준비",
+            "status": "done",
+            "who": "pipelines",
+            "at": "09:25"
+          },
+          {
+            "title": "애드픽 가입 → 캠페인 16건 조회 후 탈퇴",
+            "status": "done",
+            "who": "pipelines",
+            "at": "16:34"
           }
         ]
       }
     ]
   },
   "meetings": [
+    {
+      "date": "2026-12-19",
+      "place": "1F 검토 테이블",
+      "agenda": "12/18 실적 정산 · 공모전 3건 접수 · Proofstamp 배포 · 먹짱이 1화·캐리어·후기 공개 · 세컨브레인·체험단·수입 파이프라인",
+      "participants": [
+        "lemon",
+        "release",
+        "apps",
+        "qa",
+        "blog",
+        "reviews",
+        "webtoon",
+        "runner",
+        "pipelines"
+      ],
+      "decision": "12/18 하루에 공모전 접수가 세 건(유튜버 숏폼·제주어 AI 음악·AI 불씨 Track 1) 늘어 누적 27건이 됐고, Proofstamp는 Cloudflare 배포와 mainnet 전환까지 마쳤다. 블로그는 먹짱이 1화 3채널, 하나투어 캐리어 글, 제목을 SEO로 고친 비대면 진료 후기까지 다섯 편이 공개됐고 세컨 브레인은 1,090건으로 갱신됐다.",
+      "next": "12:20 하나투어 상위노출 원고료 신청 · AI 불씨 Track 2 제출 확인 · Proofstamp Mainnet 앱"
+    },
     {
       "date": "2026-12-18",
       "place": "1F 검토 테이블",
@@ -1407,47 +1415,42 @@
       ],
       "decision": "12/10에 접수·발행이 끝난 건을 v17에 완료로 올렸다(경찰청 슬로건 · 「같이 앉자」 1080p 접수 · 캠코 「다시, 가게」 · 티스토리 4편 · 뽑시 8화 3채널). 연말 공모전 누적은 9건이 됐고, KDP는 접고 블로그·Gumroad로 집중하기로 했다. 오늘 마감은 강교 도장 시방서 의견조회 1건이며, 12/16 마일리지 사용몰 종료와 12/21 국제기술사·VI 첨부가 다음 관문이다.",
       "next": "시방서 의견 유무 회신 · 무신사 3단 6건 재시도 · 계란 글 발행 확인 · 인스펙터 API 키"
-    },
-    {
-      "date": "2026-12-10",
-      "place": "1F 검토 테이블",
-      "agenda": "12/10 아침 대시보드 갱신 · 12/9 마감분 정산과 남은 결정 3건",
-      "participants": [
-        "lemon",
-        "release",
-        "apps",
-        "qa",
-        "blog",
-        "claude"
-      ],
-      "decision": "12/9 마감이 걸린 공모전 세 건이 모두 마감 전에 끝난 것을 확인해 v16에 완료로 올렸다(국토안전관리원 F260641·충남 숏폼 24714·춘천MBC 발송). 티스토리 8편·부계정 2편 공개와 검색 3곳 등록도 함께 기록했고, 오늘 남은 결정은 어도비 A안 2차 10컷 업로드 여부, 컨벤시아 영문 글 발행(사진 추가 여부), 인스펙터 1차 검토 세 가지로 추렸다.",
-      "next": "어도비 2차 10컷 결정 · 컨벤시아 글 발행 확인 · 인스펙터 라벨 2건 정리"
     }
   ],
   "board": {
-    "date": "2026-12-18",
-    "label": "12/17~12/18 업무 현황",
-    "note": "12/18 07:25 기준 · 도넛 조각이나 범례를 누르면 아래 목록이 걸러집니다",
+    "date": "2026-12-19",
+    "label": "12/18~12/19 업무 현황",
+    "note": "12/19 07:25 기준 · 도넛 조각이나 범례를 누르면 아래 목록이 걸러집니다",
     "items": [
       {
-        "id": "B-542840",
-        "title": "닥터나우 비대면 진료 후기 — 임시저장 발행 대기",
+        "id": "B-f9f257",
+        "title": "AI 불씨 Track 2 v2 제출 확인 — 12/20 24:00 마감",
         "status": "wait",
-        "area": "content",
-        "who": "blog",
-        "at": "00:44",
-        "date": "2026-12-18",
-        "note": "특정 정보 가림 · 2,588자·이미지 9장"
+        "area": "contest",
+        "who": "lemon",
+        "at": "07:25",
+        "date": "2026-12-19",
+        "note": "2분 27.9초 · 실제 화면 녹화 2컷 · 제출 대기"
       },
       {
-        "id": "B-00eaba",
-        "title": "먹짱이 1화 대문 GIF·네이버 임시저장 진행 중",
+        "id": "B-6620d1",
+        "title": "하나투어 상위노출 원고료 신청 — 12/19 12:20 예약",
         "status": "wait",
-        "area": "content",
-        "who": "webtoon",
-        "at": "07:22",
-        "date": "2026-12-18",
-        "note": "맥 러너 작업 확인 대기"
+        "area": "contest",
+        "who": "blog",
+        "at": "07:25",
+        "date": "2026-12-19",
+        "note": "5만원 · PC 통합검색 캡처 · 상품 MAV4030"
+      },
+      {
+        "id": "B-2754bc",
+        "title": "Pi Next Proofstamp — Mainnet 앱·Validation Key 대기",
+        "status": "wait",
+        "area": "contest",
+        "who": "runner",
+        "at": "07:25",
+        "date": "2026-12-19",
+        "note": "배포·mainnet 전환 완료 · 마감 1/6 16:59"
       },
       {
         "id": "B-ed94d1",
@@ -1456,7 +1459,7 @@
         "area": "content",
         "who": "blog",
         "at": "07:25",
-        "date": "2026-12-18",
+        "date": "2026-12-19",
         "note": "탭 4개 · 캡차"
       },
       {
@@ -1466,7 +1469,7 @@
         "area": "content",
         "who": "lemon",
         "at": "07:25",
-        "date": "2026-12-18",
+        "date": "2026-12-19",
         "note": "2주 런칭가 미적용 · 제목 발견성 낮음"
       },
       {
@@ -1476,7 +1479,7 @@
         "area": "content",
         "who": "novel",
         "at": "07:25",
-        "date": "2026-12-18",
+        "date": "2026-12-19",
         "note": "정하면 연재 준비 끝"
       },
       {
@@ -1486,7 +1489,7 @@
         "area": "quality",
         "who": "qa",
         "at": "07:25",
-        "date": "2026-12-18",
+        "date": "2026-12-19",
         "note": "요건 증빙 확인"
       },
       {
@@ -1496,7 +1499,7 @@
         "area": "quality",
         "who": "qa",
         "at": "07:25",
-        "date": "2026-12-18",
+        "date": "2026-12-19",
         "note": "제출 여부 확인 필요"
       },
       {
@@ -1506,7 +1509,7 @@
         "area": "quality",
         "who": "qa",
         "at": "07:25",
-        "date": "2026-12-18",
+        "date": "2026-12-19",
         "note": "회신 기록 확인만 남음"
       },
       {
@@ -1516,7 +1519,7 @@
         "area": "quality",
         "who": "qa",
         "at": "07:25",
-        "date": "2026-12-18",
+        "date": "2026-12-19",
         "note": "곳별 문안 대기"
       },
       {
@@ -1526,7 +1529,7 @@
         "area": "life",
         "who": "lemon",
         "at": "07:25",
-        "date": "2026-12-18",
+        "date": "2026-12-19",
         "note": "서류 사진 받으면 정리"
       },
       {
@@ -1536,7 +1539,7 @@
         "area": "life",
         "who": "lemon",
         "at": "07:25",
-        "date": "2026-12-18",
+        "date": "2026-12-19",
         "note": "폰에서 3~5분"
       },
       {
@@ -1546,18 +1549,28 @@
         "area": "life",
         "who": "reviews",
         "at": "07:25",
-        "date": "2026-12-18",
-        "note": "D-9"
+        "date": "2026-12-19",
+        "note": "D-8"
       },
       {
-        "id": "B-0de061",
-        "title": "세종사이버대 유튜버학과 AI 숏폼 — 12/21 마감",
+        "id": "B-ba1558",
+        "title": "신규 체험단 6건 발표 — 12/28~29",
         "status": "wait",
-        "area": "contest",
-        "who": "lemon",
-        "at": "07:25",
-        "date": "2026-12-18",
-        "note": "신규 1건 편입 · 총 90만"
+        "area": "life",
+        "who": "reviews",
+        "at": "10:29",
+        "date": "2026-12-19",
+        "note": "블로그 단독·0원·15:1 이하"
+      },
+      {
+        "id": "B-acc6a8",
+        "title": "미리캔버스 20컷 심사 대기 — 12/28 전후",
+        "status": "wait",
+        "area": "content",
+        "who": "pipelines",
+        "at": "09:25",
+        "date": "2026-12-19",
+        "note": "생성형 AI 체크 · 심사 대기 20"
       },
       {
         "id": "B-82a1c5",
@@ -1566,7 +1579,7 @@
         "area": "life",
         "who": "reviews",
         "at": "07:25",
-        "date": "2026-12-18",
+        "date": "2026-12-19",
         "note": "사진 15장·1,000자·영상 · 12/27"
       },
       {
@@ -1576,7 +1589,7 @@
         "area": "life",
         "who": "reviews",
         "at": "07:25",
-        "date": "2026-12-18",
+        "date": "2026-12-19",
         "note": "발표 확인 중"
       },
       {
@@ -1586,177 +1599,187 @@
         "area": "content",
         "who": "lemon",
         "at": "07:25",
-        "date": "2026-12-18",
+        "date": "2026-12-19",
         "note": "OGQ 승인 메일 없음"
       },
       {
-        "id": "B-fa6842",
+        "id": "B-0ecbbf",
+        "title": "MotionElements 기고자 승인 대기 · 메일 감시",
+        "status": "progress",
+        "area": "content",
+        "who": "pipelines",
+        "at": "07:25",
+        "date": "2026-12-19",
+        "note": "48건 준비 · 1시간 간격 감시"
+      },
+      {
+        "id": "B-967eec",
         "title": "mac_queue v4.2 — 클로바노트·크롬 제어 유지",
         "status": "progress",
         "area": "quality",
         "who": "runner",
-        "at": "18:07",
-        "date": "2026-12-18",
-        "note": "크롬 탭 9개 · 위험 버튼 2중 차단"
+        "at": "07:25",
+        "date": "2026-12-19",
+        "note": "크롬 탭 8개 · 위험 버튼 2중 차단"
       },
       {
-        "id": "B-763c86",
+        "id": "B-5662a6",
         "title": "Toonflow — 배경 소품 자동 채움 테스트 가능",
         "status": "progress",
         "area": "quality",
         "who": "runner",
-        "at": "18:00",
-        "date": "2026-12-18",
+        "at": "07:25",
+        "date": "2026-12-19",
         "note": "무료 Gemini 키 연결"
       },
       {
-        "id": "B-51c7eb",
-        "title": "하나투어 상위노출 — 새 글 1편으로 도전 가능",
+        "id": "B-d35b62",
+        "title": "AI 불씨 Track 2 — v2 영상·접수 답변 갱신 완료",
         "status": "progress",
-        "area": "content",
-        "who": "blog",
-        "at": "07:25",
-        "date": "2026-12-18",
-        "note": "상위노출 탭 16개 상품 · 1/3 마감"
+        "area": "contest",
+        "who": "lemon",
+        "at": "17:25",
+        "date": "2026-12-19",
+        "note": "agy 5차 통과 · 사용자 제출 컨펌 대기"
       },
       {
-        "id": "B-c7b519",
-        "title": "경기도한의사회 한의약 콘텐츠 제출 — 누적 24건",
+        "id": "B-9ad463",
+        "title": "제주어 AI 음악 「할망의 치마폭」 — 유튜브 공개 + 접수",
         "status": "done",
         "area": "contest",
         "who": "lemon",
-        "at": "11:40",
-        "date": "2026-12-18",
-        "note": "구글폼 11:40 · 메일 11:46"
+        "at": "16:13",
+        "date": "2026-12-19",
+        "note": "JEJU2026-1949 · 누적 26건"
       },
       {
-        "id": "B-3bdc7e",
-        "title": "하나투어 현지투어 3편 발행 — 나트랑·세부·발리",
+        "id": "B-2e1072",
+        "title": "세종사이버대 유튜버학과 AI 숏폼 — 유튜브 공개 + 메일 접수",
+        "status": "done",
+        "area": "contest",
+        "who": "lemon",
+        "at": "11:09",
+        "date": "2026-12-19",
+        "note": "누적 25건 · 35.63초"
+      },
+      {
+        "id": "B-cb7aaa",
+        "title": "세종사이버대 AI 불씨 Track 1 「다섯 시의 불씨」 접수",
+        "status": "done",
+        "area": "contest",
+        "who": "lemon",
+        "at": "16:46",
+        "date": "2026-12-19",
+        "note": "누적 27건 · 2분 45초"
+      },
+      {
+        "id": "B-a8eba1",
+        "title": "Pi Next 「Proofstamp」 — Cloudflare 배포 · mainnet 전환",
+        "status": "done",
+        "area": "quality",
+        "who": "runner",
+        "at": "13:46",
+        "date": "2026-12-19",
+        "note": "테스트 49/49 · D1 생성 · 배포 완료"
+      },
+      {
+        "id": "B-73c6db",
+        "title": "하나투어 혼땀 캐리어 글 발행 — 12:17",
         "status": "done",
         "area": "content",
         "who": "blog",
-        "at": "07:13",
-        "date": "2026-12-18",
-        "note": "제휴링크 1개 · 5블록 모자이크"
+        "at": "12:17",
+        "date": "2026-12-19",
+        "note": "MAV4030 · 제휴링크 1개 · 모자이크 확인"
       },
       {
-        "id": "B-d74c7a",
-        "title": "세시간전 Tally 일반원고 3건 제출",
-        "status": "done",
-        "area": "content",
-        "who": "blog",
-        "at": "07:20",
-        "date": "2026-12-18",
-        "note": "AID 170053 · 3만원 확정"
-      },
-      {
-        "id": "B-93fd39",
-        "title": "양목장 1274-2 네이버 클립 공개 — 36.17초",
-        "status": "done",
-        "area": "content",
-        "who": "blog",
-        "at": "23:44",
-        "date": "2026-12-18",
-        "note": "채널 9번째 · 콘텐츠 링크 연결"
-      },
-      {
-        "id": "B-64c6fa",
-        "title": "뽑시 10화 티스토리 국·영문 /418·/419 공개",
+        "id": "B-5289f8",
+        "title": "먹짱이 1화 — 네이버 12:43 · 티스토리 국·영문 /421·/422",
         "status": "done",
         "area": "content",
         "who": "webtoon",
-        "at": "21:51",
-        "date": "2026-12-18",
-        "note": "RSS 공개 확인"
+        "at": "12:43",
+        "date": "2026-12-19",
+        "note": "국문 15:44 · 영문 20:02"
       },
       {
-        "id": "B-1709f1",
-        "title": "키즈카페 영문 티스토리 /420 공개",
+        "id": "B-d28015",
+        "title": "닥터나우 비대면 진료 후기 — 제목 SEO 개편 후 공개",
         "status": "done",
         "area": "content",
         "who": "blog",
-        "at": "21:52",
-        "date": "2026-12-18",
-        "note": "seq 177 → 공개"
+        "at": "20:02",
+        "date": "2026-12-19",
+        "note": "특정 정보 마스킹 유지"
       },
       {
-        "id": "B-39de2d",
-        "title": "스레드 2건 — 뽑시 10화·양목장 영문",
+        "id": "B-2602fa",
+        "title": "스레드 2건 — 먹짱이 1화 · 나트랑 캐리어 배송",
         "status": "done",
         "area": "content",
         "who": "blog",
-        "at": "23:45",
-        "date": "2026-12-18",
-        "note": "국문·영문 각 1건"
+        "at": "13:16",
+        "date": "2026-12-19",
+        "note": "13:08 · 13:16"
       },
       {
-        "id": "B-6e2ebe",
-        "title": "먹짱이 1화 v2 시안 — 뽑시 등장·체형 교정",
+        "id": "B-31cad4",
+        "title": "블로그 제목 SEO 원칙 확립 — 임시저장 2건 제목 개편",
         "status": "done",
         "area": "content",
-        "who": "webtoon",
-        "at": "23:36",
-        "date": "2026-12-18",
-        "note": "4컷 1080² · 요약 1장"
+        "who": "blog",
+        "at": "16:40",
+        "date": "2026-12-19",
+        "note": "티스토리 영문·네이버 후기"
       },
       {
-        "id": "B-2e725f",
-        "title": "체험단 51건 응모 · 설문 19건 현황판 반영",
+        "id": "B-3f3b3e",
+        "title": "세컨 브레인 주간 업데이트 — 1,090건 · 녹음 144건 복구",
+        "status": "done",
+        "area": "quality",
+        "who": "pipelines",
+        "at": "17:10",
+        "date": "2026-12-19",
+        "note": "+25건 · 6.23MB"
+      },
+      {
+        "id": "B-8ee16f",
+        "title": "체험단 14건 미선정 반영 · 신규 6건 응모",
         "status": "done",
         "area": "life",
         "who": "reviews",
-        "at": "23:37",
-        "date": "2026-12-18",
-        "note": "카톡 30+무신사 21 · 링크·D-day"
+        "at": "10:29",
+        "date": "2026-12-19",
+        "note": "레뷰 제외 확정"
       },
       {
-        "id": "B-c8a60c",
-        "title": "세시간전 가입 — 하나투어 원고료 프로모션",
-        "status": "done",
-        "area": "life",
-        "who": "blog",
-        "at": "15:36",
-        "date": "2026-12-18",
-        "note": "AID 170053 · 두 트랙"
-      },
-      {
-        "id": "B-639206",
-        "title": "mac_queue v4.2 — 클로바노트·크롬 제어 5종",
-        "status": "done",
-        "area": "quality",
-        "who": "runner",
-        "at": "18:07",
-        "date": "2026-12-18",
-        "note": "v2 병합 · Bearer 마스킹 · 드라이브 업로드"
-      },
-      {
-        "id": "B-5a3b3e",
-        "title": "Toonflow 설치·MCP 자동연결 — 3D 프리비즈",
-        "status": "done",
-        "area": "quality",
-        "who": "runner",
-        "at": "18:00",
-        "date": "2026-12-18",
-        "note": "v2.0.12 · 6컷 4방뷰 22초"
-      },
-      {
-        "id": "B-c51d1a",
-        "title": "하나투어 발리 초안 모자이크 복구",
+        "id": "B-46cf6b",
+        "title": "수입 파이프라인 — 미리캔버스 20컷 제출 · MotionElements 48건",
         "status": "done",
         "area": "content",
-        "who": "blog",
-        "at": "23:23",
-        "date": "2026-12-18",
-        "note": "앱 캐시 덮어쓰기 → 5블록 재교체"
+        "who": "pipelines",
+        "at": "09:25",
+        "date": "2026-12-19",
+        "note": "애드픽 가입→탈퇴"
       },
       {
-        "id": "B-722968",
-        "title": "업무 대시보드 v24 · 사무실 12/18 · 블로그 data.json",
+        "id": "B-012904",
+        "title": "공모전 허브 — 전체 보기 기본 탭 · D-day 정렬 개편",
+        "status": "done",
+        "area": "quality",
+        "who": "apps",
+        "at": "07:45",
+        "date": "2026-12-19",
+        "note": "D-day ↑/↓ · 분야별"
+      },
+      {
+        "id": "B-6901c1",
+        "title": "업무 대시보드 v25 · 사무실 12/19 · 블로그 data.json",
         "status": "done",
         "area": "quality",
         "who": "release",
         "at": "07:25",
-        "date": "2026-12-18",
+        "date": "2026-12-19",
         "note": "3종 라이브 확인"
       }
     ],
@@ -1794,44 +1817,44 @@
     ]
   },
   "tech": {
-    "label": "12/17~12/18 기준 · 표준·코드 리뷰 · 교차검증 · 배포 기록",
-    "checked_at": "12/18 07:25",
+    "label": "12/18~12/19 기준 · 표준·코드 리뷰 · 교차검증 · 배포 기록",
+    "checked_at": "12/19 07:25",
     "quality": [
       {
-        "id": "Q-f6d196",
-        "title": "mac_queue v4.2 — Bearer 마스킹 결함 보완·위험 버튼 2중 차단",
+        "id": "Q-cd5986",
+        "title": "Proofstamp — 테스트 49/49 · Cloudflare 배포 · mainnet 전환",
         "status": "done",
         "who": "runner",
-        "at": "12/17 18:07",
-        "note": "v2 병합 · clova_open_note · 9222/9223 크롬 제어 5종 · 크롬 탭 9개",
+        "at": "12/18 15:43",
+        "note": "D1 proofstamp · /api/config mainnet · NodeDoc SoloHost 기각 · Mainnet 앱·Validation Key 대기",
         "tags": [
-          "mac_queue",
-          "보안",
-          "v4.2"
+          "Proofstamp",
+          "Cloudflare",
+          "Pi"
         ],
         "group": "코드 리뷰"
       },
       {
-        "id": "Q-59f80b",
-        "title": "Toonflow MCP 연동 — 6컷 4방뷰·프리비즈 22초",
+        "id": "Q-402980",
+        "title": "AI 불씨 Track 2 v2 — 실제 작동 화면 녹화 2컷 · 교차검수 5차 통과",
         "status": "done",
-        "who": "runner",
-        "at": "12/17 18:00",
-        "note": "v2.0.12 · MCP 10588 자동 연결 · 무료 Gemini 키(toonflow-free) 연결",
+        "who": "gemini",
+        "at": "12/18 17:25",
+        "note": "2분 27.9초 · 공모전 허브 정렬 녹화 + Gemini 웹 검수 녹화 · 가명 처리",
         "tags": [
-          "Toonflow",
-          "MCP",
-          "프리비즈"
+          "AI 불씨",
+          "Track2",
+          "agy"
         ],
         "group": "교차검증"
       },
       {
-        "id": "Q-2ad593",
-        "title": "하나투어 3편 발행 조건 검증 — 전부 통과",
+        "id": "Q-1ef4b5",
+        "title": "하나투어 캐리어 글 조건 검증 — 전부 통과",
         "status": "done",
         "who": "qa",
-        "at": "12/18 07:20",
-        "note": "공정위 첫 줄 · 필수 키워드 1회 · 제휴링크 1개 · 외부 도메인 3ha.in뿐",
+        "at": "12/18 12:21",
+        "note": "필수 키워드 4회 · 제휴링크 1개 · 모자이크 5곳 · 타 제휴 0건",
         "tags": [
           "하나투어",
           "검증",
@@ -1840,38 +1863,39 @@
         "group": "기술문서"
       },
       {
-        "id": "Q-a81cd0",
-        "title": "발리 사진 마스킹 재검증 — CDN 5장 5블록 모자이크",
+        "id": "Q-6086d3",
+        "title": "블로그 제목 SEO 개편 — 교차검수 후 2건 적용",
         "status": "done",
-        "who": "qa",
-        "at": "12/17 23:23",
-        "note": "앱 캐시 덮어쓰기 복구 후 5장 내려받아 확인 · 나트랑·세부 발행본도 재확인",
+        "who": "gemini",
+        "at": "12/18 16:40",
+        "note": "티스토리 영문 seq 182 · 네이버 후기 제목 · 본문 지문 동일 확인",
         "tags": [
-          "모자이크",
-          "검증",
-          "발리"
+          "SEO",
+          "제목",
+          "agy"
         ],
         "group": "교차검증"
       },
       {
-        "id": "Q-8c1062",
-        "title": "업무 대시보드 v24 — 273건·액션 37·history 22블록",
+        "id": "Q-034c48",
+        "title": "세컨 브레인 주간 업데이트 — 1,090건 · 빠진 녹음 144건 복구",
         "status": "done",
-        "who": "release",
-        "at": "12/18 07:25",
-        "note": "개인정보 패턴 0건 · 공모전 허브 신규 1건 편입",
+        "who": "pipelines",
+        "at": "12/18 17:10",
+        "note": "드라이브 덮어쓰기 md5 일치 · Hemory 144 · 클로바노트 252 · Keep 86 · 명함 4",
         "tags": [
-          "대시보드",
-          "v24"
+          "세컨브레인",
+          "번들",
+          "복구"
         ],
-        "group": "코드 리뷰"
+        "group": "기술문서"
       },
       {
         "id": "Q-12a6a4",
         "title": "국제기술사·VI Cat4 요건 증빙 확인 — 12/21 마감",
         "status": "progress",
         "who": "qa",
-        "at": "12/18 07:25",
+        "at": "12/19 07:25",
         "note": "국제기술사 접수와 VI Category 4 첨부가 같은 날 마감",
         "tags": [
           "자격",
@@ -1883,12 +1907,12 @@
     ],
     "dev": [
       {
-        "id": "D-328600",
-        "title": "업무 대시보드 v24 — 12/18 아침 기록",
+        "id": "D-293172",
+        "title": "업무 대시보드 v25 — 12/19 아침 기록",
         "status": "done",
         "who": "release",
-        "at": "12/18 07:25",
-        "note": "273건 · 액션 37 · history 22블록",
+        "at": "12/19 07:25",
+        "note": "284건 · 액션 36 · history 23블록",
         "tags": [
           "대시보드",
           "tasks.json"
@@ -1897,42 +1921,42 @@
         "pct": 100
       },
       {
-        "id": "D-1738da",
-        "title": "mac_queue v4.2 — 클로바노트 읽기전용·크롬 제어 5종",
+        "id": "D-5d25c1",
+        "title": "Proofstamp — Cloudflare Worker 배포",
         "status": "done",
         "who": "runner",
-        "at": "12/17 18:07",
-        "note": "9223 클로바노트 · 9222/9223 읽기·클릭·입력 · 드라이브 업로드",
+        "at": "12/18 13:46",
+        "note": "proofstamp.proofstamp.workers.dev · D1 · /privacy /terms 200",
         "tags": [
-          "mac_queue",
-          "v4.2",
-          "크롬"
+          "Proofstamp",
+          "Cloudflare",
+          "Pi"
         ],
-        "kind": "자동화",
+        "kind": "웹앱",
         "pct": 100
       },
       {
-        "id": "D-f8f1f1",
-        "title": "Toonflow 설치·MCP 자동연결 — 3D 프리비즈 원샷",
+        "id": "D-03c8a7",
+        "title": "Proofstamp — PI_API_KEY 등록 · mainnet 전환",
         "status": "done",
         "who": "runner",
-        "at": "12/17 18:00",
-        "note": "6컷 4방뷰 22초 · 무료 Gemini 키 연결",
+        "at": "12/18 15:43",
+        "note": "/api/config network mainnet · api.minepi.com 키 수락 확인",
         "tags": [
-          "Toonflow",
-          "MCP",
-          "프리비즈"
+          "Proofstamp",
+          "mainnet",
+          "시크릿"
         ],
-        "kind": "자동화",
+        "kind": "웹앱",
         "pct": 100
       },
       {
-        "id": "D-5c53c7",
-        "title": "공모전 허브 — 12/18 갱신 · 신규 1건 편입",
+        "id": "D-6d426a",
+        "title": "공모전 허브 — 전체 보기 기본 탭 · D-day 정렬 개편",
         "status": "done",
-        "who": "release",
-        "at": "12/18 07:25",
-        "note": "세종사이버대 유튜버학과 AI 숏폼(12/21) · 만료 정리",
+        "who": "apps",
+        "at": "12/18 07:45",
+        "note": "D-day ↑/↓ · 분야별 · 12/19 기준 활성 31건",
         "tags": [
           "공모전",
           "미니앱"
@@ -1945,8 +1969,8 @@
         "title": "블로그 data.json — RSS 3곳 실측 반영",
         "status": "done",
         "who": "release",
-        "at": "12/18 07:25",
-        "note": "부계정 57 · 본계정 78 · 티스토리 최근 7일 21편",
+        "at": "12/19 07:25",
+        "note": "부계정 60 · 본계정 78 · 티스토리 최근 7일 12편",
         "tags": [
           "블로그",
           "data.json"
@@ -1957,74 +1981,88 @@
     ],
     "log": [
       {
-        "at": "12/18 07:25",
+        "at": "12/19 07:25",
         "kind": "배포",
-        "title": "업무 대시보드 v24 · 사무실 12/18 상태",
+        "title": "업무 대시보드 v25 · 사무실 12/19 상태",
         "who": "release",
-        "note": "273건 · 액션 37"
+        "note": "284건 · 액션 36"
       },
       {
-        "at": "12/18 07:20",
-        "kind": "결과",
-        "title": "하나투어 Tally 일반원고 3건 제출",
-        "who": "blog",
-        "note": "3만원 확정"
-      },
-      {
-        "at": "12/18 07:13",
+        "at": "12/18 20:02",
         "kind": "발행",
-        "title": "발리 우붓 투어 글 공개",
+        "title": "먹짱이 1화 영문 티스토리 /422 · 닥터나우 후기 공개",
         "who": "blog",
-        "note": "하나투어 현지투어 3편 완료"
+        "note": "제목 SEO 개편본"
       },
       {
-        "at": "12/17 23:44",
-        "kind": "발행",
-        "title": "양목장 1274-2 네이버 클립 공개",
-        "who": "blog",
-        "note": "36.17초 · 채널 9번째"
-      },
-      {
-        "at": "12/17 23:36",
+        "at": "12/18 17:25",
         "kind": "제작",
-        "title": "먹짱이 1화 v2 시안 완료",
+        "title": "AI 불씨 Track 2 v2 완성 — 실제 화면 녹화 2컷",
         "who": "webtoon",
-        "note": "뽑시 등장 · 체형 교정"
+        "note": "2분 27.9초 · agy 5차 통과"
       },
       {
-        "at": "12/17 23:23",
+        "at": "12/18 17:10",
         "kind": "정리",
-        "title": "발리 초안 모자이크 5블록 재교체",
-        "who": "blog",
-        "note": "앱 캐시 덮어쓰기 복구"
+        "title": "세컨 브레인 주간 업데이트 1,090건",
+        "who": "pipelines",
+        "note": "녹음 144건 복구"
       },
       {
-        "at": "12/17 21:51",
-        "kind": "발행",
-        "title": "뽑시 10화 티스토리 국·영문 공개",
-        "who": "webtoon",
-        "note": "/418 · /419 · 키즈카페 /420"
-      },
-      {
-        "at": "12/17 18:07",
-        "kind": "배포",
-        "title": "mac_queue v4.2 — 클로바노트·크롬 제어",
-        "who": "runner",
-        "note": "v2 병합 · Bearer 마스킹 보완"
-      },
-      {
-        "at": "12/17 15:36",
-        "kind": "가입",
-        "title": "세시간전 가입 · 하나투어 원고료 프로모션",
-        "who": "blog",
-        "note": "AID 170053"
-      },
-      {
-        "at": "12/17 11:40",
-        "kind": "결과",
-        "title": "경기도한의사회 한의약 콘텐츠 제출",
+        "at": "12/18 16:46",
+        "kind": "접수",
+        "title": "세종사이버대 AI 불씨 Track 1 접수",
         "who": "lemon",
-        "note": "구글폼 11:40 · 메일 11:46 · 누적 24건"
+        "note": "누적 27건"
+      },
+      {
+        "at": "12/18 16:13",
+        "kind": "접수",
+        "title": "제주어 AI 음악 「할망의 치마폭」 접수",
+        "who": "lemon",
+        "note": "JEJU2026-1949 · 누적 26건"
+      },
+      {
+        "at": "12/18 15:44",
+        "kind": "발행",
+        "title": "먹짱이 1화 티스토리 국문 /421 공개",
+        "who": "webtoon",
+        "note": "네이버 12:43"
+      },
+      {
+        "at": "12/18 15:43",
+        "kind": "배포",
+        "title": "Proofstamp PI_API_KEY 등록 · mainnet 전환",
+        "who": "runner",
+        "note": "/api/config mainnet"
+      },
+      {
+        "at": "12/18 13:46",
+        "kind": "배포",
+        "title": "Proofstamp Cloudflare Worker 배포",
+        "who": "runner",
+        "note": "테스트 49/49 · D1 생성"
+      },
+      {
+        "at": "12/18 12:17",
+        "kind": "발행",
+        "title": "하나투어 혼땀 캐리어 글 공개",
+        "who": "blog",
+        "note": "상품 MAV4030 · 상위노출 원고료 예약"
+      },
+      {
+        "at": "12/18 11:09",
+        "kind": "접수",
+        "title": "세종사이버대 유튜버학과 AI 숏폼 메일 제출",
+        "who": "lemon",
+        "note": "누적 25건 · 09:52 공개"
+      },
+      {
+        "at": "12/18 09:25",
+        "kind": "제출",
+        "title": "미리캔버스 사무실 유머 20컷 제출",
+        "who": "pipelines",
+        "note": "심사 대기 20"
       }
     ],
     "checks": [
@@ -2045,7 +2083,7 @@
       },
       {
         "label": "결재함 정합",
-        "value": "액션 37 = 결재 37",
+        "value": "액션 36 = 결재 36",
         "ok": true
       },
       {
@@ -2055,7 +2093,17 @@
       },
       {
         "label": "공모전 허브",
-        "value": "신규 1건 · 만료 정리",
+        "value": "신규 1건 · 만료 0건",
+        "ok": true
+      },
+      {
+        "label": "Proofstamp 테스트",
+        "value": "49/49 통과",
+        "ok": true
+      },
+      {
+        "label": "세컨 브레인 번들",
+        "value": "1,090건",
         "ok": true
       }
     ]
