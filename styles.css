@@ -1619,3 +1619,11 @@ body.wb-hasbar .toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 .ap-actions{flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
 .ap-actions .mini{white-space:nowrap;flex:none;max-width:100%}
 .ap-actions .mini[data-copy]{font-variant-numeric:tabular-nums;letter-spacing:0}
+
+/* ---------- v4.4 · ?demo=1 전시용 데모 배너 ---------- */
+.demo-banner{display:flex;align-items:center;gap:10px;margin:-4px 0 14px;padding:10px 14px;border-radius:12px;
+  background:#EEF6EC;border:1px solid #C9E0C1;color:#2E5B2A;font-size:12.5px;line-height:1.5}
+.demo-banner b{flex:none;font-weight:800;font-size:10.5px;letter-spacing:.08em;background:#3E7D4E;color:#fff;
+  padding:2px 8px;border-radius:999px}
+.demo-banner span b{display:inline;font-size:inherit;letter-spacing:0;background:none;color:inherit;padding:0;border-radius:0;font-weight:750}
+.demo-tag{background:#3E7D4E;border-color:#3E7D4E;color:#fff}

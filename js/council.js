@@ -12,6 +12,8 @@ const REPO_B = 'tessios/pickle-mac-control';
 const API = 'https://api.github.com';
 const PAT_KEY = 'agent_office_council_pat_v1';
 const RUN_KEY = 'agent_office_council_run_v1';
+/* v4.4 — ?demo=1 전시용 데모: 토큰을 읽지 않고 소집을 안내만 한다 */
+const DEMO = new URLSearchParams(location.search).get('demo') === '1';
 const MAX_TOPIC = 80;
 const MAX_BODY = 8000;
 const XP_PER_COUNCIL = 40;
@@ -27,6 +29,7 @@ const S = { open: false, token: '', run: null, timer: null, poll: null, polling:
 
 /* ---------------------------------------------------------------- 토큰 */
 function loadPat() {
+  if (DEMO) { S.token = ''; return; }
   try {
     const hashMatch = location.hash.match(/[#&]token=([^&]+)/);
     if (hashMatch) {
@@ -122,6 +125,7 @@ function setFormError(msg) {
 }
 
 function openCouncil() {
+  if (DEMO) { window.__officeToast?.('데모 화면입니다 — 기술 토의 소집은 샘플에서 지원하지 않습니다'); return; }
   const wrap = $('#cxWrap');
   if (!wrap) return;
   S.opener = document.activeElement;
@@ -180,6 +184,7 @@ function needPat() {
 }
 
 async function startCouncil() {
+  if (DEMO) { setFormError('데모 화면입니다 — 기술 토의 소집은 전시용 데모에서 동작하지 않습니다.'); return; }
   if (S.polling) return;
   if (S.run && !['done', 'error'].includes(S.run.phase)) return;   // 이미 진행 중이면 무시
   setFormError('');

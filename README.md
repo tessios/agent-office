@@ -8,6 +8,15 @@ AI 에이전트 19명이 **실제로 걸어 다니는 2층 3D 사무실**입니�
 - 저장소: `tessios/agent-office` (공개)
 - 공개 저장소이므로 **개인정보·실명·연락처·주소·계좌·사내 기밀은 넣지 않습니다.**
 
+## ?demo=1 — 전시용 데모 모드 (v4.4)
+
+`https://tessios.github.io/agent-office/?demo=1` 로 열면 실제 상태 파일(`office-status.json`) 대신 **가상 샘플 `demo-status.json`** 을 읽습니다. 선봄 AI 박람회 부스와 SNS 홍보 링크가 이 주소를 씁니다.
+
+- 같은 UI·같은 19명 캐릭터 그대로, 내용만 **일반 AI 팀 샘플**(랜딩페이지 UI 시안 검토 · 주간 뉴스레터 초안 교정 · API 응답 속도 테스트 등)로 바뀝니다.
+- 상단에 `DEMO` 배지·배너가 뜨고, **확인 · 지시하기 · 수정 요청 · 기술 토의 소집 · 대기열 전송**은 저장되지 않고 데모 안내만 띄웁니다(GitHub 요청 0건).
+- 파라미터가 없는 기본 주소는 예전 그대로 `office-status.json` 을 읽습니다 — 마스터의 실제 오피스·아침 브리핑 push 경로는 바뀌지 않습니다.
+- 샘플 데이터 갱신: `python3 work/agent_office/build_demo_1219.py agent-office/demo-status.json`
+
 ## ?scene=25 — 2.5D 하이브리드(1F 10자리 · 19명) 시험판
 
 `https://tessios.github.io/agent-office/?scene=25` 로 열면 **일러스트 배경 + 3D 동물 캐릭터** 판이 뜹니다. 쿼리가 없는 기본 주소는 v3.9 그대로입니다(같은 `office-status.json`).

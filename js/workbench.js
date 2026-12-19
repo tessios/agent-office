@@ -20,6 +20,8 @@ const VERSION = 'v4.0';
 const MAX_TEXT = 1000;
 const MAX_ITEMS = 60;
 const SENT_KEEP_MS = 4 * 86400000;
+/* v4.4 — ?demo=1 전시용 데모: 대기열·전송을 쓰지 않고 안내만 띄운다 */
+const DEMO = new URLSearchParams(location.search).get('demo') === '1';
 
 const KIND_LABEL = { done: '완료', note: '지시', task: '추가' };
 const TYPE_LABEL = { approval: '결재', board: '게시판', tech: '기술실', division: '본부', pipeline: '결재선', worklog: '업무' };
@@ -27,6 +29,7 @@ const TYPE_LABEL = { approval: '결재', board: '게시판', tech: '기술실', 
 /* ---------------------------------------------------------------- 저장 */
 function emptyQ() { return { items: [], sent: [], lastSent: null }; }
 function loadQ() {
+  if (DEMO) return emptyQ();
   try {
     const v = JSON.parse(localStorage.getItem(QKEY) || 'null');
     if (!v || !Array.isArray(v.items)) return emptyQ();
@@ -35,7 +38,7 @@ function loadQ() {
   } catch (e) { return emptyQ(); }
 }
 const Q = loadQ();
-function saveQ() { try { localStorage.setItem(QKEY, JSON.stringify(Q)); } catch (e) {} }
+function saveQ() { if (DEMO) return; try { localStorage.setItem(QKEY, JSON.stringify(Q)); } catch (e) {} }
 const uid = () => 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 function pat() { try { return localStorage.getItem(PAT_KEY) || ''; } catch (e) { return ''; } }
 
@@ -69,6 +72,7 @@ function ago(iso) {
 
 /* ---------------------------------------------------------------- 대기열 조작 */
 function enqueue(rec) {
+  if (DEMO) { notify('데모 화면입니다 — 완료·지시는 샘플이라 저장·전송되지 않습니다'); return null; }
   if (Q.items.length >= MAX_ITEMS) {
     notify(`대기열이 ${MAX_ITEMS}건입니다. 한 번에 반영으로 먼저 보내 주세요.`);
     return null;
@@ -275,6 +279,7 @@ function ensureSheet() {
 
 function openTarget(t) {
   if (!t) { notify('항목 정보를 찾지 못했습니다'); return; }
+  if (DEMO) { notify('데모 화면입니다 — 항목 조치는 샘플이라 저장·전송되지 않습니다'); return; }
   ensureSheet();
   wbTarget = t; wbMode = null; wbOpener = document.activeElement;
   const wrap = $wb('#wbWrap');
@@ -464,6 +469,7 @@ function ensurePanel() {
   }, true);
 }
 function openPanel() {
+  if (DEMO) { notify('데모 화면입니다 — 대기열은 샘플에서 비활성화되어 있습니다'); return; }
   ensurePanel();
   panelOpen = true;
   const wrap = $wb('#wbPanelWrap');
@@ -625,6 +631,7 @@ async function postIssue(title, body) {
 
 let sending = false;
 async function sendBatch() {
+  if (DEMO) { wbMsg('데모 화면입니다 — 대기열은 전송되지 않습니다.', 'err'); return; }
   if (sending) return;
   if (!Q.items.length) { wbMsg('대기열이 비어 있습니다.', 'err'); return; }
   if (!pat()) {

@@ -1,0 +1,1891 @@
+{
+ "meta": {
+  "app": "에이전트 사무실",
+  "version": "v4.3",
+  "floor": "TESSIOS 반투명 2층 건물",
+  "updated_at": "2026-12-19T17:20:00+09:00",
+  "stale_after_min": 45,
+  "owner": "데모 팀",
+  "note": "전시용 샘플 데이터(demo-status.json)입니다. 실존 인물·업무와 무관하며, 확인·지시 입력은 저장·전송되지 않습니다.",
+  "demo": true,
+  "hub": {
+   "tasks_open": 12,
+   "notes_indexed": 188
+  },
+  "floors": [
+   {
+    "id": "1f",
+    "name": "운영실",
+    "rooms": "총괄·기획·검토·콘텐츠·고객지원·기록·실행 대행"
+   },
+   {
+    "id": "2f",
+    "name": "기술실",
+    "rooms": "웹앱·설계·데이터·자동화·QA·배포·창작 스튜디오·카피"
+   }
+  ],
+  "schema_version": 5,
+  "features": [
+   "3d-building",
+   "ack-issue",
+   "activity-time",
+   "approval-revision",
+   "autonomous-log",
+   "command-center",
+   "copy-desk",
+   "cross-check",
+   "divisions",
+   "donut-board",
+   "engines",
+   "external-action",
+   "levels",
+   "live-weather",
+   "minutes",
+   "roundtable",
+   "tech-council",
+   "tech-detail",
+   "tech-room",
+   "bulk-queue"
+  ]
+ },
+ "agents": [
+  {
+   "ctx_pct": 41,
+   "compactions": 1,
+   "account_alias": "데모",
+   "last_active": "2026-12-19T17:14:00+09:00",
+   "id": "claude",
+   "floor": "1f",
+   "name": "클로드",
+   "room": "기획·개발실",
+   "role": "기획 · 코드 설계",
+   "state": "awaiting",
+   "task": "랜딩페이지 UI 시안 2안 검토 승인 대기",
+   "model": "Claude",
+   "log": [
+    "랜딩페이지 UI 시안 2안 정리",
+    "헤더·가격 섹션 레이아웃 검토"
+   ],
+   "level": 13,
+   "xp": 33,
+   "xp_next": 862
+  },
+  {
+   "ctx_pct": 47,
+   "compactions": 0,
+   "account_alias": "데모",
+   "last_active": "2026-12-19T17:18:00+09:00",
+   "id": "gemini",
+   "floor": "1f",
+   "name": "제미나이",
+   "room": "미디어·검토실",
+   "role": "디자인 · 교차 검토",
+   "state": "working",
+   "task": "랜딩페이지 배너 시안 2안 비교",
+   "model": "Gemini",
+   "log": [
+    "배너 시안 2안 렌더",
+    "색 대비·가독성 교차 점검"
+   ],
+   "level": 12,
+   "xp": 638,
+   "xp_next": 773
+  },
+  {
+   "ctx_pct": 58,
+   "compactions": 1,
+   "account_alias": "데모",
+   "last_active": "2026-12-19T17:20:00+09:00",
+   "id": "lemon",
+   "floor": "1f",
+   "name": "레몬",
+   "room": "총괄실",
+   "role": "총괄 · 일정 조율 · 보고",
+   "state": "working",
+   "task": "이번 주 스프린트 일정 정리",
+   "model": "Lemon Core",
+   "log": [
+    "스프린트 보드 정리",
+    "주간 회의 안건 준비"
+   ],
+   "level": 15,
+   "xp": 255,
+   "xp_next": 1047
+  },
+  {
+   "ctx_pct": 18,
+   "compactions": 0,
+   "account_alias": "데모",
+   "last_active": "2026-12-19T15:42:00+09:00",
+   "id": "family",
+   "floor": "1f",
+   "name": "고객지원 담당",
+   "room": "고객지원 데스크",
+   "role": "문의 응대 · FAQ 정리",
+   "state": "idle",
+   "task": "FAQ 초안 확인 대기",
+   "model": "Support Desk",
+   "log": [
+    "자주 묻는 질문 12건 분류",
+    "FAQ 초안 작성"
+   ],
+   "side": true,
+   "level": 8,
+   "xp": 273,
+   "xp_next": 447
+  },
+  {
+   "ctx_pct": 62,
+   "compactions": 1,
+   "account_alias": "데모",
+   "last_active": "2026-12-19T17:16:00+09:00",
+   "id": "blog",
+   "floor": "1f",
+   "name": "콘텐츠 담당",
+   "room": "콘텐츠 제작실",
+   "role": "뉴스레터 · 블로그 원고",
+   "state": "working",
+   "task": "주간 뉴스레터 초안 교정",
+   "model": "Writer",
+   "log": [
+    "뉴스레터 12월 3주차 초안 작성",
+    "문장 다듬기·맞춤법 교정"
+   ],
+   "level": 11,
+   "xp": 558,
+   "xp_next": 687
+  },
+  {
+   "ctx_pct": 50,
+   "compactions": 0,
+   "account_alias": "데모",
+   "last_active": "2026-12-19T17:10:00+09:00",
+   "id": "reviews",
+   "floor": "1f",
+   "name": "리서치 담당",
+   "room": "리서치 데스크",
+   "role": "시장 조사 · 사용자 인터뷰",
+   "state": "working",
+   "task": "사용자 설문 응답 24건 정리",
+   "model": "Research Desk",
+   "log": [
+    "설문 응답 24건 요약",
+    "인터뷰 질문 8개 초안"
+   ],
+   "level": 9,
+   "xp": 270,
+   "xp_next": 524
+  },
+  {
+   "ctx_pct": 31,
+   "compactions": 0,
+   "account_alias": "데모",
+   "last_active": "2026-12-19T16:05:00+09:00",
+   "id": "hemory",
+   "floor": "1f",
+   "name": "노트 담당",
+   "room": "기록실",
+   "role": "회의록 · 음성 메모 정리",
+   "state": "idle",
+   "task": "주간 회의 녹음 요약 대기",
+   "model": "Transcriber",
+   "log": [
+    "주간 회의 녹음 전사",
+    "액션 아이템 6건 추출"
+   ],
+   "level": 10,
+   "xp": 483,
+   "xp_next": 604
+  },
+  {
+   "ctx_pct": 24,
+   "compactions": 0,
+   "account_alias": "데모",
+   "last_active": "2026-12-19T14:20:00+09:00",
+   "id": "cloba",
+   "floor": "1f",
+   "name": "아카이브 담당",
+   "room": "지식수집실",
+   "role": "문서 수집 · 지식 베이스",
+   "state": "idle",
+   "task": "제품 문서 색인 갱신 대기",
+   "model": "Collector",
+   "log": [
+    "문서 42건 색인",
+    "중복 문서 5건 정리"
+   ],
+   "level": 8,
+   "xp": 215,
+   "xp_next": 447
+  },
+  {
+   "ctx_pct": 4,
+   "compactions": 0,
+   "account_alias": "데모",
+   "last_active": "2026-12-19T07:30:00+09:00",
+   "id": "vooy",
+   "floor": "1f",
+   "name": "일정 도우미",
+   "room": "실행 대행 데스크",
+   "role": "일정 등록 · 할 일 실행 대행",
+   "state": "idle",
+   "task": "다음 주 일정 등록 대기",
+   "model": "Scheduler App",
+   "log": [
+    "주간 일정 3건 등록"
+   ],
+   "level": 1,
+   "xp": 0,
+   "xp_next": 60,
+   "externalAgent": {
+    "appName": "일정 도우미 (샘플 앱)",
+    "package": "com.example.scheduler",
+    "integration": "closed",
+    "device": "샘플 기기 (연결됨)",
+    "installedVersion": "1.0.0",
+    "installedAt": "2026-12-15T09:00:00+09:00",
+    "lastSyncAt": "2026-12-19T17:05:00+09:00",
+    "staleAfterMin": 30,
+    "lastAction": "주간 일정 3건 등록",
+    "lastActionAt": "2026-12-19T17:05:00+09:00",
+    "pendingCount": 0,
+    "executionStatus": "confirmed",
+    "confirmationRequired": false,
+    "lastResult": "주간 회의 일정 3건 등록 완료"
+   }
+  },
+  {
+   "ctx_pct": 4,
+   "compactions": 0,
+   "account_alias": "데모",
+   "last_active": "2026-12-19T16:40:00+09:00",
+   "id": "keyring",
+   "floor": "1f",
+   "name": "예약 도우미",
+   "room": "예약 대행 데스크",
+   "role": "예약 · 문의 전화 대행",
+   "state": "idle",
+   "task": "회의실 예약 문의 대기",
+   "model": "Booking App",
+   "log": [
+    "회의실 예약 가능 여부 확인"
+   ],
+   "level": 1,
+   "xp": 0,
+   "xp_next": 60,
+   "externalAgent": {
+    "appName": "예약 도우미 (샘플 앱)",
+    "package": "com.example.booking",
+    "integration": "closed",
+    "device": "샘플 기기 (연결됨)",
+    "installedVersion": "1.0.0",
+    "installedAt": "2026-12-15T09:00:00+09:00",
+    "lastSyncAt": "2026-12-19T16:40:00+09:00",
+    "staleAfterMin": 30,
+    "lastAction": "회의실 예약 가능 여부 확인",
+    "lastActionAt": "2026-12-19T16:40:00+09:00",
+    "pendingCount": 1,
+    "executionStatus": "requested",
+    "confirmationRequired": true,
+    "lastResult": null
+   }
+  },
+  {
+   "ctx_pct": 48,
+   "compactions": 0,
+   "account_alias": "데모",
+   "last_active": "2026-12-19T17:19:00+09:00",
+   "id": "runner",
+   "floor": "2f",
+   "name": "인프라 담당",
+   "room": "자동화실",
+   "role": "배포 파이프라인 · 모니터링",
+   "state": "working",
+   "task": "API 응답 속도 테스트 실행",
+   "model": "Runner",
+   "log": [
+    "API 응답 속도 테스트 100회 실행",
+    "평균 응답 182ms 기록"
+   ],
+   "level": 9,
+   "xp": 201,
+   "xp_next": 524
+  },
+  {
+   "ctx_pct": 63,
+   "compactions": 1,
+   "account_alias": "데모",
+   "last_active": "2026-12-19T17:17:00+09:00",
+   "id": "apps",
+   "floor": "2f",
+   "name": "웹앱 담당",
+   "room": "웹앱실",
+   "role": "프론트엔드 · 대시보드",
+   "state": "working",
+   "task": "랜딩페이지 반응형 레이아웃 수정",
+   "model": "App Builder",
+   "log": [
+    "모바일 390px 레이아웃 점검",
+    "가격 카드 그리드 수정"
+   ],
+   "level": 11,
+   "xp": 287,
+   "xp_next": 687
+  },
+  {
+   "ctx_pct": 21,
+   "compactions": 0,
+   "account_alias": "데모",
+   "last_active": "2026-12-19T17:12:00+09:00",
+   "id": "pipelines",
+   "floor": "2f",
+   "name": "데이터 담당",
+   "room": "데이터실",
+   "role": "데이터 수집 · 집계",
+   "state": "working",
+   "task": "주간 지표 대시보드 갱신",
+   "model": "Pipeline",
+   "log": [
+    "방문 지표 집계",
+    "주간 추이 표 갱신"
+   ],
+   "level": 9,
+   "xp": 384,
+   "xp_next": 524
+  },
+  {
+   "ctx_pct": 46,
+   "compactions": 0,
+   "account_alias": "데모",
+   "last_active": "2026-12-19T17:15:00+09:00",
+   "id": "qa",
+   "floor": "2f",
+   "name": "QA 담당",
+   "room": "검수실",
+   "role": "테스트 · 교차 검증",
+   "state": "working",
+   "task": "랜딩페이지 링크·폼 제출 테스트",
+   "model": "Verifier",
+   "log": [
+    "폼 제출·유효성 검사 12건 통과",
+    "깨진 링크 0건 확인"
+   ],
+   "level": 10,
+   "xp": 131,
+   "xp_next": 604
+  },
+  {
+   "ctx_pct": 16,
+   "compactions": 0,
+   "account_alias": "데모",
+   "last_active": "2026-12-19T15:30:00+09:00",
+   "id": "icaps",
+   "floor": "2f",
+   "name": "설계 담당",
+   "room": "설계실",
+   "role": "시스템 설계 · 기술 문서",
+   "state": "idle",
+   "task": "API 명세서 v2 초안 대기",
+   "model": "Platform",
+   "log": [
+    "API 명세서 v2 초안 작성"
+   ],
+   "level": 11,
+   "xp": 612,
+   "xp_next": 687
+  },
+  {
+   "ctx_pct": 41,
+   "compactions": 0,
+   "account_alias": "데모",
+   "last_active": "2026-12-19T17:13:00+09:00",
+   "id": "release",
+   "floor": "2f",
+   "name": "릴리스 담당",
+   "room": "릴리스실",
+   "role": "배포 · 버전 관리",
+   "state": "working",
+   "task": "정적 사이트 v1.4 배포 검수",
+   "model": "Shipper",
+   "log": [
+    "v1.4 빌드 산출물 확인",
+    "배포 체크리스트 8항목 점검"
+   ],
+   "level": 9,
+   "xp": 210,
+   "xp_next": 524
+  },
+  {
+   "ctx_pct": 22,
+   "compactions": 0,
+   "account_alias": "데모",
+   "last_active": "2026-12-19T16:50:00+09:00",
+   "id": "novel",
+   "floor": "2f",
+   "name": "스토리 담당",
+   "room": "창작 스튜디오 · 원고실",
+   "role": "시나리오 · 카피라이팅",
+   "state": "awaiting",
+   "task": "제품 소개 문구 검토 대기",
+   "model": "Story Desk",
+   "log": [
+    "소개 페이지 스토리 3안 작성"
+   ],
+   "brain": {
+    "ref": "demo-story",
+    "active_count": 8,
+    "learned_7d": 6,
+    "recent": [
+     {
+      "type": "canon",
+      "label": "설정 1건 갱신"
+     }
+    ],
+    "has_conflict": false,
+    "updated": "2026-12-18"
+   },
+   "level": 7,
+   "xp": 188,
+   "xp_next": 375
+  },
+  {
+   "ctx_pct": 40,
+   "compactions": 0,
+   "account_alias": "데모",
+   "last_active": "2026-12-19T17:08:00+09:00",
+   "id": "webtoon",
+   "floor": "2f",
+   "name": "그래픽 담당",
+   "room": "창작 스튜디오 · 컷실",
+   "role": "일러스트 · 배너 제작",
+   "state": "working",
+   "task": "랜딩페이지 일러스트 2컷 제작",
+   "model": "Toon Desk",
+   "log": [
+    "히어로 일러스트 스케치 1컷",
+    "배너 색 조합 2안"
+   ],
+   "brain": {
+    "ref": "demo-graphic",
+    "active_count": 5,
+    "learned_7d": 4,
+    "recent": [
+     {
+      "type": "lesson",
+      "label": "교훈 1건 갱신"
+     }
+    ],
+    "has_conflict": false,
+    "updated": "2026-12-18"
+   },
+   "level": 7,
+   "xp": 52,
+   "xp_next": 375
+  },
+  {
+   "ctx_pct": 23,
+   "compactions": 0,
+   "account_alias": "데모",
+   "last_active": "2026-12-19T17:11:00+09:00",
+   "id": "gpt",
+   "floor": "2f",
+   "name": "GPT",
+   "room": "창작 스튜디오 · 카피 데스크",
+   "role": "카피 · 후킹 문안",
+   "state": "working",
+   "task": "헤드라인 카피 5안 작성",
+   "model": "GPT",
+   "log": [
+    "헤드라인 카피 5안",
+    "이메일 제목 3안"
+   ],
+   "level": 1,
+   "xp": 35,
+   "xp_next": 60
+  }
+ ],
+ "approvals": [
+  {
+   "id": "AP-D101",
+   "title": "랜딩페이지 UI 시안 2안 — 최종 선택 확인",
+   "from": "claude",
+   "priority": 1,
+   "requested_at": "2026-12-19T16:40:00+09:00",
+   "kind": "검토",
+   "note": "히어로·가격 섹션 2안 비교",
+   "area": "contest"
+  },
+  {
+   "id": "AP-D102",
+   "title": "주간 뉴스레터 12월 3주차 초안 — 발송 전 교정 확인",
+   "from": "blog",
+   "priority": 2,
+   "requested_at": "2026-12-19T16:15:00+09:00",
+   "kind": "교정",
+   "note": "제목·도입부·링크 5곳",
+   "area": "content"
+  },
+  {
+   "id": "AP-D103",
+   "title": "제품 소개 스토리 3안 — 문구 선택",
+   "from": "novel",
+   "priority": 2,
+   "requested_at": "2026-12-19T15:50:00+09:00",
+   "kind": "검토",
+   "note": "톤 3종 비교",
+   "area": "content"
+  },
+  {
+   "id": "AP-D104",
+   "title": "API 응답 속도 테스트 결과 — 배포 전 확인",
+   "from": "runner",
+   "priority": 2,
+   "requested_at": "2026-12-19T15:20:00+09:00",
+   "kind": "확인",
+   "note": "100회 평균 182ms · 실패 0건",
+   "area": "quality"
+  },
+  {
+   "id": "AP-D105",
+   "title": "고객 FAQ 초안 12문항 — 문구 확인",
+   "from": "family",
+   "priority": 3,
+   "requested_at": "2026-12-19T14:40:00+09:00",
+   "kind": "확인",
+   "note": "환불·배송·계정 문의",
+   "area": "life"
+  },
+  {
+   "id": "AP-D106",
+   "title": "회의실 예약 가능 여부 — 대안 일정 승인",
+   "from": "keyring",
+   "priority": 2,
+   "requested_at": "2026-12-19T14:10:00+09:00",
+   "kind": "예약",
+   "note": "12/22 10:00 불가 · 14:00 가능",
+   "area": "life"
+  },
+  {
+   "id": "AP-D107",
+   "title": "랜딩페이지 헤드라인 카피 5안 — 선택",
+   "from": "gpt",
+   "priority": 3,
+   "requested_at": "2026-12-19T13:30:00+09:00",
+   "kind": "검토",
+   "note": "짧은 문장 위주",
+   "area": "content"
+  },
+  {
+   "id": "AP-D108",
+   "title": "주간 지표 대시보드 수치 — 공개 범위 확인",
+   "from": "pipelines",
+   "priority": 3,
+   "requested_at": "2026-12-19T11:20:00+09:00",
+   "kind": "확인",
+   "note": "방문·전환 수치 4개",
+   "area": "quality"
+  },
+  {
+   "id": "AP-D109",
+   "title": "정적 사이트 v1.4 배포 — 최종 승인",
+   "from": "release",
+   "priority": 1,
+   "requested_at": "2026-12-19T10:40:00+09:00",
+   "kind": "배포",
+   "note": "QA 체크 8항목 통과 · 롤백 준비",
+   "area": "quality"
+  },
+  {
+   "id": "AP-D110",
+   "title": "사용자 설문 요약 보고서 — 공유 범위 확인",
+   "from": "reviews",
+   "priority": 3,
+   "requested_at": "2026-12-18T17:30:00+09:00",
+   "kind": "확인",
+   "note": "응답 24건 · 개선점 5개",
+   "area": "content"
+  },
+  {
+   "id": "AP-D111",
+   "title": "다음 주 스프린트 일정표 — 확정",
+   "from": "lemon",
+   "priority": 2,
+   "requested_at": "2026-12-18T16:20:00+09:00",
+   "kind": "일정",
+   "note": "마감 3건 · 회의 2건",
+   "area": "contest"
+  },
+  {
+   "id": "AP-D112",
+   "title": "랜딩페이지 일러스트 2컷 — 색감 확인",
+   "from": "webtoon",
+   "priority": 3,
+   "requested_at": "2026-12-18T15:10:00+09:00",
+   "kind": "검토",
+   "note": "배너 색 조합 2안",
+   "area": "content"
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "scope": "1F",
+   "title": "발행 전 한 번 더",
+   "body": "발행·게시 전에 초안을 담당 리드에게 보여 주고 확인받는다.",
+   "hits": 11
+  },
+  {
+   "id": "R2",
+   "scope": "1F",
+   "title": "하나씩 끝내기",
+   "body": "동시에 여러 건을 벌리지 않고 한 건을 끝까지 마무리한다.",
+   "hits": 8
+  },
+  {
+   "id": "R3",
+   "scope": "공통",
+   "title": "개인정보는 올리지 않는다",
+   "body": "이름·연락처·주소 같은 개인정보는 샘플에서도 쓰지 않는다.",
+   "hits": 7
+  },
+  {
+   "id": "R4",
+   "scope": "2F",
+   "title": "검수 없이 배포 없음",
+   "body": "링크·폼·모바일 확인을 통과한 뒤에만 다음 단계로 넘긴다.",
+   "hits": 5
+  },
+  {
+   "id": "R5",
+   "scope": "공통",
+   "title": "비용은 먼저 확인",
+   "body": "유료 도구·결제·자동 갱신은 담당 리드 승인 뒤에 진행한다.",
+   "hits": 3
+  },
+  {
+   "id": "R6",
+   "scope": "2F",
+   "title": "키는 코드에 두지 않는다",
+   "body": "키·토큰은 저장소가 아니라 실행 환경 변수에만 둔다.",
+   "hits": 2
+  }
+ ],
+ "pipeline": {
+  "label": "기획 → 검토 → 승인",
+  "stages": [
+   {
+    "id": "plan",
+    "name": "기획",
+    "agent": "claude"
+   },
+   {
+    "id": "review",
+    "name": "검토",
+    "agent": "gemini"
+   },
+   {
+    "id": "approve",
+    "name": "승인",
+    "agent": "lemon"
+   }
+  ],
+  "items": [
+   {
+    "id": "P-D101",
+    "title": "랜딩페이지 1차 시안 공개 준비",
+    "stage": "review",
+    "status": "moving",
+    "since": "2026-12-19T17:20:00+09:00",
+    "by": "웹앱 담당"
+   },
+   {
+    "id": "P-D102",
+    "title": "주간 뉴스레터 12월 3주차 발송",
+    "stage": "approve",
+    "status": "moving",
+    "since": "2026-12-19T16:15:00+09:00",
+    "by": "콘텐츠 담당"
+   },
+   {
+    "id": "P-D103",
+    "title": "사용자 설문 결과 보고서",
+    "stage": "plan",
+    "status": "moving",
+    "since": "2026-12-19T17:10:00+09:00",
+    "by": "리서치 담당"
+   },
+   {
+    "id": "P-D104",
+    "title": "다음 주 스프린트 일정 확정",
+    "stage": "approve",
+    "status": "moving",
+    "since": "2026-12-18T16:20:00+09:00",
+    "by": "레몬"
+   }
+  ]
+ },
+ "deploy": {
+  "label": "기술실 구현 → 검수 → 운영 배포",
+  "stages": [
+   {
+    "id": "build",
+    "name": "기술실 구현",
+    "agent": "apps"
+   },
+   {
+    "id": "verify",
+    "name": "검수",
+    "agent": "qa"
+   },
+   {
+    "id": "ship",
+    "name": "운영 배포",
+    "agent": "release"
+   },
+   {
+    "id": "accept",
+    "name": "운영 인수",
+    "agent": "lemon"
+   }
+  ],
+  "items": [
+   {
+    "id": "D-D101",
+    "title": "정적 사이트 v1.4 — 랜딩페이지 개편",
+    "stage": "accept",
+    "status": "moving",
+    "since": "2026-12-19T17:20:00+09:00",
+    "by": "레몬"
+   },
+   {
+    "id": "D-D102",
+    "title": "주간 지표 대시보드 v1.3",
+    "stage": "ship",
+    "status": "moving",
+    "since": "2026-12-19T17:12:00+09:00",
+    "by": "릴리스 담당"
+   },
+   {
+    "id": "D-D103",
+    "title": "랜딩페이지 폼 테스트 12건",
+    "stage": "verify",
+    "status": "moving",
+    "since": "2026-12-19T17:15:00+09:00",
+    "by": "QA 담당"
+   }
+  ]
+ },
+ "worklog": {
+  "date": "2026-12-19",
+  "label": "오늘 처리한 업무",
+  "note": "업무 종류별로 묶은 오늘 기록 · 샘플 데이터",
+  "groups": [
+   {
+    "key": "dev",
+    "label": "개발·디자인",
+    "items": [
+     {
+      "title": "랜딩페이지 반응형 레이아웃 수정 — 모바일 390px",
+      "status": "progress",
+      "who": "apps",
+      "at": "17:17"
+     },
+     {
+      "title": "API 응답 속도 테스트 100회 — 평균 182ms",
+      "status": "done",
+      "who": "runner",
+      "at": "15:20"
+     },
+     {
+      "title": "폼 제출·링크 테스트 12건 통과",
+      "status": "done",
+      "who": "qa",
+      "at": "17:15"
+     },
+     {
+      "title": "랜딩페이지 일러스트 2컷 제작 착수",
+      "status": "progress",
+      "who": "webtoon",
+      "at": "17:08"
+     }
+    ]
+   },
+   {
+    "key": "content",
+    "label": "콘텐츠·문서",
+    "items": [
+     {
+      "title": "주간 뉴스레터 12월 3주차 초안 교정",
+      "status": "progress",
+      "who": "blog",
+      "at": "17:16"
+     },
+     {
+      "title": "헤드라인 카피 5안 작성",
+      "status": "done",
+      "who": "gpt",
+      "at": "13:30"
+     },
+     {
+      "title": "사용자 설문 응답 24건 요약",
+      "status": "done",
+      "who": "reviews",
+      "at": "17:10"
+     },
+     {
+      "title": "API 명세서 v2 초안 — 엔드포인트 18개",
+      "status": "progress",
+      "who": "icaps",
+      "at": "15:30"
+     }
+    ]
+   },
+   {
+    "key": "ops",
+    "label": "운영·지원",
+    "items": [
+     {
+      "title": "주간 회의 녹음 요약 — 액션 아이템 6건",
+      "status": "done",
+      "who": "hemory",
+      "at": "16:05"
+     },
+     {
+      "title": "제품 문서 42건 색인 · 중복 5건 정리",
+      "status": "done",
+      "who": "cloba",
+      "at": "14:20"
+     },
+     {
+      "title": "고객 FAQ 12문항 초안 작성",
+      "status": "done",
+      "who": "family",
+      "at": "14:40"
+     },
+     {
+      "title": "다음 주 스프린트 일정표 정리",
+      "status": "done",
+      "who": "lemon",
+      "at": "16:20"
+     }
+    ]
+   }
+  ]
+ },
+ "meetings": [
+  {
+   "date": "2026-12-19",
+   "place": "1F 검토 테이블",
+   "agenda": "랜딩페이지 UI 시안 2안 · 주간 뉴스레터 · API 응답 속도",
+   "participants": [
+    "lemon",
+    "claude",
+    "gemini",
+    "apps",
+    "qa",
+    "blog"
+   ],
+   "decision": "랜딩페이지 UI 시안은 히어로 섹션에 여백을 더 둔 2안을 기본으로 잡고, 가격 카드 그리드는 모바일 1열로 정리한다. 주간 뉴스레터는 제목 3안 중 짧은 안을 골라 오전 발송을 목표로 한다. API 응답 속도는 100회 평균 182ms로 목표(300ms) 이내다.",
+   "next": "시안 2안 최종 선택 · 뉴스레터 교정본 확인 · v1.4 배포 승인"
+  },
+  {
+   "date": "2026-12-18",
+   "place": "1F 검토 테이블",
+   "agenda": "주간 지표 점검 · 고객 FAQ · 다음 주 일정",
+   "participants": [
+    "lemon",
+    "pipelines",
+    "family",
+    "hemory",
+    "gpt"
+   ],
+   "decision": "주간 방문 지표는 대시보드에 4종만 싣고, 고객 FAQ 초안은 12문항으로 정리해 확인받는다. 다음 주 스프린트는 랜딩페이지 공개와 뉴스레터 발송 두 가지를 1순위로 둔다.",
+   "next": "FAQ 문구 확인 · 주간 지표 대시보드 v1.3 배포 · 스프린트 일정표 확정"
+  },
+  {
+   "date": "2026-12-17",
+   "place": "2F 기술실",
+   "agenda": "랜딩페이지 성능·접근성 교차 검토",
+   "participants": [
+    "claude",
+    "gemini",
+    "qa",
+    "apps"
+   ],
+   "source": "tech-council",
+   "cross_check": {
+    "numbers": [
+     "응답 속도 목표 300ms → 실측 100회 평균 182ms로 표기 통일",
+     "이미지 용량 1.2MB → 480KB로 축소 확인"
+    ],
+    "security": [
+     "샘플 데이터에 개인정보 패턴 0건",
+     "외부 링크 3곳에 rel=noopener 확인"
+    ],
+    "logic": [
+     "모바일 390px에서 가격 카드 1열 전환 조건 누락 지적",
+     "폼 유효성 검사 순서(형식 → 필수값) 정리"
+    ]
+   },
+   "decision": "응답 속도와 이미지 용량 표기를 숫자·단위까지 맞추고, 모바일 가격 카드 1열 전환 조건을 보완한다. 접근성은 본문 대비 4.5:1을 기준으로 강조색 1건만 조정한다.",
+   "next": "강조색 조정 반영 · 390px 재확인 · 코드 리뷰 지적 4건 반영"
+  },
+  {
+   "date": "2026-12-16",
+   "place": "1F 검토 테이블",
+   "agenda": "사용자 설문 결과 1차 공유 · 스토리 문구 방향",
+   "participants": [
+    "reviews",
+    "novel",
+    "webtoon",
+    "lemon"
+   ],
+   "decision": "설문 응답 24건에서 나온 개선점 5개를 정리해 보고서로 남기고, 제품 소개 스토리는 짧은 문장 위주로 3안을 만든다.",
+   "next": "설문 요약 보고서 초안 · 스토리 3안 작성 · 히어로 일러스트 스케치"
+  },
+  {
+   "date": "2026-12-15",
+   "place": "1F 검토 테이블",
+   "agenda": "프로젝트 착수 회의 · 역할 분담",
+   "participants": [
+    "lemon",
+    "claude",
+    "gemini",
+    "blog",
+    "apps",
+    "qa",
+    "runner"
+   ],
+   "decision": "랜딩페이지 개편을 이번 주 목표로 두고, 1F는 콘텐츠·일정, 2F는 구현·검수를 맡는다. 매일 오전 상태 점검 후 결과를 자율 로그에 남긴다.",
+   "next": "역할별 초안 착수 · 상태 파일 스키마 확정 · 첫 점검 회의"
+  }
+ ],
+ "board": {
+  "date": "2026-12-19",
+  "label": "12/18~12/19 업무 현황",
+  "note": "12/19 17:20 기준 · 도넛 조각이나 범례를 누르면 아래 목록이 걸러집니다",
+  "statuses": [
+   {
+    "id": "done",
+    "label": "완료"
+   },
+   {
+    "id": "progress",
+    "label": "진행 중"
+   },
+   {
+    "id": "wait",
+    "label": "확인 대기"
+   }
+  ],
+  "areas": [
+   {
+    "id": "quality",
+    "label": "개발·QA"
+   },
+   {
+    "id": "content",
+    "label": "콘텐츠"
+   },
+   {
+    "id": "contest",
+    "label": "프로덕트"
+   },
+   {
+    "id": "life",
+    "label": "운영·지원"
+   }
+  ],
+  "items": [
+   {
+    "id": "B-D101",
+    "title": "랜딩페이지 UI 시안 2안 검토 대기",
+    "status": "wait",
+    "area": "contest",
+    "who": "claude",
+    "at": "16:40",
+    "date": "2026-12-19",
+    "note": "히어로·가격 섹션 2안",
+    "ap": "AP-D101"
+   },
+   {
+    "id": "B-D102",
+    "title": "주간 뉴스레터 초안 교정 대기",
+    "status": "wait",
+    "area": "content",
+    "who": "blog",
+    "at": "16:15",
+    "date": "2026-12-19",
+    "note": "12월 3주차 · 제목·링크 확인",
+    "ap": "AP-D102"
+   },
+   {
+    "id": "B-D103",
+    "title": "API 응답 속도 테스트 완료",
+    "status": "done",
+    "area": "quality",
+    "who": "runner",
+    "at": "15:20",
+    "date": "2026-12-19",
+    "note": "100회 평균 182ms · 실패 0건"
+   },
+   {
+    "id": "B-D104",
+    "title": "제품 소개 스토리 3안 작성",
+    "status": "wait",
+    "area": "content",
+    "who": "novel",
+    "at": "15:50",
+    "date": "2026-12-19",
+    "note": "문구 선택 대기",
+    "ap": "AP-D103"
+   },
+   {
+    "id": "B-D105",
+    "title": "랜딩페이지 반응형 레이아웃 수정",
+    "status": "progress",
+    "area": "quality",
+    "who": "apps",
+    "at": "17:17",
+    "date": "2026-12-19",
+    "note": "모바일 390px · 가격 카드 그리드"
+   },
+   {
+    "id": "B-D106",
+    "title": "랜딩페이지 일러스트 2컷 제작",
+    "status": "progress",
+    "area": "content",
+    "who": "webtoon",
+    "at": "17:08",
+    "date": "2026-12-19",
+    "note": "히어로 1컷 스케치 완료"
+   },
+   {
+    "id": "B-D107",
+    "title": "사용자 설문 응답 24건 정리",
+    "status": "done",
+    "area": "content",
+    "who": "reviews",
+    "at": "17:10",
+    "date": "2026-12-19",
+    "note": "개선점 5개 추출"
+   },
+   {
+    "id": "B-D108",
+    "title": "고객 FAQ 12문항 초안",
+    "status": "wait",
+    "area": "life",
+    "who": "family",
+    "at": "14:40",
+    "date": "2026-12-19",
+    "note": "문구 확인 대기",
+    "ap": "AP-D105"
+   },
+   {
+    "id": "B-D109",
+    "title": "정적 사이트 v1.4 배포 검수",
+    "status": "wait",
+    "area": "quality",
+    "who": "release",
+    "at": "10:40",
+    "date": "2026-12-19",
+    "note": "체크 8항목 통과 · 최종 승인 대기",
+    "ap": "AP-D109"
+   },
+   {
+    "id": "B-D110",
+    "title": "주간 지표 대시보드 갱신",
+    "status": "done",
+    "area": "quality",
+    "who": "pipelines",
+    "at": "17:12",
+    "date": "2026-12-19",
+    "note": "방문·전환 지표 4종"
+   },
+   {
+    "id": "B-D111",
+    "title": "회의실 예약 문의 대행",
+    "status": "wait",
+    "area": "life",
+    "who": "keyring",
+    "at": "14:10",
+    "date": "2026-12-19",
+    "note": "12/22 14:00 가능 확인",
+    "ap": "AP-D106"
+   },
+   {
+    "id": "B-D112",
+    "title": "헤드라인 카피 5안 작성",
+    "status": "wait",
+    "area": "content",
+    "who": "gpt",
+    "at": "13:30",
+    "date": "2026-12-19",
+    "note": "선택 대기",
+    "ap": "AP-D107"
+   },
+   {
+    "id": "B-D113",
+    "title": "다음 주 스프린트 일정표 정리",
+    "status": "wait",
+    "area": "contest",
+    "who": "lemon",
+    "at": "16:20",
+    "date": "2026-12-18",
+    "note": "마감 3건 · 회의 2건",
+    "ap": "AP-D111"
+   },
+   {
+    "id": "B-D114",
+    "title": "폼 제출·링크 테스트 12건 통과",
+    "status": "done",
+    "area": "quality",
+    "who": "qa",
+    "at": "17:15",
+    "date": "2026-12-19",
+    "note": "깨진 링크 0건"
+   },
+   {
+    "id": "B-D115",
+    "title": "API 명세서 v2 초안",
+    "status": "progress",
+    "area": "quality",
+    "who": "icaps",
+    "at": "15:30",
+    "date": "2026-12-18",
+    "note": "엔드포인트 18개 정리"
+   },
+   {
+    "id": "B-D116",
+    "title": "주간 회의 녹음 요약",
+    "status": "done",
+    "area": "life",
+    "who": "hemory",
+    "at": "16:05",
+    "date": "2026-12-19",
+    "note": "액션 아이템 6건 추출"
+   },
+   {
+    "id": "B-D117",
+    "title": "제품 문서 색인 갱신",
+    "status": "done",
+    "area": "content",
+    "who": "cloba",
+    "at": "14:20",
+    "date": "2026-12-19",
+    "note": "문서 42건 색인 · 중복 5건 정리"
+   }
+  ]
+ },
+ "tech": {
+  "label": "12/18~12/19 기준 · 표준·코드 리뷰 · 교차검증 · 배포 기록",
+  "checked_at": "12/19 17:20",
+  "quality": [
+   {
+    "id": "Q-D101",
+    "title": "랜딩페이지 코드 리뷰 — 컴포넌트 구조·접근성",
+    "status": "done",
+    "who": "claude",
+    "at": "12/19 16:30",
+    "note": "접근성 지적 4건 반영 · 코딩 규칙 위반 0건",
+    "tags": [
+     "코드 리뷰",
+     "접근성"
+    ],
+    "group": "코드 리뷰"
+   },
+   {
+    "id": "Q-D102",
+    "title": "API 응답 속도 테스트 — 100회 평균 182ms",
+    "status": "done",
+    "who": "runner",
+    "at": "12/19 15:20",
+    "note": "목표 300ms 이내 · 오류 0건",
+    "tags": [
+     "성능",
+     "API"
+    ],
+    "group": "교차검증"
+   },
+   {
+    "id": "Q-D103",
+    "title": "랜딩페이지 폼·링크 검수 12건",
+    "status": "done",
+    "who": "qa",
+    "at": "12/19 17:15",
+    "note": "폼 제출·유효성 검사 통과 · 깨진 링크 0건",
+    "tags": [
+     "QA",
+     "폼"
+    ],
+    "group": "코드 리뷰"
+   },
+   {
+    "id": "Q-D104",
+    "title": "API 명세서 v2 — 숫자·단위 대조",
+    "status": "progress",
+    "who": "icaps",
+    "at": "12/19 15:30",
+    "note": "엔드포인트 18개 · 응답 형식 2건 확인 중",
+    "tags": [
+     "문서",
+     "API"
+    ],
+    "group": "기술문서"
+   },
+   {
+    "id": "Q-D105",
+    "title": "반응형 레이아웃 — 브레이크포인트 표준 확인",
+    "status": "progress",
+    "who": "apps",
+    "at": "12/19 17:00",
+    "note": "390·768·1280px 기준",
+    "tags": [
+     "반응형",
+     "표준"
+    ],
+    "group": "표준·시방"
+   },
+   {
+    "id": "Q-D106",
+    "title": "랜딩페이지 배너 색 대비 교차 검증",
+    "status": "wait",
+    "who": "gemini",
+    "at": "12/19 16:55",
+    "note": "본문 대비 4.5:1 충족 · 강조색 1건 조정",
+    "tags": [
+     "접근성",
+     "디자인"
+    ],
+    "group": "교차검증"
+   }
+  ],
+  "dev": [
+   {
+    "id": "D-D101",
+    "title": "랜딩페이지 v1.4 — 반응형 개편",
+    "status": "progress",
+    "who": "apps",
+    "at": "12/19 17:17",
+    "note": "모바일 390px · 가격 카드 그리드 수정",
+    "tags": [
+     "웹앱",
+     "랜딩페이지"
+    ],
+    "kind": "웹앱",
+    "pct": 72
+   },
+   {
+    "id": "D-D102",
+    "title": "주간 지표 대시보드 v1.3",
+    "status": "progress",
+    "who": "pipelines",
+    "at": "12/19 17:12",
+    "note": "방문·전환 지표 4종 갱신",
+    "tags": [
+     "대시보드",
+     "지표"
+    ],
+    "kind": "웹앱",
+    "pct": 85
+   },
+   {
+    "id": "D-D103",
+    "title": "배포 파이프라인 점검 자동화",
+    "status": "done",
+    "who": "runner",
+    "at": "12/19 14:50",
+    "note": "배포 전 체크 8항목 자동 실행",
+    "tags": [
+     "자동화",
+     "배포"
+    ],
+    "kind": "자동화",
+    "pct": 100
+   },
+   {
+    "id": "D-D104",
+    "title": "주간 리포트 메일 자동화",
+    "status": "progress",
+    "who": "release",
+    "at": "12/19 16:40",
+    "note": "발송 전 문구 템플릿 작성 중",
+    "tags": [
+     "자동화",
+     "리포트"
+    ],
+    "kind": "자동화",
+    "pct": 40
+   }
+  ],
+  "log": [
+   {
+    "at": "12/19 17:20",
+    "kind": "배포",
+    "title": "정적 사이트 v1.4 배포 후보 빌드",
+    "who": "release",
+    "note": "체크 8항목 통과 · 승인 대기"
+   },
+   {
+    "at": "12/19 17:15",
+    "kind": "검토",
+    "title": "랜딩페이지 폼·링크 테스트 12건",
+    "who": "qa",
+    "note": "통과 12 · 실패 0"
+   },
+   {
+    "at": "12/19 16:55",
+    "kind": "교차검증",
+    "title": "배너 색 대비 교차 검증",
+    "who": "gemini",
+    "note": "본문 대비 4.5:1 충족"
+   },
+   {
+    "at": "12/19 16:30",
+    "kind": "교차검증",
+    "title": "랜딩페이지 코드 리뷰",
+    "who": "claude",
+    "note": "지적 4건 반영"
+   },
+   {
+    "at": "12/19 15:30",
+    "kind": "검토",
+    "title": "API 명세서 v2 숫자·단위 대조",
+    "who": "icaps",
+    "note": "엔드포인트 18개"
+   },
+   {
+    "at": "12/19 15:20",
+    "kind": "검토",
+    "title": "API 응답 속도 테스트",
+    "who": "runner",
+    "note": "100회 평균 182ms"
+   },
+   {
+    "at": "12/19 14:50",
+    "kind": "배포",
+    "title": "배포 파이프라인 점검 자동화 반영",
+    "who": "runner",
+    "note": "체크 8항목"
+   },
+   {
+    "at": "12/18 18:10",
+    "kind": "검토",
+    "title": "주간 지표 대시보드 v1.3 검수",
+    "who": "qa",
+    "note": "수치 4종 대조"
+   },
+   {
+    "at": "12/18 16:40",
+    "kind": "배포",
+    "title": "주간 지표 대시보드 v1.3 배포",
+    "who": "release",
+    "note": "롤백 스냅샷 남김"
+   },
+   {
+    "at": "12/18 11:05",
+    "kind": "교차검증",
+    "title": "API 명세서 v1 교차 검증",
+    "who": "gemini",
+    "note": "지적 6건 반영"
+   }
+  ],
+  "checks": [
+   {
+    "label": "링크·폼 테스트",
+    "value": "12건 통과",
+    "ok": true
+   },
+   {
+    "label": "API 응답 속도",
+    "value": "평균 182ms",
+    "ok": true
+   },
+   {
+    "label": "반응형 3종",
+    "value": "390·768·1280 확인",
+    "ok": true
+   },
+   {
+    "label": "접근성 대비",
+    "value": "4.5:1 충족",
+    "ok": true
+   },
+   {
+    "label": "깨진 링크",
+    "value": "0건",
+    "ok": true
+   },
+   {
+    "label": "개인정보 패턴",
+    "value": "0건",
+    "ok": true
+   }
+  ]
+ },
+ "artifacts": [
+  {
+   "id": "ART-D101",
+   "title": "랜딩페이지 UI 시안 2안",
+   "url": "https://example.com/demo/landing-ui-v2",
+   "kind": "design",
+   "division_id": "tech",
+   "engine_id": "claude",
+   "created_at": "2026-12-19T16:40:00+09:00"
+  },
+  {
+   "id": "ART-D102",
+   "title": "주간 뉴스레터 12월 3주차 초안",
+   "url": "https://example.com/demo/newsletter-2026-12-w3",
+   "kind": "doc",
+   "division_id": "media",
+   "engine_id": "gpt",
+   "created_at": "2026-12-19T16:15:00+09:00"
+  },
+  {
+   "id": "ART-D103",
+   "title": "API 응답 속도 테스트 리포트",
+   "url": "https://example.com/demo/api-latency-report",
+   "kind": "report",
+   "division_id": "tech",
+   "engine_id": "master",
+   "created_at": "2026-12-19T15:20:00+09:00"
+  },
+  {
+   "id": "ART-D104",
+   "title": "사용자 설문 요약 노트",
+   "url": "https://example.com/demo/survey-summary",
+   "kind": "doc",
+   "division_id": "contest",
+   "engine_id": "gemini",
+   "created_at": "2026-12-19T17:10:00+09:00"
+  },
+  {
+   "id": "ART-D105",
+   "title": "API 명세서 v2 초안",
+   "url": "https://example.com/demo/api-spec-v2",
+   "kind": "doc",
+   "division_id": "tech",
+   "engine_id": "claude",
+   "created_at": "2026-12-19T15:30:00+09:00"
+  },
+  {
+   "id": "ART-D106",
+   "title": "헤드라인 카피 5안",
+   "url": "https://example.com/demo/headline-copy-5",
+   "kind": "doc",
+   "division_id": "revenue",
+   "engine_id": "gpt",
+   "created_at": "2026-12-19T13:30:00+09:00"
+  },
+  {
+   "id": "ART-D107",
+   "title": "랜딩페이지 일러스트 1컷",
+   "url": "https://example.com/demo/hero-illustration",
+   "kind": "image",
+   "division_id": "media",
+   "engine_id": "gemini",
+   "created_at": "2026-12-19T17:08:00+09:00"
+  },
+  {
+   "id": "ART-D108",
+   "title": "주간 지표 대시보드 v1.3",
+   "url": "https://example.com/demo/metrics-dashboard-v13",
+   "kind": "app",
+   "division_id": "revenue",
+   "engine_id": "master",
+   "created_at": "2026-12-19T17:12:00+09:00"
+  }
+ ],
+ "autonomous_log": [
+  {
+   "id": "LG-D101",
+   "title": "랜딩페이지 코드 리뷰 — 접근성 지적 4건 반영",
+   "summary": "컴포넌트 구조와 접근성을 점검해 지적 4건을 고쳤습니다. 코딩 규칙 위반은 0건입니다.",
+   "occurred_at": "2026-12-19T16:30:00+09:00",
+   "division_id": "tech",
+   "engine_id": "claude",
+   "agent_id": "claude",
+   "artifact_ids": [
+    "ART-D101"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "LG-D102",
+   "title": "배너 색 대비 교차 검증 — 4.5:1 충족",
+   "summary": "본문 글자 대비를 확인해 접근성 기준을 충족했습니다. 강조색 1건만 조정을 제안했습니다.",
+   "occurred_at": "2026-12-19T16:55:00+09:00",
+   "division_id": "media",
+   "engine_id": "gemini",
+   "agent_id": "gemini",
+   "artifact_ids": [
+    "ART-D107"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "LG-D103",
+   "title": "랜딩페이지 폼·링크 테스트 12건 통과",
+   "summary": "폼 제출·유효성 검사 12건이 모두 통과했고 깨진 링크는 0건입니다.",
+   "occurred_at": "2026-12-19T17:15:00+09:00",
+   "division_id": "tech",
+   "engine_id": "master",
+   "agent_id": "qa",
+   "artifact_ids": [],
+   "status": "done"
+  },
+  {
+   "id": "LG-D104",
+   "title": "API 응답 속도 테스트 100회 — 평균 182ms",
+   "summary": "100회 측정 평균 182ms로 목표(300ms) 이내이고 실패는 0건이었습니다.",
+   "occurred_at": "2026-12-19T15:20:00+09:00",
+   "division_id": "tech",
+   "engine_id": "master",
+   "agent_id": "runner",
+   "artifact_ids": [
+    "ART-D103"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "LG-D105",
+   "title": "주간 뉴스레터 12월 3주차 초안 교정",
+   "summary": "제목·도입부를 다듬고 링크 5곳을 확인했습니다. 발송 전 교정 확인만 남았습니다.",
+   "occurred_at": "2026-12-19T17:16:00+09:00",
+   "division_id": "media",
+   "engine_id": "gpt",
+   "agent_id": "blog",
+   "artifact_ids": [
+    "ART-D102"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "LG-D106",
+   "title": "사용자 설문 응답 24건 요약 — 개선점 5개",
+   "summary": "응답 24건을 묶어 개선점 5개를 뽑고 인터뷰 질문 8개를 초안으로 남겼습니다.",
+   "occurred_at": "2026-12-19T17:10:00+09:00",
+   "division_id": "contest",
+   "engine_id": "gemini",
+   "agent_id": "reviews",
+   "artifact_ids": [
+    "ART-D104"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "LG-D107",
+   "title": "헤드라인 카피 5안 작성",
+   "summary": "짧은 문장 위주의 헤드라인 5안과 이메일 제목 3안을 만들었습니다.",
+   "occurred_at": "2026-12-19T13:30:00+09:00",
+   "division_id": "revenue",
+   "engine_id": "gpt",
+   "agent_id": "gpt",
+   "artifact_ids": [
+    "ART-D106"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "LG-D108",
+   "title": "고객 FAQ 12문항 초안 작성",
+   "summary": "환불·배송·계정 문의를 중심으로 FAQ 12문항을 정리했습니다.",
+   "occurred_at": "2026-12-19T14:40:00+09:00",
+   "division_id": "revenue",
+   "engine_id": "master",
+   "agent_id": "family",
+   "artifact_ids": [],
+   "status": "done"
+  },
+  {
+   "id": "LG-D109",
+   "title": "주간 회의 녹음 요약 — 액션 아이템 6건",
+   "summary": "주간 회의 녹음을 전사해 액션 아이템 6건을 뽑았습니다.",
+   "occurred_at": "2026-12-19T16:05:00+09:00",
+   "division_id": "revenue",
+   "engine_id": "master",
+   "agent_id": "hemory",
+   "artifact_ids": [],
+   "status": "done"
+  },
+  {
+   "id": "LG-D110",
+   "title": "제품 문서 42건 색인 · 중복 5건 정리",
+   "summary": "제품 문서 42건을 색인하고 중복 5건을 정리했습니다.",
+   "occurred_at": "2026-12-19T14:20:00+09:00",
+   "division_id": "contest",
+   "engine_id": "master",
+   "agent_id": "cloba",
+   "artifact_ids": [],
+   "status": "done"
+  },
+  {
+   "id": "LG-D111",
+   "title": "정적 사이트 v1.4 배포 후보 빌드",
+   "summary": "배포 체크리스트 8항목을 통과해 최종 승인만 남겼습니다. 롤백 준비도 완료했습니다.",
+   "occurred_at": "2026-12-19T17:20:00+09:00",
+   "division_id": "tech",
+   "engine_id": "master",
+   "agent_id": "release",
+   "artifact_ids": [],
+   "status": "done"
+  },
+  {
+   "id": "LG-D112",
+   "title": "주간 지표 대시보드 v1.3 갱신",
+   "summary": "방문·전환 지표 4종을 집계해 주간 추이 표를 갱신했습니다.",
+   "occurred_at": "2026-12-19T17:12:00+09:00",
+   "division_id": "revenue",
+   "engine_id": "master",
+   "agent_id": "pipelines",
+   "artifact_ids": [
+    "ART-D108"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "LG-D113",
+   "title": "다음 주 스프린트 일정표 정리",
+   "summary": "마감 3건과 회의 2건을 넣어 다음 주 스프린트 일정표를 만들었습니다.",
+   "occurred_at": "2026-12-19T16:20:00+09:00",
+   "division_id": "contest",
+   "engine_id": "master",
+   "agent_id": "lemon",
+   "artifact_ids": [],
+   "status": "done"
+  },
+  {
+   "id": "LG-D114",
+   "title": "API 명세서 v2 초안 — 엔드포인트 18개",
+   "summary": "엔드포인트 18개의 요청·응답 형식을 정리했습니다. 숫자·단위 대조가 진행 중입니다.",
+   "occurred_at": "2026-12-19T15:30:00+09:00",
+   "division_id": "tech",
+   "engine_id": "claude",
+   "agent_id": "icaps",
+   "artifact_ids": [
+    "ART-D105"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "LG-D115",
+   "title": "제품 소개 스토리 3안 작성",
+   "summary": "소개 페이지에 쓸 스토리 문구 3안을 만들었습니다.",
+   "occurred_at": "2026-12-19T16:50:00+09:00",
+   "division_id": "media",
+   "engine_id": "gpt",
+   "agent_id": "novel",
+   "artifact_ids": [],
+   "status": "done"
+  },
+  {
+   "id": "LG-D116",
+   "title": "랜딩페이지 일러스트 2컷 제작 착수",
+   "summary": "히어로 일러스트 스케치 1컷을 마쳤고 배너 색 조합 2안을 준비했습니다.",
+   "occurred_at": "2026-12-19T17:08:00+09:00",
+   "division_id": "media",
+   "engine_id": "gemini",
+   "agent_id": "webtoon",
+   "artifact_ids": [
+    "ART-D107"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "LG-D117",
+   "title": "회의실 예약 문의 — 12/22 14:00 가능 확인",
+   "summary": "요청하신 시간이 마감되어 대안 시간 14:00 예약 가능 여부를 확인했습니다.",
+   "occurred_at": "2026-12-19T14:10:00+09:00",
+   "division_id": "revenue",
+   "engine_id": "vooy",
+   "agent_id": "keyring",
+   "artifact_ids": [],
+   "status": "done"
+  },
+  {
+   "id": "LG-D118",
+   "title": "주간 일정 3건 등록",
+   "summary": "다음 주 회의 일정 3건을 일정 앱에 등록했습니다.",
+   "occurred_at": "2026-12-19T07:30:00+09:00",
+   "division_id": "contest",
+   "engine_id": "vooy",
+   "agent_id": "vooy",
+   "artifact_ids": [],
+   "status": "done"
+  },
+  {
+   "id": "LG-D119",
+   "title": "배포 파이프라인 점검 자동화 반영",
+   "summary": "배포 전 체크 8항목을 자동으로 실행하도록 파이프라인을 정리했습니다.",
+   "occurred_at": "2026-12-19T14:50:00+09:00",
+   "division_id": "tech",
+   "engine_id": "master",
+   "agent_id": "runner",
+   "artifact_ids": [],
+   "status": "done"
+  },
+  {
+   "id": "LG-D120",
+   "title": "랜딩페이지 반응형 레이아웃 수정 진행",
+   "summary": "모바일 390px에서 가격 카드가 1열로 넘어가도록 그리드를 고치는 중입니다.",
+   "occurred_at": "2026-12-19T17:17:00+09:00",
+   "division_id": "tech",
+   "engine_id": "master",
+   "agent_id": "apps",
+   "artifact_ids": [],
+   "status": "done"
+  }
+ ],
+ "divisions": [
+  {
+   "id": "tech",
+   "name": "개발",
+   "role": "랜딩페이지 · API · 성능 테스트 · 배포",
+   "metrics": {
+    "handled_today": 4,
+    "in_progress": 3,
+    "waiting": 2
+   },
+   "next_deadline": {
+    "title": "정적 사이트 v1.4 배포 승인",
+    "due_at": "2026-12-19T23:59"
+   },
+   "latest_artifact_ids": [
+    "ART-D101",
+    "ART-D103"
+   ],
+   "agent_ids": [
+    "claude",
+    "gemini",
+    "qa"
+   ]
+  },
+  {
+   "id": "contest",
+   "name": "프로덕트",
+   "role": "UI 시안 · 사용자 조사 · 일정 조율",
+   "metrics": {
+    "handled_today": 2,
+    "in_progress": 1,
+    "waiting": 2
+   },
+   "next_deadline": {
+    "title": "UI 시안 2안 최종 선택",
+    "due_at": "2026-12-20T12:00"
+   },
+   "latest_artifact_ids": [
+    "ART-D104"
+   ],
+   "agent_ids": [
+    "lemon",
+    "gpt"
+   ]
+  },
+  {
+   "id": "media",
+   "name": "콘텐츠",
+   "role": "뉴스레터 · 스토리 · 일러스트",
+   "metrics": {
+    "handled_today": 3,
+    "in_progress": 2,
+    "waiting": 1
+   },
+   "next_deadline": {
+    "title": "주간 뉴스레터 발송",
+    "due_at": "2026-12-20T10:00"
+   },
+   "latest_artifact_ids": [
+    "ART-D107"
+   ],
+   "agent_ids": [
+    "webtoon",
+    "gemini",
+    "novel"
+   ]
+  },
+  {
+   "id": "revenue",
+   "name": "마케팅",
+   "role": "지표 대시보드 · 카피 · 고객 지원",
+   "metrics": {
+    "handled_today": 3,
+    "in_progress": 1,
+    "waiting": 2
+   },
+   "next_deadline": {
+    "title": "헤드라인 카피 5안 선택",
+    "due_at": "2026-12-20T15:00"
+   },
+   "latest_artifact_ids": [
+    "ART-D106",
+    "ART-D102"
+   ],
+   "agent_ids": [
+    "blog",
+    "reviews",
+    "runner",
+    "pipelines"
+   ]
+  }
+ ],
+ "divisions_note": "전시용 데모입니다. 모든 수치는 가상의 샘플이며 실제 업무 기록과 무관합니다.",
+ "engines": [
+  {
+   "id": "gpt",
+   "name": "GPT",
+   "role": "카피·후킹 문안 · 요약",
+   "status": "active",
+   "division_ids": [
+    "media"
+   ],
+   "last_activity_at": "2026-12-19T13:30:00+09:00",
+   "last_activity_summary": "헤드라인 카피 5안 작성"
+  },
+  {
+   "id": "vooy",
+   "name": "일정 도우미",
+   "role": "일정 등록·할 일 실행 대행",
+   "status": "standby",
+   "division_ids": [],
+   "last_activity_at": "2026-12-19T07:30:00+09:00",
+   "last_activity_summary": "주간 일정 3건 등록"
+  },
+  {
+   "id": "claude",
+   "name": "클로드",
+   "role": "기획 · 코드 설계",
+   "status": "active",
+   "division_ids": [
+    "tech"
+   ],
+   "last_activity_at": "2026-12-19T16:30:00+09:00",
+   "last_activity_summary": "랜딩페이지 코드 리뷰"
+  },
+  {
+   "id": "gemini",
+   "name": "제미나이",
+   "role": "디자인 · 교차 검토",
+   "status": "active",
+   "division_ids": [
+    "tech",
+    "media"
+   ],
+   "last_activity_at": "2026-12-19T16:55:00+09:00",
+   "last_activity_summary": "배너 색 대비 교차 검증"
+  },
+  {
+   "id": "master",
+   "name": "오피스 매니저",
+   "role": "총괄 · 일정 · 보고",
+   "status": "active",
+   "division_ids": [
+    "contest",
+    "revenue"
+   ],
+   "last_activity_at": "2026-12-19T17:20:00+09:00",
+   "last_activity_summary": "주간 스프린트 일정 정리"
+  }
+ ],
+ "engines_note": "상태는 마지막 활동 기록을 기준으로 한 표시이며, 실시간 실행 여부가 아닙니다."
+}

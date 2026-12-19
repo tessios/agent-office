@@ -9,6 +9,15 @@ const STORE_KEY = 'agent_office_ack_v1';
 const VIEW_KEY = 'agent_office_view_v1';
 const FLOOR_KEY = 'agent_office_floor_v2';
 
+/* v4.4 — ?demo=1 전시용 데모 모드
+   같은 정적 페이지를 두 모드로 나눈다.
+   · 기본 주소        → 실제 상태 파일 office-status.json
+   · ?demo=1          → 가상 샘플 demo-status.json 만 읽고, 확인·지시 같은 조치는 안내만 띄운다 */
+const QS = new URLSearchParams(location.search);
+const DEMO = QS.get('demo') === '1';
+const STATUS_FILE = DEMO ? 'demo-status.json' : 'office-status.json';
+window.__officeDemo = DEMO;
+
 const FLOORS = {
   '1f': { id: '1f', name: '운영실', short: '1F', tag: '1F 운영실' },
   '2f': { id: '2f', name: '기술실', short: '2F', tag: '2F 기술실' },
@@ -476,6 +485,12 @@ function hasDeploying() {
 function renderMeta() {
   const meta = state.data?.meta || {};
   const upd = meta.updated_at ? new Date(meta.updated_at) : null;
+  if (DEMO) {
+    $('#updatedAgo').textContent = '샘플 데이터';
+    $('#footUpdated').textContent = '전시용 데모 · 가상 샘플';
+    $('#staleBanner')?.classList.add('hidden');
+    return;
+  }
   $('#updatedAgo').textContent = upd ? `${fmtAgo(meta.updated_at)} 갱신` : '갱신 정보 없음';
   $('#footUpdated').textContent = upd ? `최근 갱신 ${upd.toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })}` : '—';
   const mins = upd ? (Date.now() - upd.getTime()) / 60000 : 0;
@@ -810,6 +825,7 @@ function setCmdType(t) {
   $('#cmdSubmit').textContent = t === 'council' ? '토의 창 열기' : '대기열에 담기';
 }
 function openCmd(type = 'council', div = '') {
+  if (DEMO) { toast('데모 화면입니다 — 지시하기는 샘플이라 실제로 접수되지 않습니다'); return; }
   const wrap = $('#cmdWrap');
   if (!wrap) return;
   cmd.opener = document.activeElement;
@@ -885,6 +901,7 @@ function validateCmd(f) {
 }
 async function submitCmd(immediate = false) {
   if (cmd.busy) return;
+  if (DEMO) { cmdError('데모 화면입니다 — 지시는 실제로 저장·전송되지 않습니다.'); return; }
   if (cmd.type === 'council') { closeCmd(); window.__officeCouncil?.open?.(); return; }
   const f = readCmd();
   const bad = validateCmd(f);
@@ -967,6 +984,12 @@ function wireCmd() {
 
 /* ---------------------------------------------------------------- 결재 수정 요청 */
 function revSend(id, btn) {
+  if (DEMO) {
+    const ok = $(`.rev-ok[data-revok="${id}"]`);
+    if (ok) { ok.classList.remove('hidden'); ok.textContent = '데모 화면입니다 — 수정 요청은 전송되지 않습니다.'; }
+    toast('데모 화면입니다 — 수정 요청은 전송되지 않습니다');
+    return;
+  }
   const ap = (state.data?.approvals || []).find(x => x.id === id);
   if (!ap) return;
   const box = $(`.rev-box[data-revbox="${id}"]`);
@@ -1041,6 +1064,13 @@ const BOARD_AREA = {
   life:    { label: '생활·체험단',   color: '#A98BA8' },
 };
 const AREA_ORDER = ['quality', 'content', 'contest', 'life'];
+/* ?demo=1 — 전시용 샘플에서는 분야 라벨을 일반 이름으로 바꿔 쓴다 */
+if (DEMO) {
+  BOARD_AREA.quality.label = '개발·QA';
+  BOARD_AREA.content.label = '콘텐츠';
+  BOARD_AREA.contest.label = '프로덕트';
+  BOARD_AREA.life.label = '운영·지원';
+}
 const boardFilter = { status: null, area: null };
 
 function boardItems() {
@@ -1339,6 +1369,11 @@ function councilPat() { try { return localStorage.getItem(PAT_KEY) || ''; } catc
 function renderAckSync() {
   const el = $('#ackSync');
   if (!el) return;
+  if (DEMO) {
+    el.classList.remove('on');
+    el.innerHTML = '<i aria-hidden="true"></i>데모 화면 — 확인·기록은 저장·전송되지 않습니다';
+    return;
+  }
   const on = !!councilPat();
   el.classList.toggle('on', on);
   el.innerHTML = `<i aria-hidden="true"></i>${on
@@ -1351,6 +1386,7 @@ function renderAckSync() {
 }
 
 async function syncAckIssue(ap) {
+  if (DEMO) return;
   if (!ap || ackIssues[ap.id]) return;
   const token = councilPat();
   if (!token) return;
@@ -1385,6 +1421,7 @@ async function syncAckIssue(ap) {
 }
 
 function ackApproval(id) {
+  if (DEMO) { toast('데모 화면입니다 — 결재 확인은 샘플이라 저장·전송되지 않습니다'); return; }
   const ap = (state.data?.approvals || []).find(x => x.id === id);
   if (!ap) return;
   if (state.acks[id]) return;                       // 이미 확인한 안건은 중복 처리하지 않는다
@@ -2002,8 +2039,8 @@ async function loadData(manual) {
   const btn = $('#refresh');
   if (manual) { btn.classList.add('spin'); btn.disabled = true; }
   try {
-    // CDN·브라우저 캐시를 모두 무시하고 항상 최산 파일을 받는다
-    const res = await fetch('office-status.json?t=' + Date.now(), { cache: 'no-store', headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache' } });
+    // CDN·브라우저 캐시를 모두 무시하고 항상 최신 파일을 받는다 (?demo=1 이면 demo-status.json)
+    const res = await fetch(STATUS_FILE + '?t=' + Date.now(), { cache: 'no-store', headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache' } });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     if (!data || !Array.isArray(data.agents)) throw new Error('형식 오류');
@@ -2019,7 +2056,7 @@ async function loadData(manual) {
     }
   } catch (err) {
     if (!state.data) {
-      $('#apList').innerHTML = `<li class="empty">office-status.json 을 읽지 못했습니다.<br><span style="font-size:11px">${esc(err.message)}</span></li>`;
+      $('#apList').innerHTML = `<li class="empty">${esc(STATUS_FILE)} 을 읽지 못했습니다.<br><span style="font-size:11px">${esc(err.message)}</span></li>`;
       $('#staleBanner').classList.remove('hidden');
       $('#staleBanner').innerHTML = `<b>데이터를 불러오지 못했습니다</b><span>${esc(err.message)} · 잠시 후 새로고침해 주세요.</span>`;
     } else toast(manual ? '갱신에 실패했습니다 · 이전 상태를 보여줍니다' : '새 데이터를 받지 못해 이전 상태를 보여줍니다');
@@ -2123,6 +2160,15 @@ function wireTechDetail() {
 
 /* ---------------------------------------------------------------- boot */
 
+/* ?demo=1 — 전시용 배너·표기 전환 */
+if (DEMO) {
+  document.body.classList.add('demo');
+  $('#demoBanner')?.classList.remove('hidden');
+  $('#demoTag')?.classList.remove('hidden');
+  const ff = $('#footFile'); if (ff) ff.textContent = STATUS_FILE;
+  const mf = $('#meetFile'); if (mf) mf.textContent = STATUS_FILE;
+  document.title = 'DEMO · ' + document.title;
+}
 loadAcks();
 try {
   const v = localStorage.getItem(VIEW_KEY);
