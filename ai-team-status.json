@@ -3,9 +3,9 @@
     "title": "🤖 AI 팀장 라우터",
     "schema_version": 2,
     "threshold_pct": 70,
-    "updated_at": "2026-12-23T14:57:00+09:00",
-    "updated_label": "12-23 14:57",
-    "updated_label_kr": "12월 23일 오후 2:57",
+    "updated_at": "2026-12-23T15:28:23+09:00",
+    "updated_label": "12-23 15:28",
+    "updated_label_kr": "12월 23일 오후 3:28",
     "source": "mac-cdp",
     "note": "공개 상태 파일 · 개인정보/계정명 없음"
   },
@@ -59,7 +59,7 @@
       "status_label": "정상",
       "fallback_to": "ChatGPT",
       "requests_today": 0,
-      "note": "웹 로그인 · agy CLI 1.6.2"
+      "note": "웹 로그인 · agy CLI 1.6.3"
     },
     {
       "id": "chatgpt",
