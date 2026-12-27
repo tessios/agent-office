@@ -482,7 +482,7 @@
     const stale = upd && (Date.now() - upd) > (meta.stale_after_min ?? 45) * 60000;
     const sub = $h('#v46Sub');
     if (sub) sub.textContent = agents.length
-      ? `${agents.length}명 중 ${working}명 작업 중 · 진행 ${g.active.length} · 대기 ${g.wait.length} · 결재 ${apN} · ${agoText(meta.updated_at)} 갱신${stale ? ' · 마지막 기록 기준(오래됨)' : ''}`
+      ? `${agents.length}명 중 ${working}명 작업 중 · 지금 하는 일 ${g.active.length} · 대기 ${g.wait.length} · 결재 ${apN} · ${agoText(meta.updated_at)} 갱신${stale ? ' · 마지막 기록 기준(오래됨)' : ''}`
       : '상태 파일을 불러오는 중…';
     const upEl = $h('#v46Updated');
     if (upEl) upEl.textContent = meta.updated_at ? `${agoText(meta.updated_at)} 갱신` : '불러오는 중';
@@ -598,7 +598,8 @@
   function setFilter(f) {
     if (!TEAMS.some(t => t.id === f)) return;
     H.filter = f;
-    if (!['tasks', 'team', 'collab'].includes(H.section)) H.section = 'tasks';   // 결재함·내 맥에서 칩을 누르면 태스크로 돌아온다
+    // 결재함·내 맥에서 칩을 누르면 태스크로, 협업실에서 다른 칩을 누르면 태스크로 돌아온다(탭과 칩이 어긋나지 않게)
+    if ((H.section === 'collab' && f !== 'collab') || !['tasks', 'team', 'collab'].includes(H.section)) H.section = 'tasks';
     renderAll();
     if (H.view === '3d') {
       apply3dFilter(true);
