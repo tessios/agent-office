@@ -1026,9 +1026,11 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
     raycaster.setFromCamera(ndc, camera);
     // 두 층의 히트를 한 번에 모아 거리순으로 본다 — 캐릭터가 회의 테이블보다 우선
     const hits = [];
+    /* 구역 줌(ops·tech·studio) 중에도 그 층을 집을 수 있게 — 보여 주는 층 기준으로 거른다 */
+    const viewFloor = (PRESETS[currentFloor] || PRESETS.all).floor || 'all';
     for (const f of Object.values(floors)) {
       if (!f.root.visible) continue;
-      if (currentFloor !== 'all' && f.floor !== currentFloor) continue;
+      if (viewFloor !== 'all' && f.floor !== viewFloor) continue;
       hits.push(...raycaster.intersectObjects(f.pickables, false));
     }
     if (!hits.length) return null;
