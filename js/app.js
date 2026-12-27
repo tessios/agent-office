@@ -9,14 +9,8 @@ const STORE_KEY = 'agent_office_ack_v1';
 const VIEW_KEY = 'agent_office_view_v1';
 const FLOOR_KEY = 'agent_office_floor_v2';
 
-/* v4.4 — ?demo=1 전시용 데모 모드
-   같은 정적 페이지를 두 모드로 나눈다.
-   · 기본 주소        → 실제 상태 파일 office-status.json
-   · ?demo=1          → 가상 샘플 demo-status.json 만 읽고, 확인·지시 같은 조치는 안내만 띄운다 */
-const QS = new URLSearchParams(location.search);
-const DEMO = QS.get('demo') === '1';
-const STATUS_FILE = DEMO ? 'demo-status.json' : 'office-status.json';
-window.__officeDemo = DEMO;
+/* v4.5 — 상태 파일은 office-status.json 하나 (v4.4 ?demo=1 전시용 데모 모드는 제거) */
+const STATUS_FILE = 'office-status.json';
 
 const FLOORS = {
   '1f': { id: '1f', name: '운영실', short: '1F', tag: '1F 운영실' },
@@ -163,6 +157,8 @@ const EXEC_STATE = {
   unverified: { label: '미확인', color: '#9A968C' },
 };
 const isExternal = a => !!(a && a.externalAgent);
+/* v4.5 — 협업 파트너(뿌요): 맥락 수치가 없으므로 % 대신 '협업'으로 표시한다 */
+const isPartner = a => !!(a && a.collabPartner);
 const extStaleMin = a => {
   const t = a?.externalAgent?.lastSyncAt ? Date.parse(a.externalAgent.lastSyncAt) : NaN;
   return isFinite(t) ? Math.round((Date.now() - t) / 60000) : null;
@@ -239,7 +235,7 @@ function buildLabels() {
     el.dataset.state = a.state;
     el.type = 'button';
     const short = String(a.name || '').replace(/\s*담당$/, '');
-    const ctxTxt = isExternal(a) ? '외부' : `${a.ctx_pct ?? 0}%`;
+    const ctxTxt = isExternal(a) ? '외부' : isPartner(a) ? '협업' : `${a.ctx_pct ?? 0}%`;
     const xdot = isExternal(a) ? `<span class="xdot" data-x="${extExec(a).key}" title="${esc(extExec(a).label)}"></span>` : '';
     el.innerHTML = `<i></i>${xdot}<span class="fmini">${floorTag(a)}</span><span class="nm">${esc(short)}</span><span class="ctx">${ctxTxt}</span><span class="bub">${STATE[a.state]?.icon || ''}</span>`;
     el.addEventListener('click', (e) => { e.stopPropagation(); state.office?.focus?.(a.id); openSheet(a.id); });
@@ -260,7 +256,7 @@ function updateLabels() {
       el.classList.toggle('off', a.state === 'offline');
     }
     const c = el.querySelector('.ctx');
-    const txt = isExternal(a) ? '외부' : `${a.ctx_pct ?? 0}%`;
+    const txt = isExternal(a) ? '외부' : isPartner(a) ? '협업' : `${a.ctx_pct ?? 0}%`;
     if (c.textContent !== txt) c.textContent = txt;
     const xd = el.querySelector('.xdot');
     if (xd && xd.dataset.x !== extExec(a).key) xd.dataset.x = extExec(a).key;
@@ -449,11 +445,11 @@ function staffRow(a) {
   return `<button class="srow" role="listitem" data-state="${a.state}" data-id="${a.id}" data-floor="${floorOf(a)}">
     <span class="ava" aria-hidden="true"><svg viewBox="4 6 92 96">${agentSvg(a.id, a.state)}</svg></span>
     <span style="min-width:0">
-      <h4><i></i>${esc(a.name)}<span class="fchip ${floorOf(a) === '2f' ? 'tech' : ''}">${floorTag(a)}</span>${lvChip(a)}${isExternal(a) ? '<span class="pill ext" style="font-weight:600">외부 실행</span>' : ''}<span class="pill" style="font-weight:600">${esc(a.room || '')}</span></h4>
+      <h4><i></i>${esc(a.name)}<span class="fchip ${floorOf(a) === '2f' ? 'tech' : ''}">${floorTag(a)}</span>${lvChip(a)}${isExternal(a) ? '<span class="pill ext" style="font-weight:600">외부 실행</span>' : ''}${isPartner(a) ? '<span class="pill" style="font-weight:600">협업 파트너</span>' : ''}<span class="pill" style="font-weight:600">${esc(a.room || '')}</span></h4>
       <p>${esc(a.task || '')}</p>
-      <span class="smeta"><span>${STATE[a.state]?.label || a.state}</span><span>·</span><span>경험치 ${progressOf(a).xp}/${progressOf(a).next}</span><span>·</span><span>${isExternal(a) ? '외부 앱' : `${a.ctx_pct ?? 0}%`}</span><span>·</span><span>압축 ${a.compactions ?? 0}</span><span>·</span><span>${esc(a.model || '')}</span>${a.brain ? `<span>·</span><span>기억 ${a.brain.active_count ?? 0}</span>` : ''}</span>
+      <span class="smeta"><span>${STATE[a.state]?.label || a.state}</span><span>·</span><span>경험치 ${progressOf(a).xp}/${progressOf(a).next}</span><span>·</span><span>${isExternal(a) ? '외부 앱' : isPartner(a) ? '협업 파트너' : `${a.ctx_pct ?? 0}%`}</span><span>·</span><span>압축 ${a.compactions ?? 0}</span><span>·</span><span>${esc(a.model || '')}</span>${a.brain ? `<span>·</span><span>기억 ${a.brain.active_count ?? 0}</span>` : ''}</span>
     </span>
-    <span class="sright"><b>${isExternal(a) ? '외부' : `${a.ctx_pct ?? 0}%`}</b><span class="sact" data-a="${act.cls}" title="${esc(act.title)}">${esc(act.text)}</span></span>
+    <span class="sright"><b>${isExternal(a) ? '외부' : isPartner(a) ? '협업' : `${a.ctx_pct ?? 0}%`}</b><span class="sact" data-a="${act.cls}" title="${esc(act.title)}">${esc(act.text)}</span></span>
   </button>`;
 }
 function renderStaffList() {
@@ -485,12 +481,6 @@ function hasDeploying() {
 function renderMeta() {
   const meta = state.data?.meta || {};
   const upd = meta.updated_at ? new Date(meta.updated_at) : null;
-  if (DEMO) {
-    $('#updatedAgo').textContent = '샘플 데이터';
-    $('#footUpdated').textContent = '전시용 데모 · 가상 샘플';
-    $('#staleBanner')?.classList.add('hidden');
-    return;
-  }
   $('#updatedAgo').textContent = upd ? `${fmtAgo(meta.updated_at)} 갱신` : '갱신 정보 없음';
   $('#footUpdated').textContent = upd ? `최근 갱신 ${upd.toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })}` : '—';
   const mins = upd ? (Date.now() - upd.getTime()) / 60000 : 0;
@@ -825,7 +815,6 @@ function setCmdType(t) {
   $('#cmdSubmit').textContent = t === 'council' ? '토의 창 열기' : '대기열에 담기';
 }
 function openCmd(type = 'council', div = '') {
-  if (DEMO) { toast('데모 화면입니다 — 지시하기는 샘플이라 실제로 접수되지 않습니다'); return; }
   const wrap = $('#cmdWrap');
   if (!wrap) return;
   cmd.opener = document.activeElement;
@@ -901,7 +890,6 @@ function validateCmd(f) {
 }
 async function submitCmd(immediate = false) {
   if (cmd.busy) return;
-  if (DEMO) { cmdError('데모 화면입니다 — 지시는 실제로 저장·전송되지 않습니다.'); return; }
   if (cmd.type === 'council') { closeCmd(); window.__officeCouncil?.open?.(); return; }
   const f = readCmd();
   const bad = validateCmd(f);
@@ -984,12 +972,6 @@ function wireCmd() {
 
 /* ---------------------------------------------------------------- 결재 수정 요청 */
 function revSend(id, btn) {
-  if (DEMO) {
-    const ok = $(`.rev-ok[data-revok="${id}"]`);
-    if (ok) { ok.classList.remove('hidden'); ok.textContent = '데모 화면입니다 — 수정 요청은 전송되지 않습니다.'; }
-    toast('데모 화면입니다 — 수정 요청은 전송되지 않습니다');
-    return;
-  }
   const ap = (state.data?.approvals || []).find(x => x.id === id);
   if (!ap) return;
   const box = $(`.rev-box[data-revbox="${id}"]`);
@@ -1064,13 +1046,6 @@ const BOARD_AREA = {
   life:    { label: '생활·체험단',   color: '#A98BA8' },
 };
 const AREA_ORDER = ['quality', 'content', 'contest', 'life'];
-/* ?demo=1 — 전시용 샘플에서는 분야 라벨을 일반 이름으로 바꿔 쓴다 */
-if (DEMO) {
-  BOARD_AREA.quality.label = '개발·QA';
-  BOARD_AREA.content.label = '콘텐츠';
-  BOARD_AREA.contest.label = '프로덕트';
-  BOARD_AREA.life.label = '운영·지원';
-}
 const boardFilter = { status: null, area: null };
 
 function boardItems() {
@@ -1369,11 +1344,6 @@ function councilPat() { try { return localStorage.getItem(PAT_KEY) || ''; } catc
 function renderAckSync() {
   const el = $('#ackSync');
   if (!el) return;
-  if (DEMO) {
-    el.classList.remove('on');
-    el.innerHTML = '<i aria-hidden="true"></i>데모 화면 — 확인·기록은 저장·전송되지 않습니다';
-    return;
-  }
   const on = !!councilPat();
   el.classList.toggle('on', on);
   el.innerHTML = `<i aria-hidden="true"></i>${on
@@ -1386,7 +1356,6 @@ function renderAckSync() {
 }
 
 async function syncAckIssue(ap) {
-  if (DEMO) return;
   if (!ap || ackIssues[ap.id]) return;
   const token = councilPat();
   if (!token) return;
@@ -1421,7 +1390,6 @@ async function syncAckIssue(ap) {
 }
 
 function ackApproval(id) {
-  if (DEMO) { toast('데모 화면입니다 — 결재 확인은 샘플이라 저장·전송되지 않습니다'); return; }
   const ap = (state.data?.approvals || []).find(x => x.id === id);
   if (!ap) return;
   if (state.acks[id]) return;                       // 이미 확인한 안건은 중복 처리하지 않는다
@@ -1836,8 +1804,8 @@ function openSheet(id) {
     <p class="actline">${act.abs ? `${esc(act.abs)} 기록 기준 · 접속 중 표시가 아닙니다` : '기록된 활동 시각이 없어 <b>대기</b>로 표시합니다'}</p>
     <div class="sheet-grid">
       <div class="cell wide"><div class="k">지금 하는 일</div><div class="v" style="font-weight:600">${esc(a.task || '—')}</div></div>
-      <div class="cell"><div class="k">맥락 사용</div><div class="v">${a.ctx_pct ?? 0}%</div>
-        <div class="bar" style="margin-top:6px;height:4px;background:#EEE9DF;border-radius:2px;overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100, a.ctx_pct || 0)}%;background:#B9B3A5"></i></div></div>
+      <div class="cell"><div class="k">맥락 사용</div><div class="v">${isPartner(a) ? '—' : `${a.ctx_pct ?? 0}%`}</div>
+        <div class="bar" style="margin-top:6px;height:4px;background:#EEE9DF;border-radius:2px;overflow:hidden"><i style="display:block;height:100%;width:${isPartner(a) ? 0 : Math.min(100, a.ctx_pct || 0)}%;background:#B9B3A5"></i></div>${isPartner(a) ? '<div class="k" style="margin-top:4px">외부 협업 에이전트 · 맥락 수치 없음</div>' : ''}</div>
       <div class="cell"><div class="k">압축</div><div class="v">${a.compactions ?? 0}회</div></div>
       <div class="cell"><div class="k">모델</div><div class="v">${esc(a.model || '—')}</div></div>
       <div class="cell"><div class="k">계정</div><div class="v">${esc(a.account_alias || '—')}</div></div>
@@ -1927,6 +1895,10 @@ async function boot3D() {
         $('#apList')?.animate([{ background: '#FBF2E2' }, { background: 'transparent' }], { duration: 900 });
         toast('결재 대기함 — 왼쪽 패널에서 확인할 수 있습니다');
       },
+      onCollab: () => {
+        document.getElementById('collab')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        toast('🤝 협업실 — 레몬↔뿌요 협업 기록');
+      },
     });
     state.office = office;
     // ?debug — 콘솔에서 카메라·에이전트를 직접 확인할 때만 연다(화면 동작은 같다)
@@ -1935,6 +1907,7 @@ async function boot3D() {
     office.setFrameHandler(() => positionLabels());
     office.setPending?.(pendingByAgent());
     office.setData(state.data?.agents || []);
+    applyCollabTo3D();
     office.setFloor(state.floor, true);
     office.onTour?.(renderTourUI);
     office.onZone?.(key => setZoneChip(key));
@@ -2039,7 +2012,7 @@ async function loadData(manual) {
   const btn = $('#refresh');
   if (manual) { btn.classList.add('spin'); btn.disabled = true; }
   try {
-    // CDN·브라우저 캐시를 모두 무시하고 항상 최신 파일을 받는다 (?demo=1 이면 demo-status.json)
+    // CDN·브라우저 캐시를 모두 무시하고 항상 최신 파일을 받는다
     const res = await fetch(STATUS_FILE + '?t=' + Date.now(), { cache: 'no-store', headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache' } });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
@@ -2158,17 +2131,185 @@ function wireTechDetail() {
   });
 }
 
+/* ============================================================================
+   v4.5 🤝 협업실 (레몬↔뿌요) — collab-feed.json · [협업요청] 이슈
+   · collab-feed.json 은 제목·발신/수신·상태·시각·한 줄 요약만 담는 공개 파일이다.
+     문서 본문·개인정보·비밀·토큰·IP 는 넣지 않는다.
+   · [협업 요청 보내기] 는 localStorage 대기열에 모아 두었다가 [한 번에 보내기]로
+     비공개 저장소 tessios/pickle-mac-control 에 제목 [협업요청] 이슈 1건을 만든다.
+     (기술 토의·결재확인·지시하기와 같은 세분화 토큰을 재사용한다)
+============================================================================ */
+const COLLAB_FILE = 'collab-feed.json';
+const COLLAB_QKEY = 'agent_office_collab_queue_v1';
+const CB_STATUS = {
+  done:     { label: '완료',      color: '#3E7D4E', icon: '✓' },
+  progress: { label: '진행 중',   color: '#2F62C4', icon: '●' },
+  wait:     { label: '답변 대기', color: '#B9761A', icon: '…' },
+};
+const cb = { data: null, queue: [], sending: false };
+
+function cbLoadQueue() {
+  try {
+    const v = JSON.parse(localStorage.getItem(COLLAB_QKEY) || '[]');
+    cb.queue = Array.isArray(v) ? v.filter(x => x && typeof x.text === 'string') : [];
+  } catch (e) { cb.queue = []; }
+}
+function cbSaveQueue() { try { localStorage.setItem(COLLAB_QKEY, JSON.stringify(cb.queue)); } catch (e) {} }
+function cbPartnerName(id) {
+  const p = (cb.data?.partners || []).find(x => x && x.id === id);
+  if (p && p.name) return p.name;
+  const a = byId(id);
+  if (a && a.name) return a.name;
+  return id === 'lemon' ? '레몬' : id === 'ppuyo' ? '뿌요' : (id || '—');
+}
+function cbTimeText(iso) {
+  const t = new Date(iso);
+  if (isNaN(t)) return '';
+  const p = n => String(n).padStart(2, '0');
+  return `${t.getMonth() + 1}/${p(t.getDate())} ${p(t.getHours())}:${p(t.getMinutes())}`;
+}
+function cbActiveItems() {
+  return (cb.data?.items || []).filter(i => i && (i.status === 'progress' || i.status === 'wait'));
+}
+function cbMsg(text, kind) {
+  const el = $('#cbMsg'); if (!el) return;
+  el.className = 'cb-msg ' + (kind || 'ok');
+  el.innerHTML = text;
+  el.classList.remove('hidden');
+}
+function renderCollabQueue() {
+  const n = cb.queue.length;
+  const num = $('#cbQueueN'); if (num) num.textContent = `(${n})`;
+  const q = $('#cbQueue'); if (!q) return;
+  if (!n) { q.classList.add('hidden'); q.innerHTML = ''; return; }
+  q.classList.remove('hidden');
+  q.innerHTML = `<b>대기 ${n}건</b> — ${cb.queue.map(x => esc(x.text)).join(' / ')} <button type="button" id="cbClear">비우기</button>`;
+  $('#cbClear')?.addEventListener('click', () => { cb.queue = []; cbSaveQueue(); renderCollabQueue(); cbMsg('대기열을 비웠습니다.'); });
+}
+function renderCollab() {
+  const box = $('#cbFeed'); if (!box) return;
+  const items = [...(cb.data?.items || [])].filter(i => i && i.title)
+    .sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
+  const act = cbActiveItems();
+  const cnt = $('#cbCount'); if (cnt) cnt.textContent = items.length;
+  const live = $('#cbLive');
+  if (live) {
+    live.classList.toggle('on', act.length > 0);
+    live.textContent = act.length ? `● 협업 중 ${act.length}건` : '○ 대기 중';
+  }
+  const sub = $('#cbSub');
+  if (sub) sub.textContent = items.length
+    ? `레몬 ↔ 뿌요 · 최근 ${items.length}건 · 진행·대기 ${act.length}건${cb.data?.updated_at ? ' · ' + cbTimeText(cb.data.updated_at) + ' 갱신' : ''}`
+    : '레몬과 뿌요가 주고받는 협업 한 줄 기록';
+  box.innerHTML = items.length ? items.map(i => {
+    const st = CB_STATUS[i.status] || CB_STATUS.progress;
+    return `<li class="cb-item" data-status="${esc(i.status || 'progress')}">
+      <div class="cb-top"><span class="cb-st" style="color:${st.color}">${st.icon} ${st.label}</span><span class="cb-dir">${esc(cbPartnerName(i.from))} → ${esc(cbPartnerName(i.to))}</span><span class="cb-time">${esc(cbTimeText(i.at))}</span></div>
+      <b class="cb-t">${esc(i.title)}</b>
+      ${i.summary ? `<p class="cb-s">${esc(i.summary)}</p>` : ''}
+    </li>`;
+  }).join('') : `<li class="cb-empty">collab-feed.json 을 읽지 못했거나 아직 협업 기록이 없습니다.</li>`;
+  renderCollabQueue();
+}
+async function loadCollab(manual = false) {
+  try {
+    const res = await fetch(COLLAB_FILE + '?t=' + Date.now(), { cache: 'no-store', headers: { 'Cache-Control': 'no-cache' } });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const d = await res.json();
+    if (!d || !Array.isArray(d.items)) throw new Error('형식 오류');
+    cb.data = d;
+    renderCollab();
+    applyCollabTo3D();
+    if (manual) toast(`🤝 협업실 — 최근 ${d.items.length}건을 새로 불러왔습니다`);
+  } catch (e) {
+    if (!cb.data) renderCollab();
+  }
+}
+function applyCollabTo3D() {
+  const act = cbActiveItems();
+  state.office?.setCollab?.({ active: act.length > 0, count: act.length, title: act[0]?.title || '' });
+}
+/* 공개 이슈에 남기면 안 되는 값(토큰·API 키·IP·계좌처럼 보이는 숫자)은 보내기 전에 막는다 */
+const CB_RISKY = [
+  [/github_pat_[A-Za-z0-9_]{20,}|gh[pous]_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_\-]{20,}|sk-[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9\-]{10,}/, '토큰·API 키'],
+  [/\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/, 'IP 주소'],
+  [/\b\d{2,6}-\d{2,6}-\d{2,6}\b/, '계좌·번호처럼 보이는 숫자'],
+];
+function cbRisky(text) {
+  for (const [re, label] of CB_RISKY) if (re.test(text)) return label;
+  return '';
+}
+function addCollabRequest() {
+  const inp = $('#cbInput'); if (!inp) return;
+  const text = String(inp.value || '').replace(/\s+/g, ' ').trim();
+  if (text.length < 2) { cbMsg('요청 내용을 두 글자 이상 적어 주세요.', 'err'); inp.focus(); return; }
+  if (text.length > 160) { cbMsg('한 줄 요청은 160자까지입니다.', 'err'); return; }
+  const risky = cbRisky(text);
+  if (risky) { cbMsg(`${risky}은(는) 남길 수 없습니다. 빼고 다시 적어 주세요.`, 'err'); inp.focus(); return; }
+  cb.queue.push({ qid: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), text, at: new Date().toISOString() });
+  cbSaveQueue(); renderCollabQueue();
+  inp.value = '';
+  cbMsg(`대기열에 담았습니다 — <b>한 번에 보내기</b>를 누르면 ${cb.queue.length}건이 이슈 1건으로 나갑니다.`);
+  toast('협업 요청을 대기열에 담았습니다');
+  inp.focus();
+}
+async function sendCollabQueue() {
+  if (cb.sending) return;
+  if (!cb.queue.length) { cbMsg('대기 중인 협업 요청이 없습니다.', 'err'); return; }
+  if (!councilPat()) { cbMsg('GitHub 토큰이 필요합니다 — <b>지시하기</b> 창의 GitHub 토큰을 한 번 넣어 주세요.', 'err'); return; }
+  const btn = $('#cbSendAll'); const old = btn ? btn.innerHTML : '';
+  cb.sending = true;
+  if (btn) { btn.disabled = true; btn.textContent = '보내는 중…'; }
+  const at = new Date().toISOString();
+  const title = `[협업요청] 뿌요 — ${cb.queue[0].text}`.slice(0, 110);
+  const lines = [
+    '# [협업요청] 레몬 → 뿌요',
+    '',
+    '에이전트 사무실 v4.5 **🤝 협업실** 화면의 [협업 요청 보내기] 가 만든 요청입니다.',
+    '',
+    `- 보낸 시각: ${at}`,
+    '- 화면: https://tessios.github.io/agent-office/',
+    `- 요청 ${cb.queue.length}건`,
+    '',
+    ...cb.queue.map((x, i) => `${i + 1}. ${x.text}`),
+    '',
+    '## 반영 방법',
+    '- 래몬이 이 요청을 확인해 `프로젝트-AI협업/요청_뿌요에게` 버스(bus_v1_1.py)로 정식 요청서를 보내거나 바로 처리합니다.',
+    '- 회신·완료는 collab-feed.json 한 줄로 남깁니다(제목·발신/수신·상태·시각·한 줄 요약만).',
+    '',
+    '```json',
+    JSON.stringify({ kind: 'collab-request', client: 'agent-office', version: 'v4.5', sent_at: at, to: 'ppuyo', requests: cb.queue.map(x => ({ qid: x.qid, text: x.text, at: x.at })) }, null, 2),
+    '```',
+    '',
+  ].join('\n');
+  try {
+    const d = await postIssue(title, lines);
+    cb.queue = []; cbSaveQueue(); renderCollabQueue();
+    cbMsg(`보냈습니다 · GitHub <a href="${esc(d.html_url)}" target="_blank" rel="noopener noreferrer">#${d.number}</a> — 레몬이 뿌요에게 이어 전달합니다.`);
+    toast(`협업 요청 보냄 · GitHub #${d.number}`);
+  } catch (e) {
+    cbMsg(e.message === 'no-token' ? 'GitHub 토큰이 필요합니다.' : `보내지 못했습니다 (${e.message}). 토큰 권한(Issues Read/Write)을 확인해 주세요.`, 'err');
+  } finally {
+    cb.sending = false;
+    if (btn) { btn.disabled = false; btn.innerHTML = old || '한 번에 보내기'; }
+  }
+}
+function wireCollab() {
+  if (!$('#collab')) return;
+  $('#cbAdd')?.addEventListener('click', addCollabRequest);
+  $('#cbSendAll')?.addEventListener('click', sendCollabQueue);
+  $('#cbRefresh')?.addEventListener('click', () => loadCollab(true));
+  $('#cbForm')?.addEventListener('submit', e => { e.preventDefault(); addCollabRequest(); });
+  $('#collabBtn')?.addEventListener('click', () => {
+    document.getElementById('collab')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => $('#cbInput')?.focus({ preventScroll: true }), 420);
+  });
+  cbLoadQueue();
+  renderCollabQueue();
+}
+
 /* ---------------------------------------------------------------- boot */
 
-/* ?demo=1 — 전시용 배너·표기 전환 */
-if (DEMO) {
-  document.body.classList.add('demo');
-  $('#demoBanner')?.classList.remove('hidden');
-  $('#demoTag')?.classList.remove('hidden');
-  const ff = $('#footFile'); if (ff) ff.textContent = STATUS_FILE;
-  const mf = $('#meetFile'); if (mf) mf.textContent = STATUS_FILE;
-  document.title = 'DEMO · ' + document.title;
-}
 loadAcks();
 try {
   const v = localStorage.getItem(VIEW_KEY);
@@ -2185,12 +2326,15 @@ wireWeather();
 wireBoard();
 wireTech();
 wireTechDetail();
+wireCollab();
 tickClock();
 loadData();
+loadCollab();
 boot3D();
 bootWeather();
 setInterval(tickClock, 20000);
 setInterval(() => { if (document.visibilityState === 'visible') loadData(false); }, 60000);
+setInterval(() => { if (document.visibilityState === 'visible') loadCollab(false); }, 5 * 60 * 1000);
 setInterval(() => { if (document.visibilityState === 'visible') bootWeather(true); }, 20 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadData(false); });
 window.__officeApp = state;
@@ -2208,3 +2352,4 @@ window.__officeFocus = focus;
 window.__officeWeather = () => state.weather;
 window.__officeMeetings = openMeetings;
 window.__officeSetWeather = w => { state.weather = w; paintWeather(w); state.office?.setWeather(w); };
+window.__officeCollab = { reload: () => loadCollab(true), state: cb, active: cbActiveItems };

@@ -27,8 +27,11 @@ const DESKS_OPS = [
   /* v3.8 외부 실행형 2자리 — 가족·생활 쪽(z=0.7) 줄 왼쪽 끝.
      뒤쪽 카페 테이블(z=-3.9)과 결재 데스크(z=2.45) 사이, 책장(x<-8.9)과 겹치지 않는다. */
   { x: -2.4, z: 0.7 }, { x: -4.6, z: 0.7 },
+  /* v4.5 #20 뿌요 — 1F 왼쪽 앞 협업실 데스크. 입구 러너(x<-5.9)와 화분(-1.45,5.7) 사이 빈자리,
+     워크스루 길목(z≈3.05)을 비켜선 자리다. */
+  { x: -3.6, z: 4.6 },
 ];
-const DESK_OF_OPS = { claude: 0, gemini: 1, family: 2, cloba: 3, lemon: 4, blog: 5, reviews: 6, hemory: 7, vooy: 8, keyring: 9 };
+const DESK_OF_OPS = { claude: 0, gemini: 1, family: 2, cloba: 3, lemon: 4, blog: 5, reviews: 6, hemory: 7, vooy: 8, keyring: 9, ppuyo: 10 };
 /* 2F 기술실 — 3×2 책상 + 왼쪽 창작 스튜디오 2자리(원고실·컷실) */
 const DESKS_TECH = [
   { x: 1.5, z: -3.2 }, { x: 3.9, z: -3.2 }, { x: 6.3, z: -3.2 },
@@ -69,6 +72,9 @@ const GLB_MEMBERS = {
   gpt: { url: 'assets/models/gpt.glb', scale: 1.0 },
   vooy: { url: 'assets/models/vooy.glb', scale: 1.0 },
   keyring: { url: 'assets/models/keyring.glb', scale: 1.0 },
+  /* v4.5 #20 뿌요 — 절차적 파스텔 모델로 먼저 입주. Blender로 assets/models/ppuyo.glb를 올린 뒤
+     아래 active: true 로 바꾸면 그때부터 GLB로 교체된다(파일이 없을 때 404 콘솔 오류가 나지 않게 기본 꺼 둠). */
+  ppuyo: { url: 'assets/models/ppuyo.glb', scale: 1.0, active: false },
 };
 const glbCache = new Map();
 function loadGLB(url) {
@@ -154,6 +160,8 @@ const FUR = {
   vooy:     { fur: '#C4854F', dark: '#8B5528', belly: '#F7EAD6', inner: '#E3A98A', extra: '#4A2E1B', accent: '#A9673A' },
   /* v3.8 외부 실행형 — 키링(앵무새): 초록 몸 + 앰버 부리 + 붉은 볏 */
   keyring:  { fur: '#5FA98C', dark: '#3D7A63', belly: '#EAF4E7', inner: '#C7DFC6', extra: '#E8A33C', accent: '#D9584E' },
+  /* v4.5 협업실 — 뿌요(햄스터): 파스텔 핑크 + 크림 배 + 볼주머니 */
+  ppuyo:    { fur: '#F6B8C8', dark: '#E08FA6', belly: '#FFF3F3', inner: '#F9D6DE', extra: '#C97B92', accent: '#F3C56B' },
 };
 
 /* ---------------------------------------------------------------- 유틸 */
@@ -345,7 +353,7 @@ class Nav {
 const LEVEL2 = 3.95;                  // 2F 바닥 높이 (1F 천장 3.62 + 슬래브 0.33)
 const BLD = { x0: -9.85, x1: 9.85, z0: -6.85, z1: 6.85, top: 7.66 };
 
-export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeeting, onReady }) {
+export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeeting, onCollab, onReady }) {
   /* ---------- 렌더러 ---------- */
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -998,12 +1006,13 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
 
   function ownerFloor(id) { return floors[floorOf.get(id) || '1f']; }
 
-  function select(id) {
+  function select(id, silent) {
     selectedId = id;
     for (const f of Object.values(floors)) f.clearSelect();
     const f = ownerFloor(id);
     if (f) f.select(id);
-    onSelect && onSelect(id);
+    /* focus() 안에서 부를 때는 silent — onSelect → focus → select 무한 재귀를 막는다 */
+    if (!silent) onSelect && onSelect(id);
   }
   function clearSelect() {
     selectedId = null;
@@ -1038,6 +1047,7 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
       const belowSlab = h.distance > slabD + 0.01 && (floorOf.get(u.agentId) || '1f') === '1f';
       if (u.agentId && !belowSlab) return { type: 'agent', id: u.agentId };
       if (u.approval && !belowSlab) return { type: 'approval' };
+      if (u.collab) { if (h.object.parent && h.object.parent.visible) return { type: 'collab' }; continue; }
       if (u.meeting && !meeting && !belowSlab) meeting = { type: 'meeting' };
     }
     return meeting;
@@ -1075,6 +1085,7 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
     if (hit.type === 'agent') select(hit.id);
     else if (hit.type === 'approval') onApproveDesk && onApproveDesk();
     else if (hit.type === 'meeting') onMeeting && onMeeting();
+    else if (hit.type === 'collab') onCollab && onCollab();
   };
   window.addEventListener('pointerup', endPointer);
   window.addEventListener('pointercancel', endPointer);
@@ -1105,8 +1116,8 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
     'all': { label: '건물 전체', floor: 'all', target: V3(0.3, 3.25, -0.3), dir: DIR_ALL, points: boxPoints(-12.0, 11.8, -0.4, 8.2, -7.8, 7.8) },
     '1f': { label: '1F 운영실', floor: '1f', target: V3(0.35, 1.8, -0.35), dir: DIR_FLOOR, points: boxPoints(-9.8, 9.8, 0.0, 3.8, -6.8, 6.8) },
     '2f': { label: '2F 기술실', floor: '2f', target: V3(0.35, 5.75, -0.35), dir: DIR_FLOOR, points: boxPoints(-9.8, 9.8, 3.95, 7.7, -6.8, 6.8) },
-    /* 구역 줌 — 1F 운영실(총괄·블로그·가족 쪽) · 2F 기술실(오른쪽 6자리) · 창작 스튜디오(왼쪽 3자리) */
-    'ops': { label: '1F 운영실', floor: '1f', target: V3(2.6, 1.75, -0.5), dir: DIR_FLOOR, points: boxPoints(-6.6, 8.4, 0.0, 3.7, -4.7, 2.4) },
+    /* 구역 줌 — 1F 운영실(총괄·기획·검토·콘텐츠·가족·기록·실행 대행 + v4.5 협업실) · 2F 기술실(오른쪽 6자리) · 창작 스튜디오(왼쪽 3자리) */
+    'ops': { label: '1F 운영실', floor: '1f', target: V3(1.9, 1.75, 0.35), dir: DIR_FLOOR, points: boxPoints(-6.8, 8.4, 0.0, 3.7, -4.7, 5.8) },
     'tech': { label: '2F 기술실', floor: '2f', target: V3(4.0, 5.55, -1.05), dir: DIR_FLOOR, points: boxPoints(0.3, 7.8, 4.1, 7.1, -4.7, 2.3) },
     'studio': { label: '창작 스튜디오', floor: '2f', target: V3(-3.9, 5.45, -1.1), dir: DIR_FLOOR, points: boxPoints(-7.6, -0.3, 4.1, 7.1, -4.9, 2.3) },
   };
@@ -1244,7 +1255,7 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
     const f = ownerFloor(id);
     if (!f) return;
     /* 워크스루 중에는 시점을 빼앗지 않는다 — 누가 어디 있는지만 표시 */
-    if (walk.active) { select(id); return; }
+    if (walk.active) { select(id, true); return; }
     const fl = floorOf.get(id) || '1f';
     const a = f.agents.get(id);
     /* 그 사람이 있는 구역으로 함께 줌인한다 (1F 운영실 · 2F 기술실 · 창작 스튜디오) */
@@ -1253,7 +1264,7 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
     currentZone = zone;
     setFloor(zone, false);
     if (onZone) onZone(zone);
-    select(id);
+    select(id, true);
   }
 
   /* ================================================================ 워크스루 (v4.2)
@@ -1702,6 +1713,8 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
     floors['2f'].setDeployActive(v);
     floors['1f'].setDeployActive(v);
   }
+  /* v4.5 협업 핑 — collab-feed.json 의 진행·대기 항목 상태를 1F(레몬↔뿌요)에 넘긴다 */
+  function setCollab(v) { floors['1f'].setCollab(v); }
   function refreshLabels() { if (onFrame) onFrame(); }
 
   animate();
@@ -1709,7 +1722,7 @@ export async function initOffice({ canvas, wrap, onSelect, onApproveDesk, onMeet
   const all = () => [...Object.values(floors).flatMap(f => [...f.agents.values()])];
 
   return {
-    setData, setPending, project, select, clearSelect, focus, resetView, zoomBy, resize, setPaused, setDeployActive, refreshLabels,
+    setData, setPending, project, select, clearSelect, focus, resetView, zoomBy, resize, setPaused, setDeployActive, setCollab, refreshLabels,
     setFloor, get floor() { return currentFloor; },
     setZone, get zone() { return currentZone; },
     startTour, stopTour, tourPause,
@@ -1918,7 +1931,7 @@ function createFloor(cfg, LEVEL, D) {
     lemon: 'trophy', blog: 'plant', reviews: 'parcel', hemory: 'mic',
     runner: 'robot', apps: 'blocks', pipelines: 'graph', qa: 'loupe', icaps: 'blueprint', release: 'rocket',
     novel: 'quill', webtoon: 'panels', gpt: 'notes',
-    vooy: 'message', keyring: 'handset',
+    vooy: 'message', keyring: 'handset', ppuyo: 'collab',
   };
   for (let i = 0; i < DESKS.length; i++) buildDesk(i, DESKS[i], deskProps[Object.keys(DESK_OF).find(k => DESK_OF[k] === i)] || 'plant');
 
@@ -2014,8 +2027,17 @@ function createFloor(cfg, LEVEL, D) {
       B.box(0.22, 0.15, 0.012, '#EAF1F6', [px + 0.02, 0.9, pz - 0.1], [-0.25, -0.28, 0]);
       for (let k = 0; k < 3; k++) B.box(0.03, 0.012, 0.004, '#9FB6C8', [px - 0.05 + k * 0.06, 0.958, pz - 0.095], [-0.25, -0.28, 0]);
     }
-    if (prop === 'message' || prop === 'handset') {
-      const accent = prop === 'message' ? '#6FAF93' : '#D99A4E';
+    if (prop === 'collab') {
+      // v4.5 뿌요 — 협업 데스크: 주고받는 말풍선 보드 + 머그 두 잔
+      B.box(0.30, 0.2, 0.014, '#FFF7FA', [px, 0.9, pz], [-0.32, 0.2, 0]);
+      B.cyl(0.01, 0.01, 0.09, C.metalDk, [px + 0.02, 0.82, pz - 0.03], [0.3, 0, 0], 6);
+      for (let k = 0; k < 3; k++) B.box(0.18 - k * 0.04, 0.012, 0.004, '#E7A9BF', [px, 0.958 - k * 0.045, pz + 0.01], [-0.32, 0.2, 0]);
+      B.box(0.07, 0.05, 0.01, '#F08CA8', [px - 0.09, 0.845, pz + 0.02], [0, 0.2, 0]);
+      B.cyl(0.05, 0.045, 0.1, '#FFF3F3', [px + 0.1, 0.83, pz + 0.16], [0, 0, 0], 10);
+      B.cyl(0.05, 0.045, 0.1, '#F6B8C8', [px + 0.02, 0.83, pz + 0.24], [0, 0, 0], 10);
+    }
+    if (prop === 'message' || prop === 'handset' || prop === 'collab') {
+      const accent = prop === 'message' ? '#6FAF93' : prop === 'collab' ? '#F08CA8' : '#D99A4E';
       B.box(1.88, 0.012, 0.055, accent, [x, 0.789, z + 0.465]);
       B.box(0.055, 0.012, 0.94, accent, [x - 0.945, 0.789, z]);
     }
@@ -2878,6 +2900,19 @@ function createFloor(cfg, LEVEL, D) {
       B.sph(headR * 0.29, f.belly, [0, hy - headR * 0.44, headR * 0.56], [0, 0, 0], [1.15, 0.72, 0.8]);
       B.cap(headR * 0.10, headR * 0.52, f.fur, [0, bodyY - 0.10, -bodyR * 1.02], [1.2, 0, 0]);
       B.sph(headR * 0.13, f.belly, [0, bodyY - 0.20, -bodyR * 1.18]);
+    } else if (kind === 'hamster') {
+      /* v4.5 뿌요 — 아가 햄스터: 동근 귀 + 볼주머니 2개 + 앞니 + 짧은 꼬리 (파스텔 핑크) */
+      for (const s of [-1, 1]) {
+        B.sph(headR * 0.30, f.fur, [s * headR * 0.68, hy + headR * 0.72, -headR * 0.05], [0, 0, 0], [1, 1, 0.62]);      // 동근 귀
+        B.sph(headR * 0.17, f.inner, [s * headR * 0.68, hy + headR * 0.74, headR * 0.05], [0, 0, 0], [1, 1, 0.5]);    // 귀 안쪽
+        B.sph(headR * 0.42, f.belly, [s * headR * 0.62, hy - headR * 0.30, headR * 0.44], [0, 0, 0], [1, 0.94, 0.74]); // 볼주머니
+        B.box(headR * 0.10, headR * 0.18, 0.02, '#FFFDF8', [s * headR * 0.065, hy - headR * 0.60, headR * 0.90]);       // 앞니
+      }
+      B.sph(headR * 0.22, f.belly, [0, hy - headR * 0.46, headR * 0.64], [0, 0, 0], [1.2, 0.86, 0.66]);   // 입가 크림 털
+      B.sph(headR * 0.15, f.extra, [0, hy - headR * 0.22, headR * 0.92], [0, 0, 0], [1.2, 0.9, 0.9]);     // 분홍 코
+      B.sph(bodyR * 0.94, f.fur, [0, bodyY + 0.02, -bodyR * 0.06], [0, 0, 0], [1.08, 0.96, 1.0]);         // 통통한 몸
+      B.cap(headR * 0.12, headR * 0.26, f.fur, [0, bodyY - 0.16, -bodyR * 1.02], [1.15, 0, 0]);          // 짧은 꼬리
+      B.sph(headR * 0.10, f.belly, [0, bodyY - 0.20, -bodyR * 1.18]);
     }
 
     const bodyMesh = B.build(matteM, { cast: false, receive: false });
@@ -2976,8 +3011,9 @@ function createFloor(cfg, LEVEL, D) {
     badge.visible = false;
     scene.add(badge);
 
-    /* ---- GLB 대표 캐릭터 (레몬) ---- */
-    const glbCfg = GLB_MEMBERS[cid] || null;
+    /* ---- GLB 대표 캐릭터 (레몬) ----
+       v4.5 — GLB_MEMBERS 에 active:false 로 표시한 항목(뿌요)은 아직 파일이 없으므로 절차적 모델을 그대로 쓴다 */
+    const glbCfg = (GLB_MEMBERS[cid] && GLB_MEMBERS[cid].active !== false) ? GLB_MEMBERS[cid] : null;
     let glb = null;
     if (glbCfg) {
       const wrap = new THREE.Group();                 // GLB 본체 — rig와 같은 자리에 겹쳐 둔다
@@ -3051,7 +3087,7 @@ function createFloor(cfg, LEVEL, D) {
   function ids_color(id) {
     return ({ lemon: '#E9B44C', claude: '#B5835A', gemini: '#6C8FB8', family: '#E3A79A', blog: '#D8B87E', reviews: '#C98252', hemory: '#9A8FA8', cloba: '#8C9498',
       runner: '#C9922E', apps: '#7E9BB8', pipelines: '#D9873F', qa: '#7C8FA4', icaps: '#A5744C', release: '#5F8C7A',
-      novel: '#7FA36F', webtoon: '#9A76AB', gpt: '#B98A5C', vooy: '#6FAF93', keyring: '#D99A4E' })[id] || '#C2453C';
+      novel: '#7FA36F', webtoon: '#9A76AB', gpt: '#B98A5C', vooy: '#6FAF93', keyring: '#D99A4E', ppuyo: '#F08CA8' })[id] || '#C2453C';
   }
 
   /* ---------- 책상 클릭 판정 ---------- */
@@ -3478,6 +3514,107 @@ function createFloor(cfg, LEVEL, D) {
   }
 
 
+  /* ---------- v4.5 협업 핑 (레몬↔뿌요) ----------
+     collab-feed.json 에 진행 중(progress) 또는 답변 대기(wait) 항목이 있으면
+     레몬 자리와 뿌요 자리 사이에 말풍선과 연결 핑이 흐른다. 누르면 협업실 패널이 열린다. */
+  const collab = { active: false, count: 0, title: '' };
+  let collabT = 0;
+  let collabFx = null, collabDots = [], collabPings = [], collabBubble = null, collabHit = null, collabBubbleCount = -1;
+  const cA = new THREE.Vector3(), cB = new THREE.Vector3(), cM = new THREE.Vector3(), cP = new THREE.Vector3();
+  const collabBez = (t, out) => {
+    const u = 1 - t;
+    out.set(u * u * cA.x + 2 * u * t * cM.x + t * t * cB.x,
+            u * u * cA.y + 2 * u * t * cM.y + t * t * cB.y,
+            u * u * cA.z + 2 * u * t * cM.z + t * t * cB.z);
+    return out;
+  };
+  function collabBubbleTexture(count) {
+    const extra = Math.max(0, Number(count || 0) - 1);
+    const tex = canvasTex(320, 120, (g, w, h) => {
+      const r = 30;
+      g.clearRect(0, 0, w, h);
+      g.fillStyle = 'rgba(255, 244, 248, 0.97)';
+      g.strokeStyle = '#E27A9B'; g.lineWidth = 6;
+      g.beginPath();
+      g.moveTo(r, 4); g.lineTo(w - r, 4); g.quadraticCurveTo(w - 4, 4, w - 4, r + 4);
+      g.lineTo(w - 4, h - r - 22); g.quadraticCurveTo(w - 4, h - 22, w - r, h - 22);
+      g.lineTo(w / 2 + 22, h - 22); g.lineTo(w / 2, h - 6); g.lineTo(w / 2 - 22, h - 22);
+      g.lineTo(r, h - 22); g.quadraticCurveTo(4, h - 22, 4, h - r - 22);
+      g.lineTo(4, r + 4); g.quadraticCurveTo(4, 4, r, 4); g.closePath();
+      g.fill(); g.stroke();
+      g.fillStyle = '#9B4E6B'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = 'bold 42px sans-serif';
+      g.fillText(extra > 0 ? `🤝 협업 중 +${extra}` : '🤝 협업 중', w / 2, 48);
+    });
+    tex.anisotropy = 2;
+    return tex;
+  }
+  if (DECOR === 'ops') {
+    collabFx = new THREE.Group();
+    collabFx.visible = false;
+    scene.add(collabFx);
+    const dotG = new THREE.SphereGeometry(0.042, 8, 6);
+    for (let i = 0; i < 20; i++) {
+      const d = new THREE.Mesh(dotG, new THREE.MeshBasicMaterial({ color: '#F08CA8', transparent: true, opacity: 0.5 }));
+      d.userData.t = i / 20;
+      collabFx.add(d); collabDots.push(d);
+    }
+    const pingG = new THREE.SphereGeometry(0.085, 10, 8);
+    for (let i = 0; i < 4; i++) {
+      const p = new THREE.Mesh(pingG, new THREE.MeshBasicMaterial({ color: '#FFF2F7', transparent: true, opacity: 0.95 }));
+      p.userData.off = i / 4;
+      collabFx.add(p); collabPings.push(p);
+    }
+    collabBubble = new THREE.Sprite(new THREE.SpriteMaterial({ map: collabBubbleTexture(1), transparent: true, depthWrite: false, depthTest: false }));
+    collabBubble.scale.set(3.0, 1.125, 1);
+    collabBubble.renderOrder = 11;
+    collabFx.add(collabBubble);
+    collabHit = new THREE.Mesh(new THREE.BoxGeometry(2.9, 1.05, 0.9),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+    collabHit.userData.collab = true;
+    collabFx.add(collabHit);
+    pickables.push(collabHit);
+  }
+  function setCollab(v) {
+    if (!collabFx) return;
+    collab.active = !!(v && v.active);
+    collab.count = Number(v?.count || 0);
+    collab.title = String(v?.title || '');
+    if (collab.count !== collabBubbleCount) {
+      collabBubbleCount = collab.count;
+      const old = collabBubble.material.map;
+      collabBubble.material.map = collabBubbleTexture(collab.count);
+      collabBubble.material.needsUpdate = true;
+      if (old) old.dispose?.();
+    }
+    collabFx.visible = collab.active;
+  }
+  function stepCollab(dt) {
+    if (!collabFx || !collabFx.visible) return;
+    const a = agents.get('lemon'), b = agents.get('ppuyo');
+    if (!a || !b) { collabFx.visible = false; return; }
+    collabT += dt;
+    /* 두 사람 머리 위에서 시작해 가운데 위로 솟는 둥근 아치 */
+    cA.set(a.pos.x, 2.15, a.pos.z);
+    cB.set(b.pos.x, 2.15, b.pos.z);
+    cM.copy(cA).add(cB).multiplyScalar(0.5);
+    cM.y += 1.35 + Math.sin(collabT * 1.5) * 0.08;
+    for (const d of collabDots) {
+      collabBez(d.userData.t, cP);
+      d.position.copy(cP);
+      d.material.opacity = 0.28 + 0.3 * Math.abs(Math.sin(collabT * 1.8 + d.userData.t * 9));
+    }
+    for (const p of collabPings) {
+      const t = (collabT * 0.42 + p.userData.off) % 1;
+      collabBez(t, cP);
+      p.position.copy(cP);
+      p.scale.setScalar(0.75 + Math.sin(t * Math.PI) * 0.5);
+    }
+    collabBez(0.5, cP);
+    collabBubble.position.set(cP.x, cP.y + 0.32 + Math.sin(collabT * 1.9) * 0.05, cP.z);
+    collabHit.position.copy(collabBubble.position);
+  }
+
   /* ---------- 레이블 ---------- */
   const labelPos = new THREE.Vector3();
   const labelWorld = new THREE.Vector3();
@@ -3593,6 +3730,7 @@ function createFloor(cfg, LEVEL, D) {
     dt = Math.min(dt, 0.1);
     for (const a of agents.values()) a.update(dt);
     updateMinions(dt);
+    stepCollab(dt);
     if (deployPod) {
       const period = deployActive ? 9.5 : 26;
       deployT += dt;
@@ -3621,7 +3759,7 @@ function createFloor(cfg, LEVEL, D) {
     if (!deployActive && deployPod) { deployPod.visible = false; deployT = 0; }
   }
 
-  return { cfg: FLOOR, floor: FLOOR, root, agents, pickables, setData, setPending, project, select, clearSelect, step, setDeployActive, nav };
+  return { cfg: FLOOR, floor: FLOOR, root, agents, pickables, setData, setPending, project, select, clearSelect, step, setDeployActive, setCollab, nav };
 }
 
 /* ---------------------------------------------------------------- 캐릭터 명세 */
@@ -3652,6 +3790,8 @@ const SPECS = {
   /* ---- v3.8 1F 외부 실행형 2자리 ---- */
   vooy:      { kind: 'squirrel', desk: 8, headR: 0.32, headY: 1.03, headTopF: 2.0, bodyR: 0.25 },   // 다람쥐(생활지원)
   keyring:   { kind: 'parrot',   desk: 9, headR: 0.33, headY: 1.05, headTopF: 1.62, bodyR: 0.26, wide: 1.04, noMuzzle: true, eyeR: 0.15, shoulderY: 0.74, armLen: 0.16 }, // 앵무새(실행대행)
+  /* ---- v4.5 1F 협업실 · #20 뿌요 ---- */
+  ppuyo:     { kind: 'hamster',  desk: 10, headR: 0.32, headY: 1.02, headTopF: 1.30, bodyR: 0.275, wide: 1.06 }, // 햄스터(협업)
 };
 
 /* 층별 설정 — app.js가 두 층을 각각 initOffice로 세운다 */

@@ -27,6 +27,8 @@ const FUR = {
   vooy:     { fur: '#C4854F', fur2: '#8B5528', belly: '#F7EAD6', inner: '#E3A98A', line: '#4A2E1B', accent: '#A9673A' },
   /* v3.8 외부 실행형 — 키링(앵무새) */
   keyring:  { fur: '#5FA98C', fur2: '#3D7A63', belly: '#EAF4E7', inner: '#C7DFC6', line: '#2F5B49', accent: '#D9584E' },
+  /* v4.5 협업실 — 뿌요(햄스터) */
+  ppuyo:    { fur: '#F6B8C8', fur2: '#E08FA6', belly: '#FFF3F3', inner: '#F9D6DE', line: '#8B4A5E', accent: '#F3C56B' },
 };
 
 function eyes(x1, x2, y, closed) {
@@ -299,6 +301,21 @@ function animalHead(id, st) {
           <rect x="70" y="52" width="6" height="27" rx="3" fill="${f.dark}" transform="rotate(12 73 65)"/>
           <rect x="77" y="50" width="5" height="23" rx="2.5" fill="${f.accent}" transform="rotate(20 79 61)"/>
         </g>
+      </g>`;
+    case 'ppuyo': // v4.5 협업실 — 햄스터(동근 귀·볼주머니·앞니)
+      return `<g>
+        <circle cx="31" cy="26" r="8.4" fill="${f.fur}"/><circle cx="31" cy="27" r="4.2" fill="${f.inner}"/>
+        <circle cx="69" cy="26" r="8.4" fill="${f.fur}"/><circle cx="69" cy="27" r="4.2" fill="${f.inner}"/>
+        <circle cx="50" cy="45" r="22" fill="${f.fur}"/>
+        <ellipse cx="50" cy="54" rx="13" ry="10" fill="${f.belly}"/>
+        <ellipse cx="30" cy="53" rx="7.6" ry="6.8" fill="${f.belly}"/>
+        <ellipse cx="70" cy="53" rx="7.6" ry="6.8" fill="${f.belly}"/>
+        ${eyes(42, 58, 43, closed)}
+        <ellipse cx="50" cy="50.4" rx="3.1" ry="2.3" fill="${f.line}"/>
+        <path d="M50 52.8v2.4M50 55.2q-2.6 2.2-4.6.2M50 55.2q2.6 2.2 4.6.2" stroke="${f.line}" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <rect x="47.4" y="56.6" width="2.4" height="4.4" rx="1" fill="#FFFDF8" stroke="#D9CFBB" stroke-width=".5"/>
+        <rect x="50.4" y="56.6" width="2.4" height="4.4" rx="1" fill="#FFFDF8" stroke="#D9CFBB" stroke-width=".5"/>
+        <ellipse cx="26" cy="46" rx="3.2" ry="1.9" fill="#E8B6B0" opacity=".6"/><ellipse cx="74" cy="46" rx="3.2" ry="1.9" fill="#E8B6B0" opacity=".6"/>
       </g>`;
   }
   return '';

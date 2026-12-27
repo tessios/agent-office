@@ -1620,10 +1620,51 @@ body.wb-hasbar .toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 .ap-actions .mini{white-space:nowrap;flex:none;max-width:100%}
 .ap-actions .mini[data-copy]{font-variant-numeric:tabular-nums;letter-spacing:0}
 
-/* ---------- v4.4 · ?demo=1 전시용 데모 배너 ---------- */
-.demo-banner{display:flex;align-items:center;gap:10px;margin:-4px 0 14px;padding:10px 14px;border-radius:12px;
-  background:#EEF6EC;border:1px solid #C9E0C1;color:#2E5B2A;font-size:12.5px;line-height:1.5}
-.demo-banner b{flex:none;font-weight:800;font-size:10.5px;letter-spacing:.08em;background:#3E7D4E;color:#fff;
-  padding:2px 8px;border-radius:999px}
-.demo-banner span b{display:inline;font-size:inherit;letter-spacing:0;background:none;color:inherit;padding:0;border-radius:0;font-weight:750}
-.demo-tag{background:#3E7D4E;border-color:#3E7D4E;color:#fff}
+/* ---------- v4.5 · 🤝 협업실 (레몬↔뿌요) ---------- */
+.collab{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+  padding:14px 15px 12px;margin:0 2px 16px}
+.collab-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.collab-title h2{margin:0;font-size:15px;font-weight:780;display:flex;align-items:center;gap:7px;letter-spacing:-.01em;flex-wrap:wrap}
+.cbtag{font-style:normal;font-size:10.5px;font-weight:800;color:#9B4E6B;background:#FCEBF1;border:1px solid #F3CCDA;
+  padding:2px 8px;border-radius:999px;letter-spacing:.01em}
+.collab-title p{margin:4px 0 0;font-size:11.5px;color:var(--ink-3)}
+.collab-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cb-live{font-size:10.5px;font-weight:750;color:#9B4E6B;background:#FCEBF1;border:1px solid #F3CCDA;
+  border-radius:999px;padding:2px 9px;white-space:nowrap}
+.cb-live.on{color:#fff;background:#D9708F;border-color:#D9708F}
+.cb-feed{list-style:none;margin:11px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cb-item{border:1px solid var(--line);border-left:3px solid var(--line-2);border-radius:10px;background:var(--paper-2);
+  padding:8px 10px 9px;min-width:0}
+.cb-item[data-status="progress"]{border-left-color:#2F62C4}
+.cb-item[data-status="wait"]{border-left-color:#B9761A}
+.cb-item[data-status="done"]{border-left-color:#3E7D4E}
+.cb-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:10px;color:var(--ink-3)}
+.cb-st{font-weight:800;border-radius:999px;padding:1px 7px;background:#EFEAE0;color:var(--ink-2)}
+.cb-item[data-status="progress"] .cb-st{background:#E4ECFA;color:#2F62C4}
+.cb-item[data-status="wait"] .cb-st{background:#FBEFD9;color:#9A6412}
+.cb-item[data-status="done"] .cb-st{background:#E6F0E2;color:#2E6A3B}
+.cb-dir{font-weight:650;color:var(--ink-2)}
+.cb-time{margin-left:auto;font-variant-numeric:tabular-nums}
+.cb-t{display:block;margin-top:4px;font-size:12.5px;font-weight:750;letter-spacing:-.01em;line-height:1.35}
+.cb-s{margin:2px 0 0;font-size:11.3px;color:var(--ink-2);line-height:1.5}
+.cb-empty{grid-column:1/-1;padding:18px 10px;text-align:center;color:var(--ink-3);font-size:12px;line-height:1.6}
+.cb-form{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line)}
+.cb-lab{display:block;font-size:11px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+.cb-row{display:flex;gap:6px;flex-wrap:wrap}
+.cb-row input{flex:1 1 240px;min-width:0;height:36px;border:1px solid var(--line-2);border-radius:10px;background:var(--card);
+  padding:0 11px;font-size:12.5px;font-family:inherit;color:var(--ink)}
+.cb-row input:focus{outline:2px solid #F3CCDA;outline-offset:1px;border-color:#E7A9BF}
+.cb-row .mini{white-space:nowrap;flex:none;height:36px;padding:0 12px;font-size:11.5px}
+.cb-q{margin:8px 0 0;font-size:11px;color:var(--ink-2);line-height:1.55}
+.cb-q b{font-weight:750}
+.cb-q button{border:0;background:none;color:#9B4E6B;font-size:10.5px;cursor:pointer;text-decoration:underline;padding:0 2px}
+.cb-msg{margin:7px 0 0;font-size:11px;line-height:1.5}
+.cb-msg.ok{color:#2E6A3B}
+.cb-msg.err{color:#B2453B}
+.cb-msg a{color:#2E6A3B;text-decoration:underline}
+.cb-foot{margin:10px 0 0;padding-top:9px;border-top:1px dashed var(--line);font-size:10.5px;color:var(--ink-3);line-height:1.5}
+@media (max-width:720px){
+  .cb-feed{grid-template-columns:1fr}
+  .cb-row input{flex-basis:100%}
+  .cb-row .mini{flex:1}
+}

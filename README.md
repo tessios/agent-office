@@ -1,6 +1,6 @@
-# 에이전트 사무실 v4.3 · 19명 전원 Blender GLB 캐릭터 · 워크스루 · 구역 줌 · 오피스 투어 (TESSIOS 반투명 2층 건물)
+# 에이전트 사무실 v4.5 · 20명 · 🤝 협업실(레몬↔뿌요) · 워크스루 · 구역 줌 · 오피스 투어 (TESSIOS 반투명 2층 건물)
 
-AI 에이전트 19명이 **실제로 걸어 다니는 2층 3D 사무실**입니다.
+AI 에이전트 20명이 **실제로 걸어 다니는 2층 3D 사무실**입니다.
 서버도, 맥 데몬도 없이 **`office-status.json` 한 파일**로 동작합니다.
 레몬이 이 파일을 갱신해 push하면 GitHub Pages가 그대로 서빙하고, 아이폰·데스크톱 어디서나 같은 건물이 열립니다.
 
@@ -8,14 +8,36 @@ AI 에이전트 19명이 **실제로 걸어 다니는 2층 3D 사무실**입니�
 - 저장소: `tessios/agent-office` (공개)
 - 공개 저장소이므로 **개인정보·실명·연락처·주소·계좌·사내 기밀은 넣지 않습니다.**
 
-## ?demo=1 — 전시용 데모 모드 (v4.4)
+## v4.5에서 달라진 것 — #20 뿌요 입주 · 🤝 협업실 (레몬↔뿌요)
 
-`https://tessios.github.io/agent-office/?demo=1` 로 열면 실제 상태 파일(`office-status.json`) 대신 **가상 샘플 `demo-status.json`** 을 읽습니다. 선봄 AI 박람회 부스와 SNS 홍보 링크가 이 주소를 씁니다.
+| 항목 | 내용 |
+| --- | --- |
+| #20 뿌요 | 1F 운영실 왼쪽 앞 **협업실** 새 데스크. 파스텔 핑크 햄스터 절차적 3D 모델(둥근 귀·볼주머니·앞니)로 입주. `assets/models/ppuyo.glb`를 올리고 `js/office3d.js`의 `GLB_MEMBERS.ppuyo.active`를 `true`로 바꾸면 Blender GLB로 교체됩니다(그 전까지는 절차적 모델 유지·404 없음) |
+| 3D 대화·협업 핑 | `collab-feed.json`에 진행 중(`progress`)·답변 대기(`wait`) 항목이 있으면 레몬↔뿌요 사이에 말풍선과 연결 핑(점선 아치 + 흐르는 점)이 흐릅니다. 말풍선을 누르면 협업실 패널로 이동합니다 |
+| 🤝 협업실 패널 | 지휘실 아래 `#collab` — `collab-feed.json`의 제목·발신/수신·상태·시각·한 줄 요약만 표시합니다. 문서 본문·개인정보·비밀·토큰·IP는 넣지 않습니다 |
+| 협업 요청 보내기 | 입력창의 **[협업 요청 보내기]** → 이 브라우저 `localStorage` 대기열(`agent_office_collab_queue_v1`) → **[한 번에 보내기]** 로 비공개 저장소 `tessios/pickle-mac-control`에 제목 `[협업요청]` 이슈 1건 생성(기존 세분화 토큰 Issues Read/Write 재사용). 토큰·IP·계좌처럼 보이는 값은 보내기 전에 막습니다 |
+| 데모 제거 | v4.4의 `?demo=1` 전시용 모드·`demo-status.json` 은 제거했습니다(전시 종료) |
 
-- 같은 UI·같은 19명 캐릭터 그대로, 내용만 **일반 AI 팀 샘플**(랜딩페이지 UI 시안 검토 · 주간 뉴스레터 초안 교정 · API 응답 속도 테스트 등)로 바뀝니다.
-- 상단에 `DEMO` 배지·배너가 뜨고, **확인 · 지시하기 · 수정 요청 · 기술 토의 소집 · 대기열 전송**은 저장되지 않고 데모 안내만 띄웁니다(GitHub 요청 0건).
-- 파라미터가 없는 기본 주소는 예전 그대로 `office-status.json` 을 읽습니다 — 마스터의 실제 오피스·아침 브리핑 push 경로는 바뀌지 않습니다.
-- 샘플 데이터 갱신: `python3 work/agent_office/build_demo_1219.py agent-office/demo-status.json`
+### `collab-feed.json` (공개)
+
+```json
+{
+  "schema": 1,
+  "updated_at": "2026-12-27T13:42:00+09:00",
+  "partners": [
+    { "id": "lemon", "name": "레몬", "role": "총괄 · 기획 조율 · 발행" },
+    { "id": "ppuyo", "name": "뿌요", "role": "영상·이미지 제작 · 협업 파트너" }
+  ],
+  "items": [
+    { "id": "c-20261227-02", "from": "lemon", "to": "ppuyo", "status": "progress",
+      "title": "50편 여행 시리즈 파일럿 #10 송도", "summary": "대본·컷 초안 조건부 통과 — 파일럿 3편 착수",
+      "at": "2026-12-27T13:24:00+09:00" }
+  ]
+}
+```
+
+- `status`: `done` 완료 · `progress` 진행 중 · `wait` 답변 대기 — `progress`/`wait`가 하나라도 있으면 3D 협업 핑이 살아납니다.
+- `title` 40자 · `summary` 한 줄 80자 · `items` 최근 12건 권장. `from`/`to`는 `lemon` | `ppuyo`.
 
 ## ?scene=25 — 2.5D 하이브리드(1F 10자리 · 19명) 시험판
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>에이전트 사무실 v4.3 · 19명 GLB · 워크스루 · 손 들기 · 구역 줌 · 오피스 투어</title>
-<meta name="description" content="AI 에이전트가 24시간 돌아가는 2층 3D 사무실 — 대표 캐릭터 레몬은 Blender GLB 모델, 결재를 기다리는 담당은 손을 들고 건수 배지를 띄웁니다. 1F 운영실·2F 기술실·창작 스튜디오 구역 줌인과 오피스 투어, 4대 본부·5대 AI 엔진·24시간 자율 로그를 한눈에 봅니다.">
+<title>에이전트 사무실 v4.5 · 20명 · 협업실(레몬↔뿌요) · GLB · 워크스루 · 구역 줌 · 오피스 투어</title>
+<meta name="description" content="AI 에이전트 20명이 24시간 돌아가는 2층 3D 사무실 — 대표 캐릭터 레몬은 Blender GLB 모델, 결재를 기다리는 담당은 손을 들고 건수 배지를 띄웁니다. v4.5 협업실에서 레몬과 뿌요가 협업 한 줄을 주고받고, 1F 운영실·2F 기술실·창작 스튜디오 구역 줌인과 오피스 투어, 4대 본부·5대 AI 엔진·24시간 자율 로그를 한눈에 봅니다.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob:; font-src 'self' data: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://api.open-meteo.com; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#F6F3EC">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -35,8 +35,8 @@
         <svg width="26" height="26" viewBox="0 0 40 40"><ellipse cx="20" cy="24" rx="12" ry="10.5" fill="#A8C97A"/><ellipse cx="13" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><ellipse cx="27" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><circle cx="16" cy="23" r="1.8" fill="#241F1A"/><circle cx="24" cy="23" r="1.8" fill="#241F1A"/><path d="M18.5 27.5q1.5 1.4 3 0" stroke="#241F1A" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="11" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/><ellipse cx="29" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/></svg>
       </span>
       <div>
-        <h1>에이전트 사무실 <span class="vtag">v4.3</span> <span class="vtag demo-tag hidden" id="demoTag">DEMO</span></h1>
-        <p>TESSIOS 반투명 2층 건물 · 워크스루(안으로 들어가기) · 레몬 GLB · 결재 대기 손 들기 · 구역 줌인 · 오피스 투어 · 19명</p>
+        <h1>에이전트 사무실 <span class="vtag">v4.5</span></h1>
+        <p>TESSIOS 반투명 2층 건물 · 워크스루(안으로 들어가기) · 레몬 GLB · 결재 대기 손 들기 · 🤝 협업실(레몬↔뿌요) · 오피스 투어 · 20명</p>
       </div>
     </div>
     <div class="topbar-right">
@@ -49,10 +49,6 @@
   </header>
 
   <div class="stale hidden" id="staleBanner" role="status"></div>
-  <div class="demo-banner hidden" id="demoBanner" role="note">
-    <b>DEMO</b>
-    <span>전시용 데모 화면입니다. 실제 업무 정보가 아닌 <b>가상의 샘플 데이터</b>로 동작하며, 확인·지시·수정 요청은 저장·전송되지 않습니다.</span>
-  </div>
 
   <section class="hq" id="hq" aria-labelledby="hqTitle">
     <div class="hq-head">
@@ -83,6 +79,7 @@
       <a class="qitem" href="https://tessios.github.io/second-brain/" target="_blank" rel="noopener">노트 <i aria-hidden="true">↗</i></a>
       <button class="qitem" id="meetingBtn">회의록</button>
       <button class="qitem" id="cxOpen">기술 토의</button>
+      <button class="qitem" id="collabBtn">🤝 협업실</button>
     </div>
   </section>
 
@@ -99,6 +96,31 @@
     </div>
     <ol class="alog-list" id="alogList"></ol>
     <p class="alog-foot" id="alogFoot">레몬이 office-status.json의 <code>autonomous_log</code>에 남깁니다 · 공개용 일반화 데이터</p>
+  </section>
+
+  <section class="collab" id="collab" aria-labelledby="cbTitle">
+    <div class="collab-head">
+      <div class="collab-title">
+        <h2 id="cbTitle">🤝 협업실 <em class="cbtag">레몬 ↔ 뿌요</em> <span class="pill" id="cbCount">0</span></h2>
+        <p id="cbSub">레몬과 뿌요가 주고받는 협업 한 줄 기록 · 공개용 일반화 데이터</p>
+      </div>
+      <div class="collab-tools">
+        <span class="cb-live" id="cbLive">—</span>
+        <button class="mini" id="cbRefresh" type="button">새로고침</button>
+      </div>
+    </div>
+    <ul class="cb-feed" id="cbFeed" aria-live="polite"></ul>
+    <form class="cb-form" id="cbForm" novalidate>
+      <label class="cb-lab" for="cbInput">협업 요청 한 줄 — 뿌요에게 보낼 제목과 요청을 적어 주세요</label>
+      <div class="cb-row">
+        <input id="cbInput" type="text" maxlength="160" autocomplete="off" placeholder="예: 파일럿 #11 컷 초안 검수 부탁">
+        <button type="button" class="mini primary" id="cbAdd">협업 요청 보내기</button>
+        <button type="button" class="mini" id="cbSendAll">한 번에 보내기 <span id="cbQueueN">(0)</span></button>
+      </div>
+      <p class="cb-q hidden" id="cbQueue"></p>
+      <p class="cb-msg hidden" id="cbMsg" role="status"></p>
+    </form>
+    <p class="cb-foot">요청은 이 브라우저 대기열에 모았다가 <b>한 번에 보내기</b>로 비공개 저장소에 제목 <code>[협업요청]</code> 이슈 1건으로 나갑니다. <b>실명·가족 정보·사내명·토큰·IP·문서 본문은 적지 마세요.</b></p>
   </section>
 
   <section class="board" id="board" aria-labelledby="boardTitle">
@@ -170,7 +192,7 @@
     <section class="col-center">
       <div class="office">
         <div class="office-head">
-          <h2>3D 사무실 <span class="sub" id="floorSub">2층 건물 · 1F+2F 19명</span></h2>
+          <h2>3D 사무실 <span class="sub" id="floorSub">2층 건물 · 1F+2F 20명</span></h2>
           <div class="head-tools">
             <div class="fseg" role="tablist" aria-label="층 선택">
               <button role="tab" data-floor="1f" aria-selected="false" aria-label="1F 운영실">1F<span> 운영실</span></button>

@@ -1,9 +1,9 @@
 {
   "meta": {
     "app": "에이전트 사무실",
-    "version": "v4.4",
+    "version": "v4.5",
     "floor": "TESSIOS 반투명 2층 건물",
-    "updated_at": "2026-12-27T07:32:25+09:00",
+    "updated_at": "2026-12-27T13:40:57+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지. 프로젝트 두뇌는 숫자·일반 라벨만.",
@@ -15,7 +15,7 @@
       {
         "id": "1f",
         "name": "운영실",
-        "rooms": "총괄·기획·검토·콘텐츠·가족·기록·실행 대행"
+        "rooms": "총괄·기획·검토·콘텐츠·가족·기록·실행 대행·협업실"
       },
       {
         "id": "2f",
@@ -44,7 +44,12 @@
       "tech-council",
       "tech-detail",
       "tech-room",
-      "bulk-queue"
+      "bulk-queue",
+      "collab-room",
+      "collab-feed",
+      "collab-request",
+      "collab-ping",
+      "ppuyo"
     ]
   },
   "agents": [
@@ -559,6 +564,29 @@
         "confirmationRequired": true,
         "lastResult": null
       }
+    },
+    {
+      "id": "ppuyo",
+      "floor": "1f",
+      "name": "뿌요",
+      "room": "협업실",
+      "role": "영상·이미지 제작 · 협업 파트너",
+      "state": "working",
+      "task": "에이전트 사무실 v4.5 공동 설계 — 캐릭터·자리·협업 피드 규격 회신 대기",
+      "ctx_pct": 0,
+      "compactions": 0,
+      "model": "Ppuyo Agent",
+      "account_alias": "협업",
+      "last_active": "2026-12-27T13:40:57+09:00",
+      "log": [
+        "에이전트 사무실 v4.5 공동 설계 제안 접수 — 캐릭터·자리·협업 피드 규격 회신 대기",
+        "윤슬 v2 여행 50편 파일럿 #10 송도 대본·컷 초안 검수 요청",
+        "월화거리·키크러스 클립 합본 검수 요청"
+      ],
+      "level": 1,
+      "xp": 0,
+      "xp_next": 60,
+      "collabPartner": true
     }
   ],
   "approvals": [
