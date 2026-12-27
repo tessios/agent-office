@@ -349,7 +349,7 @@
         <p class="v46-puyo-role">${escH(puyo?.role || '영상·이미지 제작 · 협업 파트너')} — 레몬과 협업 한 줄 기록을 주고받는 전담 파트너. 3D 1F 협업 데스크와 파스텔 핑크 말풍선·핑은 3D 사무실에서 그대로 유지됩니다.</p>
         <div class="v46-puyo-line"><span class="lab">전담 라인</span>${PPUYO_LINE.map(x => `<span class="v46-linechip">${escH(x)}</span>`).join('')}</div>
       </div>
-      <div class="v46-puyo-side"><b>${escH(pst)}</b>마지막 활동 ${escH(agoText(puyo?.last_active))}<br>협업 기록 ${pool.length}건 · 진행·대기 ${active.length}건<br><button type="button" class="v46-btn ghost sm" data-v463d="1f" style="margin-top:6px">3D에서 뿌요 자리 보기 →</button></div>
+      <div class="v46-puyo-side"><b>${escH(pst)}</b><span>마지막 활동 ${escH(agoText(puyo?.last_active))}</span><span>협업 기록 ${pool.length}건 · 진행·대기 ${active.length}건</span><button type="button" class="v46-btn ghost sm" data-v463d="1f" style="margin-top:6px">3D에서 뿌요 자리 보기 →</button></div>
     </div>
     <section class="v46-sec" aria-labelledby="v46CbActive">
       <div class="v46-sec-head"><h2 id="v46CbActive">진행 · 대기 <span class="cnt">${active.length}</span></h2><p>레몬 ↔ 뿌요 · 받는 쪽이 할 차례인 건은 '대기'로 표시</p></div>

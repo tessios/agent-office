@@ -48,7 +48,7 @@ body.v46-hub #v46Bar3d{display:none}
 .v46-nav{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%}
 .v46-nav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:9px 0 7px;
   border:1px solid transparent;border-radius:14px;background:none;color:var(--h-ink3);font-family:inherit;font-size:10.5px;
-  font-weight:650;letter-spacing:-.02em;line-height:1.15;cursor:pointer;white-space:nowrap;transition:background .14s,color .14s,border-color .14s}
+  font-weight:650;letter-spacing:0;line-height:1.15;cursor:pointer;white-space:nowrap;transition:background .14s,color .14s,border-color .14s}
 .v46-nav button svg{width:20px;height:20px;flex:none}
 .v46-nav button:hover{background:#F1F2F5;color:var(--h-ink2)}
 .v46-nav button.on{background:#fff;color:var(--h-ink);border-color:var(--h-line);box-shadow:var(--h-shadow-sm)}
@@ -124,7 +124,7 @@ body.v46-hub #v46Bar3d{display:none}
 .v46-bdot.progress{background:var(--h-run)} .v46-bdot.wait{background:var(--h-wait)} .v46-bdot.done{background:var(--h-ok)}
 .v46-task-title{margin:0;font-size:13.5px;font-weight:700;letter-spacing:-.01em;line-height:1.4;flex:1;min-width:0;overflow-wrap:anywhere}
 .v46-tag{flex:none;font-size:10px;font-weight:650;padding:2px 7px;border-radius:6px;background:var(--h-soft);border:1px solid var(--h-line);color:var(--h-ink2);white-space:nowrap}
-.v46-task-note{margin:0;font-size:11.5px;color:var(--h-ink2);line-height:1.5;overflow-wrap:anywhere}
+.v46-task-note{margin:0;font-size:11.5px;color:var(--h-ink2);line-height:1.5;overflow-wrap:anywhere;word-break:keep-all}
 .v46-task-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:10.5px;color:var(--h-ink3)}
 .v46-task-meta .when{font-variant-numeric:tabular-nums}
 .v46-bdgs{display:inline-flex;gap:4px;flex-wrap:wrap}
@@ -192,11 +192,12 @@ body.v46-hub #v46Bar3d{display:none}
 .v46-puyo-name b{font-size:17px;font-weight:800;letter-spacing:-.02em}
 .v46-puyo-name .no{font-size:10px;font-weight:800;color:#fff;background:#D9708F;border-radius:999px;padding:1px 7px}
 .v46-puyo-name .rm{font-size:10.5px;font-weight:700;color:var(--h-pink-d);background:#fff;border:1px solid var(--h-pink-line);border-radius:999px;padding:1px 8px}
-.v46-puyo-role{margin:0;font-size:12px;color:var(--h-ink2);line-height:1.45}
+.v46-puyo-role{margin:0;font-size:12px;color:var(--h-ink2);line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
 .v46-puyo-line{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:7px}
 .v46-puyo-line .lab{font-size:10.5px;font-weight:750;color:var(--h-pink-d);margin-right:2px}
 .v46-linechip{font-size:11px;font-weight:700;color:#8E3E62;background:#fff;border:1px solid var(--h-pink-line);border-radius:999px;padding:2px 9px}
 .v46-puyo-side{flex:none;text-align:right;font-size:10.5px;color:var(--h-ink3);line-height:1.5}
+.v46-puyo-side span{display:block}
 .v46-puyo-side b{display:block;font-size:12px;color:var(--h-pink-d);font-weight:750}
 .v46-cbform{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .v46-cbform input{flex:1 1 240px;min-width:0;height:36px;border:1px solid var(--h-line2);border-radius:10px;background:#fff;padding:0 11px;font-family:inherit;font-size:12.5px;color:var(--h-ink)}
@@ -214,7 +215,7 @@ body.v46-hub #v46Bar3d{display:none}
 .v46-team-name{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:13px;font-weight:750;letter-spacing:-.01em}
 .v46-team-name .no{font-size:9px;font-weight:800;color:#fff;background:#D9708F;border-radius:999px;padding:1px 6px}
 .v46-team-name .fl{font-size:9px;font-weight:800;padding:1px 5px;border-radius:5px;background:var(--h-soft);border:1px solid var(--h-line);color:var(--h-ink3)}
-.v46-team-role{display:block;margin:2px 0 0;font-size:11px;color:var(--h-ink2);line-height:1.4;overflow-wrap:anywhere}
+.v46-team-role{display:block;margin:2px 0 0;font-size:11px;color:var(--h-ink2);line-height:1.4;overflow-wrap:anywhere;word-break:keep-all}
 .v46-team-body{display:block;min-width:0;flex:1}
 .v46-team-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:5px;font-size:10.5px;color:var(--h-ink3)}
 .v46-team-card.is-puyo{border-color:var(--h-pink-line);background:var(--h-pink-bg)}
@@ -234,7 +235,7 @@ body.v46-hub #v46Bar3d{display:none}
 .v46-prio{font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:5px;border:1px solid var(--h-mute-line);background:var(--h-mute-bg);color:var(--h-mute)}
 .v46-prio.p1{background:#FAEEEC;border-color:#EACDC8;color:#8C2F27}
 .v46-prio.p2{background:#FAF3E6;border-color:#EBD9BC;color:#8A5A12}
-.v46-ap-t{margin:0;font-size:12.5px;font-weight:650;line-height:1.4;letter-spacing:-.01em;overflow-wrap:anywhere}
+.v46-ap-t{margin:0;font-size:12.5px;font-weight:650;line-height:1.4;letter-spacing:-.01em;overflow-wrap:anywhere;word-break:keep-all}
 .v46-ap-note{margin:3px 0 0;font-size:11px;color:var(--h-ink2);line-height:1.45}
 .v46-ap-act{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
 .v46-ap-wait{font-size:10.5px;color:var(--h-ink3);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -257,7 +258,7 @@ body.v46-hub #v46Bar3d{display:none}
 .v46-loglist time{flex:none;font-size:10.5px;color:var(--h-ink3);font-variant-numeric:tabular-nums;width:64px}
 .v46-loglist b{font-weight:700;display:block}
 .v46-loglist span{color:var(--h-ink2)}
-.v46-note{margin:10px 0 0;padding:9px 11px;border-radius:10px;background:var(--h-soft);border:1px solid var(--h-line3);font-size:11px;color:var(--h-ink2);line-height:1.55}
+.v46-note{margin:10px 0 0;padding:9px 11px;border-radius:10px;background:var(--h-soft);border:1px solid var(--h-line3);font-size:11px;color:var(--h-ink2);line-height:1.55;word-break:keep-all}
 
 /* ---------------------------------------------------------------- 우측 메모/결재 독 */
 .v46-dock{position:sticky;top:0;height:100vh;overflow:auto;padding:14px 14px 24px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
@@ -351,8 +352,10 @@ body.v46-3d .olabel.v46-dim{opacity:.22;filter:grayscale(1)}
   .v46-puyo{flex-wrap:wrap;align-items:flex-start;padding:12px 13px;gap:9px 10px}
   .v46-puyo-ava{width:54px;height:54px;border-radius:16px}
   .v46-puyo-role{font-size:11.5px}
-  .v46-puyo-side{text-align:left;width:100%;line-height:1.45}
-  .v46-puyo-side br{display:none}
+  .v46-puyo-side{text-align:left;width:100%;line-height:1.45;display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px}
+  .v46-puyo-side span{display:inline}
+  .v46-puyo-side span + span::before{content:'·';margin-right:8px;color:var(--h-ink4)}
+  .v46-puyo-side .v46-btn{flex-basis:100%;width:fit-content;margin-top:4px!important}
   .v46-team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .v46-team-card{padding:9px 9px;gap:8px}
   .v46-team-ava{width:38px;height:38px;border-radius:11px}
