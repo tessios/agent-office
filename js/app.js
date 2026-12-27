@@ -139,6 +139,8 @@ function crossBlockHTML(cc, extra = '') {
     <dl>${rows}</dl>
   </div>`;
 }
+/* v4.6 — HUB shell(hub.js)에 알린다: 상태·협업 데이터 갱신, 결재 확인, 대기열 변경 */
+function v46Notify(kind) { try { window.__officeV46?.onData?.(kind); } catch (e) {} }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const byId = id => (state.data?.agents || []).find(a => a.id === id);
 const floorOf = a => (a?.floor === '2f' ? '2f' : '1f');
@@ -1399,6 +1401,7 @@ function ackApproval(id) {
   renderApprovals();
   renderBoard();
   if (state.sheetId) openSheet(state.sheetId);
+  v46Notify('ack');
   if (r && r.after.lv > r.before.lv) toast(`${r.name} Lv.${r.after.lv} 달성 · 결재 처리 +${XP_PER_ACK} XP`);
   else if (r) toast(`${r.name} +${XP_PER_ACK} XP · 확인을 저장했습니다`);
   else toast('확인 표시를 저장했습니다');
@@ -1774,7 +1777,7 @@ function applyFloor(f, save = true) {
   if (state.data) { renderCounts(); renderFloorSummary(); updateFloorBadges(); renderStaffList(); renderTech(); if (state.view === 'floor') requestAnimationFrame(positionLabels); }
   if (save) {
     try { localStorage.setItem(FLOOR_KEY, f); } catch (e) {}
-    try { history.replaceState(null, '', f === 'all' ? '#all' : '#' + f); } catch (e) {}
+    try { history.replaceState(null, '', (location.search || '') + (f === 'all' ? '#all' : '#' + f)); } catch (e) {}
   }
 }
 $$('.fseg button[data-floor]').forEach(b => b.addEventListener('click', () => {
@@ -2021,6 +2024,7 @@ async function loadData(manual) {
     reconcileXp(data);
     state.lastFetch = Date.now();
     renderAll();
+    v46Notify('status');
     if (manual) {
       const t = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false });
       const n = (data.agents || []).length;
@@ -2220,6 +2224,7 @@ async function loadCollab(manual = false) {
     cb.data = d;
     renderCollab();
     applyCollabTo3D();
+    v46Notify('collab');
     if (manual) toast(`🤝 협업실 — 최근 ${d.items.length}건을 새로 불러왔습니다`);
   } catch (e) {
     if (!cb.data) renderCollab();
@@ -2265,7 +2270,7 @@ async function sendCollabQueue() {
   const lines = [
     '# [협업요청] 레몬 → 뿌요',
     '',
-    '에이전트 사무실 v4.5 **🤝 협업실** 화면의 [협업 요청 보내기] 가 만든 요청입니다.',
+    '에이전트 사무실 v4.6 **🤝 협업실** 화면의 [협업 요청 보내기] 가 만든 요청입니다.',
     '',
     `- 보낸 시각: ${at}`,
     '- 화면: https://tessios.github.io/agent-office/',
@@ -2274,11 +2279,11 @@ async function sendCollabQueue() {
     ...cb.queue.map((x, i) => `${i + 1}. ${x.text}`),
     '',
     '## 반영 방법',
-    '- 래몬이 이 요청을 확인해 `프로젝트-AI협업/요청_뿌요에게` 버스(bus_v1_1.py)로 정식 요청서를 보내거나 바로 처리합니다.',
+    '- 레몬이 이 요청을 확인해 뿌요에게 정식 요청으로 전달하거나 바로 처리합니다.',
     '- 회신·완료는 collab-feed.json 한 줄로 남깁니다(제목·발신/수신·상태·시각·한 줄 요약만).',
     '',
     '```json',
-    JSON.stringify({ kind: 'collab-request', client: 'agent-office', version: 'v4.5', sent_at: at, to: 'ppuyo', requests: cb.queue.map(x => ({ qid: x.qid, text: x.text, at: x.at })) }, null, 2),
+    JSON.stringify({ kind: 'collab-request', client: 'agent-office', version: 'v4.6', sent_at: at, to: 'ppuyo', requests: cb.queue.map(x => ({ qid: x.qid, text: x.text, at: x.at })) }, null, 2),
     '```',
     '',
   ].join('\n');
@@ -2330,7 +2335,8 @@ wireCollab();
 tickClock();
 loadData();
 loadCollab();
-boot3D();
+/* v4.6 — HUB가 기본 화면이면 3D는 3D 사무실로 처음 들어갈 때 한 번만 부팅한다(hub.js가 호출) */
+if (!window.__officeV46?.defer3D) boot3D();
 bootWeather();
 setInterval(tickClock, 20000);
 setInterval(() => { if (document.visibilityState === 'visible') loadData(false); }, 60000);
@@ -2352,4 +2358,10 @@ window.__officeFocus = focus;
 window.__officeWeather = () => state.weather;
 window.__officeMeetings = openMeetings;
 window.__officeSetWeather = w => { state.weather = w; paintWeather(w); state.office?.setWeather(w); };
-window.__officeCollab = { reload: () => loadCollab(true), state: cb, active: cbActiveItems };
+window.__officeCollab = { reload: () => loadCollab(true), state: cb, active: cbActiveItems, add: addCollabRequest, send: sendCollabQueue, queueN: () => cb.queue.length };
+/* v4.6 HUB shell 공개 훅 */
+window.__officeBoot3D = boot3D;
+window.__officeOpenAgent = openSheet;
+window.__officeAck = ackApproval;
+window.__officeApplyFloor = applyFloor;
+window.__officeV46Notify = v46Notify;

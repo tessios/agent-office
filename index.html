@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>에이전트 사무실 v4.5 · 20명 · 협업실(레몬↔뿌요) · GLB · 워크스루 · 구역 줌 · 오피스 투어</title>
-<meta name="description" content="AI 에이전트 20명이 24시간 돌아가는 2층 3D 사무실 — 대표 캐릭터 레몬은 Blender GLB 모델, 결재를 기다리는 담당은 손을 들고 건수 배지를 띄웁니다. v4.5 협업실에서 레몬과 뿌요가 협업 한 줄을 주고받고, 1F 운영실·2F 기술실·창작 스튜디오 구역 줌인과 오피스 투어, 4대 본부·5대 AI 엔진·24시간 자율 로그를 한눈에 봅니다.">
+<title>에이전트 사무실 v4.6 · HUB UI · 20명 · 협업실(레몬↔뿌요) · 3D 사무실</title>
+<meta name="description" content="AI 에이전트 20명이 24시간 돌아가는 사무실의 v4.6 HUB UI — 화이트 모노톤 HUB(태스크·AI 병렬 트리·미루기·메모/결재)에서 3D 2층 사무실로 가볍게 전환합니다. #20 뿌요는 영상·카드뉴스·태블릿 발행 전담 라인으로 협업실에 표시됩니다.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob:; font-src 'self' data: https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://api.open-meteo.com; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#F6F3EC">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,6 +19,8 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="hub.css">
+<script>window.__officeV46={defer3D:true};if(!location.search.includes('view=3d')&&!['#1f','#2f','#all'].includes(location.hash)){document.documentElement.classList.add('v46-pre');setTimeout(function(){document.documentElement.classList.remove('v46-pre');},3000);}</script>
 <script type="importmap">
 {"imports":{
   "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -35,8 +37,8 @@
         <svg width="26" height="26" viewBox="0 0 40 40"><ellipse cx="20" cy="24" rx="12" ry="10.5" fill="#A8C97A"/><ellipse cx="13" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><ellipse cx="27" cy="10.5" rx="3.2" ry="7" fill="#A8C97A"/><circle cx="16" cy="23" r="1.8" fill="#241F1A"/><circle cx="24" cy="23" r="1.8" fill="#241F1A"/><path d="M18.5 27.5q1.5 1.4 3 0" stroke="#241F1A" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="11" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/><ellipse cx="29" cy="26" rx="2.2" ry="1.3" fill="#E8B6B0" opacity=".75"/></svg>
       </span>
       <div>
-        <h1>에이전트 사무실 <span class="vtag">v4.5</span></h1>
-        <p>TESSIOS 반투명 2층 건물 · 워크스루(안으로 들어가기) · 레몬 GLB · 결재 대기 손 들기 · 🤝 협업실(레몬↔뿌요) · 오피스 투어 · 20명</p>
+        <h1>에이전트 사무실 <span class="vtag">v4.6</span></h1>
+        <p>HUB ↔ 3D 사무실 · TESSIOS 반투명 2층 건물 · 워크스루(안으로 들어가기) · 레몬 GLB · 결재 대기 손 들기 · 🤝 협업실(레몬↔뿌요) · 20명</p>
       </div>
     </div>
     <div class="topbar-right">
@@ -584,5 +586,6 @@
 <script type="module" src="js/app.js"></script>
 <script type="module" src="js/council.js"></script>
 <script type="module" src="js/workbench.js"></script>
+<script type="module" src="js/hub.js"></script>
 </body>
 </html>

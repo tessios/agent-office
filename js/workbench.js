@@ -16,13 +16,36 @@ const escWb = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<'
 const QKEY = 'agent_office_queue_v1';
 const PAT_KEY = 'agent_office_council_pat_v1';       // 지시창·결재확인과 같은 토큰
 const GH_REPO = 'tessios/pickle-mac-control';
-const VERSION = 'v4.0';
+const VERSION = 'v4.6';
 const MAX_TEXT = 1000;
 const MAX_ITEMS = 60;
 const SENT_KEEP_MS = 4 * 86400000;
 
-const KIND_LABEL = { done: '완료', note: '지시', task: '추가' };
-const TYPE_LABEL = { approval: '결재', board: '게시판', tech: '기술실', division: '본부', pipeline: '결재선', worklog: '업무' };
+const KIND_LABEL = { done: '완료', note: '지시', task: '추가', snooze: '미루기' };
+const TYPE_LABEL = { approval: '결재', board: '게시판', tech: '기술실', division: '본부', pipeline: '결재선', worklog: '업무', collab: '협업' };
+
+/* v4.6 미루기 — kind:'snooze' 를 기존 대기열에 쌓는다(토큰 0). until 은 누른 순간 KST로 확정한다.
+   주말 = 다가오는 토요일(토·일이면 다음 주 토요일), 다음 주 = 다음 월요일, 모두 09:00 KST. */
+const SNOOZE_TZ = 'Asia/Seoul';
+const SNOOZE_KST_MS = 9 * 3600 * 1000;
+const SNOOZE_PRESETS = { tomorrow: '내일', weekend: '주말', nextweek: '다음 주' };
+const SNOOZE_TYPES = new Set(['approval', 'board', 'tech', 'pipeline', 'collab']);
+function snoozeTarget(preset, nowMs = Date.now()) {
+  if (!SNOOZE_PRESETS[preset]) return null;
+  const t = new Date(nowMs + SNOOZE_KST_MS);
+  const dow = t.getUTCDay();
+  let add;
+  if (preset === 'tomorrow') add = 1;
+  else if (preset === 'weekend') { add = (6 - dow + 7) % 7; if (add === 0) add = 7; }
+  else { add = (8 - dow) % 7 || 7; if (add === 1) add = 8; }   // 일요일이면 '내일'과 겹치지 않게 그다음 주 월요일
+  const ms = Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate() + add, 9, 0, 0) - SNOOZE_KST_MS;
+  const w = new Date(ms + SNOOZE_KST_MS);
+  const p = n => String(n).padStart(2, '0');
+  const y = w.getUTCFullYear(), mo = w.getUTCMonth() + 1, da = w.getUTCDate();
+  const ymd = `${y}-${p(mo)}-${p(da)}`;
+  return { preset, label: SNOOZE_PRESETS[preset], until: `${ymd}T09:00:00+09:00`, date: `${mo}/${da}`, text: `${mo}/${da} 09:00` };
+}
+function notifyV46(kind) { try { window.__officeV46?.onQueue?.(kind); } catch (e) {} }
 
 /* ---------------------------------------------------------------- 저장 */
 function emptyQ() { return { items: [], sent: [], lastSent: null }; }
@@ -74,9 +97,25 @@ function enqueue(rec) {
     return null;
   }
   const it = { qid: uid(), at: new Date().toISOString(), ...rec };
+  /* 같은 대상의 완료·미루기는 함께 두지 않는다 — 미루기는 최신 1건으로 교체한다 */
+  const tt = it.target?.type, tid = it.target?.id;
+  if (tt && tid && (it.kind === 'snooze' || it.kind === 'done')) {
+    Q.items = Q.items.filter(x => !(x.target?.type === tt && x.target?.id === tid
+      && (x.kind === 'snooze' || (it.kind === 'snooze' && x.kind === 'done'))));
+  }
   Q.items.push(it);
-  saveQ(); renderBar(); renderPanel(); decorateSoon();
+  saveQ(); renderBar(); renderPanel(); decorateSoon(); notifyV46('queue');
   return it;
+}
+/* 미루기 — worklog(순번 id)와 본부는 대상에서 제외한다(순번 id는 갱신되면 다른 항목을 가리킨다) */
+function snooze(target, preset) {
+  if (!target || !SNOOZE_TYPES.has(target.type) || !target.id) { notify('이 항목은 미루기 대기열에 담을 수 없습니다'); return null; }
+  const plan = snoozeTarget(preset);
+  if (!plan) return null;
+  return enqueue({
+    kind: 'snooze', target: pickTarget(target), preset: plan.preset, label: plan.label,
+    until: plan.until, until_text: plan.text, tz: SNOOZE_TZ,
+  });
 }
 function enqueueTask({ title, summary, payload, division }) {
   return enqueue({
@@ -91,22 +130,23 @@ function removeItem(qid) {
   const i = Q.items.findIndex(x => x.qid === qid);
   if (i < 0) return;
   Q.items.splice(i, 1);
-  saveQ(); renderBar(); renderPanel(); decorateSoon(); refreshSheetQueue();
+  saveQ(); renderBar(); renderPanel(); decorateSoon(); refreshSheetQueue(); notifyV46('queue');
 }
 function clearAll() {
   if (!Q.items.length) return;
   Q.items = [];
-  saveQ(); renderBar(); renderPanel(); decorateSoon(); refreshSheetQueue();
+  saveQ(); renderBar(); renderPanel(); decorateSoon(); refreshSheetQueue(); notifyV46('queue');
 }
 function pendingFor(type, id) {
-  let done = false, notes = 0, tasks = 0;
+  let done = false, notes = 0, tasks = 0, snooze = null;
   for (const x of Q.items) {
     if (x.kind === 'task') { if (type === 'free') tasks++; continue; }
     if (x.target?.type !== type || x.target?.id !== id) continue;
     if (x.kind === 'done') done = true;
     if (x.kind === 'note') notes++;
+    if (x.kind === 'snooze') snooze = x;
   }
-  return { done, notes, tasks, any: done || notes > 0 || tasks > 0 };
+  return { done, notes, tasks, snooze, any: done || notes > 0 || tasks > 0 || !!snooze };
 }
 function sentFor(type, id) {
   return Q.sent.find(x => x.kind === 'done' && x.target?.type === type && x.target?.id === id
@@ -383,7 +423,7 @@ function ensureBar() {
   $wb('#wbBarSend').addEventListener('click', () => { openPanel(); });
 }
 function counts() {
-  const c = { done: 0, note: 0, task: 0 };
+  const c = { done: 0, note: 0, task: 0, snooze: 0 };
   Q.items.forEach(x => { if (c[x.kind] != null) c[x.kind]++; });
   return c;
 }
@@ -396,7 +436,7 @@ function renderBar() {
   if (!n) return;
   const c = counts();
   $wb('#wbBarN').textContent = n;
-  $wb('#wbBarSub').textContent = `완료 ${c.done} · 지시 ${c.note} · 추가 ${c.task}`;
+  $wb('#wbBarSub').textContent = `완료 ${c.done} · 지시 ${c.note} · 추가 ${c.task}` + (c.snooze ? ` · 미루기 ${c.snooze}` : '');
   $wb('#wbBarSendN').textContent = `(${n})`;
 }
 
@@ -499,7 +539,7 @@ function renderPanel() {
   if (!panelOpen) return;
   const c = counts();
   $wb('#wbPMeta').textContent = Q.items.length
-    ? `${Q.items.length}건 · 완료 ${c.done} · 지시 ${c.note} · 추가 ${c.task} — 보내면 이슈 1건`
+    ? `${Q.items.length}건 · 완료 ${c.done} · 지시 ${c.note} · 추가 ${c.task}` + (c.snooze ? ` · 미루기 ${c.snooze}` : '') + ' — 보내면 이슈 1건'
     : '담긴 것이 없습니다';
   $wb('#wbPList').innerHTML = Q.items.length ? Q.items.map(x => {
     const t = x.target || {};
@@ -512,6 +552,7 @@ function renderPanel() {
         ${idline ? `<i>${escWb(idline)}</i>` : ''}
         ${x.kind === 'note' ? `<p>${escWb(x.text)}</p>` : ''}
         ${x.kind === 'task' && x.text ? `<p>${escWb(x.text)}</p>` : ''}
+        ${x.kind === 'snooze' ? `<p>${escWb(x.label || '미루기')}까지 보류 · ${escWb(x.until_text || x.until || '')} KST</p>` : ''}
         <em>${escWb(ago(x.at))} 담음</em>
       </span>
       <button class="wb-del" type="button" data-wbdel="${escWb(x.qid)}" aria-label="빼기">✕</button>
@@ -535,7 +576,9 @@ function suggestion(x) {
   const t = x.target || {};
   if (x.kind === 'task') return 'payload 그대로 접수(파이프라인·보고서·태블릿 유형)';
   if (x.kind === 'note') return '지시 내용을 autonomous_log 한 줄로 남기고, 필요하면 approvals에 새 안건으로 올린다';
+  if (x.kind === 'snooze') return `지정 시각(${x.until_text || x.until || ''} KST, until=${x.until || ''})까지 보류로 기록하고 그때 다시 목록에 올린다. 보내기 전에는 상태 파일을 바꾸지 않는다`;
   switch (t.type) {
+    case 'collab': return 'collab-feed.json 의 해당 항목은 레몬이 다음 갱신 때 다시 확인한다';
     case 'approval': return 'approvals에서 이 id를 빼고, 같은 제목의 board·tech 항목이 있으면 status="done"';
     case 'board': return `board.items[${t.id}].status="done"`;
     case 'tech': return `tech.${t.tech_tab || 'quality'}[${t.id}].status="done"`;
@@ -546,11 +589,12 @@ function suggestion(x) {
   }
 }
 function issueTitle(c) {
-  return `[일괄지시] 완료 ${c.done}건 · 지시 ${c.note}건 · 추가 ${c.task}건`;
+  return `[일괄지시] 완료 ${c.done}건 · 지시 ${c.note}건 · 추가 ${c.task}건` + (c.snooze ? ` · 미루기 ${c.snooze}건` : '');
 }
-function issueBody(c) {
+function issueBody(c, snap) {
   const at = new Date().toISOString();
-  const byKind = k => Q.items.filter(x => x.kind === k);
+  const items = Array.isArray(snap) ? snap : Q.items;
+  const byKind = k => items.filter(x => x.kind === k);
   const L = [];
   L.push(`# ${issueTitle(c)}`);
   L.push('');
@@ -566,13 +610,15 @@ function issueBody(c) {
     const tail = [t.id, agentName(t.who) || t.who, t.at].filter(Boolean).join(' · ');
     if (x.kind === 'task') return `${i + 1}. **${x.title}**${x.text ? `\n   → ${x.text}` : ''}`;
     if (x.kind === 'note') return `${i + 1}. ${TYPE_LABEL[t.type] || '항목'} · ${t.title || ''}${tail ? `  \n   (${tail})` : ''}\n   → ${x.text}`;
+    if (x.kind === 'snooze') return `${i + 1}. ${TYPE_LABEL[t.type] || '항목'} · ${t.title || ''}${tail ? `  \n   (${tail})` : ''}\n   → ${x.label || '미루기'}까지 보류 · ${x.until_text || ''} (` + (x.until || '') + `, ${x.tz || SNOOZE_TZ})`;
     return `${i + 1}. ${TYPE_LABEL[t.type] || '항목'} · ${t.title || ''}${tail ? `  \n   (${tail})` : ''}`;
   };
 
-  const done = byKind('done'), notes = byKind('note'), tasks = byKind('task');
+  const done = byKind('done'), notes = byKind('note'), tasks = byKind('task'), snoozes = byKind('snooze');
   if (done.length) { L.push(`## 완료 처리 (${done.length})`, ''); done.forEach((x, i) => L.push(line(x, i))); L.push(''); }
   if (notes.length) { L.push(`## 지시 (${notes.length})`, ''); notes.forEach((x, i) => L.push(line(x, i))); L.push(''); }
   if (tasks.length) { L.push(`## 추가 업무지시 (${tasks.length})`, ''); tasks.forEach((x, i) => L.push(line(x, i))); L.push(''); }
+  if (snoozes.length) { L.push(`## 미루기 (${snoozes.length})`, ''); snoozes.forEach((x, i) => L.push(line(x, i))); L.push(''); }
 
   L.push('## 반영 방법');
   L.push('');
@@ -580,6 +626,7 @@ function issueBody(c) {
   L.push('- 완료 → `office-status.json`에서 해당 항목을 완료로 넘깁니다(approvals는 빼고 board·tech 상태를 done으로).');
   L.push('- 지시 → 실행한 뒤 `autonomous_log` 한 줄로 남기고, 답이 필요한 지시는 approvals에 새 안건으로 올립니다.');
   L.push('- 추가 → `payload`를 기존 지시 4유형(파이프라인·보고서·태블릿·기술 토의)대로 접수합니다.');
+  L.push('- 미루기 → `until`(KST) 시각까지 해당 항목을 보류하고, 그때 다시 목록·알림으로 올립니다. 그 전에는 상태 파일을 바꾸지 않습니다.');
   L.push('- 처리한 뒤 이 이슈에 결과를 한 줄씩 남기고 닫습니다.');
   L.push('');
   L.push('```json');
@@ -590,7 +637,7 @@ function issueBody(c) {
     sent_at: at,
     counts: c,
     source: { device_queue: 'localStorage:agent_office_queue_v1', page: 'https://tessios.github.io/agent-office/' },
-    items: Q.items.map(x => ({
+    items: items.map(x => ({
       qid: x.qid,
       kind: x.kind,
       at: x.at,
@@ -598,6 +645,11 @@ function issueBody(c) {
       text: x.text || null,
       title: x.kind === 'task' ? x.title : undefined,
       payload: x.payload || undefined,
+      preset: x.kind === 'snooze' ? x.preset : undefined,
+      label: x.kind === 'snooze' ? x.label : undefined,
+      until: x.kind === 'snooze' ? x.until : undefined,
+      until_text: x.kind === 'snooze' ? x.until_text : undefined,
+      tz: x.kind === 'snooze' ? (x.tz || SNOOZE_TZ) : undefined,
       suggestion: suggestion(x),
     })),
   }, null, 2));
@@ -636,19 +688,21 @@ async function sendBatch() {
   }
   const c = counts();
   const title = issueTitle(c);
-  const body = issueBody(c);
+  const snap = Q.items.slice();          // 보내는 동안 새로 담긴 항목은 남긴다 — 보낸 qid만 뺀다
+  const body = issueBody(c, snap);
   const btn = $wb('#wbPSend');
   sending = true; btn.disabled = true; btn.textContent = '보내는 중…';
   try {
     const d = await postIssue(title, body);
     const at = new Date().toISOString();
     const sent = { number: d.number, url: d.html_url, at };
-    Q.sent = Q.sent.concat(Q.items.map(x => ({ ...x, sent })))
+    const sentIds = new Set(snap.map(x => x.qid));
+    Q.sent = Q.sent.concat(snap.map(x => ({ ...x, sent })))
       .filter(x => (Date.now() - new Date(x.sent?.at || x.at).getTime()) < SENT_KEEP_MS);
     Q.lastSent = { number: d.number, url: d.html_url, at, counts: c };
-    Q.items = [];
+    Q.items = Q.items.filter(x => !sentIds.has(x.qid));
     saveQ();
-    renderBar(); renderPanel(); decorateSoon();
+    renderBar(); renderPanel(); decorateSoon(); notifyV46('queue');
     wbMsg(`보냈습니다 · GitHub #${d.number} — 레몬이 다음 상태 갱신 때 반영합니다.`, 'ok');
     notify(`일괄 반영 보냄 · GitHub #${d.number}`);
     paintPat();
@@ -684,7 +738,9 @@ function applyEl(el, type, id) {
     : type === 'tech' ? el.querySelector('.ti-meta')
     : type === 'division' ? el.querySelector('.hqc-top')
     : null;
+  el.classList.toggle('wb-snoozed', !!pend.snooze);
   const frag = [];
+  if (pend.snooze) frag.push(badge('snooze', `미루기 · ${pend.snooze.label || ''}`, `${pend.snooze.until_text || ''} 까지 보류 · 한 번에 반영 전`));
   if (pend.done) frag.push(badge('done', '완료 대기', '한 번에 반영하면 완료로 넘어갑니다'));
   else if (sent) frag.push(badge('sent', `보냄 #${sent.sent.number}`, `${clockOf(sent.sent.at)} 보낸 묶음 · 반영 대기`));
   if (pend.notes) frag.push(badge('note', `지시 ${pend.notes}`, '이 항목에 담긴 지시'));
@@ -763,6 +819,12 @@ window.__officeQueue = {
   counts,
   enqueueTask,
   enqueue,
+  snooze,
+  removeItem,
+  pendingFor,
+  sentFor,
+  planFor: snoozeTarget,
+  PRESETS: SNOOZE_PRESETS,
   openPanel,
   send: sendBatch,
   issuePreview: () => ({ title: issueTitle(counts()), body: issueBody(counts()) }),
@@ -787,7 +849,7 @@ function boot() {
     if (e.key !== QKEY) return;
     const v = loadQ();
     Q.items = v.items; Q.sent = v.sent; Q.lastSent = v.lastSent;
-    renderBar(); renderPanel(); decorateSoon(); refreshSheetQueue();
+    renderBar(); renderPanel(); decorateSoon(); refreshSheetQueue(); notifyV46('queue');
   });
   // 앱이 데이터를 다시 그릴 때마다 배지를 다시 계산한다
   setInterval(() => { if (document.visibilityState === 'visible') renderBar(); }, 60000);
