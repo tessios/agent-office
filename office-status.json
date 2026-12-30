@@ -3,7 +3,7 @@
     "app": "에이전트 사무실",
     "version": "v4.8",
     "floor": "TESSIOS 반투명 2층 건물",
-    "updated_at": "2026-12-31T07:43:06+09:00",
+    "updated_at": "2026-12-31T07:43:42+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지. 프로젝트 두뇌는 숫자·일반 라벨만.",
@@ -1185,46 +1185,6 @@
       "requested_at": "2026-12-31T07:30:00+09:00",
       "kind": "업무",
       "note": "자격",
-      "area": "quality"
-    },
-    {
-      "id": "TD-edee51",
-      "title": "한국기술사회 2027 마라톤대회 단체 참가 — 오늘(12/31) 마감 (D-0)",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-23T07:30:00+09:00",
-      "kind": "업무",
-      "note": "work",
-      "area": "quality"
-    },
-    {
-      "id": "TD-36c193",
-      "title": "윈덤 리워즈 티어 매칭 — 추가 증빙 2장 15:35 발송 완료 · 2027-01-05 회신 확인",
-      "from": "lemon",
-      "priority": 3,
-      "requested_at": "2026-12-26T07:25:00+09:00",
-      "kind": "업무",
-      "note": "life",
-      "area": "quality"
-    },
-    {
-      "id": "TD-6c31b2",
-      "title": "Manus Google 계정 액세스 허용 보안 알림 — 직접 연동 확인 (12/27 12:29)",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-28T07:30:00+09:00",
-      "kind": "업무",
-      "note": "life",
-      "area": "quality"
-    },
-    {
-      "id": "TD-610050",
-      "title": "KGS GC205 PAUT — 티스토리 seq 221·222 공개 발행(/461·/462 19:15·19:18) · 네이버 16:30 초안 유지",
-      "from": "lemon",
-      "priority": 2,
-      "requested_at": "2026-12-30T07:30:00+09:00",
-      "kind": "업무",
-      "note": "content",
       "area": "quality"
     }
   ],
