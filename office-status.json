@@ -3,7 +3,7 @@
     "app": "에이전트 사무실",
     "version": "v4.7",
     "floor": "TESSIOS 반투명 2층 건물",
-    "updated_at": "2026-12-30T07:32:58+09:00",
+    "updated_at": "2026-12-30T18:08:23+09:00",
     "stale_after_min": 45,
     "owner": "레몬",
     "note": "레몬이 갱신하는 단일 상태 파일. 공개 저장소이므로 개인정보·실명·연락처 금지. 프로젝트 두뇌는 숫자·일반 라벨만.",
@@ -56,7 +56,18 @@
       "hub-ai-tree",
       "hub-snooze",
       "hub-dock"
-    ]
+    ],
+    "completed_ledger": {
+      "entries": 15,
+      "matched": 7,
+      "board_done": 7,
+      "tech_done": 0,
+      "approvals_removed": [
+        "TD-64aaa1"
+      ],
+      "pipeline_removed": [],
+      "worklog_done": 0
+    }
   },
   "agents": [
     {
@@ -1139,16 +1150,6 @@
       "area": "life"
     },
     {
-      "id": "TD-64aaa1",
-      "title": "세종사이버대 「AI 불씨」 — 본선 발표(12/29 15:00) 결과 확인 필요",
-      "from": "lemon",
-      "priority": 1,
-      "requested_at": "2026-12-30T07:30:00+09:00",
-      "kind": "업무",
-      "note": "공모전",
-      "area": "contest"
-    },
-    {
       "id": "TD-610050",
       "title": "KGS GC205 PAUT — 티스토리 seq 221·222 공개 발행(/461·/462 19:15·19:18) · 네이버 16:30 초안 유지",
       "from": "lemon",
@@ -1814,12 +1815,12 @@
       {
         "id": "B-ffaa35",
         "title": "세종사이버대 「AI 불씨」 — 본선 발표(12/29 15:00) 결과 확인 필요",
-        "status": "wait",
+        "status": "done",
         "area": "contest",
         "who": "lemon",
         "at": "07:30",
         "date": "2026-12-30",
-        "note": "결과 미확인 · 최종 1/23"
+        "note": "결과 미확인 · 최종 1/23 · 원장 완료"
       },
       {
         "id": "B-199190",
@@ -1914,12 +1915,12 @@
       {
         "id": "B-65c28a",
         "title": "윈덤 리워즈 티어 매칭 — 추가 증빙 15:35 발송 · 2027-01-05 회신 확인",
-        "status": "wait",
+        "status": "done",
         "area": "life",
         "who": "lemon",
         "at": "15:35",
         "date": "2026-12-30",
-        "note": "문의 12768403 · 첨부 2장 · 7~10영업일"
+        "note": "문의 12768403 · 첨부 2장 · 7~10영업일 · 원장 완료"
       },
       {
         "id": "B-31fe18",
@@ -2044,12 +2045,12 @@
       {
         "id": "B-23db87",
         "title": "Manus Google 계정 액세스 허용 — 직접 연동 확인",
-        "status": "wait",
+        "status": "done",
         "area": "life",
         "who": "lemon",
         "at": "12:29",
         "date": "2026-12-30",
-        "note": "12/27 12:29 보안 알림"
+        "note": "12/27 12:29 보안 알림 · 원장 완료"
       },
       {
         "id": "B-2dce69",
@@ -2114,12 +2115,12 @@
       {
         "id": "B-6d02d0",
         "title": "한국기술사회 2027 마라톤대회 단체 참가 — 12/31 마감 (D-1)",
-        "status": "wait",
+        "status": "done",
         "area": "quality",
         "who": "lemon",
         "at": "07:30",
         "date": "2026-12-30",
-        "note": "선착순 100명"
+        "note": "선착순 100명 · 원장 완료"
       },
       {
         "id": "B-8a9f6a",
@@ -2184,12 +2185,12 @@
       {
         "id": "B-b4369f",
         "title": "KGS GC205 PAUT — 티스토리 /461·/462 공개 · 네이버 16:30 초안",
-        "status": "wait",
+        "status": "done",
         "area": "content",
         "who": "blog",
         "at": "16:30",
         "date": "2026-12-30",
-        "note": "네이버 초안 윤문 확인 → 발행"
+        "note": "네이버 초안 윤문 확인 → 발행 · 원장 완료"
       },
       {
         "id": "B-c55c25",
@@ -2284,12 +2285,12 @@
       {
         "id": "B-bb2762",
         "title": "Hemory v2.0.1 — NaN 폴백·커버리지 0.75 상향 배포",
-        "status": "progress",
+        "status": "done",
         "area": "quality",
         "who": "hemory",
         "at": "18:32",
         "date": "2026-12-30",
-        "note": "로컬 131/131 · 맥 130/130 · 0.64→0.974"
+        "note": "로컬 131/131 · 맥 130/130 · 0.64→0.974 · 원장 완료"
       },
       {
         "id": "B-b3b86d",
@@ -2304,12 +2305,12 @@
       {
         "id": "B-e0de4d",
         "title": "어도비 스톡 A안 1차 10컷 — 심사 대기",
-        "status": "progress",
+        "status": "done",
         "area": "content",
         "who": "lemon",
         "at": "07:30",
         "date": "2026-12-30",
-        "note": "심사 대기"
+        "note": "심사 대기 · 원장 완료"
       },
       {
         "id": "B-e9050b",
