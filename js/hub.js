@@ -210,14 +210,22 @@
   function groups(f) {
     const pool = computePool();
     const inTeam = t => f === 'all' || t.teams.includes(f);
-    const collabActive = pool.collab.filter(t => t.status === 'progress' && inTeam(t)).sort(byTimeDesc);
-    const collabWait = pool.collab.filter(t => t.status === 'wait' && inTeam(t)).sort(byTimeDesc);
-    const collabDone = pool.collab.filter(t => t.status === 'done' && (f === 'all' || f === 'collab')).sort(byTimeDesc);
-    const pipe = pool.pipe.filter(inTeam);
-    const prog = pool.open.filter(t => t.status === 'progress' && inTeam(t)).sort(byTimeDesc);
-    const wait = pool.open.filter(t => t.status === 'wait' && inTeam(t)).sort(byTimeDesc);
-    const done = pool.done.filter(inTeam).sort(byTimeDesc);
-    return { active: [...collabActive, ...pipe, ...prog], wait: [...collabWait, ...wait], done: [...collabDone, ...done] };
+    const doneish = t => t.status === 'done' || qDone(t);
+    const live = t => !doneish(t) && !qSnooze(t);
+    const collab = pool.collab.filter(inTeam);
+    const collabActive = collab.filter(t => t.status === 'progress' && live(t)).sort(byTimeDesc);
+    const collabWait = collab.filter(t => t.status === 'wait' && live(t)).sort(byTimeDesc);
+    const collabDone = collab.filter(t => t.status === 'done' && (f === 'all' || f === 'collab')).sort(byTimeDesc);
+    const pipeAll = pool.pipe.filter(inTeam);
+    const pipeOpen = pipeAll.filter(live);
+    const prog = pool.open.filter(t => t.status === 'progress' && inTeam(t) && live(t)).sort(byTimeDesc);
+    const wait = pool.open.filter(t => t.status === 'wait' && inTeam(t) && live(t)).sort(byTimeDesc);
+    const movedDone = [...pipeAll, ...pool.open, ...collab].filter(t => t.status !== 'done' && doneish(t));
+    const snoozed = [...pipeAll, ...pool.open, ...collab].filter(t => t.status !== 'done' && !doneish(t) && qSnooze(t)).sort(byTimeDesc);
+    const done = [...pool.done.filter(inTeam), ...collabDone, ...movedDone]
+      .filter((t, i, arr) => arr.findIndex(x => x.key === t.key) === i)
+      .sort(byTimeDesc);
+    return { active: [...collabActive, ...pipeOpen, ...prog], wait: [...collabWait, ...wait], snoozed, done };
   }
 
   /* ---------------------------------------------------------------- AI 병렬 트리 */
@@ -263,6 +271,11 @@
   /* ---------------------------------------------------------------- 대기열 상태 (workbench 공개 API) */
   function pendOf(t) { try { return window.__officeQueue?.pendingFor ? (window.__officeQueue.pendingFor(t.type, t.id) || {}) : {}; } catch (e) { return {}; } }
   function sentOf(t) { try { return window.__officeQueue?.sentFor ? window.__officeQueue.sentFor(t.type, t.id) : null; } catch (e) { return null; } }
+  /* v4.8 — 대기열(kind:'done'·'snooze')과 '보냄' 완료를 HUB 분류에 즉시 반영한다.
+     완료 처리한 카드는 '지금 하는 일'/'확인·대기'에서 빠져 '오늘 완료'로 내려가고,
+     미루기한 카드는 '미루기·보류'로 빠진다. (서버 데이터는 07:30 반영 전까지 그대로) */
+  function qDone(t) { const p = pendOf(t); return !!(p.done || (!p.snooze && sentOf(t))); }
+  function qSnooze(t) { const p = pendOf(t); return p.snooze || null; }
 
   /* ---------------------------------------------------------------- 작업 카드 */
   function taskCardHTML(t) {
@@ -276,7 +289,7 @@
     else if (sent) badges.push(`<span class="v46-bdg is-sent">보냄 #${escH(sent.sent?.number ?? '')}</span>`);
     if (pend.notes) badges.push(`<span class="v46-bdg is-note">지시 ${pend.notes}</span>`);
     if (!badges.length) badges.push(`<span class="v46-bdg">${escH(ST_LABEL[t.status] || t.status || '')}</span>`);
-    const isDone = t.status === 'done';
+    const isDone = t.status === 'done' || qDone(t);
     const plans = isDone ? '' : ['tomorrow', 'weekend', 'nextweek'].map(p => {
       const pl = q?.planFor ? q.planFor(p) : null;
       if (!pl) return '';
@@ -302,8 +315,8 @@
     const f = H.filter;
     const g = groups(f);
     H.taskIndex.clear();
-    indexTasks([...g.active, ...g.wait, ...g.done]);
-    if (!g.active.length && !g.wait.length && !g.done.length) {
+    indexTasks([...g.active, ...g.wait, ...g.snoozed, ...g.done]);
+    if (!g.active.length && !g.wait.length && !g.snoozed.length && !g.done.length) {
       return `<div class="v46-empty">이 팀 필터에 해당하는 작업이 없습니다.<br>다른 팀 필터 칩을 눌러 보세요.</div>`;
     }
     const waitShow = H.waitOpen ? g.wait : g.wait.slice(0, 6);
@@ -324,6 +337,10 @@
       ${g.wait.length ? `<div class="v46-grid">${waitShow.map(taskCardHTML).join('')}</div>` : '<div class="v46-empty">기다리는 작업이 없습니다.</div>'}
       ${g.wait.length > 6 ? `<div class="v46-more"><button type="button" data-v46more="wait">${H.waitOpen ? '접기' : `더 보기 (${g.wait.length - 6})`}</button></div>` : ''}
     </section>
+    ${g.snoozed.length ? `<section class="v46-sec" aria-labelledby="v46SecSnooze">
+      <div class="v46-sec-head"><h2 id="v46SecSnooze">미루기 · 보류 <span class="cnt">${g.snoozed.length}</span></h2><p>한 번에 반영하면 레몬이 지정 시각까지 보류합니다 · 지금은 오늘 목록에서 빼 둡니다</p></div>
+      <div class="v46-grid">${g.snoozed.map(taskCardHTML).join('')}</div>
+    </section>` : ''}
     <section class="v46-sec" aria-labelledby="v46SecDone">
       <div class="v46-sec-head"><h2 id="v46SecDone">오늘 완료 <span class="cnt">${g.done.length}</span></h2><p>같은 건의 진행 카드가 있으면 완료 카드는 접었습니다</p></div>
       ${g.done.length ? `<details class="v46-acked"><summary>오늘 완료 ${g.done.length}건 펼쳐 보기</summary><div class="v46-grid" style="margin-top:10px">${g.done.map(taskCardHTML).join('')}</div></details>` : '<div class="v46-empty">오늘 완료 기록이 아직 없습니다.</div>'}
@@ -334,10 +351,11 @@
   /* ---------------------------------------------------------------- 섹션: 협업실 */
   function collabHTML() {
     const pool = computePool().collab;
-    const active = pool.filter(t => t.status !== 'done').sort(byTimeDesc);
-    const done = pool.filter(t => t.status === 'done').sort(byTimeDesc);
+    const active = pool.filter(t => t.status !== 'done' && !qDone(t) && !qSnooze(t)).sort(byTimeDesc);
+    const snoozed = pool.filter(t => t.status !== 'done' && !qDone(t) && qSnooze(t)).sort(byTimeDesc);
+    const done = pool.filter(t => t.status === 'done' || qDone(t)).sort(byTimeDesc);
     H.taskIndex.clear();
-    indexTasks([...active, ...done]);
+    indexTasks([...active, ...snoozed, ...done]);
     const puyo = agentOf('ppuyo');
     const pst = STATE_LABEL[puyo?.state] || '—';
     const qN = (() => { try { return window.__officeCollab?.queueN?.() || 0; } catch (e) { return 0; } })();
@@ -354,6 +372,7 @@
     <section class="v46-sec" aria-labelledby="v46CbActive">
       <div class="v46-sec-head"><h2 id="v46CbActive">진행 · 대기 <span class="cnt">${active.length}</span></h2><p>레몬 ↔ 뿌요 · 받는 쪽이 할 차례인 건은 '대기'로 표시</p></div>
       ${active.length ? `<div class="v46-grid">${active.map(taskCardHTML).join('')}</div>` : '<div class="v46-empty">진행 중인 협업이 없습니다.</div>'}
+      ${snoozed.length ? `<div class="v46-grid" style="margin-top:10px">${snoozed.map(taskCardHTML).join('')}</div>` : ''}
     </section>
     <section class="v46-sec" aria-labelledby="v46CbDone">
       <div class="v46-sec-head"><h2 id="v46CbDone">완료 <span class="cnt">${done.length}</span></h2><p>요청 하나가 완료된 기록 · 검수 통과를 뜻하지는 않습니다</p></div>

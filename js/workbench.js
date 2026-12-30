@@ -45,7 +45,10 @@ function snoozeTarget(preset, nowMs = Date.now()) {
   const ymd = `${y}-${p(mo)}-${p(da)}`;
   return { preset, label: SNOOZE_PRESETS[preset], until: `${ymd}T09:00:00+09:00`, date: `${mo}/${da}`, text: `${mo}/${da} 09:00` };
 }
-function notifyV46(kind) { try { window.__officeV46?.onQueue?.(kind); } catch (e) {} }
+function notifyV46(kind) {
+  try { window.__officeV46?.onQueue?.(kind); } catch (e) {}
+  try { window.__officeBoardRefresh?.(); } catch (e) {}   // v4.8 레거시 업무 현황 도넛·목록도 대기열 완료를 반영
+}
 
 /* ---------------------------------------------------------------- 저장 */
 function emptyQ() { return { items: [], sent: [], lastSent: null }; }

@@ -1057,10 +1057,14 @@ function boardItems() {
     if (!it || !it.title) continue;
     // 확인한 안건은 사라지지 않고 '완료'로 넘어간다 — 합계와 도넛이 흔들리지 않게
     const acked = !!(it.ap && state.acks[it.ap]);
+    const qp = (it.id && window.__officeQueue?.pendingFor) ? (window.__officeQueue.pendingFor('board', it.id) || {}) : {};
+    const qSent = (it.id && window.__officeQueue?.sentFor) ? window.__officeQueue.sentFor('board', it.id) : null;
+    const qDone = !!(qp.done || (!qp.snooze && qSent));
     out.push({
       ...it,
       acked,
-      status: acked ? 'done' : (BOARD_STATUS[it.status] ? it.status : 'progress'),
+      queuedDone: qDone,
+      status: (acked || qDone) ? 'done' : (BOARD_STATUS[it.status] ? it.status : 'progress'),
       area: BOARD_AREA[it.area] ? it.area : 'quality',
     });
   }
@@ -2344,6 +2348,7 @@ setInterval(() => { if (document.visibilityState === 'visible') loadCollab(false
 setInterval(() => { if (document.visibilityState === 'visible') bootWeather(true); }, 20 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadData(false); });
 window.__officeApp = state;
+window.__officeBoardRefresh = renderBoard;   // v4.8 대기열(완료 대기)이 바뀌면 업무 현황 도넛·목록도 다시 센다
 window.__officeReload = loadData;   // 기술 토의 결과 반영 뒤 화면을 새로 고친다
 window.__officeCmd = openCmd;       // v4.0 대기열 — 추가 업무지시 창(4유형)
 window.__officeToast = toast;
