@@ -1,42 +1,337 @@
 {
  "schema": 1,
- "collected_at": "2026-12-31T23:08:43+09:00",
+ "collected_at": "2026-12-31T23:11:54+09:00",
  "collected_date": "2026-12-31",
  "status": {
-  "ok": false,
-  "error": "cdp_unavailable: TimeoutError('BrowserType.connect_over_cdp: Timeout 30000ms exceeded.\\nCall log:\\n  - <ws preparing>",
-  "warnings": [
-   "pinterest_error"
-  ]
+  "ok": true,
+  "error": null,
+  "warnings": []
  },
  "tistory": {
-  "ok": false,
-  "error": "cdp_unavailable: TimeoutError('BrowserType.connect_over_cdp: Timeout 30000ms exceeded.\\nCall log:\\n  - <ws preparing>",
-  "updated_at": null,
+  "ok": true,
+  "error": null,
+  "updated_at": "2026-12-31 23:06",
   "today": {
    "date": "2026-12-31",
-   "pv": null,
-   "uv": null
+   "pv": 101,
+   "uv": 43
   },
   "yesterday": {
    "date": "2026-12-30",
-   "pv": null,
-   "uv": null
+   "pv": 33,
+   "uv": 29
   },
   "totals": {
-   "pv": null,
-   "uv": null
+   "pv": 406783,
+   "uv": 283336
   },
-  "followers": null,
-  "series": [],
-  "top_posts": [],
-  "top_posts_window": null,
-  "sns_7d": {},
-  "external_referrers_3d": {},
-  "ref_log": {}
+  "followers": 77,
+  "series": [
+   {
+    "date": "2026-12-25",
+    "complete": true,
+    "pv": 43,
+    "uv": 41,
+    "search_pv": 17,
+    "search_engines": {
+     "google": 9,
+     "naver": 8
+    },
+    "sns_pv": 2,
+    "sns": {
+     "facebook": 2
+    },
+    "direct_pv": 3,
+    "other_pv": 21,
+    "device": {},
+    "internal_pv": null,
+    "kakao_pv": null,
+    "external_other_pv": null,
+    "logged": false
+   },
+   {
+    "date": "2026-12-26",
+    "complete": true,
+    "pv": 36,
+    "uv": 32,
+    "search_pv": 21,
+    "search_engines": {
+     "google": 15,
+     "naver": 5,
+     "bing": 1
+    },
+    "sns_pv": 0,
+    "sns": {},
+    "direct_pv": 3,
+    "other_pv": 12,
+    "device": {},
+    "internal_pv": null,
+    "kakao_pv": null,
+    "external_other_pv": null,
+    "logged": false
+   },
+   {
+    "date": "2026-12-27",
+    "complete": true,
+    "pv": 26,
+    "uv": 19,
+    "search_pv": 15,
+    "search_engines": {
+     "google": 9,
+     "naver": 5,
+     "bing": 1
+    },
+    "sns_pv": 2,
+    "sns": {
+     "facebook": 2
+    },
+    "direct_pv": 3,
+    "other_pv": 6,
+    "device": {},
+    "internal_pv": null,
+    "kakao_pv": null,
+    "external_other_pv": null,
+    "logged": false
+   },
+   {
+    "date": "2026-12-28",
+    "complete": true,
+    "pv": 47,
+    "uv": 36,
+    "search_pv": 40,
+    "search_engines": {
+     "google": 31,
+     "naver": 6,
+     "bing": 3
+    },
+    "sns_pv": 0,
+    "sns": {},
+    "direct_pv": 0,
+    "other_pv": 7,
+    "device": {},
+    "internal_pv": null,
+    "kakao_pv": null,
+    "external_other_pv": null,
+    "logged": false
+   },
+   {
+    "date": "2026-12-29",
+    "complete": true,
+    "pv": 51,
+    "uv": 40,
+    "search_pv": 31,
+    "search_engines": {
+     "google": 27,
+     "naver": 3,
+     "bing": 1
+    },
+    "sns_pv": 0,
+    "sns": {},
+    "direct_pv": 5,
+    "other_pv": 15,
+    "device": {},
+    "internal_pv": 4,
+    "kakao_pv": 0,
+    "external_other_pv": 1,
+    "logged": true
+   },
+   {
+    "date": "2026-12-30",
+    "complete": true,
+    "pv": 33,
+    "uv": 29,
+    "search_pv": 24,
+    "search_engines": {
+     "google": 20,
+     "naver": 3,
+     "bing": 1
+    },
+    "sns_pv": 0,
+    "sns": {},
+    "direct_pv": 3,
+    "other_pv": 6,
+    "device": {},
+    "internal_pv": 19,
+    "kakao_pv": 2,
+    "external_other_pv": 0,
+    "logged": true
+   },
+   {
+    "date": "2026-12-31",
+    "complete": false,
+    "pv": 101,
+    "uv": 43,
+    "search_pv": 42,
+    "search_engines": {
+     "google": 33,
+     "naver": 8,
+     "bing": 1
+    },
+    "sns_pv": 2,
+    "sns": {
+     "facebook": 2
+    },
+    "direct_pv": 49,
+    "other_pv": 8,
+    "device": {},
+    "internal_pv": 31,
+    "kakao_pv": 0,
+    "external_other_pv": 0,
+    "logged": true
+   }
+  ],
+  "top_posts": [
+   {
+    "key": "452686b1",
+    "title": "[자격증 로드맵 HUB] AI 시대에도 현역으로 남기 위한 플랜트 QA/QC 엔지니어 자격증 풀 로드맵 (취득 순서 & 실전 후기 총정리)",
+    "pv_21d": 8,
+    "created": "2026-11-14",
+    "comments": 1,
+    "likes": 1
+   },
+   {
+    "key": "c1e4d30b",
+    "title": "Radisson VIP Status Match 2028 — Club Avolta GHAPLATINUM2 & GHA Route",
+    "pv_21d": 6,
+    "created": "2026-12-21",
+    "comments": 0,
+    "likes": 1
+   },
+   {
+    "key": "58937994",
+    "title": "Lifting Lug 강도계산(Feat.최대한 쉽게)",
+    "pv_21d": 5,
+    "created": "2022-02-09",
+    "comments": 8,
+    "likes": 16
+   },
+   {
+    "key": "46387465",
+    "title": "API 571 후기",
+    "pv_21d": 4,
+    "created": "2014-10-04",
+    "comments": 11,
+    "likes": 4
+   },
+   {
+    "key": "7c869a54",
+    "title": "래디슨 리워즈 VIP 무료 매칭 후기 — 숙박 0박에 2028년까지, 클럽 아볼타 GHAPLATINUM2 3분 신청법",
+    "pv_21d": 4,
+    "created": "2026-12-20",
+    "comments": 0,
+    "likes": 1
+   },
+   {
+    "key": "3450e78a",
+    "title": "Fun FIDIC(부제 피딕 FIDIC이 뭐길래?)",
+    "pv_21d": 3,
+    "created": "2020-03-22",
+    "comments": 0,
+    "likes": 1
+   },
+   {
+    "key": "551771a0",
+    "title": "Socket welding Gap 용접후에 확인해야 하나?",
+    "pv_21d": 3,
+    "created": "2020-08-28",
+    "comments": 2,
+    "likes": 12
+   },
+   {
+    "key": "6f02be3b",
+    "title": "2027년 개통 철도 노선·개통일 한눈에 — 송도발 KTX·수원발 KTX·GTX-A 직결·위례선 트램·양산선과 지연 현황",
+    "pv_21d": 3,
+    "created": "2026-12-19",
+    "comments": 0,
+    "likes": 1
+   },
+   {
+    "key": "c1b78a59",
+    "title": "용접 간 최소길이에 대한 고찰(Welding Proximity requirement)",
+    "pv_21d": 2,
+    "created": "2020-07-25",
+    "comments": 1,
+    "likes": 8
+   },
+   {
+    "key": "952b3ffa",
+    "title": "울진 라벨르 호텔앤스파 — 스파 욕조 있는 신축 호텔, 여행 숙소로 괜찮을까",
+    "pv_21d": 2,
+    "created": "2026-11-25",
+    "comments": 0,
+    "likes": 1
+   }
+  ],
+  "top_posts_window": {
+   "days": 21,
+   "end": "2026-12-31"
+  },
+  "sns_7d": {
+   "facebook": 6
+  },
+  "external_referrers_3d": {
+   "pinterest": 0,
+   "linkedin": 0,
+   "threads": 0
+  },
+  "ref_log": {
+   "rows": 156,
+   "from": "2026-12-28T15:45:15",
+   "to": "2026-12-31T13:00:41",
+   "top_domains": [
+    [
+     "www.google.com",
+     79
+    ],
+    [
+     "engineernest.tistory.com",
+     54
+    ],
+    [
+     "m.search.naver.com",
+     8
+    ],
+    [
+     "search.naver.com",
+     6
+    ],
+    [
+     "www.bing.com",
+     3
+    ],
+    [
+     "www.facebook.com",
+     2
+    ],
+    [
+     "accounts.kakao.com",
+     2
+    ],
+    [
+     "www.google.co.kr",
+     1
+    ],
+    [
+     "blog.naver.com",
+     1
+    ]
+   ]
+  }
  },
  "pinterest": {
-  "status": "error",
-  "error": "cdp_unavailable"
+  "status": "ok",
+  "window": {
+   "days": 30,
+   "start": "2026-12-02",
+   "end": "2026-12-31",
+   "days_with_data": 30
+  },
+  "impressions": 1183,
+  "engagements": 15,
+  "pin_clicks": 14,
+  "outbound_clicks": 0,
+  "saves": 1,
+  "audience_total": 602,
+  "audience_engaged": 3
  }
 }
