@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "collected_at": "2026-12-31T23:08:43+09:00",
+ "collected_date": "2026-12-31",
+ "status": {
+  "ok": false,
+  "error": "cdp_unavailable: TimeoutError('BrowserType.connect_over_cdp: Timeout 30000ms exceeded.\\nCall log:\\n  - <ws preparing>",
+  "warnings": [
+   "pinterest_error"
+  ]
+ },
+ "tistory": {
+  "ok": false,
+  "error": "cdp_unavailable: TimeoutError('BrowserType.connect_over_cdp: Timeout 30000ms exceeded.\\nCall log:\\n  - <ws preparing>",
+  "updated_at": null,
+  "today": {
+   "date": "2026-12-31",
+   "pv": null,
+   "uv": null
+  },
+  "yesterday": {
+   "date": "2026-12-30",
+   "pv": null,
+   "uv": null
+  },
+  "totals": {
+   "pv": null,
+   "uv": null
+  },
+  "followers": null,
+  "series": [],
+  "top_posts": [],
+  "top_posts_window": null,
+  "sns_7d": {},
+  "external_referrers_3d": {},
+  "ref_log": {}
+ },
+ "pinterest": {
+  "status": "error",
+  "error": "cdp_unavailable"
+ }
+}
