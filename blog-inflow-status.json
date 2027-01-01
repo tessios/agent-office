@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "collected_at": "2026-12-31T23:20:36+09:00",
- "collected_date": "2026-12-31",
+ "collected_at": "2027-01-01T21:00:05+09:00",
+ "collected_date": "2027-01-01",
  "status": {
   "ok": true,
   "error": null,
@@ -10,45 +10,23 @@
  "tistory": {
   "ok": true,
   "error": null,
-  "updated_at": "2026-12-31 23:06",
+  "updated_at": "2027-01-01 21:00",
   "today": {
-   "date": "2026-12-31",
-   "pv": 101,
-   "uv": 43
+   "date": "2027-01-01",
+   "pv": 20,
+   "uv": 15
   },
   "yesterday": {
-   "date": "2026-12-30",
-   "pv": 33,
-   "uv": 29
+   "date": "2026-12-31",
+   "pv": 104,
+   "uv": 46
   },
   "totals": {
-   "pv": 406783,
-   "uv": 283336
+   "pv": 406806,
+   "uv": 283354
   },
   "followers": 77,
   "series": [
-   {
-    "date": "2026-12-25",
-    "complete": true,
-    "pv": 43,
-    "uv": 41,
-    "search_pv": 17,
-    "search_engines": {
-     "google": 9,
-     "naver": 8
-    },
-    "sns_pv": 2,
-    "sns": {
-     "facebook": 2
-    },
-    "direct_pv": 3,
-    "other_pv": 21,
-    "device": {},
-    "internal_pv": null,
-    "kakao_pv": null,
-    "external_other_pv": null,
-    "logged": false
-   },
    {
     "date": "2026-12-26",
     "complete": true,
@@ -130,10 +108,10 @@
     "direct_pv": 5,
     "other_pv": 15,
     "device": {},
-    "internal_pv": 4,
-    "kakao_pv": 0,
-    "external_other_pv": 1,
-    "logged": true
+    "internal_pv": null,
+    "kakao_pv": null,
+    "external_other_pv": null,
+    "logged": false
    },
    {
     "date": "2026-12-30",
@@ -158,13 +136,13 @@
    },
    {
     "date": "2026-12-31",
-    "complete": false,
-    "pv": 101,
-    "uv": 43,
-    "search_pv": 42,
+    "complete": true,
+    "pv": 104,
+    "uv": 46,
+    "search_pv": 45,
     "search_engines": {
-     "google": 33,
-     "naver": 8,
+     "google": 35,
+     "naver": 9,
      "bing": 1
     },
     "sns_pv": 2,
@@ -178,96 +156,116 @@
     "kakao_pv": 1,
     "external_other_pv": 0,
     "logged": true
+   },
+   {
+    "date": "2027-01-01",
+    "complete": false,
+    "pv": 20,
+    "uv": 15,
+    "search_pv": 12,
+    "search_engines": {
+     "google": 9,
+     "naver": 3
+    },
+    "sns_pv": 0,
+    "sns": {},
+    "direct_pv": 1,
+    "other_pv": 7,
+    "device": {},
+    "internal_pv": 1,
+    "kakao_pv": 0,
+    "external_other_pv": 0,
+    "logged": true
    }
   ],
   "top_posts": [
    {
-    "key": "452686b1",
-    "title": "[자격증 로드맵 HUB] AI 시대에도 현역으로 남기 위한 플랜트 QA/QC 엔지니어 자격증 풀 로드맵 (취득 순서 & 실전 후기 총정리)",
-    "pv_21d": 8,
-    "created": "2026-11-14",
-    "comments": 1,
+    "key": "0df2f0e3",
+    "title": "[데이빗다반사] 학원 갔다 오면 자라는데 안자고 불 끄면 깨는 사춘기 중2 딸 (뽑시 12화)",
+    "pv_21d": 4,
+    "created": "2026-12-31",
+    "comments": 4,
     "likes": 1
    },
    {
     "key": "c1e4d30b",
     "title": "Radisson VIP Status Match 2028 — Club Avolta GHAPLATINUM2 & GHA Route",
-    "pv_21d": 6,
+    "pv_21d": 3,
     "created": "2026-12-21",
     "comments": 0,
     "likes": 1
    },
    {
-    "key": "58937994",
-    "title": "Lifting Lug 강도계산(Feat.최대한 쉽게)",
-    "pv_21d": 5,
-    "created": "2022-02-09",
-    "comments": 8,
-    "likes": 16
+    "key": "9dc6bbc7",
+    "title": "54만 원 루이비통 여권지갑에 도시 도장을 모으는 이유 (서울·도쿄·파리 시티 스탬프)",
+    "pv_21d": 2,
+    "created": "2026-12-04",
+    "comments": 0,
+    "likes": 1
    },
    {
-    "key": "46387465",
-    "title": "API 571 후기",
-    "pv_21d": 4,
-    "created": "2014-10-04",
-    "comments": 11,
-    "likes": 4
+    "key": "679931c3",
+    "title": "강릉 겨울 여행 2박3일 코스 — 아이와 신라모노그램 강릉 레지던스 주차·조식·수영장·주변 동선",
+    "pv_21d": 2,
+    "created": "2026-12-25",
+    "comments": 0,
+    "likes": 1
    },
    {
-    "key": "7c869a54",
-    "title": "래디슨 리워즈 VIP 무료 매칭 후기 — 숙박 0박에 2028년까지, 클럽 아볼타 GHAPLATINUM2 3분 신청법",
-    "pv_21d": 4,
+    "key": "11925f8f",
+    "title": "스트레이너 설치 시 위치(Orientation of Strainer)",
+    "pv_21d": 1,
+    "created": "2020-09-24",
+    "comments": 9,
+    "likes": 15
+   },
+   {
+    "key": "8617d3cb",
+    "title": "[엔지니어 시선] 로키드 글래스 2 가격 총정리 — 74만 원대 스마트안경, 현장 품질 엔지니어가 뜯어본 도입 검토기",
+    "pv_21d": 1,
+    "created": "2026-11-14",
+    "comments": 1,
+    "likes": 1
+   },
+   {
+    "key": "14ad761f",
+    "title": "Skiing With Kids in Korea: 4 Resorts Compared",
+    "pv_21d": 1,
+    "created": "2026-11-27",
+    "comments": 0,
+    "likes": 0
+   },
+   {
+    "key": "6671fd5d",
+    "title": "같은 구글 AI Pro 5TB, 어디서 결제하느냐로 연 8만 원이 갈린다",
+    "pv_21d": 1,
+    "created": "2026-11-27",
+    "comments": 0,
+    "likes": 0
+   },
+   {
+    "key": "b2281565",
+    "title": "송도 맛집 직화장인 송도타임스페이스점 | 인천대입구역 구워주는 고깃집 후기 (메뉴·가격·주차)",
+    "pv_21d": 1,
     "created": "2026-12-20",
     "comments": 0,
     "likes": 1
    },
    {
-    "key": "3450e78a",
-    "title": "Fun FIDIC(부제 피딕 FIDIC이 뭐길래?)",
-    "pv_21d": 3,
-    "created": "2020-03-22",
-    "comments": 0,
-    "likes": 1
-   },
-   {
-    "key": "551771a0",
-    "title": "Socket welding Gap 용접후에 확인해야 하나?",
-    "pv_21d": 3,
-    "created": "2020-08-28",
-    "comments": 2,
-    "likes": 12
-   },
-   {
-    "key": "6f02be3b",
-    "title": "2027년 개통 철도 노선·개통일 한눈에 — 송도발 KTX·수원발 KTX·GTX-A 직결·위례선 트램·양산선과 지연 현황",
-    "pv_21d": 3,
-    "created": "2026-12-19",
-    "comments": 0,
-    "likes": 1
-   },
-   {
-    "key": "c1b78a59",
-    "title": "용접 간 최소길이에 대한 고찰(Welding Proximity requirement)",
-    "pv_21d": 2,
-    "created": "2020-07-25",
-    "comments": 1,
-    "likes": 8
-   },
-   {
-    "key": "952b3ffa",
-    "title": "울진 라벨르 호텔앤스파 — 스파 욕조 있는 신축 호텔, 여행 숙소로 괜찮을까",
-    "pv_21d": 2,
-    "created": "2026-11-25",
+    "key": "ab87bd29",
+    "title": "강릉 신라모노그램 다이닝 M 조식 후기 — 레지던스 B동에서 이동, 오믈렛·스크램블·COVA 커피",
+    "pv_21d": 1,
+    "created": "2026-12-25",
     "comments": 0,
     "likes": 1
    }
   ],
   "top_posts_window": {
    "days": 21,
-   "end": "2026-12-31"
+   "end": "2027-01-01"
   },
   "sns_7d": {
-   "facebook": 6
+   "facebook": 4
   },
   "external_referrers_3d": {
    "pinterest": 0,
@@ -275,29 +273,29 @@
    "threads": 0
   },
   "ref_log": {
-   "rows": 156,
-   "from": "2026-12-29 00:45",
-   "to": "2026-12-31 22:00",
+   "rows": 136,
+   "from": "2026-12-30 02:29",
+   "to": "2027-01-01 20:48",
    "top_domains": [
     [
      "www.google.com",
-     79
+     63
     ],
     [
      "(internal)",
-     54
+     51
     ],
     [
      "m.search.naver.com",
-     8
+     10
     ],
     [
      "search.naver.com",
-     6
+     5
     ],
     [
      "www.bing.com",
-     3
+     2
     ],
     [
      "www.facebook.com",
@@ -310,10 +308,6 @@
     [
      "www.google.co.kr",
      1
-    ],
-    [
-     "blog.naver.com",
-     1
     ]
    ]
   }
@@ -322,16 +316,16 @@
   "status": "ok",
   "window": {
    "days": 30,
-   "start": "2026-12-02",
-   "end": "2026-12-31",
+   "start": "2026-12-03",
+   "end": "2027-01-01",
    "days_with_data": 30
   },
-  "impressions": 1183,
-  "engagements": 15,
-  "pin_clicks": 14,
+  "impressions": 1200,
+  "engagements": 16,
+  "pin_clicks": 15,
   "outbound_clicks": 0,
   "saves": 1,
-  "audience_total": 602,
+  "audience_total": 645,
   "audience_engaged": 3
  }
 }
